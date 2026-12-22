@@ -1,0 +1,72 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/SaveGame.h"
+#include "KaveriSaveGame.generated.h"
+
+USTRUCT(BlueprintType)
+struct FSkillNodeData
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FString SkillId;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FString Name;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FString Description;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int32 Cost = 0;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TArray<int32> Prerequisites;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool bOwned = false;
+};
+
+USTRUCT(BlueprintType)
+struct FWeaponUnlockData
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FString WeaponName;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool bUnlocked = false;
+};
+
+UCLASS()
+class KAVERIMONSOONSPIRE_API UKaveriSaveGame : public USaveGame
+{
+	GENERATED_BODY()
+
+public:
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int32 Raindrops = 0;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int32 MaxLevelUnlocked = 1;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TArray<FSkillNodeData> Skills;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TArray<FWeaponUnlockData> Weapons;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int32 MaxHp = 4;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float DamageMult = 1.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float FireRateMult = 1.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float MoveSpeedMult = 1.0f;
+};

@@ -1,0 +1,57 @@
+# Unreal Engine .gitignore
+
+# Generated files
+[Bb]in/
+[Ii]ntermediate/
+[Ss]aved/
+[Dd]eriveddatacache/
+
+# Visual Studio
+.vs/
+*.sln
+*.sln.docstates
+*.opensdf
+*.tlog
+*.lastbuildstate
+*.userprefs
+*.user
+*.ipch
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+*.xcuserstate
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspective*
+*.xcuserstate
+
+# macOS
+.DS_Store
+*.app
+
+# Rider
+.idea/
+
+# Unreal specific
+*.uasset
+*.umap
+*.udep
+*.uproject
+*.uplugin
+
+# Temporary
+*.tmp
+*.temp
+*.log
+
+# Build artifacts
+Build/
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
