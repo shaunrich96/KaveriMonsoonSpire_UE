@@ -1,0 +1,14 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.3",
+	"Category": "",
+	"Description": "Kaveri: Monsoon Spire - A pixel-art Metroidvania bullet-rain game",
+	"Modules": [
+		{
+			"Name": "KaveriMonsoonSpire",
+			"Type": "Game",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": []
+}
