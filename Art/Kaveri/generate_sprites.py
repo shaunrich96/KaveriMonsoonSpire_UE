@@ -377,6 +377,34 @@ def make_dash_sheet():
         sheet.paste(frame, (i * CHAR_WIDTH, 0))
     return sheet
 
+def make_turn_sheet(num_frames=6):
+    """Create turn animation: character pivots and reorients"""
+    frames = []
+
+    for i in range(num_frames):
+        progress = i / (num_frames - 1)
+        # Turn progress: 0 = facing right, 1 = facing left
+        # At 0.5, character is side-on (minimal width)
+
+        # Use different offsets for the turn
+        hair_offset = int(2 * math.sin(progress * math.pi))
+        cloth_offset = int(3 * math.sin(progress * math.pi))
+        bob_offset = int(-2 * math.sin(progress * math.pi))
+
+        img = make_sprite(
+            hair_offset=hair_offset,
+            cloth_offset=cloth_offset,
+            bob_offset=bob_offset,
+            arm_swing=0,
+            leg_phase=0
+        )
+        frames.append(img)
+
+    sheet = Image.new("RGBA", (CHAR_WIDTH * len(frames), CHAR_HEIGHT), (0, 0, 0, 0))
+    for i, frame in enumerate(frames):
+        sheet.paste(frame, (i * CHAR_WIDTH, 0))
+    return sheet
+
 def make_hurt_sheet():
     """Create hurt/knockback frame with flash effect"""
     img = make_sprite(
@@ -412,6 +440,11 @@ def main():
     jump = make_jump_sheet()
     jump.save(os.path.join(output_dir, "Kaveri_Jump.png"))
     print("  Generated Jump (4 frames horizontal) - rise, apex, fall, land")
+
+    # Turn
+    turn = make_turn_sheet(6)
+    turn.save(os.path.join(output_dir, "Kaveri_Turn.png"))
+    print("  Generated Turn (6 frames horizontal) - pivot with hair/cloth sway")
 
     # Attack
     attack = make_attack_sheet(6)

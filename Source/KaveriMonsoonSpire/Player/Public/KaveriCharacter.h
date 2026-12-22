@@ -22,7 +22,8 @@ enum class EKaveriAnim : uint8
 	JumpLand,
 	Attack,
 	Dash,
-	Hurt
+	Hurt,
+	Turn
 };
 
 UCLASS()
@@ -116,6 +117,15 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Combat")
 	bool CanShoot() const;
 
+	UFUNCTION(BlueprintCallable, Category = "Input")
+	void OnJumpPressed();
+
+	UFUNCTION(BlueprintCallable, Category = "Input")
+	void OnJumpReleased();
+
+	UFUNCTION(BlueprintCallable, Category = "Input")
+	void OnAttackPressed();
+
 	UFUNCTION(BlueprintCallable, Category = "Stats")
 	int32 GetCurrentHp() const { return Stats ? Stats->CurrentHp : 0; }
 
@@ -126,6 +136,51 @@ protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+
+	// Fluid movement parameters
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fluid Movement")
+	float GroundAcceleration = 2800.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fluid Movement")
+	float GroundDeceleration = 3200.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fluid Movement")
+	float AirAcceleration = 1200.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fluid Movement")
+	float AirDeceleration = 800.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fluid Movement")
+	float TurnAroundThreshold = 0.3f; // Input direction change threshold for turn animation
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fluid Movement")
+	float MaxTurnSpeed = 1800.0f; // Degrees per second for instant turn
+
+	// Jump buffering & coyote time
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Jumping")
+	float CoyoteTime = 0.1f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Jumping")
+	float JumpBufferTime = 0.15f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Jumping")
+	float VariableJumpHoldTime = 0.2f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Jumping")
+	float MinJumpVelocity = 400.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Jumping")
+	float MaxJumpVelocity = 940.0f;
+
+	// Landing recovery
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Landing")
+	float LandingLagTime = 0.1f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Landing")
+	float HardLandingVelocityThreshold = 1200.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Landing")
+	float HardLandingLagTime = 0.25f;
 
 private:
 	// Flipbooks kept loaded while she is in play
@@ -140,11 +195,32 @@ private:
 	float HairJiggleOffset = 0.0f;
 	float ClothJiggleOffset = 0.0f;
 
+	// Fluid movement state
+	float CoyoteTimer = 0.0f;
+	float JumpBufferTimer = 0.0f;
+	bool bJumpInputHeld = false;
+	bool bJumpReleased = false;
+	bool bIsTurning = false;
+	float TurnTimer = 0.0f;
+	float TurnDuration = 0.15f;
+	float LastInputDirection = 0.0f;
+	float LandingLagTimer = 0.0f;
+	bool bIsInLandingLag = false;
+
 	void EndDash();
 	void MoveRight(float Value);
 	void UpdateAnimation();
 	void UpdateIdleJiggle(float DeltaSeconds);
+	void UpdateFluidMovement(float DeltaSeconds);
+	void HandleJumpBuffer(float DeltaSeconds);
+	void HandleCoyoteTime(float DeltaSeconds);
+	void HandleLandingLag(float DeltaSeconds);
 	void PlayAnim(EKaveriAnim NewAnim);
+	void HandleTurnAround(float DeltaSeconds);
+
+	FTimerHandle DashTimerHandle;
+	FTimerHandle JumpTimerHandle;
+	bool bWasInAir = false;
 	float DashCooldownTimer = 0.0f;
 	float DashCooldownDuration = 1.0f;
 };
