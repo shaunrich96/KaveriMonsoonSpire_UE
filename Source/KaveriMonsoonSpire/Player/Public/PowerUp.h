@@ -5,6 +5,18 @@
 #include "PlayerStats.h"
 #include "PowerUp.generated.h"
 
+UENUM(BlueprintType)
+enum class EPowerUpType : uint8
+{
+	Heal,
+	RapidFire,
+	SpreadShot,
+	DamageUp,
+	Shield,
+	SpeedUp,
+	Coin
+};
+
 UCLASS()
 class KAVERIMONSOONSPIRE_API APowerUp : public AActor
 {
@@ -14,7 +26,7 @@ public:
 	APowerUp();
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PowerUp")
-	TEnumAsByte<EPowerUpType> PowerUpType = EPowerUpType::Coin;
+	EPowerUpType PowerUpType = EPowerUpType::Coin;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PowerUp")
 	int32 Value = 1;
@@ -36,16 +48,4 @@ private:
 	void ResetSpeed();
 
 	FTimerHandle ResetTimerHandle;
-};
-
-UENUM(BlueprintType)
-enum class EPowerUpType : uint8
-{
-	Heal,
-	RapidFire,
-	SpreadShot,
-	DamageUp,
-	Shield,
-	SpeedUp,
-	Coin
 };

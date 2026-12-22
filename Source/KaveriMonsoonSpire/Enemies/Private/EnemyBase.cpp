@@ -1,7 +1,10 @@
 #include "EnemyBase.h"
+#include "BossBase.h"
 #include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Engine/DamageEvents.h"
+#include "Engine/World.h"
 
 AEnemyBase::AEnemyBase()
 {
@@ -35,12 +38,13 @@ void AEnemyBase::UpdateAI()
 	// Override in subclasses or via Blueprint
 }
 
-void AEnemyBase::TakeDamage(int32 Amount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser)
+float AEnemyBase::TakeDamage(float Amount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser)
 {
 	if (bIsDead)
-		return;
+		return 0.0f;
 
-	CurrentHp -= Amount;
+	Super::TakeDamage(Amount, DamageEvent, EventInstigator, DamageCauser);
+	CurrentHp -= FMath::FloorToInt(Amount);
 
 	if (CurrentHp <= 0)
 	{
@@ -70,6 +74,8 @@ void AEnemyBase::TakeDamage(int32 Amount, FDamageEvent const& DamageEvent, ACont
 		SetLifeSpan(0.5f);
 		GetCharacterMovement()->DisableMovement();
 	}
+
+	return Amount;
 }
 
 void AEnemyBase::ApplyKnockback(FVector Force)

@@ -12,6 +12,7 @@ void ALevelGenerator::GenerateLevel()
 {
 	ClearLevel();
 
+	// Side-on layout: X runs along the level, Z is height, and everything sits at Y = 0 with Kaveri
 	int32 TotalWidth = Chunks * ChunkWidth;
 
 	// Floor
@@ -24,6 +25,8 @@ void ALevelGenerator::GenerateLevel()
 	for (int32 c = 0; c < Chunks; ++c)
 	{
 		int32 ChunkStart = c * ChunkWidth;
+		// Keep the first few tiles clear so she never starts inside something
+		int32 StartGap = c == 0 ? 5 : 0;
 
 		// Random pit
 		if (FMath::FRand() < 0.25f && c > 0 && c < Chunks - 1)
@@ -36,11 +39,11 @@ void ALevelGenerator::GenerateLevel()
 		int32 PlatformCount = FMath::RandRange(1, 2);
 		for (int32 p = 0; p < PlatformCount; ++p)
 		{
-			int32 Px = ChunkStart + FMath::RandRange(2, ChunkWidth - 4);
+			int32 Px = ChunkStart + FMath::RandRange(FMath::Max(2, StartGap), ChunkWidth - 4);
 			int32 Py = FMath::RandRange(2, 5);
 			for (int32 q = 0; q < FMath::RandRange(2, 4); ++q)
 			{
-				SpawnTile(TileFloorPrefab, FVector((Px + q) * TileSize, Py * TileSize, 0.0f), FName("Platform"));
+				SpawnTile(TileFloorPrefab, FVector((Px + q) * TileSize, 0.0f, Py * TileSize), FName("Platform"));
 			}
 		}
 
@@ -48,26 +51,22 @@ void ALevelGenerator::GenerateLevel()
 		if (FMath::FRand() < 0.18f && c > 0 && c < Chunks - 2)
 		{
 			int32 Bx = ChunkStart + FMath::RandRange(3, ChunkWidth - 4);
-			SpawnTile(BreakableWallPrefab, FVector(Bx * TileSize, 100.0f, 0.0f), FName("Breakable"));
-			SpawnTile(ChestPrefab, FVector((Bx + 1) * TileSize, 100.0f, 0.0f), FName("Chest"));
+			SpawnTile(BreakableWallPrefab, FVector(Bx * TileSize, 0.0f, TileSize), FName("Breakable"));
+			SpawnTile(ChestPrefab, FVector((Bx + 1) * TileSize, 0.0f, TileSize), FName("Chest"));
 		}
 
 		// Pots
 		for (int32 i = 0; i < 2; ++i)
 		{
-			int32 Gx = ChunkStart + FMath::RandRange(1, ChunkWidth - 2);
-			SpawnTile(PotPrefab, FVector(Gx * TileSize, 100.0f, 0.0f), FName("Pot"));
+			int32 Gx = ChunkStart + FMath::RandRange(FMath::Max(1, StartGap), ChunkWidth - 2);
+			SpawnTile(PotPrefab, FVector(Gx * TileSize, 0.0f, TileSize), FName("Pot"));
 		}
 	}
 
 	// Exit door at end
-	SpawnTile(ExitDoorPrefab, FVector((TotalWidth - 2) * TileSize, 100.0f, 0.0f), FName("Exit"));
+	SpawnTile(ExitDoorPrefab, FVector((TotalWidth - 2) * TileSize, 0.0f, TileSize), FName("Exit"));
 
-	// Set camera bounds
-	if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
-	{
-		// Camera bounds would be set via Blueprint or CameraActor
-	}
+	// Camera bounds would be set via Blueprint or CameraActor
 }
 
 void ALevelGenerator::ClearLevel()
@@ -89,19 +88,21 @@ void ALevelGenerator::SpawnTile(TSubclassOf<AActor> Prefab, FVector Position, FN
 	AActor* Tile = GetWorld()->SpawnActor<AActor>(Prefab, Position, FRotator::ZeroRotator, SpawnParams);
 	if (Tile)
 	{
+#if WITH_EDITOR
 		Tile->SetActorLabel(Tag.ToString());
+#endif
 		SpawnedTiles.Add(Tile);
 	}
 }
 
 FVector ALevelGenerator::GetPlayerStartPosition() const
 {
-	return FVector(2 * TileSize + 50.0f, 1 * TileSize + 50.0f, 0.0f);
+	return FVector(2 * TileSize + 50.0f, 0.0f, 1 * TileSize + 50.0f);
 }
 
 FVector ALevelGenerator::GetExitPosition() const
 {
-	return FVector((Chunks * ChunkWidth - 2) * TileSize, 1 * TileSize + 50.0f, 0.0f);
+	return FVector((Chunks * ChunkWidth - 2) * TileSize, 0.0f, 1 * TileSize + 50.0f);
 }
 
 bool ALevelGenerator::IsBossLevel() const

@@ -1,9 +1,12 @@
 #include "PowerUp.h"
 #include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
-#include "UI/UIManager.h"
+#include "UIManager.h"
+#include "AudioManager.h"
 #include "Components/SphereComponent.h"
 #include "Kismet/GameplayStatics.h"
+#include "Engine/World.h"
+#include "TimerManager.h"
 
 APowerUp::APowerUp()
 {

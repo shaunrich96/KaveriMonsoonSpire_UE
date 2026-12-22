@@ -1,5 +1,8 @@
 #include "LevelLoader.h"
 #include "KaveriGameMode.h"
+#include "AudioManager.h"
+#include "KaveriCharacter.h"
+#include "LevelGenerator.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
 

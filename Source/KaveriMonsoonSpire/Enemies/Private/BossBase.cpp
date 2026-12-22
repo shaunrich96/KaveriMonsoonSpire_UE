@@ -1,17 +1,17 @@
 #include "BossBase.h"
 #include "KaveriGameMode.h"
+#include "Engine/DamageEvents.h"
+#include "Engine/World.h"
 
 ABossBase::ABossBase()
 {
 	PrimaryActorTick.bCanEverTick = true;
+	MaxHp = 40;
 }
 
 void ABossBase::BeginPlay()
 {
 	Super::BeginPlay();
-	MaxHp = MaxHp;
-	CurrentHp = MaxHp;
-	EnemyMaxHp = MaxHp;
 
 	if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
 	{

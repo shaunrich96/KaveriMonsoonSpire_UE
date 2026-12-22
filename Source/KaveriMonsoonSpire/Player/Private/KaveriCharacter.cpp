@@ -1,8 +1,17 @@
 #include "KaveriCharacter.h"
 #include "WeaponSystem.h"
-#include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
+#include "Camera/CameraComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/InputComponent.h"
+#include "Engine/LocalPlayer.h"
+#include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/PlayerController.h"
+#include "GameFramework/SpringArmComponent.h"
+#include "PaperFlipbook.h"
+#include "PaperFlipbookComponent.h"
+#include "TimerManager.h"
 
 AKaveriCharacter::AKaveriCharacter()
 {
@@ -10,13 +19,51 @@ AKaveriCharacter::AKaveriCharacter()
 
 	// Character movement setup
 	GetCharacterMovement()->GravityScale = 2.0f;
-	GetCharacterMovement()->JumpZVelocity = 460.0f;
+	GetCharacterMovement()->JumpZVelocity = 940.0f; // about 225 units high: clears a 2-tile step with a little to spare
 	GetCharacterMovement()->AirControl = 0.6f;
 	GetCharacterMovement()->MaxWalkSpeed = 320.0f;
+
+	// Side-on: move along X and Z only, and turn the sprite instead of the actor
+	GetCharacterMovement()->SetPlaneConstraintEnabled(true);
+	GetCharacterMovement()->SetPlaneConstraintNormal(FVector(0.0f, 1.0f, 0.0f));
+	GetCharacterMovement()->bOrientRotationToMovement = false;
+	bUseControllerRotationYaw = false;
 
 	// Create subobjects
 	WeaponSystem = CreateDefaultSubobject<UWeaponSystem>(TEXT("WeaponSystem"));
 	Stats = CreateDefaultSubobject<UPlayerStats>(TEXT("PlayerStats"));
+
+	// The sprite's pivot is between her feet, so it sits at the bottom of the capsule
+	Sprite = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Sprite"));
+	Sprite->SetupAttachment(GetCapsuleComponent());
+	Sprite->SetRelativeLocation(FVector(0.0f, 0.0f, -GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight()));
+	Sprite->SetRelativeScale3D(FVector(SpriteScale));
+	Sprite->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Sprite->SetGenerateOverlapEvents(false);
+
+	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
+	CameraBoom->SetupAttachment(GetCapsuleComponent());
+	CameraBoom->SetUsingAbsoluteRotation(true);
+	CameraBoom->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
+	CameraBoom->TargetArmLength = 1000.0f;
+	CameraBoom->bDoCollisionTest = false;
+
+	SideCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("SideCamera"));
+	SideCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
+	SideCamera->ProjectionMode = ECameraProjectionMode::Orthographic;
+	SideCamera->OrthoWidth = 1600.0f;
+
+	auto AddFlipbook = [this](EKaveriAnim Anim, const TCHAR* Name)
+	{
+		const FString Path = FString::Printf(TEXT("/Game/Kaveri/Flipbooks/%s.%s"), Name, Name);
+		Flipbooks.Add(Anim, TSoftObjectPtr<UPaperFlipbook>(FSoftObjectPath(Path)));
+	};
+	AddFlipbook(EKaveriAnim::Idle, TEXT("FB_Kaveri_Idle"));
+	AddFlipbook(EKaveriAnim::Sprint, TEXT("FB_Kaveri_Sprint"));
+	AddFlipbook(EKaveriAnim::JumpRise, TEXT("FB_Kaveri_JumpRise"));
+	AddFlipbook(EKaveriAnim::JumpApex, TEXT("FB_Kaveri_JumpApex"));
+	AddFlipbook(EKaveriAnim::JumpFall, TEXT("FB_Kaveri_JumpFall"));
+	AddFlipbook(EKaveriAnim::JumpLand, TEXT("FB_Kaveri_JumpLand"));
 
 	bFacingRight = true;
 }
@@ -29,6 +76,20 @@ void AKaveriCharacter::BeginPlay()
 	{
 		Stats->CurrentHp = Stats->MaxHp;
 	}
+
+	Sprite->SetRelativeScale3D(FVector(SpriteScale));
+	for (const TPair<EKaveriAnim, TSoftObjectPtr<UPaperFlipbook>>& Pair : Flipbooks)
+	{
+		if (UPaperFlipbook* Flipbook = Pair.Value.LoadSynchronous())
+		{
+			LoadedFlipbooks.Add(Pair.Key, Flipbook);
+		}
+		else
+		{
+			UE_LOG(LogTemp, Warning, TEXT("Missing Kaveri flipbook %s. Run Art/Kaveri/import_to_unreal.py in the editor."), *Pair.Value.ToString());
+		}
+	}
+	PlayAnim(EKaveriAnim::Idle);
 
 	// Set up Enhanced Input
 	if (APlayerController* PC = Cast<APlayerController>(GetController()))
@@ -54,9 +115,80 @@ void AKaveriCharacter::Tick(float DeltaSeconds)
 		DashCooldownTimer -= DeltaSeconds;
 	}
 
-	if (bIsDashing && GetWorldTimerManager().IsTimerActive(DashTimerHandle))
+	UpdateAnimation();
+}
+
+void AKaveriCharacter::UpdateAnimation()
+{
+	const FVector Velocity = GetVelocity();
+	const float Speed = FMath::Abs(Velocity.X);
+	const bool bInAir = GetCharacterMovement()->IsFalling();
+	const bool bMoving = Speed > 10.0f;
+	float PlayRate = 1.0f;
+
+	if (bIsDashing)
 	{
-		// Dash is handled by timer
+		// A dash briefly counts as falling, even along the ground
+		PlayAnim(EKaveriAnim::Sprint);
+		PlayRate = 1.5f;
+	}
+	else if (bInAir)
+	{
+		// Around the top of the arc she curls up
+		const float JumpSpeed = GetCharacterMovement()->JumpZVelocity;
+		const float ApexSpeed = JumpSpeed * 0.3f;
+		if (Velocity.Z > ApexSpeed)
+			PlayAnim(EKaveriAnim::JumpRise);
+		else if (Velocity.Z > -ApexSpeed)
+			PlayAnim(EKaveriAnim::JumpApex);
+		else
+			PlayAnim(EKaveriAnim::JumpFall);
+
+		// Stretch each phase to last as long as that part of a full jump
+		const float SpeedChange = CurrentAnim == EKaveriAnim::JumpApex ? 2.0f * ApexSpeed : JumpSpeed - ApexSpeed;
+		const float PhaseTime = SpeedChange / FMath::Max(1.0f, -GetCharacterMovement()->GetGravityZ());
+		PlayRate = FMath::Clamp(Sprite->GetFlipbookLength() / FMath::Max(0.01f, PhaseTime), 0.4f, 2.0f);
+	}
+	else if (bMoving)
+	{
+		PlayAnim(EKaveriAnim::Sprint);
+		// Match her stride to how fast she is really moving
+		PlayRate = FMath::Clamp(Speed / GetCharacterMovement()->MaxWalkSpeed, 0.5f, 1.5f);
+	}
+	else if (bWasInAir)
+	{
+		PlayAnim(EKaveriAnim::JumpLand);
+	}
+	else if (CurrentAnim != EKaveriAnim::JumpLand || !Sprite->IsPlaying())
+	{
+		// The landing plays out before she settles into idle
+		PlayAnim(EKaveriAnim::Idle);
+	}
+
+	bWasInAir = bInAir;
+	Sprite->SetPlayRate(PlayRate);
+	Sprite->SetRelativeRotation(FRotator(0.0f, bFacingRight ? 0.0f : 180.0f, 0.0f));
+}
+
+void AKaveriCharacter::PlayAnim(EKaveriAnim NewAnim)
+{
+	UPaperFlipbook* const* Flipbook = LoadedFlipbooks.Find(NewAnim);
+	if (Flipbook && (NewAnim != CurrentAnim || Sprite->GetFlipbook() != *Flipbook))
+	{
+		Sprite->SetFlipbook(*Flipbook);
+		// Jump phases play once and hold their last frame
+		Sprite->SetLooping(NewAnim == EKaveriAnim::Idle || NewAnim == EKaveriAnim::Sprint);
+		Sprite->PlayFromStart();
+	}
+	CurrentAnim = NewAnim;
+}
+
+void AKaveriCharacter::MoveRight(float Value)
+{
+	if (Value != 0.0f)
+	{
+		bFacingRight = Value > 0.0f;
+		AddMovementInput(FVector(1.0f, 0.0f, 0.0f), Value);
 	}
 }
 
@@ -64,10 +196,11 @@ void AKaveriCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
-	if (UEnhancedInputComponent* EnhancedInput = Cast<UEnhancedInputComponent>(PlayerInputComponent))
-	{
-		// Input actions will be bound in Blueprints or via code when Input Actions are created
-	}
+	// These names come from Config/DefaultInput.ini. Enhanced Input actions can replace them once they exist
+	PlayerInputComponent->BindAxis(TEXT("MoveRight"), this, &AKaveriCharacter::MoveRight);
+	PlayerInputComponent->BindAction(TEXT("Jump"), IE_Pressed, this, &ACharacter::Jump);
+	PlayerInputComponent->BindAction(TEXT("Jump"), IE_Released, this, &ACharacter::StopJumping);
+	PlayerInputComponent->BindAction(TEXT("Dash"), IE_Pressed, this, &AKaveriCharacter::Dash);
 }
 
 void AKaveriCharacter::TakeKaveriDamage(int32 Amount)

@@ -2,6 +2,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "Sound/SoundBase.h"
 #include "Components/AudioComponent.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
 
 AAudioManager::AAudioManager()
 {
@@ -21,7 +23,7 @@ void AAudioManager::PlayMusic(USoundBase* Clip)
 	if (!Clip || !GetWorld())
 		return;
 
-	UGameplayStatics::PlaySound2D(this, Clip, 1.0f, 1.0f, 0.0f, nullptr, true);
+	UGameplayStatics::PlaySound2D(this, Clip, 1.0f, 1.0f, 0.0f, nullptr, nullptr, true);
 }
 
 void AAudioManager::StopMusic()

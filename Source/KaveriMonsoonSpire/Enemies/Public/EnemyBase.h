@@ -46,8 +46,7 @@ public:
 	UPROPERTY()
 	bool bIsDead = false;
 
-	UFUNCTION(BlueprintCallable, Category = "Combat")
-	void TakeDamage(int32 Amount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser);
+	virtual float TakeDamage(float Amount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 
 	UFUNCTION(BlueprintCallable, Category = "Combat")
 	void ApplyKnockback(FVector Force);

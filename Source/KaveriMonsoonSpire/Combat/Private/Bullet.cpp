@@ -4,6 +4,7 @@
 #include "Components/SphereComponent.h"
 #include "Components/SceneComponent.h"
 #include "PaperSpriteComponent.h"
+#include "Engine/DamageEvents.h"
 #include "GameFramework/ProjectileMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -25,7 +26,6 @@ ABullet::ABullet()
 	CollisionComponent->OnComponentBeginOverlap.AddDynamic(this, &ABullet::OnOverlapBegin);
 
 	MovementComponent = CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("Movement"));
-	MovementComponent->SetupAttachment(RootComponent);
 	MovementComponent->UpdatedComponent = CollisionComponent;
 	MovementComponent->InitialSpeed = 0.0f;
 	MovementComponent->MaxSpeed = 0.0f;
@@ -63,7 +63,7 @@ void ABullet::Initialize(FVector InDir, float InSpeed, float InDmg, bool bInPier
 	Speed = InSpeed;
 	Damage = InDmg;
 	bPierces = bInPierces;
-	Owner = InOwner;
+	BulletOwner = InOwner;
 
 	if (SpriteComponent)
 	{
@@ -85,7 +85,7 @@ void ABullet::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherA
 	if (!OtherActor || OtherActor == GetOwner())
 		return;
 
-	if (Owner == TEXT("Player"))
+	if (BulletOwner == TEXT("Player"))
 	{
 		if (AEnemyBase* Enemy = Cast<AEnemyBase>(OtherActor))
 		{
@@ -96,7 +96,7 @@ void ABullet::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherA
 			}
 		}
 	}
-	else if (Owner == TEXT("Enemy"))
+	else if (BulletOwner == TEXT("Enemy"))
 	{
 		if (AKaveriCharacter* Player = Cast<AKaveriCharacter>(OtherActor))
 		{

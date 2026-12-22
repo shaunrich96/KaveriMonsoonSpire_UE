@@ -1,8 +1,12 @@
 #include "WeaponSystem.h"
 #include "Bullet.h"
+#include "EnemyBase.h"
 #include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
 #include "Kismet/GameplayStatics.h"
+#include "Engine/DamageEvents.h"
+#include "Engine/OverlapResult.h"
+#include "Engine/World.h"
 
 UWeaponSystem::UWeaponSystem()
 {
@@ -134,7 +138,7 @@ bool UWeaponSystem::CanUnlockWeapon(EWeaponType Type) const
 		return false;
 
 	// Check save system for unlock flag
-	if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
+	if (Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
 	{
 		// Veena blade is unlocked by default
 		if (Type == EWeaponType::VeenaBlade)
@@ -213,7 +217,7 @@ void UWeaponSystem::PerformMeleeAttack(const FWeaponData& Weapon, const FVector2
 				if (AEnemyBase* Enemy = Cast<AEnemyBase>(Other))
 				{
 					float Dmg = Weapon.Damage + (PlayerCharacter ? PlayerCharacter->Stats->ExtraDamage : 0.0f);
-					Enemy->TakeDamage(FMath::FloorToInt(Dmg), FDamageEvent(), nullptr, this);
+					Enemy->TakeDamage(FMath::FloorToInt(Dmg), FDamageEvent(), nullptr, GetOwner());
 					Enemy->ApplyKnockback(Dir * 600.0f);
 				}
 			}

@@ -23,7 +23,7 @@ struct FWeaponData
 	FString WeaponName;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	EWeaponType Type;
+	EWeaponType Type = EWeaponType::VeenaBlade;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TSubclassOf<class ABullet> BulletClass;
@@ -96,6 +96,10 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Combat")
 	bool CanUnlockWeapon(EWeaponType Type) const;
+
+protected:
+	virtual void BeginPlay() override;
+	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
 private:
 	float NextFireTime = 0.0f;

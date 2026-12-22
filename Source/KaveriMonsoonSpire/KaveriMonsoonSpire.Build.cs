@@ -1,3 +1,4 @@
+using System.IO;
 using UnrealBuildTool;
 
 public class KaveriMonsoonSpire : ModuleRules
@@ -6,22 +7,16 @@ public class KaveriMonsoonSpire : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
+		// Each feature folder has its own Public folder
 		PublicIncludePaths.AddRange(
 			new string[] {
-				"KaveriMonsoonSpire",
-				"KaveriMonsoonSpire/Player",
-				"KaveriMonsoonSpire/Combat",
-				"KaveriMonsoonSpire/Enemies",
-				"KaveriMonsoonSpire/Level",
-				"KaveriMonsoonSpire/UI",
-				"KaveriMonsoonSpire/Save",
-				"KaveriMonsoonSpire/Audio",
-			}
-		);
-
-		PrivateIncludePaths.AddRange(
-			new string[] {
-				"KaveriMonsoonSpire/Private",
+				Path.Combine(ModuleDirectory, "Public"),
+				Path.Combine(ModuleDirectory, "Player/Public"),
+				Path.Combine(ModuleDirectory, "Combat/Public"),
+				Path.Combine(ModuleDirectory, "Enemies/Public"),
+				Path.Combine(ModuleDirectory, "Level/Public"),
+				Path.Combine(ModuleDirectory, "UI/Public"),
+				Path.Combine(ModuleDirectory, "Audio/Public"),
 			}
 		);
 
@@ -71,7 +66,5 @@ public class KaveriMonsoonSpire : ModuleRules
 		}
 
 		bUseUnity = false;
-		bUsePrecompiled = true;
-		bEnforceIWYU = false;
 	}
 }

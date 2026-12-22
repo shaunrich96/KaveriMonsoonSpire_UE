@@ -4,6 +4,10 @@
 #include "GameFramework/Actor.h"
 #include "Bullet.generated.h"
 
+class UPaperSpriteComponent;
+class UProjectileMovementComponent;
+class USphereComponent;
+
 UCLASS()
 class KAVERIMONSOONSPIRE_API ABullet : public AActor
 {
@@ -37,7 +41,7 @@ public:
 	bool bPierces = false;
 
 	UPROPERTY()
-	FString Owner;
+	FString BulletOwner;
 
 	UPROPERTY()
 	float Lifetime = 2.0f;

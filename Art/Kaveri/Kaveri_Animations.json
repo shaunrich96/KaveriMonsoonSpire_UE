@@ -1,0 +1,49 @@
+{
+ "cell": [
+  160,
+  144
+ ],
+ "pivot_px": [
+  84,
+  138
+ ],
+ "animations": {
+  "Idle": {
+   "frames": 24,
+   "fps": 12,
+   "loop": true
+  },
+  "Sprint": {
+   "frames": 12,
+   "fps": 20,
+   "loop": true
+  },
+  "Jump": {
+   "frames": 18,
+   "fps": 18,
+   "loop": false
+  }
+ },
+ "jump_parts_first_last": {
+  "JumpStart": [
+   0,
+   2
+  ],
+  "JumpRise": [
+   3,
+   6
+  ],
+  "JumpApex": [
+   7,
+   9
+  ],
+  "JumpFall": [
+   10,
+   12
+  ],
+  "JumpLand": [
+   13,
+   17
+  ]
+ }
+}

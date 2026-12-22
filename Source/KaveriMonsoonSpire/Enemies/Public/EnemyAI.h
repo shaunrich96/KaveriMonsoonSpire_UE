@@ -4,6 +4,8 @@
 #include "EnemyBase.h"
 #include "EnemyAI.generated.h"
 
+class ABullet;
+
 UCLASS()
 class KAVERIMONSOONSPIRE_API AEnemyAI : public AEnemyBase
 {
@@ -46,6 +48,10 @@ private:
 	float ShootTimer = 0.0f;
 	int32 Direction = 1;
 
+	void ImpBehavior();
+	void GuardBehavior();
+	void SpiritBehavior();
+	void CultistBehavior();
 	void ShootAtPlayer();
 	void ShootRadial(int32 Count);
 	void ShootBurst(int32 Count);

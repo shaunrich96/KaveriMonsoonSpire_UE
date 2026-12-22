@@ -1,7 +1,10 @@
 #include "KaveriGameMode.h"
+#include "KaveriCharacter.h"
 
 AKaveriGameMode::AKaveriGameMode()
 {
+	DefaultPawnClass = AKaveriCharacter::StaticClass();
+
 	CurrentLevelIndex = 0;
 	MaxLevelUnlocked = 1;
 	Raindrops = 0;
@@ -44,7 +47,7 @@ void AKaveriGameMode::UnlockNextLevel()
 	}
 }
 
-void AKaveriGameMode::SetGameState(TEnumAsByte<EGameState> NewState)
+void AKaveriGameMode::SetGameState(EGameState NewState)
 {
 	CurrentGameState = NewState;
 }

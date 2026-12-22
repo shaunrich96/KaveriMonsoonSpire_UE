@@ -1,0 +1,85 @@
+"""Imports Kaveri's sprites into Unreal and builds her flipbooks.
+
+In the editor: Tools > Execute Python Script, then pick this file. Safe to run again after the art changes.
+"""
+import json
+import os
+import unreal
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = '/Game/Kaveri'
+BOOKS = ROOT + '/Flipbooks'
+EAL = unreal.EditorAssetLibrary
+
+
+def import_sheet():
+    task = unreal.AssetImportTask()
+    task.set_editor_property('filename', os.path.join(HERE, 'Kaveri_Sheet.paper2dsprites'))
+    task.set_editor_property('destination_path', ROOT)
+    task.set_editor_property('automated', True)
+    task.set_editor_property('replace_existing', True)
+    task.set_editor_property('save', True)
+    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+
+
+def assets_of(cls):
+    found = {}
+    for path in EAL.list_assets(ROOT, recursive=True, include_folder=False):
+        asset = EAL.load_asset(path)
+        if isinstance(asset, cls):
+            found[asset.get_name()] = asset
+    return found
+
+
+def sharpen(texture):
+    """Keep the pixels crisp."""
+    texture.set_editor_property('filter', unreal.TextureFilter.TF_NEAREST)
+    texture.set_editor_property('compression_settings', unreal.TextureCompressionSettings.TC_EDITOR_ICON)
+    texture.set_editor_property('mip_gen_settings', unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
+    EAL.save_loaded_asset(texture)
+
+
+def flipbook(name, sprites, fps):
+    path = BOOKS + '/' + name
+    book = EAL.load_asset(path) if EAL.does_asset_exist(path) else None
+    if book is None:
+        book = unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, BOOKS, unreal.PaperFlipbook, unreal.PaperFlipbookFactory())
+    keys = []
+    for sprite in sprites:
+        key = unreal.PaperFlipbookKeyFrame()
+        key.set_editor_property('sprite', sprite)
+        key.set_editor_property('frame_run', 1)
+        keys.append(key)
+    book.set_editor_property('frames_per_second', fps)
+    book.set_editor_property('key_frames', keys)
+    EAL.save_loaded_asset(book)
+
+
+def main():
+    info = json.load(open(os.path.join(HERE, 'Kaveri_Animations.json')))
+    anims, parts = info['animations'], info['jump_parts_first_last']
+    import_sheet()
+
+    sprites = assets_of(unreal.PaperSprite)
+    wanted = ['Kaveri_%s_%02d' % (a, i) for a in anims for i in range(anims[a]['frames'])]
+    missing = [n for n in wanted if n not in sprites]
+    if missing:
+        raise RuntimeError('%d of %d sprites were not imported, first: %s' % (len(missing), len(wanted), missing[0]))
+
+    for name in wanted:     # one pixel = one unit; the character scales her up
+        sprites[name].set_editor_property('pixels_per_unreal_unit', 1.0)
+        EAL.save_loaded_asset(sprites[name])
+    for texture in assets_of(unreal.Texture2D).values():
+        sharpen(texture)
+
+    frames = lambda a, first, last: [sprites['Kaveri_%s_%02d' % (a, i)] for i in range(first, last + 1)]
+    for a in ('Idle', 'Sprint'):
+        flipbook('FB_Kaveri_' + a, frames(a, 0, anims[a]['frames'] - 1), anims[a]['fps'])
+    # The game lifts her off the moment jump is pressed, so rise begins at the push-off frame and skips the crouch
+    parts['JumpRise'][0] = parts['JumpStart'][1]
+    for part in ('JumpRise', 'JumpApex', 'JumpFall', 'JumpLand'):
+        flipbook('FB_Kaveri_' + part, frames('Jump', *parts[part]), anims['Jump']['fps'])
+    unreal.log('Kaveri: imported %d sprites and built 6 flipbooks in %s' % (len(wanted), BOOKS))
+
+
+main()

@@ -3,6 +3,8 @@
 #include "KaveriCharacter.h"
 #include "Kismet/GameplayStatics.h"
 #include "Components/SceneComponent.h"
+#include "PaperSpriteComponent.h"
+#include "Engine/World.h"
 
 AEnemyAI::AEnemyAI()
 {

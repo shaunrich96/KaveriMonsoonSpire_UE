@@ -4,6 +4,19 @@
 #include "GameFramework/GameModeBase.h"
 #include "KaveriGameMode.generated.h"
 
+UENUM(BlueprintType)
+enum class EGameState : uint8
+{
+	Menu,
+	Hub,
+	Playing,
+	Paused,
+	SkillTree,
+	LevelEnd,
+	GameOver,
+	Victory
+};
+
 UCLASS()
 class KAVERIMONSOONSPIRE_API AKaveriGameMode : public AGameModeBase
 {
@@ -34,7 +47,7 @@ public:
 
 	// Current game state
 	UPROPERTY(BlueprintReadWrite, Category = "Game")
-	TEnumAsByte<EGameState> CurrentGameState;
+	EGameState CurrentGameState;
 
 	UFUNCTION(BlueprintCallable, Category = "Currency")
 	void AddRaindrops(int32 Amount);
@@ -52,21 +65,8 @@ public:
 	void UnlockNextLevel();
 
 	UFUNCTION(BlueprintCallable, Category = "Game")
-	void SetGameState(TEnumAsByte<EGameState> NewState);
+	void SetGameState(EGameState NewState);
 
 protected:
 	virtual void BeginPlay() override;
-};
-
-UENUM(BlueprintType)
-enum class EGameState : uint8
-{
-	Menu,
-	Hub,
-	Playing,
-	Paused,
-	SkillTree,
-	LevelEnd,
-	GameOver,
-	Victory
 };

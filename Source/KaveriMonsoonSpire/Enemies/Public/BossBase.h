@@ -16,9 +16,6 @@ public:
 	int32 BossNumber = 1;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
-	int32 MaxHp = 40;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
 	float PhaseTransitionHealth = 0.5f;
 
 	UPROPERTY(BlueprintReadWrite, Category = "Boss")

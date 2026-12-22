@@ -101,6 +101,12 @@ protected:
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
 
 private:
+	UFUNCTION()
+	void OnOverlayButton1Clicked();
+
+	UFUNCTION()
+	void OnOverlayButton2Clicked();
+
 	void StartNewRun();
 	void ShowMainMenu();
 };

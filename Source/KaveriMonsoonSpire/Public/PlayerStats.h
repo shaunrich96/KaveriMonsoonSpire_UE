@@ -20,7 +20,7 @@ public:
 	float MoveSpeed = 1.6f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
-	float JumpForce = 460.0f;
+	float JumpForce = 940.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
 	float Damage = 1.0f;
