@@ -58,7 +58,8 @@ HURT_FRAMES = 1
 import math
 
 def draw_kaveri_base(draw, cx, cy_offset=0, hair_offset=0, cloth_offset=0, bob_offset=0,
-                     arm_swing=0, leg_phase=0, is_attacking=False, attack_progress=0):
+                     arm_swing=0, leg_phase=0, is_attacking=False, attack_progress=0,
+                     breast_bounce=0, breast_sway=0, hand_flip_hair=0, hand_on_waist=0):
     """Draw Kaveri with configurable offsets for animation"""
     head_y = 4 + cy_offset
     head_w = 24
@@ -93,19 +94,32 @@ def draw_kaveri_base(draw, cx, cy_offset=0, hair_offset=0, cloth_offset=0, bob_o
     torso_w = 28
     torso_h = 30
 
-    # Silk top (blue with gold trim)
-    draw.rectangle([cx - torso_w//2, torso_y + bob_offset, cx + torso_w//2, torso_y + torso_h + bob_offset], fill=PALETTE["silk_blue"])
+    # Breast jiggle - adjust torso width/position based on bounce and sway
+    breast_bounce_px = int(breast_bounce)
+    breast_sway_px = int(breast_sway)
+    
+    # Silk top (blue with gold trim) - with breast jiggle
+    top_left = cx - torso_w//2 + breast_sway_px
+    top_right = cx + torso_w//2 + breast_sway_px
+    draw.rectangle([top_left, torso_y + bob_offset + breast_bounce_px, top_right, torso_y + torso_h + bob_offset + breast_bounce_px], fill=PALETTE["silk_blue"])
     # Gold trim at neck
-    draw.rectangle([cx - torso_w//2, torso_y + bob_offset, cx + torso_w//2, torso_y + 3 + bob_offset], fill=PALETTE["gold"])
+    draw.rectangle([top_left, torso_y + bob_offset + breast_bounce_px, top_right, torso_y + 3 + bob_offset + breast_bounce_px], fill=PALETTE["gold"])
     # Gold trim at waist
-    draw.rectangle([cx - torso_w//2, torso_y + torso_h - 3 + bob_offset, cx + torso_w//2, torso_y + torso_h + bob_offset], fill=PALETTE["gold"])
+    draw.rectangle([top_left, torso_y + torso_h - 3 + bob_offset + breast_bounce_px, top_right, torso_y + torso_h + bob_offset + breast_bounce_px], fill=PALETTE["gold"])
     # Gold belt
-    draw.rectangle([cx - torso_w//2 - 2, torso_y + torso_h - 8 + bob_offset, cx + torso_w//2 + 2, torso_y + torso_h - 5 + bob_offset], fill=PALETTE["gold"])
+    draw.rectangle([top_left - 2, torso_y + torso_h - 8 + bob_offset + breast_bounce_px, top_right + 2, torso_y + torso_h - 5 + bob_offset + breast_bounce_px], fill=PALETTE["gold"])
     # Cloth sway on sides
-    draw.rectangle([cx - torso_w//2 - 2 - int(cloth_offset), torso_y + 8 + bob_offset, cx - torso_w//2, torso_y + 20 + bob_offset], fill=PALETTE["silk_blue"])
-    draw.rectangle([cx + torso_w//2, torso_y + 8 + bob_offset, cx + torso_w//2 + 2 + int(cloth_offset), torso_y + 20 + bob_offset], fill=PALETTE["silk_blue"])
-    draw.rectangle([cx - torso_w//2 - 2 - int(cloth_offset), torso_y + 8 + bob_offset, cx - torso_w//2, torso_y + 20 + bob_offset], fill=PALETTE["silk_blue_shadow"])
-    draw.rectangle([cx + torso_w//2, torso_y + 8 + bob_offset, cx + torso_w//2 + 2 + int(cloth_offset), torso_y + 20 + bob_offset], fill=PALETTE["silk_blue_shadow"])
+    draw.rectangle([top_left - 2 - int(cloth_offset), torso_y + 8 + bob_offset + breast_bounce_px, top_left, torso_y + 20 + bob_offset + breast_bounce_px], fill=PALETTE["silk_blue"])
+    draw.rectangle([top_right, torso_y + 8 + bob_offset + breast_bounce_px, top_right + 2 + int(cloth_offset), torso_y + 20 + bob_offset + breast_bounce_px], fill=PALETTE["silk_blue"])
+    draw.rectangle([top_left - 2 - int(cloth_offset), torso_y + 8 + bob_offset + breast_bounce_px, top_left, torso_y + 20 + bob_offset + breast_bounce_px], fill=PALETTE["silk_blue_shadow"])
+    draw.rectangle([top_right, torso_y + 8 + bob_offset + breast_bounce_px, top_right + 2 + int(cloth_offset), torso_y + 20 + bob_offset + breast_bounce_px], fill=PALETTE["silk_blue_shadow"])
+
+    # Breast highlight/shadow for jiggle effect (subtle)
+    if breast_bounce != 0 or breast_sway != 0:
+        # Subtle highlight on top of breasts
+        highlight_y = torso_y + 8 + bob_offset + breast_bounce_px
+        draw.ellipse([cx - 8 + breast_sway_px, highlight_y, cx - 2 + breast_sway_px, highlight_y + 4], fill=PALETTE["silk_blue_highlight"])
+        draw.ellipse([cx + 2 + breast_sway_px, highlight_y, cx + 8 + breast_sway_px, highlight_y + 4], fill=PALETTE["silk_blue_highlight"])
 
     # Arms
     arm_w = 6
@@ -137,9 +151,35 @@ def draw_kaveri_base(draw, cx, cy_offset=0, hair_offset=0, cloth_offset=0, bob_o
             draw.line([blade_cx, shoulder_y + arm_h // 2, end_x, end_y], fill=PALETTE["veena_wood"], width=5)
             draw.ellipse([end_x - 5, end_y - 5, end_x + 5, end_y + 5], fill=PALETTE["veena_gold"])
     else:
-        # Normal arm positions
-        draw.rectangle([cx - torso_w//2 - arm_w, shoulder_y, cx - torso_w//2, shoulder_y + arm_h], fill=PALETTE["skin"])
-        draw.rectangle([cx + torso_w//2, shoulder_y, cx + torso_w//2 + arm_w, shoulder_y + arm_h], fill=PALETTE["skin"])
+        # Normal arm positions - with hand-on-waist and hair flip gestures
+        if hand_on_waist:
+            # Left arm at side
+            draw.rectangle([cx - torso_w//2 - arm_w, shoulder_y, cx - torso_w//2, shoulder_y + arm_h], fill=PALETTE["skin"])
+            # Right arm on waist - bent at elbow, hand on hip
+            waist_y = torso_y + torso_h - 10 + bob_offset
+            # Upper arm
+            draw.rectangle([cx + torso_w//2, shoulder_y, cx + torso_w//2 + arm_w, shoulder_y + 12], fill=PALETTE["skin"])
+            # Forearm bent inward to waist
+            draw.rectangle([cx + torso_w//2 - 4, shoulder_y + 12, cx + torso_w//2 + 2, waist_y], fill=PALETTE["skin"])
+            # Hand on waist
+            draw.rectangle([cx + torso_w//2 - 6, waist_y - 4, cx + torso_w//2 + 2, waist_y + 4], fill=PALETTE["skin"])
+        elif hand_flip_hair:
+            # Left arm at side
+            draw.rectangle([cx - torso_w//2 - arm_w, shoulder_y, cx - torso_w//2, shoulder_y + arm_h], fill=PALETTE["skin"])
+            # Right arm up flipping hair
+            hair_flip_y = head_y + 2
+            # Upper arm raised
+            draw.rectangle([cx + torso_w//2, shoulder_y - 4, cx + torso_w//2 + arm_w, shoulder_y + 8], fill=PALETTE["skin"])
+            # Forearm up to hair
+            draw.rectangle([cx + torso_w//2 - 2, shoulder_y - 4, cx + torso_w//2 + 4, hair_flip_y + 6], fill=PALETTE["skin"])
+            # Hand touching hair
+            draw.ellipse([cx + 10, hair_flip_y - 2, cx + 18, hair_flip_y + 6], fill=PALETTE["skin"])
+            # Hair being lifted
+            draw.ellipse([cx + 8, hair_flip_y - 4, cx + 20, hair_flip_y + 8], fill=PALETTE["hair"])
+        else:
+            # Normal arm positions
+            draw.rectangle([cx - torso_w//2 - arm_w, shoulder_y, cx - torso_w//2, shoulder_y + arm_h], fill=PALETTE["skin"])
+            draw.rectangle([cx + torso_w//2, shoulder_y, cx + torso_w//2 + arm_w, shoulder_y + arm_h], fill=PALETTE["skin"])
 
     # --- LEGS ---
     leg_y = torso_y + torso_h + bob_offset
@@ -195,16 +235,19 @@ def draw_kaveri_base(draw, cx, cy_offset=0, hair_offset=0, cloth_offset=0, bob_o
 
     return
 
-def make_sprite(hair_offset=0, cloth_offset=0, bob_offset=0, arm_swing=0, leg_phase=0, is_attacking=False, attack_progress=0):
+def make_sprite(hair_offset=0, cloth_offset=0, bob_offset=0, arm_swing=0, leg_phase=0, is_attacking=False, attack_progress=0,
+                breast_bounce=0, breast_sway=0, hand_flip_hair=0, hand_on_waist=0):
     """Create a sprite with configurable animation parameters"""
     img = Image.new("RGBA", (CHAR_WIDTH, CHAR_HEIGHT), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     cx = CHAR_WIDTH // 2
-    draw_kaveri_base(draw, cx, 0, hair_offset, cloth_offset, bob_offset, arm_swing, leg_phase, is_attacking, 0)
+    draw_kaveri_base(draw, cx, 0, hair_offset, cloth_offset, bob_offset, arm_swing, leg_phase, is_attacking, 0,
+                     breast_bounce, breast_sway, hand_flip_hair, hand_on_waist)
     return img
 
 def make_idle_sheet():
-    """Create 8-frame idle animation with jiggle physics: breathing, hair sway, cloth sway, subtle bob"""
+    """Create 8-frame idle animation with jiggle physics: breathing, hair sway, cloth sway, subtle bob,
+    breast jiggle, occasional hair flip with hand, and hand-on-waist pose"""
     frames = []
     num_frames = 8
 
@@ -225,11 +268,31 @@ def make_idle_sheet():
         # Subtle arm swing during breathing
         arm_swing = int(math.sin(phase * 0.5) * 0.5)
 
+        # Breast jiggle physics - follows breathing with slight delay and amplification
+        breast_phase = (phase * 1.0 + math.pi * 0.3) % (2 * math.pi)
+        breast_bounce = math.sin(breast_phase) * 1.8  # pixels of vertical bounce
+        breast_sway = math.sin(breast_phase * 0.7) * 0.8  # slight horizontal sway
+
+        # Occasional hair flip gesture (frames 2-3 and 6-7)
+        hair_flip_gesture = 0
+        hand_on_waist = 0
+        hand_flip_hair = 0
+        if 2 <= i <= 3:  # Frames 2-3: flip hair with right hand
+            hand_flip_hair = 1
+            hair_offset += 3  # hair being lifted
+        elif 6 <= i <= 7:  # Frames 6-7: hand on waist pose
+            hand_on_waist = 1
+            arm_swing = -3  # right arm bent at waist
+
         img = make_sprite(
             hair_offset=hair_offset,
             cloth_offset=cloth_offset,
             bob_offset=bob,
-            arm_swing=arm_swing
+            arm_swing=arm_swing,
+            breast_bounce=breast_bounce,
+            breast_sway=breast_sway,
+            hand_flip_hair=hand_flip_hair,
+            hand_on_waist=hand_on_waist
         )
         frames.append(img)
 
