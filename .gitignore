@@ -41,7 +41,7 @@
 *.uasset
 *.umap
 *.udep
-*.uproject
+!*.uproject
 *.uplugin
 
 # Temporary
