@@ -92,10 +92,10 @@ KaveriMonsoonSpire_UE/
 ## Setup Instructions
 
 ### 1. Create the Unreal Project
-1. Install **Unreal Engine 5.3+** via Epic Games Launcher.
+1. Install **Unreal Engine 5.9+** (or whatever latest version you have access to — adjust `EngineAssociation` in `KaveriMonsoonSpire.uproject` and `Config/DefaultGame.ini` to match your installed version) via the Epic Games Launcher.
 2. Copy this entire folder into your Unreal Projects directory (or open directly).
 3. Right-click `KaveriMonsoonSpire.uproject` → **Generate Visual Studio project files** (or run `./Setup.sh` on macOS/Linux).
-4. Open `KaveriMonsoonSpire.sln` in Visual Studio / Rider / Xcode and build.
+4. Open `KaveriMonsoonSpire.sln` in **Visual Studio 2022** (latest), Rider, or Xcode and build.
 5. Launch the project from the Unreal Editor.
 
 ### 2. Import Pixel Art Assets
