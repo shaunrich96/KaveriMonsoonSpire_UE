@@ -19,7 +19,10 @@ enum class EKaveriAnim : uint8
 	JumpRise,
 	JumpApex,
 	JumpFall,
-	JumpLand
+	JumpLand,
+	Attack,
+	Dash,
+	Hurt
 };
 
 UCLASS()
@@ -45,6 +48,36 @@ public:
 	// One flipbook per animation. Defaults to the assets made by Art/Kaveri/import_to_unreal.py
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animation")
 	TMap<EKaveriAnim, TSoftObjectPtr<UPaperFlipbook>> Flipbooks;
+
+	// Kaveri's color palette (from reference: South Indian female, brown skin, pink hair, blue Jasmine-like silks)
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance", meta = (DisplayName = "Kaveri Color Palette"))
+	struct FKaveriPalette
+	{
+		// Skin tone - warm brown (South Indian)
+		FLinearColor Skin = FLinearColor(0.55f, 0.38f, 0.28f, 1.0f);      // #8C6148
+		FLinearColor SkinShadow = FLinearColor(0.42f, 0.28f, 0.18f, 1.0f); // #6B472E
+		FLinearColor SkinHighlight = FLinearColor(0.68f, 0.48f, 0.35f, 1.0f); // #AD7A59
+
+		// Hair - vibrant pink
+		FLinearColor Hair = FLinearColor(0.96f, 0.26f, 0.63f, 1.0f);       // #F542A0
+		FLinearColor HairShadow = FLinearColor(0.72f, 0.18f, 0.45f, 1.0f);  // #B82E73
+		FLinearColor HairHighlight = FLinearColor(1.0f, 0.5f, 0.75f, 1.0f);  // #FF80BF
+
+		// Clothing - Jasmine-like blue silks with gold accents
+		FLinearColor SilkBlue = FLinearColor(0.22f, 0.47f, 0.87f, 1.0f);    // #3978DE
+		FLinearColor SilkBlueShadow = FLinearColor(0.12f, 0.28f, 0.58f, 1.0f); // #1E4794
+		FLinearColor SilkBlueHighlight = FLinearColor(0.4f, 0.62f, 0.94f, 1.0f); // #669FF0
+		FLinearColor Gold = FLinearColor(0.96f, 0.76f, 0.15f, 1.0f);        // #F5C226
+		FLinearColor GoldShadow = FLinearColor(0.72f, 0.56f, 0.08f, 1.0f);   // #B88F15
+
+		// Veena-Blade - wooden/gold
+		FLinearColor VeenaWood = FLinearColor(0.6f, 0.35f, 0.15f, 1.0f);     // #995A26
+		FLinearColor VeenaGold = FLinearColor(0.9f, 0.75f, 0.2f, 1.0f);      // #E6BF33
+
+		// Effects
+		FLinearColor MonsoonBlue = FLinearColor(0.18f, 0.77f, 0.71f, 1.0f);  // #2EC4B6
+		FLinearColor MonsoonPink = FLinearColor(0.96f, 0.42f, 0.74f, 1.0f);  // #F56ABD
+	} Palette;
 
 	// World units per sprite pixel. She is about 100 px tall, so 1.75 fills the default capsule
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animation")
@@ -102,9 +135,15 @@ private:
 	FTimerHandle DashTimerHandle;
 	bool bWasInAir = false;
 
+	// Jiggle physics for idle animation
+	float IdleJiggleTimer = 0.0f;
+	float HairJiggleOffset = 0.0f;
+	float ClothJiggleOffset = 0.0f;
+
 	void EndDash();
 	void MoveRight(float Value);
 	void UpdateAnimation();
+	void UpdateIdleJiggle(float DeltaSeconds);
 	void PlayAnim(EKaveriAnim NewAnim);
 	float DashCooldownTimer = 0.0f;
 	float DashCooldownDuration = 1.0f;

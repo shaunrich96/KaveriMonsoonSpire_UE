@@ -116,6 +116,7 @@ void AKaveriCharacter::Tick(float DeltaSeconds)
 	}
 
 	UpdateAnimation();
+	UpdateIdleJiggle(DeltaSeconds);
 }
 
 void AKaveriCharacter::UpdateAnimation()
@@ -134,7 +135,7 @@ void AKaveriCharacter::UpdateAnimation()
 	}
 	else if (bInAir)
 	{
-		// Around the top of the arc she curls up
+		// Jump phases with proper timing
 		const float JumpSpeed = GetCharacterMovement()->JumpZVelocity;
 		const float ApexSpeed = JumpSpeed * 0.3f;
 		if (Velocity.Z > ApexSpeed)
@@ -144,7 +145,7 @@ void AKaveriCharacter::UpdateAnimation()
 		else
 			PlayAnim(EKaveriAnim::JumpFall);
 
-		// Stretch each phase to last as long as that part of a full jump
+		// Match play rate to actual jump physics
 		const float SpeedChange = CurrentAnim == EKaveriAnim::JumpApex ? 2.0f * ApexSpeed : JumpSpeed - ApexSpeed;
 		const float PhaseTime = SpeedChange / FMath::Max(1.0f, -GetCharacterMovement()->GetGravityZ());
 		PlayRate = FMath::Clamp(Sprite->GetFlipbookLength() / FMath::Max(0.01f, PhaseTime), 0.4f, 2.0f);
@@ -152,7 +153,7 @@ void AKaveriCharacter::UpdateAnimation()
 	else if (bMoving)
 	{
 		PlayAnim(EKaveriAnim::Sprint);
-		// Match her stride to how fast she is really moving
+		// Match stride to actual movement speed
 		PlayRate = FMath::Clamp(Speed / GetCharacterMovement()->MaxWalkSpeed, 0.5f, 1.5f);
 	}
 	else if (bWasInAir)
@@ -168,6 +169,40 @@ void AKaveriCharacter::UpdateAnimation()
 	bWasInAir = bInAir;
 	Sprite->SetPlayRate(PlayRate);
 	Sprite->SetRelativeRotation(FRotator(0.0f, bFacingRight ? 0.0f : 180.0f, 0.0f));
+}
+
+void AKaveriCharacter::UpdateIdleJiggle(float DeltaSeconds)
+{
+	// Only run jiggle physics when idle
+	if (CurrentAnim != EKaveriAnim::Idle) return;
+
+	IdleJiggleTimer += DeltaSeconds;
+
+	// Breathing cycle (~2.5 seconds per breath)
+	const float BreathCycle = 2.5f;
+	const float BreathPhase = FMath::Fmod(IdleJiggleTimer, BreathCycle) / BreathCycle;
+	const float BreathAmount = FMath::Sin(BreathPhase * 2.0f * PI) * 0.5f + 0.5f; // 0 to 1
+
+	// Hair sway - slower, more fluid
+	const float HairCycle = 3.2f;
+	const float HairPhase = FMath::Fmod(IdleJiggleTimer * 0.8f, HairCycle) / HairCycle;
+	HairJiggleOffset = FMath::Sin(HairPhase * 2.0f * PI) * 2.0f; // pixels
+
+	// Cloth/silk sway - follows hair but delayed
+	const float ClothCycle = 3.8f;
+	const float ClothPhase = FMath::Fmod(IdleJiggleTimer * 0.6f, ClothCycle) / ClothCycle;
+	ClothJiggleOffset = FMath::Sin(ClothPhase * 2.0f * PI) * 1.5f; // pixels
+
+	// Apply jiggle via sprite offset (could also drive material parameters)
+	// For Paper2D, we can offset the sprite component slightly
+	// Or drive a material parameter for vertex displacement
+	if (Sprite)
+	{
+		// Subtle vertical breathing bob
+		const float BobOffset = BreathAmount * 1.5f; // 1.5 pixel bob
+		FVector CurrentLoc = Sprite->GetRelativeLocation();
+		Sprite->SetRelativeLocation(FVector(CurrentLoc.X, CurrentLoc.Y, -GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight() + BobOffset));
+	}
 }
 
 void AKaveriCharacter::PlayAnim(EKaveriAnim NewAnim)
