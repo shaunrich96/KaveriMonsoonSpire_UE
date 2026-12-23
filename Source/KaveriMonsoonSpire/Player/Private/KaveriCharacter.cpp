@@ -124,6 +124,7 @@ void AKaveriCharacter::Tick(float DeltaSeconds)
 		DashCooldownTimer -= DeltaSeconds;
 	}
 
+	UpdateDash(DeltaSeconds);
 	UpdateFluidMovement(DeltaSeconds);
 	UpdateAnimation();
 	UpdateIdleJiggle(DeltaSeconds);
@@ -565,23 +566,84 @@ void AKaveriCharacter::Heal(int32 Amount)
 
 void AKaveriCharacter::Dash()
 {
+	// Check if already dashing or on cooldown
 	if (bIsDashing || DashCooldownTimer > 0.0f)
 		return;
 
+	// Check air dash availability
+	if (GetCharacterMovement()->IsFalling())
+	{
+		if (!bAllowAirDash || AirDashesUsed >= MaxAirDashes)
+			return;
+		AirDashesUsed++;
+	}
+
 	bIsDashing = true;
 	DashCooldownTimer = DashCooldownDuration;
+	DashTimer = DashDuration;
 
-	FVector DashDir = bFacingRight ? FVector(1.0f, 0.0f, 0.0f) : FVector(-1.0f, 0.0f, 0.0f);
-	LaunchCharacter(DashDir * 800.0f, false, false);
+	// Determine dash direction based on input or facing direction
+	FVector InputDir = GetLastInputVector();
+	if (FMath::Abs(InputDir.X) > 0.1f)
+	{
+		DashDirection = FVector(FMath::Sign(InputDir.X), 0.0f, 0.0f);
+		bFacingRight = InputDir.X > 0.0f;
+	}
+	else
+	{
+		DashDirection = bFacingRight ? FVector(1.0f, 0.0f, 0.0f) : FVector(-1.0f, 0.0f, 0.0f);
+	}
 
-	InvulnTimer = 0.15f;
+	// Launch character with dash speed
+	LaunchCharacter(DashDirection * DashSpeed, false, false);
 
-	GetWorldTimerManager().SetTimer(DashTimerHandle, this, &AKaveriCharacter::EndDash, 0.3f, false);
+	// Set invulnerability
+	InvulnTimer = DashInvulnDuration;
+
+	// Set dash state
+	bIsDashing = true;
+	DashTimer = DashDuration;
+
+	// Set timer to end dash
+	GetWorldTimerManager().SetTimer(DashTimerHandle, this, &AKaveriCharacter::EndDash, DashDuration, false);
+
+	// Trigger dash animation
+	PlayAnim(EKaveriAnim::Dash);
+
+	// Spawn dash trail effect (if particle system exists)
+	// Could spawn particle system here for trail effect
 }
 
 void AKaveriCharacter::EndDash()
 {
 	bIsDashing = false;
+	DashTimer = 0.0f;
+
+	// Reset air dashes when landing
+	if (GetCharacterMovement()->IsMovingOnGround())
+	{
+		AirDashesUsed = 0;
+	}
+}
+
+void AKaveriCharacter::UpdateDash(float DeltaSeconds)
+{
+	if (!bIsDashing) return;
+
+	DashTimer -= DeltaSeconds;
+	if (DashTimer <= 0.0f)
+	{
+		EndDash();
+		return;
+	}
+
+	// Maintain dash velocity
+	FVector Velocity = GetVelocity();
+	Velocity.X = DashDirection.X * DashSpeed;
+	SetVelocity(Velocity);
+
+	// Spawn dash trail particles
+	// Could spawn particle system at DashTrailSpawnRate intervals
 }
 
 bool AKaveriCharacter::CanShoot() const

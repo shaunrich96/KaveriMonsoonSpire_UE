@@ -191,6 +191,34 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Landing")
 	float HardLandingLagTime = 0.25f;
 
+	// Dash parameters
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
+	float DashSpeed = 1200.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
+	float DashDuration = 0.25f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
+	float DashCooldownDuration = 0.5f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
+	bool bAllowAirDash = true;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
+	int32 MaxAirDashes = 1;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
+	bool bDashCancelIntoAttack = true;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
+	bool bDashThroughEnemies = true;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
+	float DashInvulnDuration = 0.2f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
+	float DashTrailSpawnRate = 0.02f;
+
 private:
 	// Flipbooks kept loaded while she is in play
 	UPROPERTY(Transient)
@@ -233,20 +261,43 @@ private:
 	float LastJumpTime = 0.0f;
 	bool bQueuedSummersault = false;
 
-	void EndDash();
-	void MoveRight(float Value);
-	void UpdateAnimation();
-	void UpdateIdleJiggle(float DeltaSeconds);
-	void UpdateFluidMovement(float DeltaSeconds);
-	void HandleJumpBuffer(float DeltaSeconds);
-	void HandleCoyoteTime(float DeltaSeconds);
-	void HandleLandingLag(float DeltaSeconds);
-	void PlayAnim(EKaveriAnim NewAnim);
-	void HandleTurnAround(float DeltaSeconds);
+	// Dash parameters
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
+	float DashSpeed = 1200.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
+	float DashDuration = 0.25f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
+	float DashCooldownDuration = 0.5f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
+	bool bAllowAirDash = true;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
+	int32 MaxAirDashes = 1;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
+	bool bDashCancelIntoAttack = true;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
+	bool bDashThroughEnemies = true;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
+	float DashInvulnDuration = 0.2f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
+	float DashTrailSpawnRate = 0.02f;
+
+	// Dash state
+	int32 AirDashesUsed = 0;
+	float DashTimer = 0.0f;
+	bool bDashInputPressed = false;
+	FVector DashDirection;
 
 	FTimerHandle DashTimerHandle;
 	FTimerHandle JumpTimerHandle;
 	bool bWasInAir = false;
 	float DashCooldownTimer = 0.0f;
-	float DashCooldownDuration = 1.0f;
+	float DashCooldownDuration = 0.5f;
 };
