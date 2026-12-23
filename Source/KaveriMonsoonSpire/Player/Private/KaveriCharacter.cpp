@@ -340,19 +340,84 @@ void AKaveriCharacter::UpdateIdleJiggle(float DeltaSeconds)
 	if (CurrentAnim != EKaveriAnim::Idle) return;
 
 	IdleJiggleTimer += DeltaSeconds;
+	IdleGestureTimer += DeltaSeconds;
 
+	// Cycle through idle gestures: breathing (3s) -> hair flip (1.5s) -> breathing (3s) -> hand on waist (2s)
+	const float GestureCycleDuration = 9.5f; // 3 + 1.5 + 3 + 2
+	float GesturePhase = FMath::Fmod(IdleGestureTimer, GestureCycleDuration);
+
+	if (GesturePhase < 3.0f)
+	{
+		// Phase 0: Normal breathing (3s)
+		IdleGesturePhase = 0;
+		GestureBlendAlpha = FMath::Clamp(GesturePhase / 3.0f, 0.0f, 1.0f);
+	}
+	else if (GesturePhase < 4.5f)
+	{
+		// Phase 1: Hair flip gesture (1.5s)
+		IdleGesturePhase = 1;
+		GestureBlendAlpha = FMath::Clamp((GesturePhase - 3.0f) / 1.5f, 0.0f, 1.0f);
+	}
+	else if (GesturePhase < 7.5f)
+	{
+		// Phase 2: Breathing again (3s)
+		IdleGesturePhase = 0;
+		GestureBlendAlpha = FMath::Clamp((GesturePhase - 4.5f) / 3.0f, 0.0f, 1.0f);
+	}
+	else
+	{
+		// Phase 3: Hand on waist pose (2s)
+		IdleGesturePhase = 2;
+		GestureBlendAlpha = FMath::Clamp((GesturePhase - 7.5f) / 2.0f, 0.0f, 1.0f);
+	}
+
+	// Breathing cycle (continuous)
 	const float BreathCycle = 2.5f;
 	const float BreathPhase = FMath::Fmod(IdleJiggleTimer, BreathCycle) / BreathCycle;
 	const float BreathAmount = FMath::Sin(BreathPhase * 2.0f * PI) * 0.5f + 0.5f;
 
+	// Hair sway - slower, offset from breathing
 	const float HairCycle = 3.2f;
 	const float HairPhase = FMath::Fmod(IdleJiggleTimer * 0.8f, HairCycle) / HairCycle;
 	HairJiggleOffset = FMath::Sin(HairPhase * 2.0f * PI) * 2.0f;
 
+	// Cloth sway - even slower, delayed
 	const float ClothCycle = 3.8f;
 	const float ClothPhase = FMath::Fmod(IdleJiggleTimer * 0.6f, ClothCycle) / ClothCycle;
 	ClothJiggleOffset = FMath::Sin(ClothPhase * 2.0f * PI) * 1.5f;
 
+	// Breast jiggle physics (spring-damper system) - follows breathing with delay
+	const float BreastStiffness = 150.0f;
+	const float BreastDamping = 12.0f;
+	const float BreastMass = 1.0f;
+	
+	// Target follows breathing with phase delay
+	float BreastTarget = FMath::Sin((BreathPhase + 0.3f) * 2.0f * PI) * 1.5f;
+	
+	// Spring-damper: F = -k*x - c*v, a = F/m
+	float BreastSpringForce = -150.0f * (BreastJiggleOffset - BreastTarget);
+	float BreastDampingForce = -12.0f * BreastJiggleVelocity;
+	float BreastAcceleration = (BreastSpringForce + BreastDampingForce) / 1.0f;
+	BreastJiggleVelocity += BreastAcceleration * DeltaSeconds;
+	BreastJiggleOffset += BreastJiggleVelocity * DeltaSeconds;
+	BreastJiggleOffset = FMath::Clamp(BreastJiggleOffset, -3.0f, 3.0f);
+	BreastJiggleVelocity = FMath::Clamp(BreastJiggleVelocity, -10.0f, 10.0f);
+
+	// Hair jiggle physics (follows breast with delay, softer)
+	const float HairStiffness = 80.0f;
+	const float HairDamping = 8.0f;
+	const float HairMass = 0.5f;
+	
+	float HairTarget = BreastJiggleOffset * 0.7f;
+	float HairSpringForce = -80.0f * (HairJiggleOffset - HairTarget);
+	float HairDampingForce = -8.0f * HairJiggleVelocity;
+	float HairAcceleration = (HairSpringForce - 8.0f * HairJiggleVelocity) / 0.5f;
+	HairJiggleVelocity += HairAcceleration * DeltaSeconds;
+	HairJiggleOffset += HairJiggleVelocity * DeltaSeconds;
+	HairJiggleOffset = FMath::Clamp(HairJiggleOffset, -3.0f, 3.0f);
+	HairJiggleVelocity = FMath::Clamp(HairJiggleVelocity, -10.0f, 10.0f);
+
+	// Apply sprite transforms for breathing bob
 	if (Sprite)
 	{
 		const float BobOffset = BreathAmount * 1.5f;
@@ -473,30 +538,4 @@ void AKaveriCharacter::EndDash()
 bool AKaveriCharacter::CanShoot() const
 {
 	return WeaponSystem && WeaponSystem->CanFire();
-}
-
-void AKaveriCharacter::UpdateIdleJiggle(float DeltaSeconds)
-{
-	if (CurrentAnim != EKaveriAnim::Idle) return;
-
-	IdleJiggleTimer += DeltaSeconds;
-
-	const float BreathCycle = 2.5f;
-	const float BreathPhase = FMath::Fmod(IdleJiggleTimer, BreathCycle) / BreathCycle;
-	const float BreathAmount = FMath::Sin(BreathPhase * 2.0f * PI) * 0.5f + 0.5f;
-
-	const float HairCycle = 3.2f;
-	const float HairPhase = FMath::Fmod(IdleJiggleTimer * 0.8f, HairCycle) / HairCycle;
-	HairJiggleOffset = FMath::Sin(HairPhase * 2.0f * PI) * 2.0f;
-
-	const float ClothCycle = 3.8f;
-	const float ClothPhase = FMath::Fmod(IdleJiggleTimer * 0.6f, ClothCycle) / ClothCycle;
-	ClothJiggleOffset = FMath::Sin(ClothPhase * 2.0f * PI) * 1.5f;
-
-	if (Sprite)
-	{
-		const float BobOffset = BreathAmount * 1.5f;
-		FVector CurrentLoc = Sprite->GetRelativeLocation();
-		Sprite->SetRelativeLocation(FVector(CurrentLoc.X, CurrentLoc.Y, -GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight() + BreathAmount * 1.5f));
-	}
 }

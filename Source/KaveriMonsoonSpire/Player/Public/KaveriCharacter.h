@@ -188,12 +188,23 @@ private:
 	TMap<EKaveriAnim, UPaperFlipbook*> LoadedFlipbooks;
 
 	FTimerHandle DashTimerHandle;
+	FTimerHandle JumpTimerHandle;
 	bool bWasInAir = false;
 
 	// Jiggle physics for idle animation
 	float IdleJiggleTimer = 0.0f;
 	float HairJiggleOffset = 0.0f;
 	float ClothJiggleOffset = 0.0f;
+
+	// Breast jiggle physics (spring-damper system)
+	float BreastJiggleOffset = 0.0f;
+	float BreastJiggleVelocity = 0.0f;
+	float HairJiggleVelocity = 0.0f;
+
+	// Idle gesture state
+	float IdleGestureTimer = 0.0f;
+	int32 IdleGesturePhase = 0; // 0=breathing, 1=hair flip, 2=hand on waist, 3=breathing
+	float GestureBlendAlpha = 0.0f;
 
 	// Fluid movement state
 	float CoyoteTimer = 0.0f;
