@@ -1,4 +1,5 @@
 #include "KaveriMusicManager.h"
+#include "KaveriGameMode.h"
 #include "Components/AudioComponent.h"
 #include "Sound/SoundWave.h"
 #include "Sound/SoundBase.h"
@@ -20,7 +21,12 @@ void AKaveriMusicManager::BeginPlay()
 	Super::BeginPlay();
 
 	InitializeAudioComponents();
-	SetMusicState(EMusicState::Menu);
+
+	// SetMusicState ignores the state it is already in, so start the first track directly
+	if (FMusicTrack* Track = GetTrack(CurrentMusicState))
+	{
+		ActivateTrack(*Track);
+	}
 }
 
 void AKaveriMusicManager::InitializeDefaultTracks()
@@ -406,10 +412,13 @@ void AKaveriMusicManager::InitializeAudioComponents()
 		{
 			if (Layer.SoundWave)
 			{
+				// Layers fade in from silence, and Unreal skips silent sounds unless told not to
+				Layer.SoundWave->VirtualizationMode = EVirtualizationMode::PlayWhenSilent;
+
 				Layer.AudioComponent = NewObject<UAudioComponent>(this);
 				Layer.AudioComponent->SetSound(Layer.SoundWave);
 				Layer.AudioComponent->bAutoActivate = false;
-				Layer.AudioComponent->bLoop = Layer.bLoop;
+				Layer.SoundWave->bLooping = Layer.bLoop;
 				Layer.AudioComponent->VolumeMultiplier = 0.0f;
 				Layer.AudioComponent->PitchMultiplier = Layer.Pitch;
 				Layer.AudioComponent->RegisterComponent();
@@ -427,12 +436,13 @@ void AKaveriMusicManager::Tick(float DeltaSeconds)
 
 void AKaveriMusicManager::UpdateMusic(float DeltaSeconds)
 {
+	FollowGameState();
+
 	if (bIsTransitioning)
 	{
 		CrossfadeTracks(DeltaSeconds);
 	}
 
-	UpdateLayers(DeltaSeconds);
 	UpdateAdaptiveMusic(DeltaSeconds);
 	UpdateLayerVolumes(DeltaSeconds);
 }
@@ -446,6 +456,7 @@ void AKaveriMusicManager::SetMusicState(EMusicState NewState)
 	CurrentMusicState = NewState;
 	bIsTransitioning = true;
 	TransitionProgress = 0.0f;
+	TransitionToState(NewState);
 }
 
 void AKaveriMusicManager::TransitionToState(EMusicState NewState)
@@ -464,24 +475,45 @@ void AKaveriMusicManager::TransitionToState(EMusicState NewState)
 	}
 }
 
-void AKaveriMusicManager::UpdateLayers(float DeltaSeconds)
+void AKaveriMusicManager::FollowGameState()
 {
-	for (FMusicTrack& Track : MusicTracks)
+	const AKaveriGameMode* GM = Cast<AKaveriGameMode>(UGameplayStatics::GetGameMode(this));
+	if (!GM)
+		return;
+
+	EMusicState Wanted = FollowedMusicState;
+	switch (GM->CurrentGameState)
 	{
-		for (FInstrumentLayer& Layer : Track.Layers)
-		{
-			if (Layer.bIsActive && Layer.AudioComponent)
-			{
-				// Update layer volume towards target
-				if (FMath::Abs(Layer.CurrentVolume - Layer.TargetVolume) > 0.01f)
-				{
-					float Direction = Layer.TargetVolume > Layer.CurrentVolume ? 1.0f : -1.0f;
-					float FadeSpeed = Direction > 0 ? (1.0f / Layer.FadeInTime) : (1.0f / Layer.FadeOutTime);
-					Layer.CurrentVolume = FMath::Clamp(Layer.CurrentVolume + Direction * FadeSpeed * DeltaSeconds, 0.0f, Layer.TargetVolume);
-					Layer.AudioComponent->VolumeMultiplier = Layer.CurrentVolume * Layer.Volume * MusicVolume * MasterVolume;
-				}
-			}
-		}
+	case EGameState::Menu:
+		Wanted = EMusicState::Menu;
+		break;
+	case EGameState::Hub:
+	case EGameState::SkillTree:
+		Wanted = EMusicState::Hub;
+		break;
+	case EGameState::Playing:
+		// The level tracks are listed in level order
+		Wanted = GM->bIsBossAlive
+			? EMusicState::Boss_Phase1
+			: static_cast<EMusicState>(static_cast<int32>(EMusicState::Level_Temple) + FMath::Clamp(GM->CurrentLevelIndex, 0, 9));
+		break;
+	case EGameState::LevelEnd:
+		Wanted = EMusicState::Boss_Victory;
+		break;
+	case EGameState::GameOver:
+		Wanted = EMusicState::GameOver;
+		break;
+	case EGameState::Victory:
+		Wanted = EMusicState::Victory;
+		break;
+	default:
+		break; // Paused: keep what is playing
+	}
+
+	if (Wanted != FollowedMusicState)
+	{
+		FollowedMusicState = Wanted;
+		SetMusicState(Wanted);
 	}
 }
 
@@ -527,8 +559,6 @@ void AKaveriMusicManager::UpdateAdaptiveMusic(float DeltaSeconds)
 			break;
 
 		case EInstrumentType::Tanpura:
-		case EInstrumentType::Flute:
-		case EInstrumentType::Veena:
 			IntensityMultiplier = FMath::Lerp(0.6f, 1.0f, ExplorationIntensity);
 			break;
 
@@ -584,70 +614,33 @@ void AKaveriMusicManager::ApplyExplorationIntensity()
 
 void AKaveriMusicManager::CrossfadeTracks(float DeltaSeconds)
 {
-	TransitionProgress += DeltaSeconds / CrossfadeDuration;
-
-	if (TransitionProgress >= 1.0f)
-	{
-		bIsTransitioning = false;
-		TransitionProgress = 1.0f;
-
-		// Fully deactivate old track
-		FMusicTrack* OldTrack = GetTrack(PreviousMusicState);
-		if (OldTrack)
-		{
-			DeactivateTrack(*OldTrack);
-		}
-	}
-	else
-	{
-		float Alpha = FMath::Clamp(TransitionProgress, 0.0f, 1.0f);
-		Alpha = FMath::SmoothStep(0.0f, 1.0f, Alpha); // Smooth easing
-
-		// Crossfade volumes
-		FMusicTrack* NewTrack = GetTrack(CurrentMusicState);
-		FMusicTrack* OldTrack = GetTrack(PreviousMusicState);
-
-		if (NewTrack && OldTrack)
-		{
-			for (FInstrumentLayer& NewLayer : NewTrack->Layers)
-			{
-				if (NewLayer.AudioComponent)
-				{
-					NewLayer.TargetVolume = NewLayer.Volume * Alpha;
-				}
-			}
-
-			for (FInstrumentLayer& OldLayer : OldTrack->Layers)
-			{
-				if (OldLayer.AudioComponent)
-				{
-					OldLayer.TargetVolume = OldLayer.Volume * (1.0f - Alpha);
-				}
-			}
-		}
-	}
+	// Each layer fades by its own time; this tracks how far along the change is
+	TransitionProgress = CrossfadeDuration > 0.0f ? FMath::Min(TransitionProgress + DeltaSeconds / CrossfadeDuration, 1.0f) : 1.0f;
+	bIsTransitioning = TransitionProgress < 1.0f;
 }
 
-void AKaveriMusicManager::ActivateTrack(const FMusicTrack& Track)
+void AKaveriMusicManager::ActivateTrack(FMusicTrack& Track)
 {
-	for (const FInstrumentLayer& Layer : Track.Layers)
+	for (FInstrumentLayer& Layer : Track.Layers)
 	{
 		if (Layer.AudioComponent && Layer.SoundWave)
 		{
-			Layer.AudioComponent->SetSound(Layer.SoundWave);
+			// Starts silent; UpdateLayerVolumes fades it in
+			Layer.bIsActive = true;
+			Layer.CurrentVolume = 0.0f;
+			Layer.TargetVolume = Layer.Volume;
 			Layer.AudioComponent->SetVolumeMultiplier(0.0f);
 			Layer.AudioComponent->SetPitchMultiplier(Layer.Pitch);
-			Layer.AudioComponent->bLoop = Layer.bLoop;
 			Layer.AudioComponent->Play();
-			// Layer.AudioComponent->FadeIn(Layer.FadeInTime, Layer.Volume * MusicVolume * MasterVolume, Layer.Pitch);
 		}
 	}
 }
 
-void AKaveriMusicManager::DeactivateTrack(const FMusicTrack& Track)
+void AKaveriMusicManager::DeactivateTrack(FMusicTrack& Track)
 {
-	for (const FInstrumentLayer& Layer : Track.Layers)
+	for (FInstrumentLayer& Layer : Track.Layers)
 	{
+		Layer.bIsActive = false;
 		if (Layer.AudioComponent && Layer.AudioComponent->IsPlaying())
 		{
 			Layer.AudioComponent->FadeOut(Layer.FadeOutTime, 0.0f);
@@ -663,17 +656,10 @@ void AKaveriMusicManager::UpdateLayerVolumes(float DeltaSeconds)
 		{
 			if (Layer.AudioComponent && Layer.bIsActive)
 			{
-				float TargetVol = Layer.TargetVolume * Layer.Volume * MusicVolume * MasterVolume;
-				float CurrentVol = Layer.AudioComponent->VolumeMultiplier;
-
-				if (FMath::Abs(CurrentVol - TargetVol) > 0.01f)
-				{
-					float Direction = TargetVol > CurrentVol ? 1.0f : -1.0f;
-					float FadeSpeed = Direction > 0 ? (1.0f / Layer.FadeInTime) : (1.0f / Layer.FadeOutTime);
-					float NewVol = FMath::Clamp(CurrentVol + Direction * FadeSpeed * DeltaSeconds, 0.0f, TargetVol);
-					Layer.AudioComponent->SetVolumeMultiplier(NewVol);
-					Layer.CurrentVolume = NewVol;
-				}
+				// TargetVolume already includes the layer's own volume
+				const float FadeTime = Layer.TargetVolume > Layer.CurrentVolume ? Layer.FadeInTime : Layer.FadeOutTime;
+				Layer.CurrentVolume = FMath::FInterpConstantTo(Layer.CurrentVolume, Layer.TargetVolume, DeltaSeconds, 1.0f / FMath::Max(FadeTime, 0.01f));
+				Layer.AudioComponent->SetVolumeMultiplier(Layer.CurrentVolume * MusicVolume * MasterVolume);
 			}
 		}
 	}
@@ -693,7 +679,7 @@ void AKaveriMusicManager::FadeInLayer(FInstrumentLayer& Layer, float DeltaSecond
 		Layer.AudioComponent->SetSound(Layer.SoundWave);
 		Layer.AudioComponent->SetVolumeMultiplier(0.0f);
 		Layer.AudioComponent->SetPitchMultiplier(Layer.Pitch);
-		Layer.AudioComponent->bLoop = Layer.bLoop;
+		Layer.SoundWave->bLooping = Layer.bLoop;
 		Layer.AudioComponent->Play();
 	}
 }
@@ -719,17 +705,6 @@ FMusicTrack* AKaveriMusicManager::GetTrack(EMusicState State)
 		}
 	}
 	return nullptr;
-}
-
-void AKaveriMusicManager::SetMusicState(EMusicState NewState)
-{
-	if (NewState == CurrentMusicState)
-		return;
-
-	PreviousMusicState = CurrentMusicState;
-	CurrentMusicState = NewState;
-	bIsTransitioning = true;
-	TransitionProgress = 0.0f;
 }
 
 void AKaveriMusicManager::SetMasterVolume(float Volume)
@@ -807,7 +782,7 @@ void AKaveriMusicManager::ResumeMusic()
 	{
 		for (FInstrumentLayer& Layer : Track.Layers)
 		{
-			if (Layer.AudioComponent && Layer.AudioComponent->IsPaused())
+			if (Layer.AudioComponent)
 			{
 				Layer.AudioComponent->SetPaused(false);
 			}

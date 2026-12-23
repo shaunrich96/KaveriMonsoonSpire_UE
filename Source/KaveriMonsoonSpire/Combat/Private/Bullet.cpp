@@ -1,6 +1,8 @@
 #include "Bullet.h"
 #include "EnemyBase.h"
+#include "KaveriEnemy.h"
 #include "KaveriCharacter.h"
+#include "Components/CapsuleComponent.h"
 #include "Components/SphereComponent.h"
 #include "Components/SceneComponent.h"
 #include "PaperSpriteComponent.h"
@@ -16,14 +18,15 @@ ABullet::ABullet()
 	SceneRoot = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 	RootComponent = SceneRoot;
 
-	SpriteComponent = CreateDefaultSubobject<UPaperSpriteComponent>(TEXT("Sprite"));
-	SpriteComponent->SetupAttachment(RootComponent);
-
 	CollisionComponent = CreateDefaultSubobject<USphereComponent>(TEXT("Collision"));
 	CollisionComponent->SetupAttachment(RootComponent);
 	CollisionComponent->SetSphereRadius(8.0f);
 	CollisionComponent->SetCollisionProfileName(TEXT("Projectile"));
 	CollisionComponent->OnComponentBeginOverlap.AddDynamic(this, &ABullet::OnOverlapBegin);
+
+	// The collision sphere is what moves, so the picture has to hang off it
+	SpriteComponent = CreateDefaultSubobject<UPaperSpriteComponent>(TEXT("Sprite"));
+	SpriteComponent->SetupAttachment(CollisionComponent);
 
 	MovementComponent = CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("Movement"));
 	MovementComponent->UpdatedComponent = CollisionComponent;
@@ -87,9 +90,13 @@ void ABullet::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherA
 
 	if (BulletOwner == TEXT("Player"))
 	{
-		if (AEnemyBase* Enemy = Cast<AEnemyBase>(OtherActor))
+		// Only the body counts: a boss also carries a large arena trigger
+		AKaveriEnemy* KaveriEnemy = Cast<AKaveriEnemy>(OtherActor);
+		const bool bHitBody = KaveriEnemy && OtherComp == KaveriEnemy->GetCapsuleComponent();
+
+		if (bHitBody || OtherActor->IsA<AEnemyBase>())
 		{
-			Enemy->TakeDamage(FMath::FloorToInt(Damage), FDamageEvent(), nullptr, this);
+			OtherActor->TakeDamage(FMath::FloorToInt(Damage), FDamageEvent(), nullptr, this);
 			if (!bPierces)
 			{
 				ReturnToPool();

@@ -28,6 +28,52 @@ enum class EKaveriAnim : uint8
 	Turn
 };
 
+USTRUCT(BlueprintType)
+struct FKaveriPalette
+{
+	GENERATED_BODY()
+
+	// Skin tone - warm brown (South Indian)
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance")
+	FLinearColor Skin = FLinearColor(0.55f, 0.38f, 0.28f, 1.0f);      // #8C6148
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance")
+	FLinearColor SkinShadow = FLinearColor(0.42f, 0.28f, 0.18f, 1.0f); // #6B472E
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance")
+	FLinearColor SkinHighlight = FLinearColor(0.68f, 0.48f, 0.35f, 1.0f); // #AD7A59
+
+	// Hair - vibrant pink
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance")
+	FLinearColor Hair = FLinearColor(0.96f, 0.26f, 0.63f, 1.0f);       // #F542A0
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance")
+	FLinearColor HairShadow = FLinearColor(0.72f, 0.18f, 0.45f, 1.0f);  // #B82E73
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance")
+	FLinearColor HairHighlight = FLinearColor(1.0f, 0.5f, 0.75f, 1.0f);  // #FF80BF
+
+	// Clothing - Jasmine-like blue silks with gold accents
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance")
+	FLinearColor SilkBlue = FLinearColor(0.22f, 0.47f, 0.87f, 1.0f);    // #3978DE
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance")
+	FLinearColor SilkBlueShadow = FLinearColor(0.12f, 0.28f, 0.58f, 1.0f); // #1E4794
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance")
+	FLinearColor SilkBlueHighlight = FLinearColor(0.4f, 0.62f, 0.94f, 1.0f); // #669FF0
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance")
+	FLinearColor Gold = FLinearColor(0.96f, 0.76f, 0.15f, 1.0f);        // #F5C226
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance")
+	FLinearColor GoldShadow = FLinearColor(0.72f, 0.56f, 0.08f, 1.0f);   // #B88F15
+
+	// Veena-Blade - wooden/gold
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance")
+	FLinearColor VeenaWood = FLinearColor(0.6f, 0.35f, 0.15f, 1.0f);     // #995A26
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance")
+	FLinearColor VeenaGold = FLinearColor(0.9f, 0.75f, 0.2f, 1.0f);      // #E6BF33
+
+	// Effects
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance")
+	FLinearColor MonsoonBlue = FLinearColor(0.18f, 0.77f, 0.71f, 1.0f);  // #2EC4B6
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance")
+	FLinearColor MonsoonPink = FLinearColor(0.96f, 0.42f, 0.74f, 1.0f);  // #F56ABD
+};
+
 UCLASS()
 class KAVERIMONSOONSPIRE_API AKaveriCharacter : public ACharacter
 {
@@ -54,33 +100,7 @@ public:
 
 	// Kaveri's color palette (from reference: South Indian female, brown skin, pink hair, blue Jasmine-like silks)
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance", meta = (DisplayName = "Kaveri Color Palette"))
-	struct FKaveriPalette
-	{
-		// Skin tone - warm brown (South Indian)
-		FLinearColor Skin = FLinearColor(0.55f, 0.38f, 0.28f, 1.0f);      // #8C6148
-		FLinearColor SkinShadow = FLinearColor(0.42f, 0.28f, 0.18f, 1.0f); // #6B472E
-		FLinearColor SkinHighlight = FLinearColor(0.68f, 0.48f, 0.35f, 1.0f); // #AD7A59
-
-		// Hair - vibrant pink
-		FLinearColor Hair = FLinearColor(0.96f, 0.26f, 0.63f, 1.0f);       // #F542A0
-		FLinearColor HairShadow = FLinearColor(0.72f, 0.18f, 0.45f, 1.0f);  // #B82E73
-		FLinearColor HairHighlight = FLinearColor(1.0f, 0.5f, 0.75f, 1.0f);  // #FF80BF
-
-		// Clothing - Jasmine-like blue silks with gold accents
-		FLinearColor SilkBlue = FLinearColor(0.22f, 0.47f, 0.87f, 1.0f);    // #3978DE
-		FLinearColor SilkBlueShadow = FLinearColor(0.12f, 0.28f, 0.58f, 1.0f); // #1E4794
-		FLinearColor SilkBlueHighlight = FLinearColor(0.4f, 0.62f, 0.94f, 1.0f); // #669FF0
-		FLinearColor Gold = FLinearColor(0.96f, 0.76f, 0.15f, 1.0f);        // #F5C226
-		FLinearColor GoldShadow = FLinearColor(0.72f, 0.56f, 0.08f, 1.0f);   // #B88F15
-
-		// Veena-Blade - wooden/gold
-		FLinearColor VeenaWood = FLinearColor(0.6f, 0.35f, 0.15f, 1.0f);     // #995A26
-		FLinearColor VeenaGold = FLinearColor(0.9f, 0.75f, 0.2f, 1.0f);      // #E6BF33
-
-		// Effects
-		FLinearColor MonsoonBlue = FLinearColor(0.18f, 0.77f, 0.71f, 1.0f);  // #2EC4B6
-		FLinearColor MonsoonPink = FLinearColor(0.96f, 0.42f, 0.74f, 1.0f);  // #F56ABD
-	} Palette;
+	FKaveriPalette Palette;
 
 	// World units per sprite pixel. She is about 100 px tall, so 1.75 fills the default capsule
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animation")
@@ -112,6 +132,15 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Combat")
 	void Heal(int32 Amount);
+
+	UFUNCTION(BlueprintCallable, Category = "Combat")
+	void Die();
+
+	UFUNCTION(BlueprintPure, Category = "Combat")
+	bool IsDead() const { return bIsDead; }
+
+	// Falling out of the level counts as dying
+	virtual void FellOutOfWorld(const class UDamageType& DamageType) override;
 
 	UFUNCTION(BlueprintCallable, Category = "Movement")
 	void Dash();
@@ -223,6 +252,10 @@ private:
 	// Flipbooks kept loaded while she is in play
 	UPROPERTY(Transient)
 	TMap<EKaveriAnim, UPaperFlipbook*> LoadedFlipbooks;
+	float AttackAnimTimer = 0.0f; // seconds left of the attack flipbook
+
+	bool bIsDead = false;
+	float DeathTimer = 0.0f; // seconds since she died
 
 	FTimerHandle DashTimerHandle;
 	FTimerHandle JumpTimerHandle;
@@ -261,43 +294,24 @@ private:
 	float LastJumpTime = 0.0f;
 	bool bQueuedSummersault = false;
 
-	// Dash parameters
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
-	float DashSpeed = 1200.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
-	float DashDuration = 0.25f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
-	float DashCooldownDuration = 0.5f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
-	bool bAllowAirDash = true;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
-	int32 MaxAirDashes = 1;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
-	bool bDashCancelIntoAttack = true;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
-	bool bDashThroughEnemies = true;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
-	float DashInvulnDuration = 0.2f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
-	float DashTrailSpawnRate = 0.02f;
-
 	// Dash state
 	int32 AirDashesUsed = 0;
 	float DashTimer = 0.0f;
 	bool bDashInputPressed = false;
 	FVector DashDirection;
 
-	FTimerHandle DashTimerHandle;
-	FTimerHandle JumpTimerHandle;
-	bool bWasInAir = false;
 	float DashCooldownTimer = 0.0f;
-	float DashCooldownDuration = 0.5f;
+
+	void EndDash();
+	void UpdateDash(float DeltaSeconds);
+	void MoveRight(float Value);
+	void UpdateAnimation();
+	void UpdateIdleJiggle(float DeltaSeconds);
+	void UpdateFluidMovement(float DeltaSeconds);
+	void HandleJumpBuffer(float DeltaSeconds);
+	void HandleCoyoteTime(float DeltaSeconds);
+	void HandleLandingLag(float DeltaSeconds);
+	void HandleTurnAround(float DeltaSeconds);
+	void PlayAnim(EKaveriAnim NewAnim);
+	void UpdateDeath(float DeltaSeconds);
 };

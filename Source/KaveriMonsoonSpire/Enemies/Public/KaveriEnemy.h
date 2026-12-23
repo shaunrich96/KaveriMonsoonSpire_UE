@@ -6,10 +6,9 @@
 
 class AKaveriCharacter;
 class UPaperFlipbookComponent;
-class UAttributeComponent;
 
 UENUM(BlueprintType)
-enum class EEnemyType : uint8
+enum class EKaveriEnemyType : uint8
 {
 	Basic,
 	Flying,
@@ -42,20 +41,17 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	UPaperFlipbookComponent* Sprite;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
-	class UAttributeComponent* Attributes;
-
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemy")
-	EEnemyType EnemyType = EEnemyType::Basic;
+	EKaveriEnemyType EnemyType = EKaveriEnemyType::Basic;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemy")
 	EEnemyState CurrentState = EEnemyState::Idle;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemy")
-	int32 MaxHealth = 100;
+	int32 MaxHealth = 5;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Enemy")
-	int32 CurrentHealth = 100;
+	int32 CurrentHealth = 5;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemy")
 	float MoveSpeed = 200.0f;
@@ -70,7 +66,7 @@ public:
 	float AttackCooldown = 1.5f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemy")
-	int32 AttackDamage = 10;
+	int32 AttackDamage = 1;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemy")
 	float KnockbackResistance = 0.5f;
@@ -89,6 +85,10 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemy")
 	float StunDuration = 1.0f;
+
+	// Chance that a hit stuns, 0 to 1
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemy")
+	float StunChance = 0.3f;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Enemy")
 	bool bIsStunned = false;
@@ -111,8 +111,11 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Enemy")
 	bool bPatrolDirection = true;
 
+	// Unreal damage entry point: weapons and bullets call this
+	virtual float TakeDamage(float Amount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
+
 	UFUNCTION(BlueprintCallable, Category = "Enemy")
-	void TakeDamage(int32 Damage, FVector KnockbackDirection, float KnockbackForce);
+	virtual void ApplyHit(int32 Damage, FVector KnockbackDirection, float KnockbackForce);
 
 	UFUNCTION(BlueprintCallable, Category = "Enemy")
 	void Stun(float Duration);
@@ -121,7 +124,7 @@ public:
 	void Knockback(FVector Direction, float Force, float Duration);
 
 	UFUNCTION(BlueprintCallable, Category = "Enemy")
-	void Die();
+	virtual void Die();
 
 	UFUNCTION(BlueprintCallable, Category = "Enemy")
 	void SetState(EEnemyState NewState);
@@ -129,30 +132,30 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Enemy")
 	bool IsDead() const { return CurrentHealth <= 0; }
 
-	UFUNCTION(BlueprintCallable, Category = "Enemy")
-	void ApplyDamageEffect(float DamageMultiplier);
-
 protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
-	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+
+	void MoveTowardsTarget(float DeltaSeconds);
+	float GetDistanceToTarget() const;
+
+	virtual void UpdateState(float DeltaSeconds);
+	virtual void UpdateAttack(float DeltaSeconds);
 
 private:
-	void UpdateState(float DeltaSeconds);
 	void UpdateIdle(float DeltaSeconds);
 	void UpdatePatrol(float DeltaSeconds);
 	void UpdateChase(float DeltaSeconds);
-	void UpdateAttack(float DeltaSeconds);
 	void UpdateStunned(float DeltaSeconds);
 	void UpdateKnockback(float DeltaSeconds);
 	void UpdateDead(float DeltaSeconds);
 
-	void MoveTowardsTarget(float DeltaSeconds);
 	void PatrolMovement(float DeltaSeconds);
 	void AttemptAttack();
 	void OnAttackHit();
 
-	FTimerHandle AttackCooldownTimer;
+	FTimerHandle StunTimer;
+	FTimerHandle DamageFlashTimer;
 	float AttackTimer = 0.0f;
 	FVector LastKnownPlayerPosition;
 

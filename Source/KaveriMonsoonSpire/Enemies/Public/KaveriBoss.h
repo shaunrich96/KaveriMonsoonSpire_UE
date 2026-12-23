@@ -4,10 +4,10 @@
 #include "KaveriEnemy.h"
 #include "KaveriBoss.generated.h"
 
-class UPaperFlipbookComponent;
-class UAttributeComponent;
 class UParticleSystemComponent;
-class USceneComponent;
+class UPrimitiveComponent;
+class USphereComponent;
+class UStaticMesh;
 
 UENUM(BlueprintType)
 enum class EBossPhase : uint8
@@ -111,6 +111,17 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
 	float MaxTimeBetweenAttacks = 5.0f;
 
+	// Warning before each special attack, so she has time to dodge
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
+	float AttackWindupTime = 0.6f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
+	FLinearColor AttackWarningColor = FLinearColor(1.0f, 0.8f, 0.2f, 1.0f);
+
+	// Look of the plain shot used by attacks that have no ProjectileClass
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
+	UStaticMesh* DefaultProjectileMesh = nullptr;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
 	bool bCanTeleport = true;
 
@@ -159,27 +170,40 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Boss")
 	void EnterEnragedState();
 
-	UFUNCTION(BlueprintCallable, Category = "Boss")
-	void OnPlayerEnteredArena(AKaveriCharacter* Player);
-
-	UFUNCTION(BlueprintCallable, Category = "Boss")
-	void OnPlayerLeftArena(AKaveriCharacter* Player);
+	virtual void ApplyHit(int32 Damage, FVector KnockbackDirection, float KnockbackForce) override;
+	virtual void Die() override;
 
 protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
-	virtual void BeginPlay() override;
+	virtual void UpdateState(float DeltaSeconds) override;
+	virtual void UpdateAttack(float DeltaSeconds) override;
+
+	UFUNCTION()
+	void OnPlayerEnteredArena(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
+
+	UFUNCTION()
+	void OnPlayerLeftArena(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex);
 
 private:
+	FBossAttackPattern PendingAttack;
+	bool bWindingUp = false;
+	float WindupTimer = 0.0f;
+	float NextAttackDelay = 0.0f;
+	FVector ArenaCenter;
+
 	void UpdateBoss(float DeltaSeconds);
 	void UpdatePhaseTransitions(float DeltaSeconds);
+	const TArray<FBossAttackPattern>& GetPhaseAttacks() const;
 	void SelectNextAttack();
+	void CancelWindup();
+	void HitTarget(const FBossAttackPattern& Attack, bool bGroundOnly);
+	void TeleportBesideTarget(float Distance);
+	void SetPhaseMusic() const;
 	void PerformAttack(const FBossAttackPattern& Attack);
 	void SpawnProjectiles(const FBossAttackPattern& Attack);
 	void UpdatePhaseTransition(float DeltaSeconds);
-	void CheckPhaseTransition();
 	void StartPhaseTransition(EBossPhase NextPhase);
 	void CompletePhaseTransition();
 	void SpawnPhaseTransitionEffects();
-	void OnPhaseTransitionComplete();
 };

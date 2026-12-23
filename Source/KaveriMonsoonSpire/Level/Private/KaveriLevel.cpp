@@ -49,12 +49,15 @@ void AKaveriLevel::SpawnSegment(const FLevelSegment& Segment, int32 Index)
 	
 	if (SpawnedActor)
 	{
-		SpawnedActor->SetActorLabel(FString::Printf(TEXT("Segment_%d_%s"), Index, *Segment.RoomType.ToString()));
+		const FString RoomName = StaticEnum<ERoomType>()->GetNameStringByValue((int64)Segment.RoomType);
+#if WITH_EDITOR
+		SpawnedActor->SetActorLabel(FString::Printf(TEXT("Segment_%d_%s"), Index, *RoomName));
+#endif
 		SpawnedSegments.Add(SpawnedActor);
 
 		// Tag the segment for easy identification
-		SpawnedActor->Tags.Add(FString::Printf(TEXT("Segment_%d"), Index));
-		SpawnedActor->Tags.Add(Segment.RoomType.ToString());
+		SpawnedActor->Tags.Add(FName(*FString::Printf(TEXT("Segment_%d"), Index)));
+		SpawnedActor->Tags.Add(FName(*RoomName));
 	}
 }
 
@@ -88,8 +91,10 @@ void AKaveriLevel::SpawnBoss()
 
 	if (CurrentBoss)
 	{
-		CurrentBoss->SetActorLabel("Boss_" + LevelData.LevelName);
-		
+#if WITH_EDITOR
+		CurrentBoss->SetActorLabel(TEXT("Boss_") + LevelData.LevelName);
+#endif
+
 		// Notify game mode
 		if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(UGameplayStatics::GetGameMode(GetWorld())))
 		{
@@ -107,7 +112,7 @@ void AKaveriLevel::OnBossDefeated()
 	{
 		GM->SetBossAlive(false);
 		GM->UnlockNextLevel();
-		GM->SetState(EGameState::LevelEnd);
+		GM->SetGameState(EGameState::LevelEnd);
 	}
 }
 

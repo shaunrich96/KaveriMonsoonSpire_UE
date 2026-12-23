@@ -67,6 +67,29 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Game")
 	void SetGameState(EGameState NewState);
 
+	// Wait before a retry is accepted, so mashing jump doesn't skip the screen
+	UPROPERTY(EditDefaultsOnly, Category = "Game")
+	float RetryDelay = 1.0f;
+
+	UFUNCTION(BlueprintCallable, Category = "Game")
+	void HandlePlayerDeath();
+
+	UFUNCTION(BlueprintPure, Category = "Game")
+	bool CanRetry() const;
+
+	// Reloads the map and puts her back at the start of the level she died in
+	UFUNCTION(BlueprintCallable, Category = "Game")
+	void RetryLevel();
+
+	virtual void InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage) override;
+
 protected:
 	virtual void BeginPlay() override;
+
+private:
+	bool bIsRetry = false;
+	bool bRetryRequested = false;
+	float GameOverTime = 0.0f;
+
+	void StartRetriedLevel();
 };

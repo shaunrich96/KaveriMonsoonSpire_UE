@@ -1,8 +1,10 @@
 #include "WeaponSystem.h"
 #include "Bullet.h"
 #include "EnemyBase.h"
+#include "KaveriEnemy.h"
 #include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
+#include "Components/CapsuleComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/DamageEvents.h"
 #include "Engine/OverlapResult.h"
@@ -219,6 +221,15 @@ void UWeaponSystem::PerformMeleeAttack(const FWeaponData& Weapon, const FVector2
 					float Dmg = Weapon.Damage + (PlayerCharacter ? PlayerCharacter->Stats->ExtraDamage : 0.0f);
 					Enemy->TakeDamage(FMath::FloorToInt(Dmg), FDamageEvent(), nullptr, GetOwner());
 					Enemy->ApplyKnockback(Dir * 600.0f);
+				}
+				else if (AKaveriEnemy* KaveriEnemy = Cast<AKaveriEnemy>(Other))
+				{
+					// Only the body counts: a boss also carries a large arena trigger
+					if (Overlap.GetComponent() == KaveriEnemy->GetCapsuleComponent())
+					{
+						float Dmg = Weapon.Damage + (PlayerCharacter ? PlayerCharacter->Stats->ExtraDamage : 0.0f);
+						KaveriEnemy->TakeDamage(FMath::FloorToInt(Dmg), FDamageEvent(), nullptr, GetOwner());
+					}
 				}
 			}
 		}

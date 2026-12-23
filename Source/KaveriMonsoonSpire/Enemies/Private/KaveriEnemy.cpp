@@ -6,7 +6,8 @@
 #include "PaperFlipbookComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "TimerManager.h"
-#include "GameFramework/CharacterMovementComponent.h"
+#include "Engine/DamageEvents.h"
+#include "Engine/World.h"
 
 AKaveriEnemy::AKaveriEnemy()
 {
@@ -36,9 +37,6 @@ AKaveriEnemy::AKaveriEnemy()
 	Sprite->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
 	Sprite->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
-	// Attributes component
-	Attributes = CreateDefaultSubobject<class UAttributeComponent>(TEXT("Attributes"));
-
 	CurrentHealth = MaxHealth;
 }
 
@@ -47,6 +45,7 @@ void AKaveriEnemy::BeginPlay()
 	Super::BeginPlay();
 
 	CurrentHealth = MaxHealth;
+	GetCharacterMovement()->MaxWalkSpeed = MoveSpeed;
 	PatrolStartPosition = GetActorLocation();
 	PatrolEndPosition = PatrolStartPosition + FVector(PatrolRadius * (bPatrolDirection ? 1.0f : -1.0f), 0.0f, 0.0f);
 
@@ -65,6 +64,13 @@ void AKaveriEnemy::Tick(float DeltaSeconds)
 	{
 		SetState(EEnemyState::Dead);
 		return;
+	}
+
+	// Leave her alone once she is down
+	if (TargetPlayer && TargetPlayer->IsDead())
+	{
+		TargetPlayer = nullptr;
+		SetState(EEnemyState::Idle);
 	}
 
 	if (bIsStunned)
@@ -186,6 +192,14 @@ void AKaveriEnemy::UpdateChase(float DeltaSeconds)
 
 void AKaveriEnemy::UpdateAttack(float DeltaSeconds)
 {
+	// Go after her again once she is clearly out of reach
+	if (!TargetPlayer || GetDistanceToTarget() > AttackRange * 1.2f)
+	{
+		AttackTimer = 0.0f;
+		SetState(EEnemyState::Chase);
+		return;
+	}
+
 	AttackTimer += DeltaSeconds;
 
 	if (AttackTimer >= AttackCooldown)
@@ -221,6 +235,11 @@ void AKaveriEnemy::MoveTowardsTarget(float DeltaSeconds)
 
 	FVector Direction = (TargetPlayer->GetActorLocation() - GetActorLocation()).GetSafeNormal2D();
 	AddMovementInput(Direction, 1.0f);
+}
+
+float AKaveriEnemy::GetDistanceToTarget() const
+{
+	return TargetPlayer ? FVector::Dist(GetActorLocation(), TargetPlayer->GetActorLocation()) : 0.0f;
 }
 
 void AKaveriEnemy::PatrolMovement(float DeltaSeconds)
@@ -262,7 +281,16 @@ void AKaveriEnemy::OnAttackHit()
 	}
 }
 
-void AKaveriEnemy::TakeDamage(int32 Damage, FVector KnockbackDirection, float KnockbackForce)
+float AKaveriEnemy::TakeDamage(float Amount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser)
+{
+	Super::TakeDamage(Amount, DamageEvent, EventInstigator, DamageCauser);
+
+	const int32 HealthBefore = CurrentHealth;
+	ApplyHit(FMath::FloorToInt(Amount), FVector::ZeroVector, 0.0f);
+	return HealthBefore - CurrentHealth;
+}
+
+void AKaveriEnemy::ApplyHit(int32 Damage, FVector KnockbackDirection, float KnockbackForce)
 {
 	if (CurrentHealth <= 0) return;
 
@@ -270,7 +298,7 @@ void AKaveriEnemy::TakeDamage(int32 Damage, FVector KnockbackDirection, float Kn
 	ApplyVisualDamageFeedback();
 
 	// Check for stun
-	if (FMath::FRand() < 0.3f) // 30% chance to stun
+	if (FMath::FRand() < StunChance)
 	{
 		Stun(StunDuration);
 	}
@@ -291,7 +319,7 @@ void AKaveriEnemy::Stun(float Duration)
 {
 	bIsStunned = true;
 	SetState(EEnemyState::Stunned);
-	GetWorldTimerManager().SetTimer(AttackCooldownTimer, [this]()
+	GetWorldTimerManager().SetTimer(StunTimer, [this]()
 	{
 		bIsStunned = false;
 		SetState(EEnemyState::Idle);
@@ -402,7 +430,7 @@ void AKaveriEnemy::ApplyVisualDamageFeedback()
 		Sprite->SetSpriteColor(FLinearColor(1.0f, 0.2f, 0.2f, 1.0f));
 		
 		// Reset after short delay
-		GetWorldTimerManager().SetTimer(AttackCooldownTimer, [this]()
+		GetWorldTimerManager().SetTimer(DamageFlashTimer, [this]()
 		{
 			if (Sprite)
 			{

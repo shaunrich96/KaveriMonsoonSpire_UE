@@ -224,19 +224,23 @@ protected:
 	virtual void Tick(float DeltaSeconds) override;
 
 private:
+	// What the game last asked for, so a track set by hand is kept until the game moves on
+	EMusicState FollowedMusicState = EMusicState::Menu;
+
 	void UpdateMusic(float DeltaSeconds);
 	void TransitionToState(EMusicState NewState);
-	void UpdateLayers(float DeltaSeconds);
+	void FollowGameState();
 	void UpdateAdaptiveMusic(float DeltaSeconds);
 	void FadeInLayer(FInstrumentLayer& Layer, float DeltaSeconds);
-	void FadeOutLayer(FInstrumentLayer& Layer, DeltaSeconds);
-	void ActivateTrack(const FMusicTrack& Track);
-	void DeactivateTrack(const FMusicTrack& Track);
+	void FadeOutLayer(FInstrumentLayer& Layer, float DeltaSeconds);
+	void ActivateTrack(FMusicTrack& Track);
+	void DeactivateTrack(FMusicTrack& Track);
 	void UpdateLayerVolumes(float DeltaSeconds);
 	void ApplyCombatIntensity();
 	void ApplyExplorationIntensity();
 	void CrossfadeTracks(float DeltaSeconds);
 
 	FMusicTrack* GetTrack(EMusicState State);
+	void InitializeDefaultTracks();
 	void InitializeAudioComponents();
 };

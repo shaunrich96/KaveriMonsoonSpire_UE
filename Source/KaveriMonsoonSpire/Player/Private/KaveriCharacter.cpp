@@ -1,4 +1,5 @@
 #include "KaveriCharacter.h"
+#include "KaveriGameMode.h"
 #include "WeaponSystem.h"
 #include "EnhancedInputSubsystems.h"
 #include "Camera/CameraComponent.h"
@@ -21,7 +22,7 @@ AKaveriCharacter::AKaveriCharacter()
 	GetCharacterMovement()->GravityScale = 2.2f;
 	GetCharacterMovement()->JumpZVelocity = MaxJumpVelocity;
 	GetCharacterMovement()->AirControl = 0.35f;
-	GetCharacterMovement()->MaxWalkSpeed = 0.0f;
+	GetCharacterMovement()->MaxWalkSpeed = 320.0f;
 	GetCharacterMovement()->MaxAcceleration = GroundAcceleration;
 	GetCharacterMovement()->BrakingDecelerationWalking = GroundDeceleration;
 	GetCharacterMovement()->BrakingDecelerationFalling = AirDeceleration;
@@ -114,6 +115,12 @@ void AKaveriCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 
+	if (bIsDead)
+	{
+		UpdateDeath(DeltaSeconds);
+		return;
+	}
+
 	if (InvulnTimer > 0.0f)
 	{
 		InvulnTimer -= DeltaSeconds;
@@ -138,7 +145,7 @@ void AKaveriCharacter::UpdateFluidMovement(float DeltaSeconds)
 	HandleTurnAround(DeltaSeconds);
 
 	UCharacterMovementComponent* MoveComp = GetCharacterMovement();
-	const float InputDirection = GetLastInputVector().X;
+	const float InputDirection = GetLastMovementInputVector().X;
 
 	if (InputDirection != 0.0f)
 	{
@@ -248,7 +255,7 @@ void AKaveriCharacter::HandleLandingLag(float DeltaSeconds)
 
 void AKaveriCharacter::HandleTurnAround(float DeltaSeconds)
 {
-	const float InputDir = GetLastInputVector().X;
+	const float InputDir = GetLastMovementInputVector().X;
 
 	if (FMath::Abs(InputDir) > TurnAroundThreshold)
 	{
@@ -295,13 +302,23 @@ void AKaveriCharacter::UpdateAnimation()
 	const bool bMoving = Speed > 10.0f;
 	float PlayRate = 1.0f;
 
-	if (bIsDashing)
+	AttackAnimTimer = FMath::Max(0.0f, AttackAnimTimer - GetWorld()->GetDeltaSeconds());
+
+	if (AttackAnimTimer > 0.0f && !bIsDashing)
+	{
+		// Let the bow shot finish before movement takes the sprite back
+		PlayAnim(EKaveriAnim::Attack);
+	}
+	else if (bIsDashing)
 	{
 		PlayAnim(EKaveriAnim::Sprint);
 		PlayRate = 1.5f;
 	}
 	else if (bInAir)
 	{
+		const float JumpSpeed = GetCharacterMovement()->JumpZVelocity;
+		const float ApexSpeed = JumpSpeed * 0.3f;
+
 		// Check if we should start a summersault
 		const float HorizontalSpeed = FMath::Abs(Velocity.X);
 		const bool bMovingFast = HorizontalSpeed >= SummersaultSpeedThreshold;
@@ -475,7 +492,7 @@ void AKaveriCharacter::PlayAnim(EKaveriAnim NewAnim)
 
 void AKaveriCharacter::MoveRight(float Value)
 {
-	if (Value != 0.0f)
+	if (Value != 0.0f && !bIsDead)
 	{
 		bFacingRight = Value > 0.0f;
 		AddMovementInput(FVector(1.0f, 0.0f, 0.0f), Value);
@@ -490,11 +507,21 @@ void AKaveriCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 	PlayerInputComponent->BindAction(TEXT("Jump"), IE_Pressed, this, &AKaveriCharacter::OnJumpPressed);
 	PlayerInputComponent->BindAction(TEXT("Jump"), IE_Released, this, &AKaveriCharacter::OnJumpReleased);
 	PlayerInputComponent->BindAction(TEXT("Dash"), IE_Pressed, this, &AKaveriCharacter::Dash);
-	PlayerInputComponent->BindAction(TEXT("Attack"), IE_Pressed, this, &AKaveriCharacter::OnAttackPressed);
+	PlayerInputComponent->BindAction(TEXT("Shoot"), IE_Pressed, this, &AKaveriCharacter::OnAttackPressed);
 }
 
 void AKaveriCharacter::OnJumpPressed()
 {
+	if (bIsDead)
+	{
+		// On the game over screen, jump means try again
+		if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
+		{
+			GM->RetryLevel();
+		}
+		return;
+	}
+
 	bJumpInputHeld = true;
 	bJumpReleased = false;
 
@@ -521,16 +548,26 @@ void AKaveriCharacter::OnJumpReleased()
 
 void AKaveriCharacter::OnAttackPressed()
 {
-	if (WeaponSystem && WeaponSystem->CanFire())
+	if (!bIsDead && WeaponSystem && WeaponSystem->CanFire())
 	{
-		PlayAnim(EKaveriAnim::Attack);
+		if (LoadedFlipbooks.Contains(EKaveriAnim::Attack))
+		{
+			PlayAnim(EKaveriAnim::Attack);
+			Sprite->PlayFromStart(); // quick repeat shots restart the draw
+			AttackAnimTimer = Sprite->GetFlipbookLength();
+		}
 		WeaponSystem->TryShoot();
 	}
 }
 
 void AKaveriCharacter::TakeKaveriDamage(int32 Amount)
 {
-	if (InvulnTimer > 0.0f)
+	if (bIsDead || InvulnTimer > 0.0f)
+		return;
+
+	// A stray shot must not undo a win
+	const AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode());
+	if (GM && (GM->CurrentGameState == EGameState::LevelEnd || GM->CurrentGameState == EGameState::Victory))
 		return;
 
 	if (Stats && Stats->bShieldActive && GetWorld()->GetTimeSeconds() < Stats->ShieldEndTime)
@@ -552,13 +589,55 @@ void AKaveriCharacter::TakeKaveriDamage(int32 Amount)
 
 	if (Stats && Stats->CurrentHp <= 0)
 	{
+		Die();
+	}
+}
+
+void AKaveriCharacter::Die()
+{
+	if (bIsDead)
+		return;
+
+	bIsDead = true;
+	DeathTimer = 0.0f;
+	bIsDashing = false;
+	GetWorldTimerManager().ClearTimer(DashTimerHandle);
+	StopJumping();
+
+	if (Stats)
+	{
 		Stats->CurrentHp = 0;
 	}
+
+	PlayAnim(EKaveriAnim::Hurt);
+	Sprite->SetPlayRate(1.0f);
+
+	if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
+	{
+		GM->HandlePlayerDeath();
+	}
+}
+
+void AKaveriCharacter::FellOutOfWorld(const UDamageType& DamageType)
+{
+	// Unreal would delete her here, and the game over screen still needs her
+	Die();
+	GetCharacterMovement()->DisableMovement();
+}
+
+void AKaveriCharacter::UpdateDeath(float DeltaSeconds)
+{
+	// She topples backwards and stays down
+	DeathTimer += DeltaSeconds;
+	const float Fall = FMath::Clamp(DeathTimer / 0.4f, 0.0f, 1.0f);
+	const float Lift = 20.0f * SpriteScale * Fall; // keeps the lying sprite above the floor
+	Sprite->SetRelativeRotation(FRotator(90.0f * Fall * Fall, bFacingRight ? 0.0f : 180.0f, 0.0f));
+	Sprite->SetRelativeLocation(FVector(0.0f, 0.0f, Lift - GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight()));
 }
 
 void AKaveriCharacter::Heal(int32 Amount)
 {
-	if (Stats)
+	if (Stats && !bIsDead)
 	{
 		Stats->CurrentHp = FMath::Min(Stats->MaxHp, Stats->CurrentHp + Amount);
 	}
@@ -567,7 +646,7 @@ void AKaveriCharacter::Heal(int32 Amount)
 void AKaveriCharacter::Dash()
 {
 	// Check if already dashing or on cooldown
-	if (bIsDashing || DashCooldownTimer > 0.0f)
+	if (bIsDead || bIsDashing || DashCooldownTimer > 0.0f)
 		return;
 
 	// Check air dash availability
@@ -583,7 +662,7 @@ void AKaveriCharacter::Dash()
 	DashTimer = DashDuration;
 
 	// Determine dash direction based on input or facing direction
-	FVector InputDir = GetLastInputVector();
+	FVector InputDir = GetLastMovementInputVector();
 	if (FMath::Abs(InputDir.X) > 0.1f)
 	{
 		DashDirection = FVector(FMath::Sign(InputDir.X), 0.0f, 0.0f);
@@ -640,7 +719,7 @@ void AKaveriCharacter::UpdateDash(float DeltaSeconds)
 	// Maintain dash velocity
 	FVector Velocity = GetVelocity();
 	Velocity.X = DashDirection.X * DashSpeed;
-	SetVelocity(Velocity);
+	GetCharacterMovement()->Velocity = Velocity;
 
 	// Spawn dash trail particles
 	// Could spawn particle system at DashTrailSpawnRate intervals
