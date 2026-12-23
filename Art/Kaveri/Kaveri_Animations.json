@@ -22,6 +22,11 @@
    "frames": 18,
    "fps": 18,
    "loop": false
+  },
+  "Attack": {
+   "frames": 8,
+   "fps": 20,
+   "loop": false
   }
  },
  "jump_parts_first_last": {
