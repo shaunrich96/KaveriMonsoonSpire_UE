@@ -20,6 +20,8 @@ enum class EKaveriAnim : uint8
 	JumpApex,
 	JumpFall,
 	JumpLand,
+	JumpSummersaultForward,
+	JumpSummersaultBackward,
 	Attack,
 	Dash,
 	Hurt,
@@ -172,6 +174,13 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Jumping")
 	float MaxJumpVelocity = 940.0f;
 
+	// Summersault jump parameters
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Jumping")
+	float SummersaultSpeedThreshold = 400.0f; // Min speed to trigger summersault
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Jumping")
+	float DoubleTapJumpWindow = 0.25f; // Time window for double-tap jump
+
 	// Landing recovery
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Landing")
 	float LandingLagTime = 0.1f;
@@ -217,6 +226,12 @@ private:
 	float LastInputDirection = 0.0f;
 	float LandingLagTimer = 0.0f;
 	bool bIsInLandingLag = false;
+
+	// Summersault jump state
+	bool bIsSummersaulting = false;
+	bool bSummersaultForward = false;
+	float LastJumpTime = 0.0f;
+	bool bQueuedSummersault = false;
 
 	void EndDash();
 	void MoveRight(float Value);

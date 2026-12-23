@@ -68,6 +68,8 @@ AKaveriCharacter::AKaveriCharacter()
 	AddFlipbook(EKaveriAnim::JumpApex, TEXT("FB_Kaveri_JumpApex"));
 	AddFlipbook(EKaveriAnim::JumpFall, TEXT("FB_Kaveri_JumpFall"));
 	AddFlipbook(EKaveriAnim::JumpLand, TEXT("FB_Kaveri_JumpLand"));
+	AddFlipbook(EKaveriAnim::JumpSummersaultForward, TEXT("FB_Kaveri_JumpSummersaultForward"));
+	AddFlipbook(EKaveriAnim::JumpSummersaultBackward, TEXT("FB_Kaveri_JumpSummersaultBackward"));
 	AddFlipbook(EKaveriAnim::Attack, TEXT("FB_Kaveri_Attack"));
 	AddFlipbook(EKaveriAnim::Dash, TEXT("FB_Kaveri_Dash"));
 	AddFlipbook(EKaveriAnim::Hurt, TEXT("FB_Kaveri_Hurt"));
@@ -299,22 +301,54 @@ void AKaveriCharacter::UpdateAnimation()
 	}
 	else if (bInAir)
 	{
-		const float JumpSpeed = GetCharacterMovement()->JumpZVelocity;
-		const float ApexSpeed = JumpSpeed * 0.3f;
-		if (Velocity.Z > ApexSpeed)
-			PlayAnim(EKaveriAnim::JumpRise);
-		else if (Velocity.Z > -ApexSpeed)
-			PlayAnim(EKaveriAnim::JumpApex);
-		else
-			PlayAnim(EKaveriAnim::JumpFall);
+		// Check if we should start a summersault
+		const float HorizontalSpeed = FMath::Abs(Velocity.X);
+		const bool bMovingFast = HorizontalSpeed >= SummersaultSpeedThreshold;
+		const bool bShouldSummersault = bQueuedSummersault || (bMovingFast && bQueuedSummersault);
 
-		const float SpeedChange = CurrentAnim == EKaveriAnim::JumpApex ? 2.0f * ApexSpeed : JumpSpeed - ApexSpeed;
-		const float PhaseTime = SpeedChange / FMath::Max(1.0f, -GetCharacterMovement()->GetGravityZ());
-		PlayRate = FMath::Clamp(Sprite->GetFlipbookLength() / FMath::Max(0.01f, PhaseTime), 0.4f, 2.0f);
+		if (bShouldSummersault && !bIsSummersaulting)
+		{
+			bIsSummersaulting = true;
+			bSummersaultForward = Velocity.X >= 0.0f;
+			bQueuedSummersault = false;
+		}
+
+		if (bIsSummersaulting)
+		{
+			// Play summersault animation based on direction
+			if (bSummersaultForward)
+				PlayAnim(EKaveriAnim::JumpSummersaultForward);
+			else
+				PlayAnim(EKaveriAnim::JumpSummersaultBackward);
+
+			// Summersault completes when landing
+			const float SpeedChange = JumpSpeed - ApexSpeed;
+			const float PhaseTime = SpeedChange / FMath::Max(1.0f, -GetCharacterMovement()->GetGravityZ());
+			PlayRate = FMath::Clamp(Sprite->GetFlipbookLength() / FMath::Max(0.01f, PhaseTime), 0.4f, 2.0f);
+		}
+		else
+		{
+			// Normal jump phases
+			if (Velocity.Z > ApexSpeed)
+				PlayAnim(EKaveriAnim::JumpRise);
+			else if (Velocity.Z > -ApexSpeed)
+				PlayAnim(EKaveriAnim::JumpApex);
+			else
+				PlayAnim(EKaveriAnim::JumpFall);
+
+			const float SpeedChange = CurrentAnim == EKaveriAnim::JumpApex ? 2.0f * ApexSpeed : JumpSpeed - ApexSpeed;
+			const float PhaseTime = SpeedChange / FMath::Max(1.0f, -GetCharacterMovement()->GetGravityZ());
+			PlayRate = FMath::Clamp(Sprite->GetFlipbookLength() / FMath::Max(0.01f, PhaseTime), 0.4f, 2.0f);
+		}
 	}
 	else if (bIsInLandingLag)
 	{
 		// Landing animation plays during lag
+		// Reset summersault state on landing
+		if (bIsSummersaulting)
+		{
+			bIsSummersaulting = false;
+		}
 	}
 	else if (bIsTurning)
 	{
@@ -462,11 +496,26 @@ void AKaveriCharacter::OnJumpPressed()
 {
 	bJumpInputHeld = true;
 	bJumpReleased = false;
+
+	// Check for double-tap jump to trigger summersault
+	const float CurrentTime = GetWorld()->GetTimeSeconds();
+	const float TimeSinceLastJump = CurrentTime - LastJumpTime;
+
+	if (TimeSinceLastJump <= DoubleTapJumpWindow)
+	{
+		// Double-tap detected - queue summersault
+		bQueuedSummersault = true;
+	}
+	else
+	{
+		LastJumpTime = CurrentTime;
+	}
 }
 
 void AKaveriCharacter::OnJumpReleased()
 {
 	bJumpReleased = true;
+	LastJumpTime = GetWorld()->GetTimeSeconds();
 }
 
 void AKaveriCharacter::OnAttackPressed()
