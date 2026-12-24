@@ -285,6 +285,7 @@ def pieces():
     A = ('aim',); L = [('p','k'), ('k','a'), ('a','t')]; M = [('p','k'), ('k','a')]; q = {}
     q['legN'] = Piece(S, [(129,121),(146,126),(147,160),(146,165),(146,172),(139,192),(125,200),(128,232),(98,232),(98,215),(106,196),(103,180),(110,160),(120,132)], dict(p=(138,126), k=(124,172), a=(114,209), t=(122,226)), L)
     q['legF'] = Piece(S, [(147,128),(158,126),(170,146),(180,170),(180,196),(172,203),(188,220),(188,231),(150,231),(155,200),(146,190),(147,165)], dict(p=(156,128), k=(162,172), a=(163,209), t=(180,225)), L, dim=.86, fill=[(147,126),(160,126),(166,142),(159,144),(159,170),(147,170)])
+    q['kneelN'] = Piece(('fall', 3), [(143,164),(160,174),(161,222),(158,233),(130,233),(110,222),(106,233),(88,233),(88,215),(104,196),(118,206),(114,198),(120,188),(134,178)], dict(p=(150,176), k=(146,217), a=(116,213), t=(101,226)), L, 5)      # drawn kneeling
     q['belt'] = Piece(A, [(139,120),(147,120),(158,125),(168,122),(169,136),(169,168),(163,173),(157,168),(157,137),(140,131)], dict(p=(158,129), a=(158,137), t=(163,170)), [('p','a'), ('a','t')])
     q['armN'] = Piece(S, [(118,79),(136,80),(139,88),(136,96),(129,104),(123,112),(119,127),(116,147),(100,149),(100,132),(107,112),(116,93)], dict(p=(128,88), k=(115,112), a=(107,142)), M, 1.5)
     q['armF'] = Piece(('fall', 3), [(177,137),(188,145),(206,165),(212,175),(220,180),(220,194),(205,193),(196,178),(180,161),(177,150)], dict(p=(181,145), k=(191,163), a=(209,186)), M, 1.5, .9)
@@ -297,23 +298,26 @@ def limb(name, at, *deg):
     for a, b, d in zip(k, k[1:], deg): T[b] = T[a]+np.hypot(*(J[b]-J[a]))*way(d)
     return T
 POSE = dict(lean=0, head=0, legN=(-14,-10,25), legF=(6,0,45), armN=(-20,-12), armF=(25,45), hair=(0,0), scarf=(0,0), tab=0, wave=(2,0))
-def figure(c, at=None, floor=GROUND-1, bow=False, near=True, **q):
+def figure(c, at=None, floor=GROUND-1, bow=False, near=True, kneel=False, **q):
     """Paints her in a pose, standing on the floor unless `at` says where her hips are. Leans and hair turn from how they were drawn."""
     q = {**POSE, **q}; spin = lambda v, d: (lambda r: np.array([v[0]*math.cos(r)-v[1]*math.sin(r), v[0]*math.sin(r)+v[1]*math.cos(r)]))(math.radians(d)); hip = {'legN': (-6,5), 'legF': (5,5)}
-    P = np.array([PX+4., 100.]) if at is None else np.array(at, float); legs = {k: limb(k, P+v, *q[k]) for k, v in hip.items()}
+    legN = 'kneelN' if kneel else 'legN'; P = np.array([PX+4., 100.]) if at is None else np.array(at, float)
+    if kneel: hip['legN'] = (-13,4)
+    legs = {k: limb(legN if k == 'legN' else k, P+v, *q[k]) for k, v in hip.items()}
     if at is None:                                                     # lowest heel, toe or knee touches the floor
         low = -1e9
         for k, T in legs.items():
+            if kneel and k == 'legN': low = max(low, T['k'][1]+12); continue
             J = Q[k].J; r = math.atan2(*(T['t']-T['a']))-math.atan2(*(J['t']-J['a'])); low = max(low, T['k'][1]+21, *[(T['a']+spin(np.array(v), -math.degrees(r)))[1] for v in {'legN': [(-7,19),(11,19)], 'legF': [(-6,15),(20,18)]}[k]])
         up = np.array([0, floor-low]); P = P+up; legs = {k: {a: v+up for a, v in T.items()} for k, T in legs.items()}
     B = Q['body'].J; T = {'p': P}; T['n'] = P+spin(B['n']-B['p'], q['lean']); T['h'] = T['n']+spin(B['h']-B['n'], q['lean']+q['head']); T['r'] = T['n']+spin(B['r']-B['n'], q['lean']+q['head']); T['m'] = T['r']+spin(B['m']-B['r'], q['hair'][0]); T['t'] = T['m']+spin(B['t']-B['m'], q['hair'][1])
     on = lambda x, y: P+spin(np.array([x, y])-B['p'], q['lean']); s = Q['scarf'].J; b = Q['belt'].J; far = 'bowF' if bow else 'armF'; F, N = limb(far, on(174, 99), *q['armF']), limb('armN', on(146, 97), *q['armN'])
     S0 = P+spin(s['p']-B['p']+[3, 2], q['lean']*.5); S1 = S0+spin(s['k']-s['p'], q['scarf'][0]); Q['scarf'].paint(c, dict(p=S0, k=S1, a=S1+spin(s['a']-s['k'], q['scarf'][1])))
-    Q[far].paint(c, F); Q['legF'].paint(c, legs['legF']); front = q['legN'][0] > 70; front or Q['legN'].paint(c, legs['legN']); a = P+spin(b['a']-b['p'], q['lean']*.4); Q['body'].paint(c, T, q['wave']); Q['belt'].paint(c, dict(p=P, a=a, t=a+spin(b['t']-b['a'], q['tab'])))
-    if front: Q['legN'].paint(c, legs['legN'])                         # curled up, her knee is in front of her chest
+    Q[far].paint(c, F); Q['legF'].paint(c, legs['legF']); front = q['legN'][0] > 70; front or Q[legN].paint(c, legs['legN']); a = P+spin(b['a']-b['p'], q['lean']*.4); Q['body'].paint(c, T, q['wave']); Q['belt'].paint(c, dict(p=P, a=a, t=a+spin(b['t']-b['a'], q['tab'])))
+    if front: Q[legN].paint(c, legs['legN'])                         # curled up, her knee is in front of her chest
     if near: Q['armN'].paint(c, N)
     return dict(P=P, on=on, hF=F['a'], hN=N['a'], n=T['n'], **{k+a: v for k, t in legs.items() for a, v in t.items()})
-def blend(A, B, t): A, B = {**POSE, **A}, {**POSE, **B}; return {k: tuple(np.array(A[k], float)*(1-t)+np.array(B[k], float)*t) if isinstance(A[k], tuple) else A[k]*(1-t)+B[k]*t for k in A}
+def blend(A, B, t): A, B = {**POSE, **A}, {**POSE, **B}; return {k: tuple(np.array(A[k], float)*(1-t)+np.array(B[k], float)*t) if isinstance(A[k], tuple) else A[k] if A[k] == B[k] else A[k]*(1-t)+B[k]*t for k in A}
 def around(keys, t):
     """Smooth closed curve through evenly spaced keys; t from 0 to 1."""
     k = np.array(keys, float); n = len(k); i = int(t*n) % n; f = t*n-int(t*n); a, b, c, d = (k[(i+o) % n] for o in (-1, 0, 1, 2)); return b+.5*f*(c-a+f*(2*a-5*b+4*c-d+f*(3*(b-c)+d-a)))
@@ -434,8 +438,8 @@ def shoot(i, shots=1):
     draw_bow(c, J['hF'], there, i); c = D[A].paint(c, J, (2.4, ph)); draw_arm(c, J['hN']-Ja['hN']); return loose(c, k, there == 1, J['hF'], J['hN']+[4, 0], Ja['hF']+[70, -13])
 def crouch_shot(i):
     """The same shot from one knee: she comes up from the crouch, front foot planted, and settles back into it."""
-    KNEEL = dict(legN=(-4,-100,-50), legF=(82,-6,42), scarf=(-10,-10), wave=(2.4, i*.35)); e, q = 16, ('crouch',); c = canvas(); there = forming(i, e)
-    low = {**KNEEL, 'lean': 34, 'head': -20, 'legN': (4,-96,-46), 'legF': (100,-14,36), 'armN': (22,6), 'armF': (30,24)}; reach = {**KNEEL, 'lean': 8, 'head': -4, 'armN': (-22,-14), 'armF': (56,60)}; up = {**KNEEL, 'armN': (-34,-10), 'armF': (99,102)}; pull_ = {**up, 'armN': (-58,60)}
+    KNEEL = dict(kneel=True, legN=(-5,-98,-51), legF=(90,4,49), scarf=(-10,-10), wave=(2.4, i*.35)); e, q = 16, ('crouch',); c = canvas(); there = forming(i, e)
+    low = {**KNEEL, 'lean': 34, 'head': -20, 'legF': (98,-4,42), 'armN': (22,6), 'armF': (66,84)}; reach = {**KNEEL, 'lean': 8, 'head': -4, 'armN': (-22,-14), 'armF': (64,72)}; up = {**KNEEL, 'armN': (-34,-10), 'armF': (99,102)}; pull_ = {**up, 'armN': (-58,60)}
     aim = i >= 7 and i < e+3; j = i if i < 7 else e+9-i; k = (i-7) if i < e else 9+i-e
     if not aim and j < 1: return D[q].paint(c, D[q].J, (2.4, i*.35))
     if aim: pose = {**up, 'lean': [0,-.6,-1.2,-1.6,-1.6,1.4,.8,.2,0,0,0,0][k]}
