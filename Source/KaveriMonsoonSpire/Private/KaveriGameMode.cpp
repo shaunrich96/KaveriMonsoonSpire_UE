@@ -51,12 +51,8 @@ void AKaveriGameMode::SetBossAlive(bool bAlive)
 
 void AKaveriGameMode::UnlockNextLevel()
 {
-	if (CurrentLevelIndex + 1 > MaxLevelUnlocked)
-	{
-		MaxLevelUnlocked = CurrentLevelIndex + 1;
-		if (MaxLevelUnlocked > TotalLevels)
-			MaxLevelUnlocked = TotalLevels;
-	}
+	// The index counts from 0 and the unlocked level from 1, so the next level is two up
+	MaxLevelUnlocked = FMath::Max(MaxLevelUnlocked, FMath::Min(CurrentLevelIndex + 2, TotalLevels));
 }
 
 void AKaveriGameMode::SetGameState(EGameState NewState)
@@ -65,7 +61,58 @@ void AKaveriGameMode::SetGameState(EGameState NewState)
 	if (CurrentGameState == EGameState::GameOver && NewState == EGameState::LevelEnd)
 		return;
 
+	// Winning the last level wins the game
+	if (NewState == EGameState::LevelEnd && CurrentLevelIndex >= TotalLevels - 1)
+	{
+		NewState = EGameState::Victory;
+	}
+
+	if (NewState != CurrentGameState && (NewState == EGameState::LevelEnd || NewState == EGameState::Victory))
+	{
+		WinTime = GetWorld()->GetTimeSeconds();
+	}
+
 	CurrentGameState = NewState;
+}
+
+void AKaveriGameMode::CompleteLevel()
+{
+	if (bIsBossAlive || HasWon() || CurrentGameState == EGameState::GameOver)
+		return;
+
+	UnlockNextLevel();
+	SetGameState(EGameState::LevelEnd);
+}
+
+bool AKaveriGameMode::HasWon() const
+{
+	return CurrentGameState == EGameState::LevelEnd || CurrentGameState == EGameState::Victory;
+}
+
+bool AKaveriGameMode::CanContinue() const
+{
+	return HasWon() && !bReloadRequested && GetWorld()->GetTimeSeconds() - WinTime >= ContinueDelay;
+}
+
+void AKaveriGameMode::ContinueAfterWin()
+{
+	if (!CanContinue())
+		return;
+
+	if (CurrentGameState == EGameState::Victory)
+	{
+		ReloadMap(0);
+		return;
+	}
+
+	if (ALevelLoader* Loader = Cast<ALevelLoader>(UGameplayStatics::GetActorOfClass(GetWorld(), ALevelLoader::StaticClass())))
+	{
+		Loader->NextLevel();
+	}
+	else
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Can't go to the next level: there is no level loader in this map."));
+	}
 }
 
 void AKaveriGameMode::HandlePlayerDeath()
@@ -76,7 +123,7 @@ void AKaveriGameMode::HandlePlayerDeath()
 
 bool AKaveriGameMode::CanRetry() const
 {
-	return CurrentGameState == EGameState::GameOver && !bRetryRequested && GetWorld()->GetTimeSeconds() - GameOverTime >= RetryDelay;
+	return CurrentGameState == EGameState::GameOver && !bReloadRequested && GetWorld()->GetTimeSeconds() - GameOverTime >= RetryDelay;
 }
 
 void AKaveriGameMode::RetryLevel()
@@ -84,10 +131,15 @@ void AKaveriGameMode::RetryLevel()
 	if (!CanRetry())
 		return;
 
-	bRetryRequested = true;
+	ReloadMap(CurrentLevelIndex);
+}
+
+void AKaveriGameMode::ReloadMap(int32 LevelIndex)
+{
+	bReloadRequested = true;
 
 	// Reloading makes a new game mode, so progress travels in the map options
-	const FString Options = FString::Printf(TEXT("Retry=1?Level=%d?MaxLevel=%d?Raindrops=%d"), CurrentLevelIndex, MaxLevelUnlocked, Raindrops);
+	const FString Options = FString::Printf(TEXT("Retry=1?Level=%d?MaxLevel=%d?Raindrops=%d"), LevelIndex, MaxLevelUnlocked, Raindrops);
 	UGameplayStatics::OpenLevel(this, FName(*UGameplayStatics::GetCurrentLevelName(this)), true, Options);
 }
 

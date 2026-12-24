@@ -131,8 +131,19 @@ void AKaveriCharacter::Tick(float DeltaSeconds)
 		DashCooldownTimer -= DeltaSeconds;
 	}
 
+	if (HasWonLevel())
+	{
+		// Stop at the exit instead of running off the end of the level
+		if (bIsDashing)
+		{
+			EndDash();
+		}
+		GetCharacterMovement()->Velocity.X = 0.0f;
+	}
+
 	UpdateDash(DeltaSeconds);
 	UpdateFluidMovement(DeltaSeconds);
+	UpdateShot(DeltaSeconds);
 	UpdateAnimation();
 	UpdateIdleJiggle(DeltaSeconds);
 }
@@ -312,8 +323,9 @@ void AKaveriCharacter::UpdateAnimation()
 	}
 	else if (bIsDashing)
 	{
-		PlayAnim(EKaveriAnim::Sprint);
-		PlayRate = 1.5f;
+		const bool bHasDash = LoadedFlipbooks.Contains(EKaveriAnim::Dash);
+		PlayAnim(bHasDash ? EKaveriAnim::Dash : EKaveriAnim::Sprint);
+		PlayRate = bHasDash ? 1.0f : 1.5f;
 	}
 	else if (bInAir)
 	{
@@ -328,7 +340,7 @@ void AKaveriCharacter::UpdateAnimation()
 		if (bShouldSummersault && !bIsSummersaulting)
 		{
 			bIsSummersaulting = true;
-			bSummersaultForward = Velocity.X >= 0.0f;
+			bSummersaultForward = FMath::IsNearlyZero(Velocity.X) || (Velocity.X > 0.0f) == bFacingRight;
 			bQueuedSummersault = false;
 		}
 
@@ -493,7 +505,7 @@ void AKaveriCharacter::PlayAnim(EKaveriAnim NewAnim)
 
 void AKaveriCharacter::MoveRight(float Value)
 {
-	if (Value != 0.0f && !bIsDead)
+	if (Value != 0.0f && !bIsDead && !HasWonLevel())
 	{
 		bFacingRight = Value > 0.0f;
 		AddMovementInput(FVector(1.0f, 0.0f, 0.0f), Value);
@@ -519,6 +531,16 @@ void AKaveriCharacter::OnJumpPressed()
 		if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
 		{
 			GM->RetryLevel();
+		}
+		return;
+	}
+
+	if (HasWonLevel())
+	{
+		// On the level clear screen, jump means carry on
+		if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
+		{
+			GM->ContinueAfterWin();
 		}
 		return;
 	}
@@ -549,15 +571,70 @@ void AKaveriCharacter::OnJumpReleased()
 
 void AKaveriCharacter::OnAttackPressed()
 {
-	if (!bIsDead && WeaponSystem && WeaponSystem->CanFire())
+	if (bIsDead || !WeaponSystem)
 	{
-		if (LoadedFlipbooks.Contains(EKaveriAnim::Attack))
-		{
-			PlayAnim(EKaveriAnim::Attack);
-			Sprite->PlayFromStart(); // quick repeat shots restart the draw
-			AttackAnimTimer = Sprite->GetFlipbookLength();
-		}
+		return;
+	}
+
+	if (ShotTimer > 0.0f)
+	{
+		bShotQueued = true; // pressed while she is still drawing: shoot again right after
+	}
+	else if (WeaponSystem->CanFire())
+	{
+		StartShot();
+	}
+}
+
+void AKaveriCharacter::StartShot()
+{
+	if (!LoadedFlipbooks.Contains(EKaveriAnim::Attack))
+	{
 		WeaponSystem->TryShoot();
+		return;
+	}
+
+	// Seconds into the 30 fps flipbook. She has the bow in hand from BowOut until BowAway, and lets go at Loose
+	constexpr float BowOut = 7.0f / 30.0f;
+	constexpr float Loose = 12.0f / 30.0f;
+	constexpr float BowAway = 17.0f / 30.0f;
+	const bool bAlreadyShooting = CurrentAnim == EKaveriAnim::Attack && AttackAnimTimer > 0.0f;
+	const float Position = bAlreadyShooting ? Sprite->GetPlaybackPosition() : 0.0f;
+	const bool bBowInHand = Position >= BowOut && Position < BowAway;
+	const float Start = bBowInHand ? BowOut : 0.0f; // quick repeat shots only draw the string again
+
+	PlayAnim(EKaveriAnim::Attack);
+	Sprite->PlayFromStart();
+	Sprite->SetPlaybackPosition(Start, false);
+	AttackAnimTimer = Sprite->GetFlipbookLength() - Start;
+	ShotTimer = Loose - Start;
+}
+
+void AKaveriCharacter::UpdateShot(float DeltaSeconds)
+{
+	if (ShotTimer <= 0.0f)
+	{
+		return;
+	}
+
+	ShotTimer -= DeltaSeconds;
+	if (ShotTimer > 0.0f)
+	{
+		return;
+	}
+
+	if (!WeaponSystem->CanFire())
+	{
+		ShotTimer = KINDA_SMALL_NUMBER; // the weapon is still cooling down, try again next frame
+		return;
+	}
+
+	ShotTimer = 0.0f;
+	WeaponSystem->TryShoot();
+	if (bShotQueued)
+	{
+		bShotQueued = false;
+		StartShot();
 	}
 }
 
@@ -567,8 +644,7 @@ void AKaveriCharacter::TakeKaveriDamage(int32 Amount)
 		return;
 
 	// A stray shot must not undo a win
-	const AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode());
-	if (GM && (GM->CurrentGameState == EGameState::LevelEnd || GM->CurrentGameState == EGameState::Victory))
+	if (HasWonLevel())
 		return;
 
 	if (Stats && Stats->bShieldActive && GetWorld()->GetTimeSeconds() < Stats->ShieldEndTime)
@@ -602,6 +678,8 @@ void AKaveriCharacter::Die()
 	bIsDead = true;
 	DeathTimer = 0.0f;
 	bIsDashing = false;
+	ShotTimer = 0.0f;
+	bShotQueued = false;
 	GetWorldTimerManager().ClearTimer(DashTimerHandle);
 	StopJumping();
 
@@ -622,16 +700,40 @@ void AKaveriCharacter::Die()
 void AKaveriCharacter::FellOutOfWorld(const UDamageType& DamageType)
 {
 	// Unreal would delete her here, and the game over screen still needs her
-	Die();
+	if (!HasWonLevel())
+	{
+		Die();
+	}
 	GetCharacterMovement()->DisableMovement();
+}
+
+bool AKaveriCharacter::HasWonLevel() const
+{
+	const AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode());
+	return GM && GM->HasWon();
+}
+
+void AKaveriCharacter::StartLevelAt(const FVector& Location)
+{
+	SetActorLocation(Location);
+	GetCharacterMovement()->StopMovementImmediately();
+	GetCharacterMovement()->SetMovementMode(MOVE_Falling); // a fall after a win switches movement off
 }
 
 void AKaveriCharacter::UpdateDeath(float DeltaSeconds)
 {
-	// She topples backwards and stays down
 	DeathTimer += DeltaSeconds;
+	if (LoadedFlipbooks.Contains(EKaveriAnim::Hurt))
+	{
+		// Her defeat animation takes her to the floor, so the sprite itself stays upright
+		Sprite->SetRelativeRotation(FRotator(0.0f, bFacingRight ? 0.0f : 180.0f, 0.0f));
+		Sprite->SetRelativeLocation(FVector(0.0f, 0.0f, -GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight()));
+		return;
+	}
+
+	// Without that art she topples backwards and stays down
 	const float Fall = FMath::Clamp(DeathTimer / 0.4f, 0.0f, 1.0f);
-	const float Lift = 20.0f * SpriteScale * Fall; // keeps the lying sprite above the floor
+	const float Lift = 50.0f * SpriteScale * Fall; // keeps the lying sprite above the floor
 	Sprite->SetRelativeRotation(FRotator(90.0f * Fall * Fall, bFacingRight ? 0.0f : 180.0f, 0.0f));
 	Sprite->SetRelativeLocation(FVector(0.0f, 0.0f, Lift - GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight()));
 }
@@ -647,7 +749,7 @@ void AKaveriCharacter::Heal(int32 Amount)
 void AKaveriCharacter::Dash()
 {
 	// Check if already dashing or on cooldown
-	if (bIsDead || bIsDashing || DashCooldownTimer > 0.0f)
+	if (bIsDead || HasWonLevel() || bIsDashing || DashCooldownTimer > 0.0f)
 		return;
 
 	// Check air dash availability
