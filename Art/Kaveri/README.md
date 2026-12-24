@@ -15,7 +15,7 @@
 
 She wears one outfit in every move: magenta hair, sleeveless blue and gold top, harem trousers with a gold belt, bangles, scarf, bare feet. No quiver: the bow is magic.
 Attack frames: 0-2 step in and reach out, 3-6 the bow forms in her hand in cyan light, 7-15 draw and shoot (the arrow leaves on 12), 16-25 the bow dissolves. The game fires on frame 12 too, and quick repeat shots go back to frame 7.
-Both flips open with a half crouch and push-off (0-6), then one tucked turn (7-20). The somersault dives forward; the backflip throws her arms up and leans back first.
+Both flips open with a half crouch and push-off (0-6), then one turn (6-20) in which she breaks into a swirl of pink, blue and gold pixels and gathers again. The somersault dives forward; the backflip throws her arms up and leans back first.
 
 Jump frames by phase: start 0-5, rise 6-13, apex 14-19, fall 20-25, land 26-35. Hold rise and fall for as long as she is in the air.
 The jump is drawn in place; the character's movement supplies the height (the preview GIF adds an arc to show it).
