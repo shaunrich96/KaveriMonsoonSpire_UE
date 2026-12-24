@@ -49,8 +49,8 @@
    "loop": false
   },
   "Walk": {
-   "frames": 15,
-   "fps": 20,
+   "frames": 24,
+   "fps": 24,
    "loop": true
   },
   "Crouch": {
