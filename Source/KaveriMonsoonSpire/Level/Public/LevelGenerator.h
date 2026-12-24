@@ -4,6 +4,9 @@
 #include "GameFramework/Actor.h"
 #include "LevelGenerator.generated.h"
 
+class ACharacter;
+class UBoxComponent;
+
 UCLASS()
 class KAVERIMONSOONSPIRE_API ALevelGenerator : public AActor
 {
@@ -27,6 +30,18 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Grid")
 	int32 Chunks = 4;
 
+	// Chance of a pit in each chunk, 0 to 1. The first and last chunks never have one, and neither do boss levels
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pits")
+	float PitChance = 0.25f;
+
+	// In tiles. Two is a comfortable running jump; four or more needs a dash
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pits")
+	int32 PitWidth = 2;
+
+	// How far below the floor a fall counts as a death
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pits")
+	float KillDepth = 600.0f;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Prefabs")
 	TSubclassOf<AActor> TileFloorPrefab;
 
@@ -44,6 +59,10 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Prefabs")
 	TSubclassOf<AActor> ChestPrefab;
+
+	// One per boss level, in order. The last one repeats if there are too few. With none set, the exit door ends boss levels too
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Prefabs")
+	TArray<TSubclassOf<ACharacter>> BossClasses;
 
 	UFUNCTION(BlueprintCallable, Category = "Level")
 	void GenerateLevel();
@@ -67,7 +86,21 @@ public:
 	bool IsBossLevel() const;
 
 private:
-	TArray<AActor*> SpawnedTiles;
+	// Reaching this ends the level, so the door Blueprint only has to look like a door
+	UPROPERTY(VisibleAnywhere, Category = "Level")
+	TObjectPtr<UBoxComponent> ExitTrigger;
 
+	// A UPROPERTY so that pots and walls broken during play are cleared from the list instead of left dangling
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<AActor>> SpawnedTiles;
+
+	TSet<int32> PickPitTiles() const;
 	void SpawnTile(TSubclassOf<AActor> Prefab, FVector Position, FName Tag);
+	void SpawnBoss();
+
+	UFUNCTION()
+	void OnExitReached(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
+
+	UFUNCTION()
+	void OnBossGone(AActor* DestroyedActor);
 };
