@@ -14,7 +14,9 @@ void AKaveriHUD::DrawHUD()
 	// Text grows with the window; 1.0 is a 720-pixel-high one
 	const float UiScale = Canvas->SizeY / 720.0f;
 
-	DrawRect(FLinearColor(0.02f, 0.01f, 0.06f, 0.7f), 0.0f, 0.0f, Canvas->SizeX, Canvas->SizeY);
+	// The screen darkens slowly, so her defeat animation (2.6 seconds) can be seen
+	const float Dark = 0.7f * FMath::Clamp(GM->GetGameOverSeconds() / 2.6f, 0.0f, 1.0f);
+	DrawRect(FLinearColor(0.02f, 0.01f, 0.06f, Dark), 0.0f, 0.0f, Canvas->SizeX, Canvas->SizeY);
 	DrawCentered(TEXT("GAME OVER"), FLinearColor(0.96f, 0.76f, 0.15f, 1.0f), Canvas->SizeY * 0.38f, 5.0f * UiScale);
 
 	if (GM->CanRetry())

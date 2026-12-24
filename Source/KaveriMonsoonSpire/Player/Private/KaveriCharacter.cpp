@@ -686,8 +686,16 @@ void AKaveriCharacter::FellOutOfWorld(const UDamageType& DamageType)
 
 void AKaveriCharacter::UpdateDeath(float DeltaSeconds)
 {
-	// She topples backwards and stays down
 	DeathTimer += DeltaSeconds;
+	if (LoadedFlipbooks.Contains(EKaveriAnim::Hurt))
+	{
+		// Her defeat animation takes her to the floor, so the sprite itself stays upright
+		Sprite->SetRelativeRotation(FRotator(0.0f, bFacingRight ? 0.0f : 180.0f, 0.0f));
+		Sprite->SetRelativeLocation(FVector(0.0f, 0.0f, -GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight()));
+		return;
+	}
+
+	// Without that art she topples backwards and stays down
 	const float Fall = FMath::Clamp(DeathTimer / 0.4f, 0.0f, 1.0f);
 	const float Lift = 50.0f * SpriteScale * Fall; // keeps the lying sprite above the floor
 	Sprite->SetRelativeRotation(FRotator(90.0f * Fall * Fall, bFacingRight ? 0.0f : 180.0f, 0.0f));

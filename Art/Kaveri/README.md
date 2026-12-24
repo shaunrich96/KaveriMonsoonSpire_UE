@@ -9,7 +9,7 @@
 | Jump | 36 | 36 | no |
 | Attack | 26 | 30 | no |
 | Dash | 8 | 30 | no |
-| Hurt (played on defeat) | 22 | 20 | no, holds the last frame |
+| Hurt (played on defeat) | 62 | 24 | no, holds the last frame |
 | JumpSummersaultForward, JumpSummersaultBackward | 26 | 30 | no, holds the last frame |
 | Walk, Crouch, CrouchWalk, CrouchAttack, Combo, Hit | 20, 24, 20, 26, 44, 10 | 20, 12, 18, 30, 30, 24 | art only: the game has no such moves yet |
 
