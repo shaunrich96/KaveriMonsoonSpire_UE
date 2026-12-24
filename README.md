@@ -36,7 +36,7 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 ### Xbox / PlayStation Controller
 | Controller Button | Action |
 |-------------------|--------|
-| Left Stick / D-pad | Move |
+| Left Stick | Move |
 | A (Xbox) / Cross (PS) | Jump |
 | B (Xbox) / Circle (PS) | Dash |
 | X (Xbox) / Square (PS) | Shoot |
@@ -121,12 +121,8 @@ Create Blueprint classes based on these C++ classes:
 - `BP_PowerUp` → based on `APowerUp`
 - `BP_AudioManager` → based on `AAudioManager`
 
-### 4. Enhanced Input Setup
-1. Open **Project Settings → Input**.
-2. Ensure **Enhanced Input** is enabled.
-3. Create `Input Actions` (IA_Jump, IA_Dash, IA_Shoot, IA_SkillTree, IA_Pause, IA_Move, IA_Aim, IA_SwitchWeapon).
-4. Create an **Input Mapping Context** (IMC_Default) with bindings from `Config/DefaultInput.ini`.
-5. Assign the mapping context to the player controller in `BP_KaveriCharacter`.
+### 4. Input
+No input assets are needed. The keys are action and axis mappings in `Config/DefaultInput.ini`, and `AKaveriCharacter::SetupPlayerInputComponent` binds them. When playing inside the editor, Esc stops the session unless you change that editor shortcut.
 
 ### 5. Paper2D Setup
 - Set the project to **2D** mode (Project Settings → → Enable 2D).

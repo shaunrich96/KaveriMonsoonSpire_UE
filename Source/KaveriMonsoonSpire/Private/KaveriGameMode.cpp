@@ -3,6 +3,7 @@
 #include "KaveriHUD.h"
 #include "LevelLoader.h"
 #include "Engine/World.h"
+#include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "TimerManager.h"
 
@@ -72,7 +73,62 @@ void AKaveriGameMode::SetGameState(EGameState NewState)
 		WinTime = GetWorld()->GetTimeSeconds();
 	}
 
+	const bool bWasPaused = IsPausedState(CurrentGameState);
+	const bool bNowPaused = IsPausedState(NewState);
+	if (bNowPaused && !bWasPaused)
+	{
+		StateBeforePause = CurrentGameState;
+	}
+
 	CurrentGameState = NewState;
+
+	if (bNowPaused != bWasPaused)
+	{
+		UGameplayStatics::SetGamePaused(this, bNowPaused);
+	}
+
+	if (const APlayerController* PC = GetWorld()->GetFirstPlayerController())
+	{
+		if (AKaveriHUD* HUD = Cast<AKaveriHUD>(PC->GetHUD()))
+		{
+			HUD->ShowSkillTree(NewState == EGameState::SkillTree);
+		}
+	}
+}
+
+bool AKaveriGameMode::IsPausedState(EGameState State)
+{
+	return State == EGameState::Paused || State == EGameState::SkillTree;
+}
+
+bool AKaveriGameMode::CanPause() const
+{
+	// Maps without a level loader or menu stay in Menu while she is playable
+	return CurrentGameState == EGameState::Playing || CurrentGameState == EGameState::Hub || CurrentGameState == EGameState::Menu;
+}
+
+void AKaveriGameMode::TogglePause()
+{
+	if (IsPausedState(CurrentGameState))
+	{
+		SetGameState(StateBeforePause);
+	}
+	else if (CanPause())
+	{
+		SetGameState(EGameState::Paused);
+	}
+}
+
+void AKaveriGameMode::ToggleSkillTree()
+{
+	if (CurrentGameState == EGameState::SkillTree)
+	{
+		SetGameState(StateBeforePause);
+	}
+	else if (CanPause())
+	{
+		SetGameState(EGameState::SkillTree);
+	}
 }
 
 void AKaveriGameMode::CompleteLevel()

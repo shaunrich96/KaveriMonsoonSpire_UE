@@ -1,12 +1,12 @@
 #include "PowerUp.h"
 #include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
-#include "UIManager.h"
+#include "KaveriHUD.h"
 #include "AudioManager.h"
 #include "Components/SphereComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
-#include "TimerManager.h"
+#include "GameFramework/PlayerController.h"
 
 APowerUp::APowerUp()
 {
@@ -40,6 +40,17 @@ void APowerUp::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* Other
 	Destroy();
 }
 
+void APowerUp::ShowMessage(const FString& Text, float Seconds) const
+{
+	if (const APlayerController* PC = GetWorld()->GetFirstPlayerController())
+	{
+		if (AKaveriHUD* HUD = Cast<AKaveriHUD>(PC->GetHUD()))
+		{
+			HUD->ShowMessage(Text, Seconds);
+		}
+	}
+}
+
 void APowerUp::Apply(AKaveriCharacter* Player)
 {
 	if (!Player || !Player->Stats)
@@ -49,71 +60,36 @@ void APowerUp::Apply(AKaveriCharacter* Player)
 	{
 	case EPowerUpType::Heal:
 		Player->Heal(2);
-		if (UUIManager* UI = Cast<UUIManager>(UGameplayStatics::GetActorOfClass(GetWorld(), UUIManager::StaticClass())))
-			UI->ShowMessage(TEXT("HEAL +2"), 2.0f);
+		ShowMessage(TEXT("HEAL +2"), 2.0f);
 		break;
 	case EPowerUpType::RapidFire:
-		Player->Stats->bRapidFireActive = true;
-		if (UUIManager* UI = Cast<UUIManager>(UGameplayStatics::GetActorOfClass(GetWorld(), UUIManager::StaticClass())))
-			UI->ShowMessage(TEXT("RAPID FIRE"), 3.0f);
-		GetWorldTimerManager().SetTimer(ResetTimerHandle, this, &APowerUp::ResetRapid, Duration, false);
+		Player->StartTimedPowerUp(PowerUpType, Duration);
+		ShowMessage(TEXT("RAPID FIRE"), 3.0f);
 		break;
 	case EPowerUpType::SpreadShot:
-		Player->Stats->bSpreadShotActive = true;
-		if (UUIManager* UI = Cast<UUIManager>(UGameplayStatics::GetActorOfClass(GetWorld(), UUIManager::StaticClass())))
-			UI->ShowMessage(TEXT("SPREAD SHOT"), 3.0f);
-		GetWorldTimerManager().SetTimer(ResetTimerHandle, this, &APowerUp::ResetSpread, Duration, false);
+		Player->StartTimedPowerUp(PowerUpType, Duration);
+		ShowMessage(TEXT("SPREAD SHOT"), 3.0f);
 		break;
 	case EPowerUpType::DamageUp:
-		Player->Stats->ExtraDamage += 1.0f;
-		if (UUIManager* UI = Cast<UUIManager>(UGameplayStatics::GetActorOfClass(GetWorld(), UUIManager::StaticClass())))
-			UI->ShowMessage(TEXT("POWER UP"), 3.0f);
-		GetWorldTimerManager().SetTimer(ResetTimerHandle, this, &APowerUp::ResetDamage, Duration, false);
+		Player->StartTimedPowerUp(PowerUpType, Duration);
+		ShowMessage(TEXT("POWER UP"), 3.0f);
 		break;
 	case EPowerUpType::Shield:
 		Player->Stats->bShieldActive = true;
 		Player->Stats->ShieldEndTime = GetWorld()->GetTimeSeconds() + Duration;
-		if (UUIManager* UI = Cast<UUIManager>(UGameplayStatics::GetActorOfClass(GetWorld(), UUIManager::StaticClass())))
-			UI->ShowMessage(TEXT("SHIELD"), 3.0f);
+		ShowMessage(TEXT("SHIELD"), 3.0f);
 		break;
 	case EPowerUpType::SpeedUp:
-		Player->Stats->ExtraMoveSpeed += 0.4f;
-		if (UUIManager* UI = Cast<UUIManager>(UGameplayStatics::GetActorOfClass(GetWorld(), UUIManager::StaticClass())))
-			UI->ShowMessage(TEXT("SPEED UP"), 3.0f);
-		GetWorldTimerManager().SetTimer(ResetTimerHandle, this, &APowerUp::ResetSpeed, Duration, false);
+		Player->StartTimedPowerUp(PowerUpType, Duration);
+		ShowMessage(TEXT("SPEED UP"), 3.0f);
 		break;
 	case EPowerUpType::Coin:
 		if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
 			GM->AddRaindrops(10);
-		if (UUIManager* UI = Cast<UUIManager>(UGameplayStatics::GetActorOfClass(GetWorld(), UUIManager::StaticClass())))
-			UI->ShowMessage(TEXT("RAINDROP +10"), 2.0f);
+		ShowMessage(TEXT("RAINDROP +10"), 2.0f);
 		break;
 	}
 
 	if (AAudioManager* AM = Cast<AAudioManager>(UGameplayStatics::GetActorOfClass(GetWorld(), AAudioManager::StaticClass())))
 		AM->PlayPowerUp();
-}
-
-void APowerUp::ResetRapid()
-{
-	if (AKaveriCharacter* P = Cast<AKaveriCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0)))
-		P->Stats->bRapidFireActive = false;
-}
-
-void APowerUp::ResetSpread()
-{
-	if (AKaveriCharacter* P = Cast<AKaveriCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0)))
-		P->Stats->bSpreadShotActive = false;
-}
-
-void APowerUp::ResetDamage()
-{
-	if (AKaveriCharacter* P = Cast<AKaveriCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0)))
-		P->Stats->ExtraDamage = FMath::Max(0.0f, P->Stats->ExtraDamage - 1.0f);
-}
-
-void APowerUp::ResetSpeed()
-{
-	if (AKaveriCharacter* P = Cast<AKaveriCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0)))
-		P->Stats->ExtraMoveSpeed = FMath::Max(0.0f, P->Stats->ExtraMoveSpeed - 0.4f);
 }

@@ -1,7 +1,46 @@
 #include "KaveriHUD.h"
 #include "KaveriGameMode.h"
+#include "SkillTreeUI.h"
+#include "Blueprint/UserWidget.h"
 #include "Engine/Canvas.h"
 #include "Engine/World.h"
+#include "GameFramework/PlayerController.h"
+
+AKaveriHUD::AKaveriHUD()
+{
+	SkillTreeClass = USkillTreeUI::StaticClass();
+}
+
+void AKaveriHUD::ShowSkillTree(bool bShow)
+{
+	APlayerController* PC = GetOwningPlayerController();
+	if (!PC || bShow == (SkillTree != nullptr))
+		return;
+
+	if (bShow)
+	{
+		SkillTree = CreateWidget<USkillTreeUI>(PC, SkillTreeClass);
+		if (!SkillTree)
+			return;
+
+		SkillTree->AddToViewport();
+		PC->bShowMouseCursor = true;
+		PC->SetInputMode(FInputModeGameAndUI()); // the key that opened it still has to close it
+	}
+	else
+	{
+		SkillTree->RemoveFromParent();
+		SkillTree = nullptr;
+		PC->bShowMouseCursor = false;
+		PC->SetInputMode(FInputModeGameOnly());
+	}
+}
+
+void AKaveriHUD::ShowMessage(const FString& Text, float Seconds)
+{
+	Message = Text;
+	MessageEndTime = GetWorld()->GetTimeSeconds() + Seconds;
+}
 
 void AKaveriHUD::DrawHUD()
 {
@@ -23,7 +62,23 @@ void AKaveriHUD::DrawHUD()
 	case EGameState::Victory:
 		DrawScreen(TEXT("VICTORY"), TEXT("Press jump to play again"), GM->CanContinue());
 		break;
+	case EGameState::Paused:
+		DrawScreen(TEXT("PAUSED"), TEXT("Press Esc or Start to continue"), true);
+		break;
+	case EGameState::SkillTree:
+	{
+		// The title and hint sit at the edges to leave the middle to the widget
+		const float UiScale = Canvas->SizeY / 720.0f;
+		DrawRect(FLinearColor(0.02f, 0.01f, 0.06f, 0.7f), 0.0f, 0.0f, Canvas->SizeX, Canvas->SizeY);
+		DrawCentered(TEXT("SKILL TREE"), FLinearColor(0.96f, 0.76f, 0.15f, 1.0f), Canvas->SizeY * 0.03f, 2.5f * UiScale);
+		DrawCentered(TEXT("Press S or Y / Triangle to close"), FLinearColor::White, Canvas->SizeY * 0.94f, 1.5f * UiScale);
+		break;
+	}
 	default:
+		if (GetWorld()->GetTimeSeconds() < MessageEndTime)
+		{
+			DrawCentered(Message, FLinearColor::White, Canvas->SizeY * 0.15f, 2.0f * Canvas->SizeY / 720.0f);
+		}
 		break;
 	}
 }

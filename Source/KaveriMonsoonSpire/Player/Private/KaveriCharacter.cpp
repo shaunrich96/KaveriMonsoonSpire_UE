@@ -14,6 +14,12 @@
 #include "PaperFlipbookComponent.h"
 #include "TimerManager.h"
 
+namespace
+{
+	constexpr float PowerUpDamage = 1.0f;
+	constexpr float PowerUpMoveSpeed = 0.4f; // a quarter of the normal 1.6
+}
+
 AKaveriCharacter::AKaveriCharacter()
 {
 	PrimaryActorTick.bCanEverTick = true;
@@ -88,6 +94,8 @@ void AKaveriCharacter::BeginPlay()
 		Stats->CurrentHp = Stats->MaxHp;
 	}
 
+	BaseWalkSpeed = GetCharacterMovement()->MaxWalkSpeed;
+
 	Sprite->SetRelativeScale3D(FVector(SpritePixelScale));
 	for (const TPair<EKaveriAnim, TSoftObjectPtr<UPaperFlipbook>>& Pair : Flipbooks)
 	{
@@ -157,6 +165,11 @@ void AKaveriCharacter::UpdateFluidMovement(float DeltaSeconds)
 
 	UCharacterMovementComponent* MoveComp = GetCharacterMovement();
 	const float InputDirection = GetLastMovementInputVector().X;
+
+	if (Stats)
+	{
+		MoveComp->MaxWalkSpeed = BaseWalkSpeed * Stats->GetMoveSpeedMultiplier();
+	}
 
 	if (InputDirection != 0.0f)
 	{
@@ -320,6 +333,7 @@ void AKaveriCharacter::UpdateAnimation()
 	{
 		// Let the bow shot finish before movement takes the sprite back
 		PlayAnim(EKaveriAnim::Attack);
+		PlayRate = AttackPlayRate;
 	}
 	else if (bIsDashing)
 	{
@@ -512,6 +526,23 @@ void AKaveriCharacter::MoveRight(float Value)
 	}
 }
 
+void AKaveriCharacter::AimX(float Value)
+{
+	AimInput.X = Value;
+}
+
+void AKaveriCharacter::AimY(float Value)
+{
+	AimInput.Y = Value;
+}
+
+FVector2D AKaveriCharacter::GetAimDirection() const
+{
+	return AimInput.Size() >= AimDeadZone ? AimInput.GetSafeNormal() : FVector2D::ZeroVector;
+}
+
+DECLARE_DELEGATE_OneParam(FSelectWeaponDelegate, int32);
+
 void AKaveriCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
@@ -521,6 +552,21 @@ void AKaveriCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 	PlayerInputComponent->BindAction(TEXT("Jump"), IE_Released, this, &AKaveriCharacter::OnJumpReleased);
 	PlayerInputComponent->BindAction(TEXT("Dash"), IE_Pressed, this, &AKaveriCharacter::Dash);
 	PlayerInputComponent->BindAction(TEXT("Shoot"), IE_Pressed, this, &AKaveriCharacter::OnAttackPressed);
+
+	PlayerInputComponent->BindAxis(TEXT("AimX"), this, &AKaveriCharacter::AimX);
+	PlayerInputComponent->BindAxis(TEXT("AimY"), this, &AKaveriCharacter::AimY);
+
+	PlayerInputComponent->BindAction(TEXT("NextWeapon"), IE_Pressed, this, &AKaveriCharacter::NextWeapon);
+	PlayerInputComponent->BindAction(TEXT("PreviousWeapon"), IE_Pressed, this, &AKaveriCharacter::PreviousWeapon);
+	PlayerInputComponent->BindAction<FSelectWeaponDelegate>(TEXT("Weapon1"), IE_Pressed, this, &AKaveriCharacter::SelectWeapon, 0);
+	PlayerInputComponent->BindAction<FSelectWeaponDelegate>(TEXT("Weapon2"), IE_Pressed, this, &AKaveriCharacter::SelectWeapon, 1);
+	PlayerInputComponent->BindAction<FSelectWeaponDelegate>(TEXT("Weapon3"), IE_Pressed, this, &AKaveriCharacter::SelectWeapon, 2);
+	PlayerInputComponent->BindAction<FSelectWeaponDelegate>(TEXT("Weapon4"), IE_Pressed, this, &AKaveriCharacter::SelectWeapon, 3);
+	PlayerInputComponent->BindAction<FSelectWeaponDelegate>(TEXT("Weapon5"), IE_Pressed, this, &AKaveriCharacter::SelectWeapon, 4);
+
+	// These two must also work while the game is paused, or there is no way back
+	PlayerInputComponent->BindAction(TEXT("Pause"), IE_Pressed, this, &AKaveriCharacter::OnPausePressed).bExecuteWhenPaused = true;
+	PlayerInputComponent->BindAction(TEXT("SkillTree"), IE_Pressed, this, &AKaveriCharacter::OnSkillTreePressed).bExecuteWhenPaused = true;
 }
 
 void AKaveriCharacter::OnJumpPressed()
@@ -569,6 +615,100 @@ void AKaveriCharacter::OnJumpReleased()
 	LastJumpTime = GetWorld()->GetTimeSeconds();
 }
 
+void AKaveriCharacter::NextWeapon()
+{
+	if (!bIsDead && WeaponSystem)
+	{
+		WeaponSystem->SwitchWeapon(1);
+	}
+}
+
+void AKaveriCharacter::PreviousWeapon()
+{
+	if (!bIsDead && WeaponSystem)
+	{
+		WeaponSystem->SwitchWeapon(-1);
+	}
+}
+
+void AKaveriCharacter::SelectWeapon(int32 Index)
+{
+	if (!bIsDead && WeaponSystem)
+	{
+		WeaponSystem->SelectWeapon(Index);
+	}
+}
+
+void AKaveriCharacter::OnPausePressed()
+{
+	if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
+	{
+		GM->TogglePause();
+	}
+}
+
+void AKaveriCharacter::OnSkillTreePressed()
+{
+	if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
+	{
+		GM->ToggleSkillTree();
+	}
+}
+
+void AKaveriCharacter::StartTimedPowerUp(EPowerUpType Type, float Duration)
+{
+	if (!Stats || Duration <= 0.0f)
+		return;
+
+	FTimerHandle& Timer = PowerUpTimers.FindOrAdd(Type);
+	if (!GetWorldTimerManager().IsTimerActive(Timer))
+	{
+		switch (Type)
+		{
+		case EPowerUpType::RapidFire:
+			Stats->bRapidFireActive = true;
+			break;
+		case EPowerUpType::SpreadShot:
+			Stats->bSpreadShotActive = true;
+			break;
+		case EPowerUpType::DamageUp:
+			Stats->ExtraDamage += PowerUpDamage;
+			break;
+		case EPowerUpType::SpeedUp:
+			Stats->ExtraMoveSpeed += PowerUpMoveSpeed;
+			break;
+		default:
+			return; // the other kinds have no timer
+		}
+	}
+
+	GetWorldTimerManager().SetTimer(Timer, FTimerDelegate::CreateUObject(this, &AKaveriCharacter::EndTimedPowerUp, Type), Duration, false);
+}
+
+void AKaveriCharacter::EndTimedPowerUp(EPowerUpType Type)
+{
+	if (!Stats)
+		return;
+
+	switch (Type)
+	{
+	case EPowerUpType::RapidFire:
+		Stats->bRapidFireActive = false;
+		break;
+	case EPowerUpType::SpreadShot:
+		Stats->bSpreadShotActive = false;
+		break;
+	case EPowerUpType::DamageUp:
+		Stats->ExtraDamage = FMath::Max(0.0f, Stats->ExtraDamage - PowerUpDamage);
+		break;
+	case EPowerUpType::SpeedUp:
+		Stats->ExtraMoveSpeed = FMath::Max(0.0f, Stats->ExtraMoveSpeed - PowerUpMoveSpeed);
+		break;
+	default:
+		break;
+	}
+}
+
 void AKaveriCharacter::OnAttackPressed()
 {
 	if (bIsDead || !WeaponSystem)
@@ -588,6 +728,13 @@ void AKaveriCharacter::OnAttackPressed()
 
 void AKaveriCharacter::StartShot()
 {
+	// Turn towards the shot when aiming behind her
+	const FVector2D Aim = GetAimDirection();
+	if (FMath::Abs(Aim.X) > 0.1f)
+	{
+		bFacingRight = Aim.X > 0.0f;
+	}
+
 	if (!LoadedFlipbooks.Contains(EKaveriAnim::Attack))
 	{
 		WeaponSystem->TryShoot();
@@ -606,8 +753,12 @@ void AKaveriCharacter::StartShot()
 	PlayAnim(EKaveriAnim::Attack);
 	Sprite->PlayFromStart();
 	Sprite->SetPlaybackPosition(Start, false);
-	AttackAnimTimer = Sprite->GetFlipbookLength() - Start;
-	ShotTimer = Loose - Start;
+
+	// Rapid Fire has to speed up the draw too, or the animation holds the shots back
+	const float DrawTime = Stats ? Stats->GetFireRateMultiplier() : 1.0f;
+	AttackPlayRate = 1.0f / FMath::Max(0.1f, DrawTime);
+	AttackAnimTimer = (Sprite->GetFlipbookLength() - Start) / AttackPlayRate;
+	ShotTimer = (Loose - Start) / AttackPlayRate;
 }
 
 void AKaveriCharacter::UpdateShot(float DeltaSeconds)

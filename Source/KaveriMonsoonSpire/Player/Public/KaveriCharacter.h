@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "PlayerStats.h"
+#include "PowerUp.h"
 #include "KaveriCharacter.generated.h"
 
 class UCameraComponent;
@@ -160,6 +161,19 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	void OnAttackPressed();
 
+	// Switches to a weapon by its place in the loadout, counted from 0
+	UFUNCTION(BlueprintCallable, Category = "Input")
+	void SelectWeapon(int32 Index);
+
+	// Right stick direction: X along the level, Y up. Zero while the stick is at rest
+	UFUNCTION(BlueprintPure, Category = "Combat")
+	FVector2D GetAimDirection() const;
+
+	// The timer lives here because the pickup is destroyed as soon as it is collected.
+	// Picking up the same kind again restarts its time; it does not stack
+	UFUNCTION(BlueprintCallable, Category = "Stats")
+	void StartTimedPowerUp(EPowerUpType Type, float Duration);
+
 	UFUNCTION(BlueprintCallable, Category = "Stats")
 	int32 GetCurrentHp() const { return Stats ? Stats->CurrentHp : 0; }
 
@@ -170,6 +184,10 @@ protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+
+	// How far the right stick must move before it counts as aiming
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	float AimDeadZone = 0.3f;
 
 	// Fluid movement parameters
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fluid Movement")
@@ -256,11 +274,16 @@ private:
 	UPROPERTY(Transient)
 	TMap<EKaveriAnim, UPaperFlipbook*> LoadedFlipbooks;
 	float AttackAnimTimer = 0.0f; // seconds left of the attack flipbook
+	float AttackPlayRate = 1.0f; // faster while Rapid Fire lasts
 	float ShotTimer = 0.0f; // seconds until the arrow leaves the bow
 	bool bShotQueued = false; // attack was pressed again before the arrow left
 
 	bool bIsDead = false;
 	float DeathTimer = 0.0f; // seconds since she died
+
+	TMap<EPowerUpType, FTimerHandle> PowerUpTimers; // one for each timed power-up in effect
+	FVector2D AimInput = FVector2D::ZeroVector;
+	float BaseWalkSpeed = 0.0f; // walk speed before power-ups and skills
 
 	FTimerHandle DashTimerHandle;
 	FTimerHandle JumpTimerHandle;
@@ -311,6 +334,13 @@ private:
 	void EndDash();
 	void UpdateDash(float DeltaSeconds);
 	void MoveRight(float Value);
+	void AimX(float Value);
+	void AimY(float Value);
+	void NextWeapon();
+	void PreviousWeapon();
+	void OnPausePressed();
+	void OnSkillTreePressed();
+	void EndTimedPowerUp(EPowerUpType Type);
 	void UpdateAnimation();
 	void StartShot();
 	void UpdateShot(float DeltaSeconds);
