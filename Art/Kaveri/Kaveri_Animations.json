@@ -1,54 +1,104 @@
 {
  "cell": [
-  160,
-  144
+  400,
+  360
  ],
  "pivot_px": [
-  84,
-  138
+  210.0,
+  345.0
  ],
  "animations": {
   "Idle": {
-   "frames": 24,
-   "fps": 12,
+   "frames": 36,
+   "fps": 18,
    "loop": true
   },
   "Sprint": {
    "frames": 12,
-   "fps": 20,
+   "fps": 30,
    "loop": true
   },
   "Jump": {
-   "frames": 18,
-   "fps": 18,
+   "frames": 36,
+   "fps": 36,
    "loop": false
   },
   "Attack": {
+   "frames": 26,
+   "fps": 30,
+   "loop": false
+  },
+  "Dash": {
    "frames": 8,
+   "fps": 30,
+   "loop": false
+  },
+  "Hurt": {
+   "frames": 73,
+   "fps": 24,
+   "loop": false
+  },
+  "JumpSummersaultForward": {
+   "frames": 26,
+   "fps": 30,
+   "loop": false
+  },
+  "JumpSummersaultBackward": {
+   "frames": 26,
+   "fps": 30,
+   "loop": false
+  },
+  "Walk": {
+   "frames": 15,
    "fps": 20,
+   "loop": true
+  },
+  "Crouch": {
+   "frames": 24,
+   "fps": 12,
+   "loop": true
+  },
+  "CrouchWalk": {
+   "frames": 20,
+   "fps": 18,
+   "loop": true
+  },
+  "CrouchAttack": {
+   "frames": 26,
+   "fps": 30,
+   "loop": false
+  },
+  "Combo": {
+   "frames": 44,
+   "fps": 30,
+   "loop": false
+  },
+  "Hit": {
+   "frames": 10,
+   "fps": 24,
    "loop": false
   }
  },
  "jump_parts_first_last": {
   "JumpStart": [
    0,
-   2
+   5
   ],
   "JumpRise": [
-   3,
-   6
+   6,
+   13
   ],
   "JumpApex": [
-   7,
-   9
+   14,
+   19
   ],
   "JumpFall": [
-   10,
-   12
+   20,
+   25
   ],
   "JumpLand": [
-   13,
-   17
+   26,
+   35
   ]
  }
 }
