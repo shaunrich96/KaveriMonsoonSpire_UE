@@ -5,17 +5,17 @@
 | Animation | Frames | FPS | Loops |
 |---|---|---|---|
 | Idle | 36 | 18 | yes |
-| Sprint | 12 | 30 | yes |
+| Sprint | 24 | 30 | yes |
 | Jump | 36 | 36 | no |
 | Attack | 26 | 30 | no |
 | Dash | 8 | 30 | no |
 | Hurt (played on defeat) | 73 | 24 | no, holds the last frame |
 | JumpSummersaultForward, JumpSummersaultBackward | 26 | 30 | no, holds the last frame |
-| Walk, Crouch, CrouchWalk, CrouchAttack, Combo, Hit | 15, 24, 20, 26, 44, 10 | 20, 12, 18, 30, 30, 24 | art only: the game has no such moves yet |
+| Walk, Crouch, CrouchWalk, CrouchAttack, Combo, Hit | 24, 24, 20, 26, 44, 10 | 24, 12, 18, 30, 30, 24 | art only: the game has no such moves yet |
 
 She wears one outfit in every move: magenta hair, sleeveless blue and gold top, harem trousers with a gold belt, bangles, scarf, bare feet. No quiver: the bow is magic.
 Attack frames: 0-2 step in and reach out, 3-6 the bow forms in her hand in cyan light, 7-15 draw and shoot (the arrow leaves on 12), 16-25 the bow dissolves. The game fires on frame 12 too, and quick repeat shots go back to frame 7.
-Both flips open with a half crouch and push-off (0-6), then one tucked turn (7-20).
+Both flips open with a half crouch and push-off (0-6), then one turn (6-20) in which she breaks into a swirl of pink, blue and gold pixels and gathers again. The somersault dives forward; the backflip throws her arms up and leans back first.
 
 Jump frames by phase: start 0-5, rise 6-13, apex 14-19, fall 20-25, land 26-35. Hold rise and fall for as long as she is in the air.
 The jump is drawn in place; the character's movement supplies the height (the preview GIF adds an arc to show it).
@@ -24,10 +24,10 @@ The jump is drawn in place; the character's movement supplies the height (the pr
 - `Kaveri_<Animation>.png`: one strip per animation
 - `Frames/`: single frames
 - `Preview_*.gif`: previews
-- `source/moves_light.png`: the hand-drawn move sheet; every pose is one of its drawings
+- `source/moves_light.png`: the hand-drawn move sheet; most poses are its drawings, and the walk, dash, both flips and the crouch shot use its limbs on a jointed figure
 - `source/bow_shot.png`: the bow shot picture, for the bow and the two arms that hold and draw it
 - `import_to_unreal.py`: imports the sprites and builds the flipbooks (run inside the editor)
-- `source/build_kaveri.py`: cuts out the drawings, recolours and enlarges them 1.5 times, bends each one towards the next for the in-between frames, and rebuilds everything here (needs numpy, scipy, pillow; about a minute). `K` is the scale; the source drawings are 195 pixels tall, so a larger original sheet would add more real detail than a larger `K`.
+- `source/build_kaveri.py`: cuts out the drawings, recolours and enlarges them 1.5 times, bends each one towards the next for the in-between frames, and rebuilds everything here (needs numpy, scipy, pillow; about a minute). `K` is the scale; the source drawings are 195 pixels tall, so a larger original sheet would add more real detail than a larger `K`. `figure()` poses the jointed figure from a few angles.
 
 ## Getting her into Unreal
 
