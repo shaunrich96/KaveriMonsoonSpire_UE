@@ -22,11 +22,17 @@ public:
 
 	void ShowSkillTree(bool bShow);
 
+	// Short note near the top of the screen, such as the name of a pickup
+	void ShowMessage(const FString& Text, float Seconds);
+
 	virtual void DrawHUD() override;
 
 private:
 	UPROPERTY(Transient)
 	USkillTreeUI* SkillTree = nullptr;
+
+	FString Message;
+	float MessageEndTime = 0.0f;
 
 	void DrawScreen(const FString& Title, const FString& Prompt, bool bShowPrompt, float Darkness = 1.0f);
 	void DrawCentered(const FString& Text, const FLinearColor& Color, float Y, float Scale);

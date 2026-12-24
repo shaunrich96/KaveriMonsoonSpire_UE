@@ -42,4 +42,5 @@ protected:
 
 private:
 	void Apply(class AKaveriCharacter* Player);
+	void ShowMessage(const FString& Text, float Seconds) const;
 };

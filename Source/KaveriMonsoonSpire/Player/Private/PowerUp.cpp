@@ -1,11 +1,12 @@
 #include "PowerUp.h"
 #include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
-#include "UIManager.h"
+#include "KaveriHUD.h"
 #include "AudioManager.h"
 #include "Components/SphereComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
+#include "GameFramework/PlayerController.h"
 
 APowerUp::APowerUp()
 {
@@ -39,6 +40,17 @@ void APowerUp::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* Other
 	Destroy();
 }
 
+void APowerUp::ShowMessage(const FString& Text, float Seconds) const
+{
+	if (const APlayerController* PC = GetWorld()->GetFirstPlayerController())
+	{
+		if (AKaveriHUD* HUD = Cast<AKaveriHUD>(PC->GetHUD()))
+		{
+			HUD->ShowMessage(Text, Seconds);
+		}
+	}
+}
+
 void APowerUp::Apply(AKaveriCharacter* Player)
 {
 	if (!Player || !Player->Stats)
@@ -48,40 +60,33 @@ void APowerUp::Apply(AKaveriCharacter* Player)
 	{
 	case EPowerUpType::Heal:
 		Player->Heal(2);
-		if (UUIManager* UI = Cast<UUIManager>(UGameplayStatics::GetActorOfClass(GetWorld(), UUIManager::StaticClass())))
-			UI->ShowMessage(TEXT("HEAL +2"), 2.0f);
+		ShowMessage(TEXT("HEAL +2"), 2.0f);
 		break;
 	case EPowerUpType::RapidFire:
 		Player->StartTimedPowerUp(PowerUpType, Duration);
-		if (UUIManager* UI = Cast<UUIManager>(UGameplayStatics::GetActorOfClass(GetWorld(), UUIManager::StaticClass())))
-			UI->ShowMessage(TEXT("RAPID FIRE"), 3.0f);
+		ShowMessage(TEXT("RAPID FIRE"), 3.0f);
 		break;
 	case EPowerUpType::SpreadShot:
 		Player->StartTimedPowerUp(PowerUpType, Duration);
-		if (UUIManager* UI = Cast<UUIManager>(UGameplayStatics::GetActorOfClass(GetWorld(), UUIManager::StaticClass())))
-			UI->ShowMessage(TEXT("SPREAD SHOT"), 3.0f);
+		ShowMessage(TEXT("SPREAD SHOT"), 3.0f);
 		break;
 	case EPowerUpType::DamageUp:
 		Player->StartTimedPowerUp(PowerUpType, Duration);
-		if (UUIManager* UI = Cast<UUIManager>(UGameplayStatics::GetActorOfClass(GetWorld(), UUIManager::StaticClass())))
-			UI->ShowMessage(TEXT("POWER UP"), 3.0f);
+		ShowMessage(TEXT("POWER UP"), 3.0f);
 		break;
 	case EPowerUpType::Shield:
 		Player->Stats->bShieldActive = true;
 		Player->Stats->ShieldEndTime = GetWorld()->GetTimeSeconds() + Duration;
-		if (UUIManager* UI = Cast<UUIManager>(UGameplayStatics::GetActorOfClass(GetWorld(), UUIManager::StaticClass())))
-			UI->ShowMessage(TEXT("SHIELD"), 3.0f);
+		ShowMessage(TEXT("SHIELD"), 3.0f);
 		break;
 	case EPowerUpType::SpeedUp:
 		Player->StartTimedPowerUp(PowerUpType, Duration);
-		if (UUIManager* UI = Cast<UUIManager>(UGameplayStatics::GetActorOfClass(GetWorld(), UUIManager::StaticClass())))
-			UI->ShowMessage(TEXT("SPEED UP"), 3.0f);
+		ShowMessage(TEXT("SPEED UP"), 3.0f);
 		break;
 	case EPowerUpType::Coin:
 		if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
 			GM->AddRaindrops(10);
-		if (UUIManager* UI = Cast<UUIManager>(UGameplayStatics::GetActorOfClass(GetWorld(), UUIManager::StaticClass())))
-			UI->ShowMessage(TEXT("RAINDROP +10"), 2.0f);
+		ShowMessage(TEXT("RAINDROP +10"), 2.0f);
 		break;
 	}
 

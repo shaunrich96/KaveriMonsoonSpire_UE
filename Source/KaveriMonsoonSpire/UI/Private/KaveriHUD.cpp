@@ -36,6 +36,12 @@ void AKaveriHUD::ShowSkillTree(bool bShow)
 	}
 }
 
+void AKaveriHUD::ShowMessage(const FString& Text, float Seconds)
+{
+	Message = Text;
+	MessageEndTime = GetWorld()->GetTimeSeconds() + Seconds;
+}
+
 void AKaveriHUD::DrawHUD()
 {
 	Super::DrawHUD();
@@ -69,6 +75,10 @@ void AKaveriHUD::DrawHUD()
 		break;
 	}
 	default:
+		if (GetWorld()->GetTimeSeconds() < MessageEndTime)
+		{
+			DrawCentered(Message, FLinearColor::White, Canvas->SizeY * 0.15f, 2.0f * Canvas->SizeY / 720.0f);
+		}
 		break;
 	}
 }
