@@ -80,6 +80,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Game")
 	void SetGameState(EGameState NewState);
 
+	// Pauses, or goes back to what was happening before. Also closes the skill tree
+	UFUNCTION(BlueprintCallable, Category = "Game")
+	void TogglePause();
+
+	// Opens the skill tree with the game stopped, or closes it again
+	UFUNCTION(BlueprintCallable, Category = "Game")
+	void ToggleSkillTree();
+
 	// Wait before a retry is accepted, so mashing jump doesn't skip the screen
 	UPROPERTY(EditDefaultsOnly, Category = "Game")
 	float RetryDelay = 1.0f;
@@ -109,6 +117,10 @@ private:
 	bool bIsRetry = false;
 	bool bRetryRequested = false;
 	float GameOverTime = 0.0f;
+	EGameState StateBeforePause = EGameState::Playing;
+
+	static bool IsPausedState(EGameState State);
+	bool CanPause() const;
 
 	void StartRetriedLevel();
 };

@@ -53,6 +53,12 @@ float UPlayerStats::GetMoveSpeed() const
 	return MoveSpeed + ExtraMoveSpeed;
 }
 
+float UPlayerStats::GetMoveSpeedMultiplier() const
+{
+	const float NormalSpeed = GetDefault<UPlayerStats>()->MoveSpeed;
+	return NormalSpeed > 0.0f ? GetMoveSpeed() / NormalSpeed : 1.0f;
+}
+
 float UPlayerStats::GetEffectiveDamage() const
 {
 	return Damage + ExtraDamage;

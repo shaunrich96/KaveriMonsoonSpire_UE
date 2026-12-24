@@ -129,7 +129,11 @@ void UUIManager::OnSkillTree()
 void UUIManager::OnCloseSkillTree()
 {
 	if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
-		GM->SetGameState(EGameState::Hub);
+	{
+		// Back to wherever the skill tree was opened from
+		if (GM->CurrentGameState == EGameState::SkillTree)
+			GM->ToggleSkillTree();
+	}
 }
 
 void UUIManager::OnResume()

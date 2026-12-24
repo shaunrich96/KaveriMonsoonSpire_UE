@@ -73,6 +73,18 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
 	AActor* FirePoint;
 
+	// Look of the plain shot used by weapons that have no BulletClass
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	class UStaticMesh* DefaultBulletMesh = nullptr;
+
+	// Extra shots while the Spread Shot power-up lasts
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	int32 SpreadShotBonus = 2;
+
+	// Degrees between shots when the weapon has no spread of its own
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	float DefaultSpreadAngle = 10.0f;
+
 	UPROPERTY()
 	class AKaveriCharacter* PlayerCharacter;
 
@@ -93,6 +105,10 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Combat")
 	void SwitchWeapon(int32 Direction);
+
+	// Goes straight to one weapon, counted from 0
+	UFUNCTION(BlueprintCallable, Category = "Combat")
+	void SelectWeapon(int32 Index);
 
 	UFUNCTION(BlueprintCallable, Category = "Combat")
 	bool CanUnlockWeapon(EWeaponType Type) const;

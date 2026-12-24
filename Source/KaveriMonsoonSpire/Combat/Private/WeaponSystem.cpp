@@ -5,14 +5,21 @@
 #include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/SphereComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/DamageEvents.h"
 #include "Engine/OverlapResult.h"
+#include "Engine/StaticMesh.h"
 #include "Engine/World.h"
+#include "UObject/ConstructorHelpers.h"
 
 UWeaponSystem::UWeaponSystem()
 {
 	PrimaryComponentTick.bCanEverTick = true;
+
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> SphereMesh(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+	DefaultBulletMesh = SphereMesh.Object;
 }
 
 void UWeaponSystem::BeginPlay()
@@ -66,13 +73,16 @@ void UWeaponSystem::TryShoot()
 	NextFireTime = CurrentTime + Rate;
 
 	int32 Count = Weapon.ProjectileCount + (PlayerCharacter ? PlayerCharacter->Stats->ExtraProjectiles : 0);
+	if (PlayerCharacter && PlayerCharacter->Stats->bSpreadShotActive)
+		Count += SpreadShotBonus;
 
-	// Determine aim direction from right stick if available
+	// Right stick if she is aiming, otherwise the way she faces
 	FVector2D AimDir(0.0f, 0.0f);
 	if (PlayerCharacter && PlayerCharacter->GetController())
 	{
-		// Aim direction would come from Enhanced Input in Blueprint
-		AimDir = FVector2D(PlayerCharacter->bFacingRight ? 1.0f : -1.0f, 0.0f);
+		AimDir = PlayerCharacter->GetAimDirection();
+		if (AimDir.IsZero())
+			AimDir = FVector2D(PlayerCharacter->bFacingRight ? 1.0f : -1.0f, 0.0f);
 	}
 
 	if (Weapon.bIsMelee)
@@ -81,11 +91,12 @@ void UWeaponSystem::TryShoot()
 	}
 	else
 	{
+		const float SpreadAngle = Weapon.SpreadAngle > 0.0f ? Weapon.SpreadAngle : DefaultSpreadAngle;
 		for (int32 i = 0; i < Count; ++i)
 		{
 			float AngleOffset = 0.0f;
 			if (Count > 1)
-				AngleOffset = (i - (Count - 1) / 2.0f) * Weapon.SpreadAngle;
+				AngleOffset = (i - (Count - 1) / 2.0f) * SpreadAngle;
 			FireBullet(Weapon, AngleOffset, AimDir);
 		}
 	}
@@ -133,6 +144,18 @@ void UWeaponSystem::SwitchWeapon(int32 Direction)
 	}
 }
 
+void UWeaponSystem::SelectWeapon(int32 Index)
+{
+	if (!Weapons.IsValidIndex(Index))
+		return;
+
+	const EWeaponType Type = (EWeaponType)Index;
+	if (CanUnlockWeapon(Type))
+	{
+		CurrentWeapon = Type;
+	}
+}
+
 bool UWeaponSystem::CanUnlockWeapon(EWeaponType Type) const
 {
 	const int32 Index = (int32)Type;
@@ -161,13 +184,13 @@ bool UWeaponSystem::CanUnlockWeapon(EWeaponType Type) const
 
 void UWeaponSystem::FireBullet(const FWeaponData& Weapon, float AngleOffset, const FVector2D& OverrideAimDir)
 {
-	if (!Weapon.BulletClass || !GetWorld())
+	if (!GetWorld())
 		return;
 
 	FVector Dir;
 	if (OverrideAimDir.SizeSquared() > 0.01f)
 	{
-		Dir = FVector(OverrideAimDir.X, OverrideAimDir.Y, 0.0f).GetSafeNormal();
+		Dir = FVector(OverrideAimDir.X, 0.0f, OverrideAimDir.Y).GetSafeNormal(); // the level runs along X, with Z up
 	}
 	else
 	{
@@ -176,8 +199,8 @@ void UWeaponSystem::FireBullet(const FWeaponData& Weapon, float AngleOffset, con
 
 	if (AngleOffset != 0.0f)
 	{
-		FRotator Rot(0.0f, 0.0f, AngleOffset);
-		Dir = Rot.RotateVector(Dir);
+		// Fans out up and down, because the game is played side-on
+		Dir = Dir.RotateAngleAxis(AngleOffset, FVector(0.0f, 1.0f, 0.0f));
 	}
 
 	FVector SpawnLoc = FirePoint ? FirePoint->GetActorLocation() : GetOwner()->GetActorLocation();
@@ -188,12 +211,24 @@ void UWeaponSystem::FireBullet(const FWeaponData& Weapon, float AngleOffset, con
 	SpawnParams.Owner = GetOwner();
 	SpawnParams.Instigator = GetOwner()->GetInstigator();
 
-	ABullet* Bullet = GetWorld()->SpawnActor<ABullet>(Weapon.BulletClass, SpawnLoc, Dir.Rotation(), SpawnParams);
+	const bool bUseDefault = !Weapon.BulletClass;
+	const TSubclassOf<ABullet> ShotClass = bUseDefault ? TSubclassOf<ABullet>(ABullet::StaticClass()) : Weapon.BulletClass;
+	ABullet* Bullet = GetWorld()->SpawnActor<ABullet>(ShotClass, SpawnLoc, Dir.Rotation(), SpawnParams);
 	if (Bullet)
 	{
 		const float BulletDmg = PlayerCharacter ? PlayerCharacter->Stats->GetWeaponDamage(Weapon.Damage, false) : Weapon.Damage;
 		const bool bPierces = Weapon.bPierces || (PlayerCharacter && PlayerCharacter->Stats->bPiercingShots);
 		Bullet->Initialize(Dir, Weapon.BulletSpeed, BulletDmg, bPierces, Weapon.BulletColor, TEXT("Player"));
+
+		if (bUseDefault && DefaultBulletMesh)
+		{
+			UStaticMeshComponent* Orb = NewObject<UStaticMeshComponent>(Bullet);
+			Orb->SetStaticMesh(DefaultBulletMesh);
+			Orb->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			Orb->SetupAttachment(Bullet->CollisionComponent);
+			Orb->SetRelativeScale3D(FVector(0.15f, 0.15f, 0.15f));
+			Orb->RegisterComponent();
+		}
 	}
 }
 
@@ -202,7 +237,7 @@ void UWeaponSystem::PerformMeleeAttack(const FWeaponData& Weapon, const FVector2
 	FVector Dir;
 	if (OverrideAimDir.SizeSquared() > 0.01f)
 	{
-		Dir = FVector(OverrideAimDir.X, OverrideAimDir.Y, 0.0f).GetSafeNormal();
+		Dir = FVector(OverrideAimDir.X, 0.0f, OverrideAimDir.Y).GetSafeNormal(); // the level runs along X, with Z up
 	}
 	else
 	{

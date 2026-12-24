@@ -92,6 +92,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Stats")
 	float GetMoveSpeed() const;
 
+	// GetMoveSpeed compared with the class default, so 1 means normal speed
+	UFUNCTION(BlueprintCallable, Category = "Stats")
+	float GetMoveSpeedMultiplier() const;
+
 	UFUNCTION(BlueprintCallable, Category = "Stats")
 	float GetEffectiveDamage() const;
 
