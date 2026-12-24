@@ -102,9 +102,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance", meta = (DisplayName = "Kaveri Color Palette"))
 	FKaveriPalette Palette;
 
-	// World units per sprite pixel. She is about 250 px tall, so 0.7 fills the default capsule
+	// World units per sprite pixel. She is about 293 px tall, so 0.6 fills the default capsule
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animation")
-	float SpriteScale = 0.7f;
+	float SpriteScale = 0.6f;
 
 	UPROPERTY(BlueprintReadOnly, Category = "Animation")
 	EKaveriAnim CurrentAnim = EKaveriAnim::Idle;

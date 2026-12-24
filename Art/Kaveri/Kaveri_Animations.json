@@ -14,8 +14,8 @@
    "loop": true
   },
   "Sprint": {
-   "frames": 16,
-   "fps": 24,
+   "frames": 12,
+   "fps": 30,
    "loop": true
   },
   "Jump": {
@@ -34,7 +34,7 @@
    "loop": false
   },
   "Hurt": {
-   "frames": 62,
+   "frames": 73,
    "fps": 24,
    "loop": false
   },
@@ -49,7 +49,7 @@
    "loop": false
   },
   "Walk": {
-   "frames": 20,
+   "frames": 15,
    "fps": 20,
    "loop": true
   },

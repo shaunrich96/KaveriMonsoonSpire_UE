@@ -14,8 +14,8 @@ void AKaveriHUD::DrawHUD()
 	switch (GM->CurrentGameState)
 	{
 	case EGameState::GameOver:
-		// Darkens slowly, so her defeat animation (2.6 seconds) can be seen
-		DrawScreen(TEXT("GAME OVER"), TEXT("Press jump to try again"), GM->CanRetry(), FMath::Clamp(GM->GetGameOverSeconds() / 2.6f, 0.0f, 1.0f));
+		// Darkens slowly, so her defeat animation (3 seconds) can be seen
+		DrawScreen(TEXT("GAME OVER"), TEXT("Press jump to try again"), GM->CanRetry(), FMath::Clamp(GM->GetGameOverSeconds() / 3.0f, 0.0f, 1.0f));
 		break;
 	case EGameState::LevelEnd:
 		DrawScreen(TEXT("LEVEL CLEAR"), TEXT("Press jump to continue"), GM->CanContinue());
