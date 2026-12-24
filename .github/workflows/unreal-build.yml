@@ -1,6 +1,7 @@
 name: Unreal build
 
-# Compiles the project in Epic's Linux container, then runs the sprite import script.
+# Compiles the project in Epic's Linux container, runs the sprite import script, then plays
+# the game with the automatic tests in Source/KaveriMonsoonSpire/Private/Tests.
 # Needs a repository secret, EPIC_GHCR_TOKEN: a classic GitHub token with only the
 # read:packages scope, from an account that is linked to Epic Games.
 
@@ -95,7 +96,16 @@ jobs:
             "$ENGINE/Build/BatchFiles/Linux/Build.sh" KaveriMonsoonSpireEditor Linux Development \
             -project=/project/KaveriMonsoonSpire.uproject -NoUBA
 
+      # The import takes eight minutes and only changes with the art, so its result is kept
+      - name: Look for sprites from an earlier run
+        id: sprites
+        uses: actions/cache/restore@v4
+        with:
+          path: Content/Kaveri
+          key: sprites-5.9-${{ hashFiles('Art/Kaveri/**') }}
+
       - name: Import the sprites
+        if: steps.sprites.outputs.cache-hit != 'true'
         run: |
           # The full editor, not the pythonscript commandlet: the sprite sheet importer
           # selects its result in the Content Browser, which crashes without an editor window
@@ -109,3 +119,32 @@ jobs:
           echo "Built: ${BUILT:-none}, on disk: $FOUND"
           test "${BUILT:-0}" -gt 0
           test "$FOUND" -eq "$BUILT"
+
+      - name: Keep the sprites for the next run
+        if: steps.sprites.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: Content/Kaveri
+          key: ${{ steps.sprites.outputs.cache-primary-key }}
+
+      - name: Play the game
+        run: |
+          mkdir -p Saved && sudo chmod -R a+rwX Saved Content
+          # -game exits with 0 even when tests fail, so the report decides
+          timeout 900 docker run --rm -v "$PWD:/project" "$IMAGE" \
+            "$ENGINE/Binaries/Linux/UnrealEditor" /project/KaveriMonsoonSpire.uproject /Engine/Maps/Entry \
+            -game -unattended -nullrhi -RenderOffscreen -nosound -nosplash -stdout -FullStdOutLogOutput \
+            -ExecCmds="Automation RunTests Kaveri.Play;Quit" -ReportExportPath=/project/Saved/PlayTests > play.log 2>&1 || echo "Unreal exited with $?"
+          grep -E 'LogAutomation|LogLoad: LoadMap|LogKaveri|LogTemp|Error:|Fatal|Assertion' play.log | head -400 || true
+          REPORT=report.json
+          if ! sed '1s/^\xEF\xBB\xBF//' Saved/PlayTests/index.json > "$REPORT"; then
+            tail -100 play.log
+            echo "::error::The play tests did not finish."
+            exit 1
+          fi
+          jq -r '.tests[] | "\(.state)  \(.fullTestPath)", (.entries[]? | select(.event.type == "Error") | "      \(.event.message)")' "$REPORT" | tee -a "$GITHUB_STEP_SUMMARY"
+          # Every test in the source must have run and passed
+          WRITTEN=$(cat Source/KaveriMonsoonSpire/Private/Tests/*.cpp | grep -c '^IMPLEMENT_SIMPLE_AUTOMATION_TEST')
+          PASSED=$(jq '[.tests[] | select(.state == "Success")] | length' "$REPORT")
+          echo "Passed $PASSED of $WRITTEN play tests"
+          test "$PASSED" -eq "$WRITTEN"

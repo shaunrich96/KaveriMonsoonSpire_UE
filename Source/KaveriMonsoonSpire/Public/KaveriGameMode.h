@@ -68,6 +68,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Skills")
 	bool PurchaseSkill(const FString& SkillId, int32 Cost);
 
+	// Where the next game loads and saves. The automatic tests use their own, so they never touch a player's progress
+	static FString SaveSlotName;
+
 	// Writes raindrops, unlocked levels and owned skills to disk
 	UFUNCTION(BlueprintCallable, Category = "Save")
 	bool SaveProgress();
@@ -134,6 +137,8 @@ protected:
 private:
 	UPROPERTY()
 	UKaveriSaveGame* SaveData = nullptr;
+
+	FString LoadedSlotName; // this game keeps saving where it loaded from
 
 	void LoadProgress();
 

@@ -8,7 +8,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "TimerManager.h"
 
-static const TCHAR* SaveSlotName = TEXT("KaveriSave");
+FString AKaveriGameMode::SaveSlotName = TEXT("KaveriSave");
 static const int32 SaveUserIndex = 0;
 
 AKaveriGameMode::AKaveriGameMode()
@@ -44,7 +44,8 @@ void AKaveriGameMode::EndPlay(const EEndPlayReason::Type EndPlayReason)
 
 void AKaveriGameMode::LoadProgress()
 {
-	SaveData = Cast<UKaveriSaveGame>(UGameplayStatics::LoadGameFromSlot(SaveSlotName, SaveUserIndex));
+	LoadedSlotName = SaveSlotName;
+	SaveData = Cast<UKaveriSaveGame>(UGameplayStatics::LoadGameFromSlot(LoadedSlotName, SaveUserIndex));
 	if (!SaveData)
 	{
 		// First time playing
@@ -66,9 +67,9 @@ bool AKaveriGameMode::SaveProgress()
 	SaveData->Raindrops = Raindrops;
 	SaveData->MaxLevelUnlocked = MaxLevelUnlocked;
 
-	if (!UGameplayStatics::SaveGameToSlot(SaveData, SaveSlotName, SaveUserIndex))
+	if (!UGameplayStatics::SaveGameToSlot(SaveData, LoadedSlotName, SaveUserIndex))
 	{
-		UE_LOG(LogTemp, Warning, TEXT("Could not write save slot %s"), SaveSlotName);
+		UE_LOG(LogTemp, Warning, TEXT("Could not write save slot %s"), *LoadedSlotName);
 		return false;
 	}
 	return true;
