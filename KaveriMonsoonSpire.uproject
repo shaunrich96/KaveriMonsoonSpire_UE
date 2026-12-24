@@ -24,6 +24,10 @@
 			"Enabled": true
 		},
 		{
+			"Name": "Cascade",
+			"Enabled": true
+		},
+		{
 			"Name": "PythonScriptPlugin",
 			"Enabled": true
 		}
