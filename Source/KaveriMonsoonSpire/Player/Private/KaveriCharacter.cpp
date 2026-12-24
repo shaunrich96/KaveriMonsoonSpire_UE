@@ -311,8 +311,9 @@ void AKaveriCharacter::UpdateAnimation()
 	}
 	else if (bIsDashing)
 	{
-		PlayAnim(EKaveriAnim::Sprint);
-		PlayRate = 1.5f;
+		const bool bHasDash = LoadedFlipbooks.Contains(EKaveriAnim::Dash);
+		PlayAnim(bHasDash ? EKaveriAnim::Dash : EKaveriAnim::Sprint);
+		PlayRate = bHasDash ? 1.0f : 1.5f;
 	}
 	else if (bInAir)
 	{
@@ -327,7 +328,7 @@ void AKaveriCharacter::UpdateAnimation()
 		if (bShouldSummersault && !bIsSummersaulting)
 		{
 			bIsSummersaulting = true;
-			bSummersaultForward = Velocity.X >= 0.0f;
+			bSummersaultForward = FMath::IsNearlyZero(Velocity.X) || (Velocity.X > 0.0f) == bFacingRight;
 			bQueuedSummersault = false;
 		}
 

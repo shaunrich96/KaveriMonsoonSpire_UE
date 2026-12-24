@@ -27,6 +27,31 @@
    "frames": 8,
    "fps": 20,
    "loop": false
+  },
+  "Dash": {
+   "frames": 5,
+   "fps": 20,
+   "loop": false
+  },
+  "Turn": {
+   "frames": 3,
+   "fps": 20,
+   "loop": false
+  },
+  "Hurt": {
+   "frames": 10,
+   "fps": 14,
+   "loop": false
+  },
+  "JumpSummersaultForward": {
+   "frames": 10,
+   "fps": 20,
+   "loop": false
+  },
+  "JumpSummersaultBackward": {
+   "frames": 10,
+   "fps": 20,
+   "loop": false
   }
  },
  "jump_parts_first_last": {

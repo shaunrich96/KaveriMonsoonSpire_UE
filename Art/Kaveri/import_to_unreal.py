@@ -73,13 +73,13 @@ def main():
         sharpen(texture)
 
     frames = lambda a, first, last: [sprites['Kaveri_%s_%02d' % (a, i)] for i in range(first, last + 1)]
-    for a in ('Idle', 'Sprint', 'Attack'):
+    for a in (a for a in anims if a != 'Jump'):
         flipbook('FB_Kaveri_' + a, frames(a, 0, anims[a]['frames'] - 1), anims[a]['fps'])
     # The game lifts her off the moment jump is pressed, so rise begins at the push-off frame and skips the crouch
     parts['JumpRise'][0] = parts['JumpStart'][1]
     for part in ('JumpRise', 'JumpApex', 'JumpFall', 'JumpLand'):
         flipbook('FB_Kaveri_' + part, frames('Jump', *parts[part]), anims['Jump']['fps'])
-    unreal.log('Kaveri: imported %d sprites and built 7 flipbooks in %s' % (len(wanted), BOOKS))
+    unreal.log('Kaveri: imported %d sprites and built %d flipbooks in %s' % (len(wanted), len(anims) + 3, BOOKS))
 
 
 main()

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Builds Kaveri's idle / sprint / jump / attack sprites. Needs numpy, scipy and pillow.
+"""Builds Kaveri's sprites: a temple dancer with a bow. Needs numpy, scipy and pillow.
 Usage: python build_kaveri.py   (writes to the folder above this one)"""
 import json, math, os
+from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
@@ -15,6 +16,10 @@ BLUE = R((12,18,42),(24,36,80),(27,50,100),(32,78,132),(42,114,168),(66,158,204)
 SKIN = R((52,20,14),(104,50,36),(146,80,52),(184,110,72),(208,134,90),(222,154,108))
 GOLD = R((66,34,12),(134,80,24),(190,126,38),(228,172,66),(248,216,112),(255,240,170))
 PINK = R((58,14,34),(98,26,62),(142,34,80),(188,50,98),(224,78,118),(246,118,138))
+
+# her dance costume: crimson pleats and jasmine
+RED = R((48,8,16),(98,16,28),(146,26,36),(192,44,44),(226,82,62),(244,132,92))
+IVORY = R((110,92,70),(214,200,170),(250,246,228))
 
 # ---------- raster helpers ----------
 def over(dst, src):
@@ -163,7 +168,7 @@ def stamp(src8, pivot, at, deg):
 HEAD8, BLINK8 = big(HEAD), big(BLINK)
 T2 = TORSO.copy(); T2[23:43] = TORSO[24:44]; TORSO_IN = T2     # chest lifted 1px: inhale
 PELVIS, NECK = np.array([47., 54.]), np.array([47., 24.])
-LIFT = 2      # visible neck, px
+LIFT = 0      # visible neck, px
 
 def spine(y, lean, bend, ext):
     """x offset and new y (both from the pelvis) of torso row y: lean + curve, stretched at the midriff."""
@@ -185,7 +190,7 @@ def tilt_stamp(src, at, deg):
         if len(xs): o[ay+y-24-LIFT, xs+ax-47+round(k*(17-y))] = src[y, xs]
     return o
 
-# ---------- her own hair, silks and limbs, unrolled from the artwork ----------
+# ---------- her sleeve and arm, unrolled from the artwork ----------
 Q = 4       # Q texture samples per pixel
 def unroll(name, axis, half, fill=None):
     ax = np.array(axis, float)
@@ -213,10 +218,7 @@ def wrap(tex, curve, rad=None, rim=None, dim=1., tmap=None):
     o[..., 3] = 255*a
     if rim is not None: o[edge(a), :3] = rim
     return o
-HAIR_L = 44.
-SCARF = unroll('scarf', [(37.5,31),(35,39),(29,45),(23,46.8),(17,44.5),(11,43.5),(5,47.5),(-1,54)], 6)
-TAIL = unroll('tail', [(45,57),(37,63.5),(28,67),(18,69),(8,70)], 7)
-DRAPE = unroll('drape', [(49.5,57),(48,66),(44.5,75),(40,85)], 8)
+BRAID_L, FAN_L = 66., 30.
 ARM = unroll('armF', [(54,28),(62,26.4),(73,24.8),(80,22.8),(88,21.6)], 5, fill=True)
 def stampraw(name, pel):
     o = blank(); ys, xs = np.nonzero(Z[name]); o[ys+round(pel[1])-54, xs+round(pel[0])-47, :3] = REF[ys, xs]; o[ys+round(pel[1])-54, xs+round(pel[0])-47, 3] = 255; return o
@@ -234,10 +236,13 @@ def leg(hip, ankle, foot, dim, soft=(0,0)):
     heel = ankle+dn*2.6-f*1.4; toe = ankle+dn*3.3+f*8.6
     m, t, s, nx, ny = tube(spline([ankle-(ankle-knee)*-.12, heel, (heel+toe)/2-dn*.8, toe], 24), np.interp(np.linspace(0,1,24), [0,.35,.7,1], [2.9,2.9,2.7,2.0]))
     over(o, ink(m, light(nx, ny)*.85, SKIN, dim=dim))
+    o[m & ~edge(m) & (t > .84), :3] = RED[3-dim]                         # alta on her toes
     sh = (ankle-knee)/22; m, t, s, nx, ny = tube(np.linspace(ankle-sh*9, ankle+sh, 12), np.linspace(4.2, 2.9, 12))
     over(o, ink(m, light(nx, ny)*.9, SKIN, dim=dim))
     al = (XX-ankle[0])*sh[0]+(YY-ankle[1])*sh[1]; m, t, s, nx, ny = tube(np.linspace(ankle-sh*2.6, ankle-sh*1.2, 4), [3.6]*4); m &= (al > -3.4) & (al < -.6)
     over(o, ink(m, light(nx, ny)+.2, GOLD, dim=dim))
+    la = (XX-ankle[0])*sh[1]-(YY-ankle[1])*sh[0]                          # ankle bells: two strings of beads
+    for q in (1.4, 4.4): b = (abs(al+q) < .55) & (abs(la) < 4.2); o[b] = [*GOLD[1], 255]; o[b & ((la+q).round().astype(int) % 2 == 0)] = [*GOLD[5-dim], 255]
     # dhoti trouser: baggy volume gathered at the ankle
     end = ankle-sh*8.6; sh_ = sh
     sag = np.array([.8*soft[0], .7*soft[1]])
@@ -285,13 +290,26 @@ def line(o, a, b, col, dots=None):
     for i, (x, y) in enumerate(zip(np.linspace(a[0], b[0], n).round().astype(int), np.linspace(a[1], b[1], n).round().astype(int))):
         if 0 <= x < W and 0 <= y < H: o[y, x] = [*(dots if dots is not None and i % 3 == 2 else col), 255]
 STRING = R((120,190,206),(196,236,240),(70,136,158),(244,255,255))
-def bow(hand, deg):
-    """The bow at rest in her hand, turned deg clockwise, string slack-straight."""
+def bow(hand, deg, string=True):
+    """The bow in her hand, turned deg clockwise, string slack-straight unless she is shooting."""
     global BOW8
     if BOW8 is None: BOW8 = big(BOW)
-    k = math.radians(deg); rot = np.array([[math.cos(k), -math.sin(k)], [math.sin(k), math.cos(k)]]); o = blank()
-    n = (NOCKS-GRIP)@rot.T+hand; line(o, n[0], n[1], STRING[0], STRING[1])
+    o = blank(); n = nocks(hand, deg)
+    if string: line(o, n[0], n[1], STRING[0], STRING[1])
     over(o, stamp(BOW8, GRIP+[AX, AY], hand, deg)); return o
+def nocks(hand, deg):
+    k = math.radians(deg); return (NOCKS-GRIP)@np.array([[math.cos(k), -math.sin(k)], [math.sin(k), math.cos(k)]]).T+hand
+def shot(o, fore, back, deg, string, arrow, spark):
+    """String, arrow and flash. string: 1 = pulled to her hand, else sideways wobble of the straight string."""
+    N = nocks(fore, deg); tip = fore+[14,-.5]
+    if arrow:
+        for q in N: line(o, q, back, STRING[0], STRING[1])
+        line(o, back+[0,1], tip+[0,1], STRING[2]); line(o, back, tip, STRING[3])
+        for d in (-3, 3): line(o, tip-[4,d], tip, STRING[1])
+    else: mid = N.mean(0)+[string,0]; line(o, N[0], mid, STRING[0], STRING[1]); line(o, mid, N[1], STRING[0], STRING[1])
+    r = [0,3,6,8,5][spark]
+    for j in range(8 if spark else 0):
+        g = math.pi*j/4+.12; e = tip+r*(1 if j % 2 == 0 else .62)*np.array([math.cos(g), math.sin(g)]); line(o, tip+(e-tip)*(.25 if arrow else .5), e, STRING[1] if j % 2 else STRING[3])
 def hand_at(sh, up, bend, wrist):
     v = lambda d: np.array([math.sin(math.radians(d)), math.cos(math.radians(d))]); return sh+v(up)*13.5+v(up+bend)*12+v(up+bend+wrist)*3.4
 
@@ -306,35 +324,31 @@ def quiver(at_):
     o = blank(); at_ = np.round(at_); m, t, s_, nx, ny = tube(np.linspace(at_+[-3,1], at_+[6,19], 20), np.full(20, 3.2)); over(o, ink(m, .35+.3*nx, SKIN))
     ys, xs = np.nonzero(QUIVER[..., 3]); y, x = (ys+at_[1]-35).astype(int), (xs+at_[0]-36).astype(int); ok = (x >= 0)&(x < W)&(y >= 0)&(y < H); o[y[ok], x[ok]] = QUIVER[ys[ok], xs[ok]]; return o
 
-def cloth(chain, w0, w1, dim=0, side=1, tip=.80):
-    n = 60; p = spline(chain, n); u = np.linspace(0, 1, n)
-    m, t, s, nx, ny = tube(p, np.interp(u, [0,.3,.8,1], [w0,(w0+w1)/2,w1,w1*1.3]))
-    d = p[-1]-p[-5]; d /= np.linalg.norm(d); al = (XX-p[-1, 0])*d[0]+(YY-p[-1, 1])*d[1]
-    m &= (t < .97) | (al <= 2.4*abs(s)-1+1.2*s*side)                  # swallowtail
-    o = ink(m, .50+.20*np.sin(8*t+1.2*s)-.16*s*side+.14*np.sin(5.5*s+5*t), BLUE, dim=dim); rim = edge(m)
-    g = m & ~rim & (s*side > .50); o[g, :3] = GOLD[3-dim]; o[g & (np.sin(26*t) > .75), :3] = GOLD[4-dim]
-    b = m & ~rim & (t > tip-.09) & (t < tip-.04); o[b, :3] = GOLD[2]
-    e = m & ~rim & (t > tip); o[e, :3] = GOLD[2]
-    o[e & ((XX+2*YY).astype(int) % 5 == 0), :3] = BLUE[2]; o[e & ((XX+2*YY).astype(int) % 5 == 2), :3] = GOLD[3]
+def fan(p, pel, chain):
+    """The pleated front of her costume: opens as her knees part, swings with the chain."""
+    ap = pel+[1.5,3]; ks = []
+    for h, k in ((-3.5,'near'), (3.5,'far')): ks.append(ik(pel+[h,1], pel+p[k][:2], 22, 22)[0]-ap)
+    an = sorted(math.degrees(math.atan2(v[0], v[1])) for v in ks); d = chain[-1]-chain[0]; swing = np.clip(.3*math.degrees(math.atan2(d[0], d[1])), -16, 12)
+    a0 = np.clip(an[0]*.8, -60, -13)+swing; a1 = np.clip(an[1]*.8, 13, 60)+swing; n = 7 if a1-a0 < 55 else 9
+    dx, dy = XX-ap[0], YY-ap[1]; u = (np.degrees(np.arctan2(dx, dy))-a0)/(a1-a0); r = np.hypot(dx, dy); ph = (u*n) % 1
+    R1 = FAN_L-2.2*abs(ph-.5); m = (u >= 0) & (u <= 1) & (r < R1) & (dy > 0) & (YY < GROUND-1); o = ink(m, .72-.62*ph+.10*np.sin(u*3.1), RED)
+    for lo, hi, b in ((0,5.5,4.4), (7.6,9,3.6)):                       # gold borders
+        g = m & ~edge(m) & (r > R1-hi) & (r <= R1-lo); o[g, :3] = GOLD[np.clip((b-2.4*ph[g]).round().astype(int), 1, 4)]
     return o
 
-# hair locks: root on the head (reference coords), length, width, brightness
-# (root, length, width, brightness, phase, fan)
-LOCKS = [((38,20),34,4.4,-.30,.0,-11),((37,18),45,5.0,-.20,.35,-6),((36,16),54,5.2,-.06,.6,-1),((37,8),37,4.0,.04,1.7,12),((36,13),47,5.2,.05,.9,4),((37,10),55,5.0,.15,1.2,8)]
-def hair(c):
-    """Loose locks that share one physics chain, fanned out and curling at the tips like the still."""
-    c = spline(c, 40); chains = []
-    for root, L, w, b, ph, fan in LOCKS:
-        k = c[:max(8, int(40*L/58))]-c[0]; d = np.gradient(k, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]+1e-9; u = np.linspace(0, 1, len(k))
-        chains.append((k+c[0]+(np.array(root)-[39,14])*.8+np.stack([d[:, 1], -d[:, 0]], 1)*(-.95*fan*u**1.2+u**.8*(2.6*np.sin(6.2*u-1.1+.5*ph)+1.6*u*np.sin(9*u+2.4*ph)))[:, None])[::3])
-    o = blank(); un = np.zeros((H, W), bool)
-    for (root, L, w, b, ph, fan), c in zip(LOCKS, chains):
-        n = 70; u = np.linspace(0, 1, n); p = spline(c, n)
-        m, t, s, nx, ny = tube(p, np.interp(u, [0,.2,.55,.8,.93,1], [w,w*1.1,w*.95,w*.62,w*.34,.9]))
-        sh = .45+b-.26*s-.10*t+.10*np.sin(3.4*s+3*t+ph)+.12*np.sin(8*t+ph)*(1-abs(s))
-        k = ink(m, sh, PINK, outline=False); under = edge(m) & un & (t > .30) & (s < 0); k[under, :3] = PINK[1]
-        over(o, k); un |= m
-    un = ndi.binary_closing(un, iterations=1) & (o[..., 3] > 0); o[edge(un), :3] = PINK[0]; return o
+def braid(c):
+    """One long plait with jasmine pinned along it and a gold and crimson tassel."""
+    n = 60; c = spline(c, n); m, t, s, nx, ny = tube(c, np.interp(np.linspace(0,1,n), [0,.1,.75,.86,.9,1], [4.6,4.6,3.3,2.2,2.6,3.6]))
+    k = (t*11+.55*abs(s)) % 1; o = ink(m, .78-.6*k-.15*s, PINK); o[m & ~edge(m) & (k > .86), :3] = PINK[0]
+    q = m & (t > .86); o[q, :3] = GOLD[np.clip((3+1.6*nx).round().astype(int), 1, 4)][q]
+    q = m & (t > .92); o[q, :3] = RED[np.clip((2.5+2*np.sin(s*7)).round().astype(int), 1, 4)][q]; o[edge(m) & (t > .86), :3] = GOLD[0]
+    for f in np.arange(.06, .84, .13): flower(o, c[int(f*(n-1))])
+    return o
+def dot(o, at_, c, dx=0, dy=0):
+    x, y = round(float(at_[0]))+dx, round(float(at_[1]))+dy
+    if 0 <= x < W and 0 <= y < H: o[y, x] = [*c, 255]
+def flower(o, at_):
+    for a, b, g in ((0,0,2),(1,0,2),(0,1,1),(1,1,1),(-1,0,0),(2,1,0)): dot(o, at_, IVORY[g], a, b)
 
 def ripple(c, amp, ph, k=1.25, fan=0):
     n = 16; c = spline(c, n); u = np.linspace(0, 1, n); d = np.gradient(c, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]+1e-9
@@ -360,23 +374,22 @@ class Chain:
 # ---------- poses
 # hip: x,y offset (y down) | lean: whole torso, degrees | bend: chest ahead(+)/behind(-) of the hips, px | ext: torso stretch px
 # twist: near shoulder forward px | hipt: near hip forward px | tilt: head | hx,hy: head offset
+# spin: whole body, degrees forward | shot: string, arrow, spark (see shot())
 # near/far: ankle from hip x,y + foot angle | na/fa: upper-arm angle, elbow bend, wrist | wind x,y
-KEYS = ('hip','lean','bend','ext','twist','hipt','tilt','head','near','far','na','fa','wind','soft','bow')
-def pose(blink=0, **k):
+KEYS = ('hip','lean','bend','ext','twist','hipt','tilt','head','near','far','na','fa','wind','soft','bow','spin')
+def pose(blink=0, shot=None, **k):
     d = dict(hip=(0,0), lean=0, bend=0, ext=0, twist=0, hipt=0, tilt=0, head=(0,0), near=(-7,42,0), far=(10,42,0),
-             na=(-40,76,8), fa=(11,30,8), wind=(-270,-10), soft=(0,0), bow=16); d.update(k)
-    d = {a: np.array(v, float) for a, v in d.items()}; d['blink'] = blink; return d
+             na=(-40,76,8), fa=(11,30,8), wind=(-270,-10), soft=(0,0), bow=16, spin=0); d.update(k)
+    d = {a: np.array(v, float) for a, v in d.items()}; d['blink'] = blink; d['shot'] = shot; return d
 BASE = np.array([CX, GROUND-6-42.])
 
 def idle(n=24):
-    """Relaxed standing: slow breath, weight easing from one foot to the other, arms hanging. Head stays level over the shoulders."""
-    P = []; drop = lambda u: .5-.5*math.cos(math.pi*min(u/.32, 1)) if u < .55 else .5+.5*math.cos(math.pi*(u-.55)/.45)
-    ring = lambda u: math.exp(-5.5*u)*math.sin(2*math.pi*2.6*u) if u >= 0 else 0.                                    # small damped wobble
+    """A dancer's half-sit, knees turned out and one hand at her waist. Slow breath, head sliding gently side to side."""
+    P = []
     for i in range(n):
-        u = i/n; a = 2*math.pi*u; dn = drop(u); up = 1-dn; sw = math.sin(a); w = ring((u-.16) % 1); w2 = ring((u-.24) % 1)
-        hx = .8*sw; hy = 1.4*dn
-        P.append(pose(hip=(hx,hy), lean=2, ext=1.0*up, near=(-8-hx,42-hy,0), far=(8-hx,42-hy,0), soft=(1.5*w2-.5*math.cos(a), 1.6*w),
-            na=(-15-1.5*up,24+2.5*sw+2*w2,6+3*w2), fa=(24+1.5*up,30-2.5*sw+2*w2,8+3*w2), wind=(-250-45*sw,60-30*up-90*w), blink=int(i in (15,16))))
+        a = 2*math.pi*i/n; br = .5-.5*math.cos(a); hx, hy = .7*math.sin(a), 8.6-1.2*br
+        P.append(pose(hip=(hx,hy), lean=1.5, ext=.9*br, near=(-14-hx,42-hy,0), far=(15-hx,42-hy,0), head=(1.1*math.sin(a-.5),0),
+            na=(-46-2*br,118+3*br,20), fa=(48+2*br,38-3*br,8), bow=10+1.5*math.sin(a), wind=(-115-45*math.sin(a),60), blink=int(i in (15,16))))
     return P
 
 def sprint(n=12):
@@ -394,7 +407,7 @@ def sprint(n=12):
 def jump(n=18):
     """A running leap: coil, drive off the back leg with the front knee high, curl over the top, reach, land in a lunge.
     Feet are given from the standing hip (x, y, foot angle); y 42 is the ground."""
-    I = idle()[0]; stand = {**I, 'near': I['near']+np.append(I['hip'], 0), 'far': I['far']+np.append(I['hip'], 0)}
+    stand = standing()
     K = [(-1, stand),
       (.9,  pose(hip=(0,10),  near=(-11,41,8),  far=(12,42,0),  lean=20, bend=5,  ext=-1.5, tilt=-7, twist=-2, na=(-62,48,14), fa=(-34,62,14), wind=(-330,-200))),
       (2.3, pose(hip=(7,-1),  near=(-14,38,48), far=(18,26,24), lean=15, bend=-4, ext=2.5,tilt=4,  twist=-1, na=(-52,22,-16), fa=(44,52,-10), wind=(-450,300))),
@@ -406,14 +419,61 @@ def jump(n=18):
       (13,  pose(hip=(4,1),   near=(-13,38,36), far=(21,37,-8), lean=13, bend=-2, ext=1.5,tilt=-7, twist=1,  na=(-102,24,24), fa=(66,30,10), wind=(-900,-380))),
       (14.2,pose(hip=(6,16),  near=(-19,37,40), far=(20,42,0),  lean=27, bend=6,  ext=-2, tilt=-11, twist=2, head=(1,2), na=(-66,46,-16), fa=(24,72,-20), wind=(-420,160))),
       (15.6,pose(hip=(4,9),   near=(-15,40,16), far=(16,42,0),  lean=16, bend=2,  ext=-.5,tilt=-2, twist=1,  na=(-50,58,-8), fa=(10,56,-8), wind=(-260,60))),
-      (17,  pose(hip=(0,1.5), near=(-9,42,0),   far=(12,42,0),  lean=3,  bend=-3, ext=1.6,tilt=5,  na=(-40,72,8), fa=(8,34,10), wind=(-270,-30))),
+      (17,  pose(hip=(0,6), near=(-14,42,0),   far=(15,42,0),  lean=3,  bend=-2, ext=1.4,tilt=3,  na=(-46,104,16), fa=(38,38,8), bow=12, wind=(-200,10))),
       (18,  stand)]
-    t = np.array([k for k, _ in K]); lag = dict(na=.35, fa=.35, tilt=.5, head=.4, bend=.25)     # follow-through
-    C = {a: PchipInterpolator(t, np.array([q[a] for _, q in K])) for a in KEYS}; P = []
+    return keyed(K, n)
+
+def standing(i=0):
+    """An idle pose with its feet given from the standing hip, for keyed()."""
+    I = idle()[i]; return {**I, 'near': I['near']+np.append(I['hip'], 0), 'far': I['far']+np.append(I['hip'], 0)}
+
+def keyed(K, n, lag=dict(na=.35, fa=.35, tilt=.5, head=.4, bend=.25)):     # lag: follow-through
+    t = np.array([k for k, _ in K]); C = {a: PchipInterpolator(t, np.array([q[a] for _, q in K])) for a in KEYS}; P = []
     for i in range(n):
         q = {a: C[a](np.clip(i-lag.get(a, 0), t[0], t[-1])) for a in KEYS}
         q['near'] = q['near']-np.append(q['hip'], 0); q['far'] = q['far']-np.append(q['hip'], 0); P.append(pose(**q))
     return P
+
+# string, arrow, spark per frame
+SHOTS = [(1,1,1), (1,1,3), (-2,0,4), (2,0,2), (-1,0,0), (1,0,0), (0,0,0), (0,0,0)]
+def shoot():
+    """Feet planted wide, draw, loose, and settle back to idle."""
+    A = dict(hip=(0,6), near=(-16,42,0), far=(17,42,0), bow=0, wind=(-420,-20))
+    K = [(0, pose(**A, lean=3, na=(-98,186,0), fa=(93,-3,0))), (1, pose(**A, lean=1, ext=1, na=(-104,197,0), fa=(94,-3,0))),
+         (2, pose(**A, lean=-3, na=(-112,160,-10), fa=(97,-5,0))), (4, pose(**A, lean=0, na=(-104,140,0), fa=(93,-2,0))), (8, standing())]
+    P = keyed(K, len(SHOTS), {})
+    for p, q in zip(P, SHOTS): p['shot'] = q
+    return P
+
+def dash(n=5):
+    """Low lunge, everything streaming behind her. Covers the quarter second the dash lasts."""
+    A = dict(hip=(1,13), lean=26, bend=2, ext=1, tilt=-18, far=(26,42,0), na=(-84,14,0), fa=(66,26,0), bow=44)
+    return keyed([(-1, pose(hip=(3,5), lean=19, near=(-16,41,20), far=(20,38,-6), wind=(-1000,0))), (.6, pose(**A, near=(-34,37,50), wind=(-1900,-150))),
+        (3, pose(**{**A, 'hip': (2,14)}, near=(-33,37,52), wind=(-1900,-60))), (5, pose(hip=(4,8), lean=24, tilt=-8, near=(-28,38,40), far=(20,42,0), wind=(-1200,-100)))], n, {})
+
+def turn(n=3):
+    """Heel dug in, weight thrown back, braid carrying on without her."""
+    A = dict(hip=(-3,9), lean=-15, bend=-2, tilt=12, near=(-13,42,0), far=(22,41,-16), fa=(62,30,0), bow=20)
+    return keyed([(0, pose(**{**A, 'lean': -8, 'hip': (0,7)}, na=(-60,50,0), wind=(-200,-200))), (1, pose(**A, na=(-74,40,0), wind=(700,-200))), (2, pose(**A, na=(-60,60,0), wind=(900,-100)))], n, {})
+
+def hurt(n=10):
+    """Knocked back, then down to one knee with her head bowed. The last frame is held."""
+    K = [(-1, standing()), (.6, pose(hip=(-4,5), lean=-17, bend=-5, tilt=-34, near=(-17,42,0), far=(17,40,-14), na=(-96,-20,0), fa=(98,20,0), bow=-14, wind=(500,-300))),
+         (2.6, pose(hip=(-5,9), lean=-6, tilt=10, near=(-22,41,14), far=(15,42,0), na=(-60,50,0), fa=(62,30,0), bow=8, wind=(200,0))),
+         (5.5, pose(hip=(-3,14), lean=18, bend=4, tilt=40, head=(3,2), near=(-27,39,78), far=(15,42,0), na=(6,20,0), fa=(36,30,0), bow=44, wind=(-420,0))),
+         (7, pose(hip=(-3,16), lean=30, bend=6, tilt=66, head=(5,4), near=(-27,39,80), far=(15,42,0), na=(10,14,0), fa=(26,26,0), bow=74, wind=(-420,0))),
+         (9, pose(hip=(-3,15), lean=28, bend=6, tilt=62, head=(5,4), near=(-27,39,80), far=(15,42,0), na=(8,16,0), fa=(26,26,0), bow=72, wind=(-420,0)))]
+    P = keyed(K, n)
+    for p in P[6:]: p['blink'] = 1
+    return P
+
+def summersault(way, n=10):
+    """Tuck and roll once in the air. way: 1 forward, -1 back. Ends in the falling pose, which is held until she lands."""
+    fly = dict(far=(18,36,14), near=(-12,38,40)); fwd = way > 0; w = (-650*way,-100)
+    tuck = dict(hip=(0,0), lean=34 if fwd else 14, bend=7 if fwd else 2, tilt=30 if fwd else -20, near=(6,21,30), far=(12,19,20), na=(26,62,0), fa=(46,56,0), bow=24, wind=w)
+    end = pose(hip=(4,-5), near=(-11,37,48), far=(22,27,2), lean=9, bend=-4, ext=2, tilt=-6, na=(-100,16,20), fa=(76,22,10), spin=360*way, wind=(-600,-420))
+    return keyed([(-1, pose(hip=(4,0), **fly, lean=12 if fwd else -10, bend=-3, ext=2, na=(-70,20,0), fa=(80,20,0), wind=w)),
+        (1.6, pose(**tuck, spin=80*way)), (5.6, pose(**tuck, spin=265*way)), (8, end), (9, end)], n, {})
 
 def skeleton(p):
     pel = BASE+p['hip']; L, B, E = float(p['lean']), .3*float(p['bend']), float(p['ext'])
@@ -423,18 +483,13 @@ def skeleton(p):
     return pel, at, neck, hd
 
 def draw(p, ch):
-    pel, at, neck, hd = skeleton(p); o = blank(); tw, ht = float(p['twist']), float(p['hipt'])
-    hc = spline(ch['hair'], 40); rt = np.vstack([hd((41,13)), hd((38,15)), hc[12], hc[20]])       # full at the root, behind the head
-    m, t, s, nx, ny = tube(spline(rt, 24), np.interp(np.linspace(0,1,24), [0,.35,1], [8.5,8.6,6.5])); q = ink(m, .24+.22*light(nx, ny)+.08*np.sin(s*9+t*3), PINK, outline=False)
-    over(o, q); over(o, hair(ch['hair'])); hm = o[..., 3] > 0; o[edge(hm), :3] = PINK[0]
-    over(o, cloth(ch['scarf'], 2.6, 3.9, 0, -1))
-    over(o, quiver(at((38.5,28))))
-    fs = at((55,30.5))+[-tw,.25*abs(tw)+.45*p['soft'][1]]; over(o, bow(hand_at(fs, *p['fa']), float(p['bow'])))
-    over(o, arm(at((55,30.5))+[-tw,.25*abs(tw)+.45*p['soft'][1]], *p['fa'], 1, True))
+    pel, at, neck, hd = skeleton(p); o = blank(); tw, ht = float(p['twist']), float(p['hipt']); sh = p['shot']
+    over(o, braid(ch['hair'])); over(o, quiver(at((38.5,28))))
+    sy = .25*abs(tw)+.45*p['soft'][1]; fs, ns = at((55,30.5))+[-tw,sy], at((41,30))+[tw,sy]
+    over(o, bow(hand_at(fs, *p['fa']), float(p['bow']), sh is None)); over(o, arm(fs, *p['fa'], 1, True))
     over(o, leg(pel+[3.5-ht,1], pel+p['far'][:2], p['far'][2], 1, p['soft']))
     over(o, leg(pel+[-3.5+ht,1], pel+p['near'][:2], p['near'][2], 0, p['soft']))
-    over(o, cloth(ch['tail'], 2.2, 4.2, 0, -1)); over(o, wrap(DRAPE, ch['drape']))
-    over(o, stampraw('wrapF', pel)); over(o, stampraw('wrap', pel))
+    over(o, fan(p, pel, ch['fan'])); over(o, stampraw('wrapF', pel)); over(o, stampraw('wrap', pel))
     chest = bend_stamp(TORSO, pel, float(p['lean']), .3*float(p['bend']), float(p['ext']))
     top = tilt_stamp(BLINK if p['blink'] else HEAD, neck, .3*float(p['tilt']))
     m, t, s, nx, ny = tube(spline([at((46.5,29)), at((46.3,26)), (at((46.3,26))+hd((44.6,20)))/2, hd((44.6,19))], 24), np.interp(np.linspace(0,1,24), [0,.35,1], [4.8,3.9,3.5]))
@@ -445,116 +500,55 @@ def draw(p, ch):
     for r, g in enumerate((3,4,3,4,2)):
         x, y = hd((39.5, 16.4+r)); a, b = round(y), round(x+.45*sx*r/2)
         o[a, b] = [*GOLD[g], 255]; o[a, b+1] = [*GOLD[max(g-2, 0)], 255]
-    x, y = at((47, 32)); a, b = round(y+.5*max(sy, 0)), round(x+.7*sx); o[a, b] = [*GOLD[5], 255]; o[a+1, b] = [*GOLD[3], 255]; o[a, b-1] = o[a, b+1] = [*GOLD[1], 255]
-    over(o, arm(at((41,30))+[tw,.25*abs(tw)+.45*p['soft'][1]], *p['na'], 0, True))
+    for r in ((35,6),(33.5,8.5),(33,11),(33.5,13.5),(34.5,16),(36,18.5)): flower(o, hd(r))      # jasmine behind the crown
+    for x, y, g in ((41,3,3),(42,2,4),(43,3,3),(44,3,2),(45,4,4),(46,5,3),(47,6,4)): dot(o, hd((x,y)), GOLD[1], 0, 1); dot(o, hd((x,y)), GOLD[g])
+    for y in (33, 35, 37): dot(o, at((47,y)), GOLD[4 if y % 4 == 1 else 3])                # long necklace, ruby at the end
+    dot(o, at((46,38)), GOLD[3]); dot(o, at((48,38)), GOLD[3]); dot(o, at((47,39)), RED[4])
+    if sh: shot(o, hand_at(fs, *p['fa']), hand_at(ns, *p['na']), float(p['bow']), *sh)
+    over(o, arm(ns, *p['na'], 0, True))
     a = o[..., 3] > 0; lab, n = ndi.label(a, np.ones((3,3)))
-    if n > 1:
+    if n > 1 and not sh:
         sz = ndi.sum(a, lab, range(1, n+1)); o[a & (lab != 1+int(np.argmax(sz)))] = 0
+    if not p['spin']: o[GROUND+2:] = 0                                    # nothing sinks into the floor
+    if p['spin'] % 360: c = pel+[5,-10]; o = stamp(big(o), c, c, float(p['spin']))
     return o
 
 def render(poses, fps, loop, lead=None, settle=None):
-    first = None; ch = {'hair': Chain(HAIR_L*1.3, 7), 'scarf': Chain(SCARF['L'], 9), 'tail': Chain(TAIL['L'], 7), 'drape': Chain(DRAPE['L'], 5)}
+    first = None; ch = {'hair': Chain(BRAID_L, 8), 'fan': Chain(FAN_L, 5)}
     sub = max(1, round(60/fps)); n = len(poses); frames = []; warm = lead or poses
     seq = warm*(math.ceil(150/(len(warm)*sub))+1 if loop else 2)+poses; start = len(seq)-n
     for k, p in enumerate(seq):
         q = seq[k-1] if k else p
         for j in range(sub):
-            f = (j+1)/sub; mix = {a: q[a]*(1-f)+p[a]*f for a in KEYS}; pel, at, neck, hd = skeleton(mix); w = mix['wind']
+            f = (j+1)/sub; mix = {a: q[a]*(1-f)+p[a]*f for a in KEYS}; pel, at, neck, hd = skeleton(mix); r = math.radians(float(mix['spin'])); x, y = mix['wind']+[0,260]
+            w = np.array([math.cos(r)*x+math.sin(r)*y, math.cos(r)*y-math.sin(r)*x-260])      # wind and gravity as she feels them mid-roll
             cyc = 2*math.pi*((k-start)*sub+j+1)/(n*sub) if loop else 2*math.pi*((k-start)*sub+j+1-(n+1)*sub)/60
-            got = {'hair': ch['hair'].step(hd((40,14)), w, cyc), 'scarf': ch['scarf'].step(at((38,32)), w*[1.1,1], cyc+2),
-                   'tail': ch['tail'].step(pel+[-2,3], w*[1,.8], cyc+3.4), 'drape': ch['drape'].step(pel+[2.5,3], w*[.32,.5], cyc+1)}
+            got = {'hair': ch['hair'].step(hd((35,17)), w*[.55,1], cyc), 'fan': ch['fan'].step(pel+[1.5,3], w*[.32,.5], cyc+1)}
         if k < start: continue
         left = n-(k-start)
         if settle is not None and left <= 4:                 # ease the cloth into idle's first frame
             f = (.3, .6, .85, 1)[4-left]; mv = lambda g, q0: g[0]+(g-g[0])*(1-f)+(q0-q0[0])*f
             got = {a: mv(v, settle[a]) for a, v in got.items()}
         if first is None: first = got
-        k2 = 1. if loop else .7
-        sh = {'hair': ripple(got['hair'], 2.2*k2, cyc, .9), 'scarf': ripple(got['scarf'], 3.2*k2, cyc+1), 'tail': ripple(got['tail'], 2.4*k2, cyc+3, 1.), 'drape': ripple(got['drape'], 1.2*k2, cyc, .8)}
-        frames.append(draw(p, sh))
+        frames.append(draw(p, {'hair': ripple(got['hair'], 1. if loop else .7, cyc, .9), 'fan': got['fan']}))
     return frames, first
 
-# ---------- the bow shot: her pose straight from the still ----------
-SHOT = np.array([37, 30])                                              # still -> cell: planted foot on the ground line
-# drawing hand x offset, string (1 = drawn to the hand, else sideways wobble of the straight string), arrow, spark size
-SHOTS = [(7,1,1,1), (0,1,1,3), (-2,-2.,0,4), (-4,2.,0,2), (-4,-1.,0,0), (-3,1.,0,0), (-1,0.,0,0), (2,0.,0,0)]
-def shoot():
-    out = []; n = len(SHOTS)
-    def put(o, rgb, mask, off, wave=None):
-        ys, xs = np.nonzero(mask); x, y = xs-off[0]+SHOT[0], ys-off[1]+SHOT[1]
-        if wave is not None:                                           # whole columns ride up and down, so it stays crisp
-            for c in np.unique(x):
-                q = x == c; d = round(wave(c-SHOT[0])); y[q] += d
-        ok = (x >= 0)&(x < W)&(y >= 0)&(y < H); o[y[ok], x[ok]] = np.c_[rgb[ys[ok], xs[ok]], np.full(ok.sum(), 255.)]
-    def tidy(m, rgb):
-        m = m.copy(); sat = rgb.max(-1)-rgb.min(-1); green = rgb[..., 1] >= rgb.max(-1)-6
-        for _ in range(2): m &= ~(edge(m) & (rgb.sum(-1) > 170) & ((sat < 48) | green | ((rgb[..., 0] > 150) & (sat < 80))))
-        return m
-    old = lambda o, k, rgb=None, wave=None: put(o, REF if rgb is None else rgb, tidy(Z[k] > 0, REF if rgb is None else rgb), (0, 0), wave)
-    new = lambda o, k, wave=None, dx=0: put(o, ART, tidy(CUT[k], ART) if k[:4] == 'foot' else CUT[k], (AX-dx, AY), wave)
-    for i, (dx, string, arrow, spark) in enumerate(SHOTS):
-        o = blank(); a = 2*math.pi*i/n; flow = lambda x0, amp, ph: lambda x: amp*np.clip((x0-x)/30, 0, 1.2)*math.sin(a+(x0-x)*.16+ph)
-        still = i == 1                                                 # frame 1 is the still itself
-        old(o, 'hair', Z['hair_rgb'], None if still else flow(34, 2.2, 0)); new(o, 'scarf', None if still else flow(32, 2.4, 1.5))
-        put(o, BOW[..., :3], BOW[..., 3] > 0, (AX, AY)); new(o, 'armF'); over(o, quiver(SHOT+[38.5,28]))
-        old(o, 'legF'); new(o, 'footF'); old(o, 'legN');
-        for k, y0 in (('legF',74),('legN',86)):                        # gold hems
-            q = Z[k] > 0; low = q & ~np.roll(q, -4, 0) & np.roll(q, -1, 0); low[:y0] = False; g = np.zeros_like(REF); g[:] = GOLD[3]; g[~np.roll(q, -3, 0)] = GOLD[2]; put(o, g, low, (0, 0))
-        new(o, 'footN'); old(o, 'tail', None, None if still else flow(26, 2.2, 3)); old(o, 'drape'); old(o, 'wrapF'); old(o, 'wrap')
-        put(o, TORSO[..., :3], TORSO[..., 3] > 0, (0, 0)); put(o, HEAD[..., :3], HEAD[..., 3] > 0, (0, 0))
-        hand = np.array([49.+dx, 23.5]); N = NOCKS+SHOT
-        if string == 1 and arrow:
-            for q in N: line(o, q, hand+SHOT, STRING[0], STRING[1])
-        else: mid = N.mean(0)+[string, 0]; line(o, N[0], mid, STRING[0], STRING[1]); line(o, mid, N[1], STRING[0], STRING[1])
-        new(o, 'armN', None, dx)
-        if arrow:
-            tip = np.array([97.+dx*.6, 15.2]); s0, s1 = hand+SHOT-[3,-.6], tip+SHOT
-            line(o, s0+[0,1], s1+[0,1], STRING[2]); line(o, s0-[0,1], s1-[0,1], STRING[0]); line(o, s0, s1, STRING[1]); line(o, s1-[7,1.5], s1, STRING[3]); line(o, s1-[6,-3.5], s1, STRING[3])
-        if spark:
-            c = np.array([97. if arrow else 99., 15.])+SHOT; r = [0,3,8,10,5][spark]
-            for j in range(8):
-                g = math.pi*j/4+.12; L = r*(1 if j % 2 == 0 else .62); e = c+L*np.array([math.cos(g), math.sin(g)]); line(o, c+(e-c)*(.25 if arrow else .5), e, STRING[1] if j % 2 else STRING[3])
-            if arrow: o[(np.hypot(XX-c[0], YY-c[1]) < r*.28)] = [*STRING[3], 255]
-        out.append(o)
-    return out
-
-# ---------- idle: the standing portrait, breathing ----------
-def stand(n=24):
-    out = []; y, x = np.mgrid[0:STILL.shape[0], 0:STILL.shape[1]]; r, g, b, al = np.moveaxis(STILL, -1, 0); on = al > 0
-    pink = on & (x < 39) & (y > 30) & (y < 53) & (r > g*1.45) & (b > g*1.02) & ~((x > 33) & (y > 38)); pink = ndi.binary_closing(pink, iterations=2) & on & (x < 34)
-    sash = on & (x < 31) & (y > 72) & (y < 88)
-    for i in range(n):
-        a = 2*math.pi*i/n; f = STILL.copy(); lift = lambda lag: int(.5-.5*math.cos(a-lag) > .5); body, head = lift(0), lift(.55)
-        if i in (15, 16):                                              # blink
-            for q in (47, 48, 49, 50, 52, 53): f[20, q, :3] = SKIN[3]; f[21, q, :3] = SKIN[1]
-        for part, wave in ((pink, lambda: (np.round(1.9*np.clip((y-32)/18, 0, 1)*np.sin(a-(y-32)*.16)), 0)), (sash, lambda: (0, np.round(1.7*np.clip((31-x)/12, 0, 1)*np.sin(a-1-(31-x)*.22))))):
-            dx, dy = wave(); core = ndi.binary_erosion(part | (on & ~part), iterations=2)
-            f[part & ~core] = 0                                        # clear the loose rim, keep the inside as backing
-            sx = np.clip(x-dx, 0, x.max()).astype(int); sy = np.clip(y-dy, 0, y.max()).astype(int); hit = part[sy, sx] & (part | ~on); f[hit] = STILL[sy[hit], sx[hit]]
-        o = blank(); rows = [(q, -(head if q < 28 else body if q <= 47 else 0)) for q in range(f.shape[0])]
-        if body: rows.append((47, 0))                                  # breath: the midriff stretches one pixel
-        if head > body: rows.append((27, 0))
-        for q, d in rows:
-            if not 0 <= q+23+d < H: continue
-            c = np.nonzero(f[q, :, 3])[0]; o[q+23+d, c+40] = f[q, c]
-        out.append(o)
-    return out
-
-ANIMS = {'Idle': (idle(), 12, True), 'Sprint': (sprint(), 20, True), 'Jump': (jump(), 18, False), 'Attack': (SHOTS, 20, False)}
+ANIMS = {'Idle': (idle(), 12, True), 'Sprint': (sprint(), 20, True), 'Jump': (jump(), 18, False), 'Attack': (shoot(), 20, False), 'Dash': (dash(), 20, False), 'Turn': (turn(), 20, False),
+         'Hurt': (hurt(), 14, False), 'JumpSummersaultForward': (summersault(1), 20, False), 'JumpSummersaultBackward': (summersault(-1), 20, False)}
 JUMP_PARTS = {'JumpStart': [0,2], 'JumpRise': [3,6], 'JumpApex': [7,9], 'JumpFall': [10,12], 'JumpLand': [13,17]}   # first, last
 COLS = 12
 
 def main():
     import shutil
-    out, rest = {}, None
-    for k, (p, fps, loop) in ANIMS.items():
-        if k == 'Attack': out[k] = shoot(); continue
-        if k == 'Idle': rest = render(p, fps, loop)[1]; out[k] = stand(len(p)); continue      # cloth at rest, for the jump to settle into
-        out[k], f0 = render(p, fps, loop, idle() if k == 'Jump' else None, rest if k == 'Jump' else None)
+    with ProcessPoolExecutor() as pool:
+        rest = pool.submit(render, *ANIMS['Idle']).result()             # cloth at rest, for jump and attack to settle into
+        jobs = {k: pool.submit(render, p, fps, loop, None if loop else sprint() if k in ('Dash', 'Turn') else idle(), rest[1] if k in ('Jump', 'Attack') else None)
+                for k, (p, fps, loop) in ANIMS.items() if k != 'Idle'}
+        out = {k: rest[0] if k == 'Idle' else jobs[k].result()[0] for k in ANIMS}
     # one shared palette, so colours never flicker between frames
     px = np.concatenate([f[f[..., 3] > 0][:, :3] for v in out.values() for f in v]).astype(np.uint8)
     pal = Image.fromarray(px[::7].reshape(1, -1, 3)).quantize(160, method=Image.Quantize.MEDIANCUT, dither=0)
-    keep = np.vstack([SKIN, GOLD, PINK, BLUE, EYE, STRING]).astype(np.uint8); raw = np.array(pal.getpalette()[:480], np.uint8).reshape(-1, 3)
+    keep = np.vstack([SKIN, GOLD, PINK, BLUE, RED, IVORY, EYE, STRING]).astype(np.uint8); raw = np.array(pal.getpalette()[:480], np.uint8).reshape(-1, 3)
     raw = np.vstack([raw, keep]); pal = Image.new('P', (1, 1)); pal.putpalette(np.vstack([raw, np.repeat(raw[-1:], 256-len(raw), 0)]).tobytes())
     rows = sum(math.ceil(len(v)/COLS) for v in out.values()); sheet = Image.new('RGBA', (W*COLS, H*rows)); row = 0
     meta = {'frames': {}, 'meta': {'app': 'build_kaveri.py', 'image': 'Kaveri_Sheet.png', 'format': 'RGBA8888', 'scale': '1', 'size': {'w': W*COLS, 'h': H*rows}}}
@@ -571,9 +565,10 @@ def main():
                 sourceSize=dict(w=W,h=H), pivot=dict(x=CX/W, y=GROUND/H))
             lift = 0
             if name == 'Jump' and 2 < i < 13: q = (i-2)/11; lift = round(150*q*(1-q))      # preview only: show the arc
+            if 'Summersault' in name: q = (i+1)/(len(fr)+1); lift = round(150*q*(1-q))
             bg = Image.new('RGBA', (W, H+40), (44,56,64,255)); bg.paste((96,84,66,255), (0,GROUND+40,W,H+40)); bg.alpha_composite(im, (0, 40-lift)); prev.append(bg.convert('RGB').resize((W*3, (H+40)*3), 0))
         row += math.ceil(len(fr)/COLS); strip.save(f'{OUT}/Kaveri_{name}.png'); t = [round(1000/ANIMS[name][1])]*len(prev)
-        if name == 'Jump': t[-1] = 500
+        if not ANIMS[name][2]: t[-1] = 500
         prev[0].save(f'{OUT}/Preview_{name}.gif', save_all=True, append_images=prev[1:], duration=t, loop=0, disposal=1)
     sheet.save(f'{OUT}/Kaveri_Sheet.png'); json.dump(meta, open(f'{OUT}/Kaveri_Sheet.paper2dsprites', 'w'), indent=1)
     json.dump({'cell': [W, H], 'pivot_px': [CX, GROUND], 'animations': {k: dict(frames=len(p), fps=f, loop=l) for k, (p, f, l) in ANIMS.items()}, 'jump_parts_first_last': JUMP_PARTS}, open(f'{OUT}/Kaveri_Animations.json', 'w'), indent=1)
