@@ -160,6 +160,7 @@ void AKaveriCharacter::Tick(float DeltaSeconds)
 
 	UpdateDash(DeltaSeconds);
 	UpdateFluidMovement(DeltaSeconds);
+	UpdateShot(DeltaSeconds);
 	UpdateAnimation();
 	UpdateIdleJiggle(DeltaSeconds);
 }
@@ -340,11 +341,13 @@ void AKaveriCharacter::UpdateAnimation()
 	{
 		// Let the bow shot finish before movement takes the sprite back
 		PlayAnim(EKaveriAnim::Attack);
+		PlayRate = AttackPlayRate;
 	}
 	else if (bIsDashing)
 	{
-		PlayAnim(EKaveriAnim::Sprint);
-		PlayRate = 1.5f;
+		const bool bHasDash = LoadedFlipbooks.Contains(EKaveriAnim::Dash);
+		PlayAnim(bHasDash ? EKaveriAnim::Dash : EKaveriAnim::Sprint);
+		PlayRate = bHasDash ? 1.0f : 1.5f;
 	}
 	else if (bInAir)
 	{
@@ -359,7 +362,7 @@ void AKaveriCharacter::UpdateAnimation()
 		if (bShouldSummersault && !bIsSummersaulting)
 		{
 			bIsSummersaulting = true;
-			bSummersaultForward = Velocity.X >= 0.0f;
+			bSummersaultForward = FMath::IsNearlyZero(Velocity.X) || (Velocity.X > 0.0f) == bFacingRight;
 			bQueuedSummersault = false;
 		}
 
@@ -716,22 +719,81 @@ void AKaveriCharacter::EndTimedPowerUp(EPowerUpType Type)
 
 void AKaveriCharacter::OnAttackPressed()
 {
-	if (!bIsDead && WeaponSystem && WeaponSystem->CanFire())
+	if (bIsDead || !WeaponSystem)
 	{
-		// Turn towards the shot when aiming behind her
-		const FVector2D Aim = GetAimDirection();
-		if (FMath::Abs(Aim.X) > 0.1f)
-		{
-			bFacingRight = Aim.X > 0.0f;
-		}
+		return;
+	}
 
-		if (LoadedFlipbooks.Contains(EKaveriAnim::Attack))
-		{
-			PlayAnim(EKaveriAnim::Attack);
-			Sprite->PlayFromStart(); // quick repeat shots restart the draw
-			AttackAnimTimer = Sprite->GetFlipbookLength();
-		}
+	if (ShotTimer > 0.0f)
+	{
+		bShotQueued = true; // pressed while she is still drawing: shoot again right after
+	}
+	else if (WeaponSystem->CanFire())
+	{
+		StartShot();
+	}
+}
+
+void AKaveriCharacter::StartShot()
+{
+	// Turn towards the shot when aiming behind her
+	const FVector2D Aim = GetAimDirection();
+	if (FMath::Abs(Aim.X) > 0.1f)
+	{
+		bFacingRight = Aim.X > 0.0f;
+	}
+
+	if (!LoadedFlipbooks.Contains(EKaveriAnim::Attack))
+	{
 		WeaponSystem->TryShoot();
+		return;
+	}
+
+	// Seconds into the 30 fps flipbook. She has the bow in hand from BowOut until BowAway, and lets go at Loose
+	constexpr float BowOut = 7.0f / 30.0f;
+	constexpr float Loose = 12.0f / 30.0f;
+	constexpr float BowAway = 17.0f / 30.0f;
+	const bool bAlreadyShooting = CurrentAnim == EKaveriAnim::Attack && AttackAnimTimer > 0.0f;
+	const float Position = bAlreadyShooting ? Sprite->GetPlaybackPosition() : 0.0f;
+	const bool bBowInHand = Position >= BowOut && Position < BowAway;
+	const float Start = bBowInHand ? BowOut : 0.0f; // quick repeat shots only draw the string again
+
+	PlayAnim(EKaveriAnim::Attack);
+	Sprite->PlayFromStart();
+	Sprite->SetPlaybackPosition(Start, false);
+
+	// Rapid Fire has to speed up the draw too, or the animation holds the shots back
+	const float DrawTime = Stats ? Stats->GetFireRateMultiplier() : 1.0f;
+	AttackPlayRate = 1.0f / FMath::Max(0.1f, DrawTime);
+	AttackAnimTimer = (Sprite->GetFlipbookLength() - Start) / AttackPlayRate;
+	ShotTimer = (Loose - Start) / AttackPlayRate;
+}
+
+void AKaveriCharacter::UpdateShot(float DeltaSeconds)
+{
+	if (ShotTimer <= 0.0f)
+	{
+		return;
+	}
+
+	ShotTimer -= DeltaSeconds;
+	if (ShotTimer > 0.0f)
+	{
+		return;
+	}
+
+	if (!WeaponSystem->CanFire())
+	{
+		ShotTimer = KINDA_SMALL_NUMBER; // the weapon is still cooling down, try again next frame
+		return;
+	}
+
+	ShotTimer = 0.0f;
+	WeaponSystem->TryShoot();
+	if (bShotQueued)
+	{
+		bShotQueued = false;
+		StartShot();
 	}
 }
 
@@ -782,6 +844,8 @@ void AKaveriCharacter::Die()
 	bIsDead = true;
 	DeathTimer = 0.0f;
 	bIsDashing = false;
+	ShotTimer = 0.0f;
+	bShotQueued = false;
 	GetWorldTimerManager().ClearTimer(DashTimerHandle);
 	StopJumping();
 
@@ -824,10 +888,18 @@ void AKaveriCharacter::StartLevelAt(const FVector& Location)
 
 void AKaveriCharacter::UpdateDeath(float DeltaSeconds)
 {
-	// She topples backwards and stays down
 	DeathTimer += DeltaSeconds;
+	if (LoadedFlipbooks.Contains(EKaveriAnim::Hurt))
+	{
+		// Her defeat animation takes her to the floor, so the sprite itself stays upright
+		Sprite->SetRelativeRotation(FRotator(0.0f, bFacingRight ? 0.0f : 180.0f, 0.0f));
+		Sprite->SetRelativeLocation(FVector(0.0f, 0.0f, -GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight()));
+		return;
+	}
+
+	// Without that art she topples backwards and stays down
 	const float Fall = FMath::Clamp(DeathTimer / 0.4f, 0.0f, 1.0f);
-	const float Lift = 20.0f * SpriteScale * Fall; // keeps the lying sprite above the floor
+	const float Lift = 50.0f * SpriteScale * Fall; // keeps the lying sprite above the floor
 	Sprite->SetRelativeRotation(FRotator(90.0f * Fall * Fall, bFacingRight ? 0.0f : 180.0f, 0.0f));
 	Sprite->SetRelativeLocation(FVector(0.0f, 0.0f, Lift - GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight()));
 }
