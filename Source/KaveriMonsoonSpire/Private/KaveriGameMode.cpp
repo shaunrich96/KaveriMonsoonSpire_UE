@@ -4,6 +4,7 @@
 #include "KaveriSaveGame.h"
 #include "LevelGenerator.h"
 #include "LevelLoader.h"
+#include "Components/LightComponent.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
@@ -57,6 +58,8 @@ void AKaveriGameMode::FurnishBlankMap()
 	if (ADirectionalLight* Light = GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, FRotator(-12.0f, -75.0f, 0.0f)))
 	{
 		Light->SetMobility(EComponentMobility::Movable);
+		Light->GetLightComponent()->SetIntensity(3.5f); // keeps the blocks darker than Kaveri
+		Light->GetLightComponent()->SetCastShadows(false);
 	}
 }
 
