@@ -138,7 +138,8 @@ jobs:
           grep -E 'LogAutomation|LogLoad: LoadMap|LogKaveri|LogTemp|Error:|Fatal|Assertion' play.log | head -400 || true
           REPORT=report.json
           if ! sed '1s/^\xEF\xBB\xBF//' Saved/PlayTests/index.json > "$REPORT"; then
-            tail -100 play.log
+            # After a crash, the call stack says where
+            grep -A 40 'Fatal error' play.log || tail -100 play.log
             echo "::error::The play tests did not finish."
             exit 1
           fi

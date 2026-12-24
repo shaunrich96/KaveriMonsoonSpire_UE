@@ -80,7 +80,15 @@ namespace KaveriPlayTests
 	class FPlay : public TSharedFromThis<FPlay>
 	{
 	public:
-		explicit FPlay(FAutomationTestBase& InTest) : Test(InTest) {}
+		explicit FPlay(FAutomationTestBase& InTest) : Test(InTest)
+		{
+			// Unreal itself can log these when a map loads, before the new player controller has its input.
+			// Any other logged error still fails the test
+			for (const TCHAR* Message : {TEXT("[RemoveTagsFromInputMode] Null player input"), TEXT("[AppendTagsToInputMode] Null player input")})
+			{
+				Test.AddExpectedMessage(Message, ELogVerbosity::Error, EAutomationExpectedMessageFlags::Contains, -1, false);
+			}
+		}
 
 		FAutomationTestBase& Test;
 		TWeakObjectPtr<AKaveriEnemy> Enemy;
@@ -104,6 +112,11 @@ namespace KaveriPlayTests
 		static AKaveriCharacter* Kaveri() { return Controller() ? Cast<AKaveriCharacter>(Controller()->GetPawn()) : nullptr; }
 		static AKaveriGameMode* Game() { return World() ? World()->GetAuthGameMode<AKaveriGameMode>() : nullptr; }
 		static bool OnGround() { return Kaveri()->GetCharacterMovement()->IsMovingOnGround(); }
+
+		static void SendKey(const FKey& Key, EInputEvent Event)
+		{
+			Controller()->InputKey(FInputKeyEventArgs::CreateSimulated(Key, Event, Event == IE_Pressed ? 1.0f : 0.0f, -1, INPUTDEVICEID_NONE, false, nullptr));
+		}
 
 		void Do(TFunction<void()> Action)
 		{
@@ -146,8 +159,7 @@ namespace KaveriPlayTests
 			StandInNewMap();
 		}
 
-		// The engine's empty map has no floor, so one is needed after every load
-		void StandInNewMap()
+		void UntilNewMap()
 		{
 			TSharedRef<FPlay> Self = AsShared();
 			Until(TEXT("the map loads with Kaveri in it"), 60.0f, [Self]()
@@ -155,6 +167,12 @@ namespace KaveriPlayTests
 				return World() && World() != Self->OldWorld.Get() && Kaveri() && Kaveri()->HasActorBegunPlay();
 			});
 			Wait(0.2f); // the game mode finishes setting up a frame later
+		}
+
+		// The engine's empty map has no floor, so one is needed after every load
+		void StandInNewMap()
+		{
+			UntilNewMap();
 			Do([]()
 			{
 				AStaticMeshActor* Floor = World()->SpawnActor<AStaticMeshActor>(FVector(0.0f, 0.0f, FloorZ - 50.0f), FRotator::ZeroRotator);
@@ -204,11 +222,6 @@ namespace KaveriPlayTests
 	private:
 		TSharedRef<bool> Stopped = MakeShared<bool>(false);
 		TWeakObjectPtr<UWorld> OldWorld;
-
-		static void SendKey(const FKey& Key, EInputEvent Event)
-		{
-			Controller()->InputKey(FInputKeyEventArgs::CreateSimulated(Key, Event, Event == IE_Pressed ? 1.0f : 0.0f, -1, INPUTDEVICEID_NONE, false, nullptr));
-		}
 
 		void AddStep(FString What, float Seconds, TFunction<bool()> IsDone)
 		{
