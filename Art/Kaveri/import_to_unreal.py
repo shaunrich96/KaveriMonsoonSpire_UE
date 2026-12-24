@@ -32,8 +32,8 @@ def assets_of(cls):
 
 
 def sharpen(texture):
-    """Keep the pixels crisp."""
-    texture.set_editor_property('filter', unreal.TextureFilter.TF_NEAREST)
+    """No compression or mipmaps. Bilinear, because she is drawn a little larger than she shows on a 1080p screen."""
+    texture.set_editor_property('filter', unreal.TextureFilter.TF_BILINEAR)
     texture.set_editor_property('compression_settings', unreal.TextureCompressionSettings.TC_EDITOR_ICON)
     texture.set_editor_property('mip_gen_settings', unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
     EAL.save_loaded_asset(texture)

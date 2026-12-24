@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Builds Kaveri's sprites. One jointed figure, cut from figure.png, is posed for every frame, so she never changes shape. Needs numpy, scipy and pillow.
-Usage: python build_kaveri.py   (writes to the folder above this one; name moves to build only those into a test folder: python build_kaveri.py /tmp/out Sprint Jump)"""
+"""Builds Kaveri's sprites. She is a jointed puppet cut from portrait.png: each limb is bent along a curve and sampled
+straight from the portrait for every frame, so she keeps its detail and never changes shape. Needs numpy, scipy and pillow.
+Usage: python build_kaveri.py              (writes to the folder above this one)
+       python build_kaveri.py /tmp/out Sprint Jump   (only those moves, somewhere else)"""
 import json, math, os, sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -9,24 +11,39 @@ from scipy import ndimage as ndi
 from scipy.interpolate import PchipInterpolator, CubicSpline
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.dirname(HERE)
-W, H, GROUND, CX = 160, 144, 138, 84
-YY, XX = np.mgrid[0:H, 0:W].astype(float)
-R = lambda *c: np.array(c, float)
-# matched to figure.png, dark to light
-BLUE = R((18,24,52),(28,52,106),(36,74,144),(46,100,184),(60,126,216),(100,160,234))
-SKIN = R((56,28,22),(112,66,42),(156,94,60),(192,118,74),(210,138,88),(230,160,112))
-GOLD = R((78,44,20),(150,92,40),(206,134,56),(248,184,76),(255,214,100),(255,238,172))
-PINK = R((50,12,30),(98,26,54),(142,40,76),(194,52,98),(230,76,124),(250,112,142))
-LEATHER = R((36,20,18),(70,42,32),(98,62,44),(124,80,56),(146,98,68),(164,114,82))
+# Poses are in rig units (cell 160x144, floor at y 138). SCALE is sprite pixels per rig unit; the game's SpriteScale is 1.75/SCALE.
+SCALE, RW, RH, GROUND, CX = 2.5, 160, 144, 138, 84
+W, H = int(RW*SCALE), int(RH*SCALE)
+R = lambda *c: np.array(c, np.float32)
+# sampled from the portrait, dark to light
+BLUE = R((30,40,84),(38,58,108),(42,78,136),(50,98,164),(62,120,190),(84,150,208))
+GOLD = R((84,46,20),(140,88,34),(196,140,52),(226,176,78),(246,212,120),(255,238,176))
+PINK = R((74,20,46),(108,32,62),(148,44,80),(180,60,94),(208,84,114),(230,114,142))
+LEATHER = R((40,24,20),(64,42,34),(88,58,46),(108,74,58),(128,90,70),(146,106,84))
+CYAN = R((120,190,206),(196,236,240),(70,136,158),(244,255,255))
+SKIN_EDGE = R(74,34,26)
 
-# ---------- raster helpers ----------
+# ---------- the sheet of paper: which rig point each sprite pixel shows ----------
+class Paper:
+    def turn(s, deg=0, about=(0,0), to=None):
+        """Turn everything drawn from now on deg clockwise about a rig point, which lands on `to`."""
+        s.a = math.radians(deg); s.c = np.array(about, float); s.to = s.c if to is None else np.array(to, float)
+        x, y = (np.arange(W)+.5)/SCALE-.5-s.to[0], (np.arange(H)[:, None]+.5)/SCALE-.5-s.to[1]; c, q = math.cos(s.a), math.sin(s.a)
+        s.x = (c*x+q*y+s.c[0]).astype(np.float32); s.y = (-q*x+c*y+s.c[1]).astype(np.float32)
+        s.right, s.down = np.array([c, -q])/SCALE, np.array([q, c])/SCALE            # one sprite pixel, in rig units
+    def px(s, p):
+        """Rig points -> sprite pixels."""
+        d = np.atleast_2d(np.asarray(p, float))-s.c; c, q = math.cos(s.a), math.sin(s.a)
+        return (np.stack([c*d[:, 0]-q*d[:, 1], q*d[:, 0]+c*d[:, 1]], 1)+s.to+.5)*SCALE-.5
+    def box(s, p, pad):
+        q = s.px(p); lo = np.floor(q.min(0)-pad*SCALE-1).astype(int); hi = np.ceil(q.max(0)+pad*SCALE+2).astype(int)
+        return np.s_[max(lo[1],0):max(min(hi[1],H),0), max(lo[0],0):max(min(hi[0],W),0)]
+PAGE = Paper(); PAGE.turn()
+
 def over(dst, src):
     m = src[..., 3] > 0; dst[m] = src[m]
-
-def blank(): return np.zeros((H, W, 4))
-
-def edge(mask):
-    return mask & ~ndi.binary_erosion(mask, structure=ndi.generate_binary_structure(2, 1), border_value=1)
+def blank(): return np.zeros((H, W, 4), np.float32)
+def edge(mask): return mask & ~ndi.binary_erosion(mask, border_value=1)
 
 def spline(pts, n):
     """Catmull-Rom through pts, n samples."""
@@ -34,230 +51,186 @@ def spline(pts, n):
     u = np.linspace(0, len(p)-3-1e-6, n); i = u.astype(int); f = (u-i)[:, None]
     a, b, c, d = p[i], p[i+1], p[i+2], p[i+3]
     return .5*(2*b+(c-a)*f+(2*a-5*b+4*c-d)*f**2+(3*b-a-3*c+d)*f**3)
+def frame(path):
+    """Unit tangents and right-hand normals along a path."""
+    t = np.gradient(np.asarray(path, float), axis=0); t /= np.linalg.norm(t, axis=1)[:, None]+1e-9; return t, np.stack([t[:, 1], -t[:, 0]], 1)
 
 def tube(path, rad):
     """mask, t (0..1 along), s (-1..1 across; + is left of travel), for a variable-width tube."""
-    path = np.asarray(path); rad = np.asarray(rad)
-    tan = np.gradient(path, axis=0); tan /= np.linalg.norm(tan, axis=1)[:, None]+1e-9
-    pad = float(np.max(rad))+2; x0, x1 = np.clip([path[:, 0].min()-pad, path[:, 0].max()+pad+1], 0, W).astype(int); y0, y1 = np.clip([path[:, 1].min()-pad, path[:, 1].max()+pad+1], 0, H).astype(int)
-    full = [np.zeros((H, W), bool)]+[np.zeros((H, W)) for _ in range(4)]
-    if x1 <= x0 or y1 <= y0: return full
-    box = np.s_[y0:y1, x0:x1]; dx = XX[box][..., None]-path[:, 0]; dy = YY[box][..., None]-path[:, 1]
-    q = np.hypot(dx, dy)/np.maximum(rad, .01)
-    k = q.argmin(-1); t = k/(len(path)-1)
-    take = lambda v: np.take_along_axis(v, k[..., None], -1)[..., 0]
-    ddx, ddy, r = take(dx), take(dy), np.maximum(rad[k], .01)
-    s = (ddx*tan[k, 1]-ddy*tan[k, 0])/r
-    for a, v in zip(full, (take(q) <= 1, t, s, ddx/r, ddy/r)): a[box] = v
+    path = np.asarray(path, np.float32); rad = np.maximum(np.asarray(rad, np.float32), .01); tan, _ = frame(path)
+    full = [np.zeros((H, W), bool)]+[np.zeros((H, W), np.float32) for _ in range(4)]; box = PAGE.box(path, float(rad.max())); x, y = PAGE.x[box], PAGE.y[box]
+    if not x.size: return full
+    dx = x[..., None]-path[:, 0]; dy = y[..., None]-path[:, 1]; q = (dx*dx+dy*dy)/rad**2; k = q.argmin(-1)
+    take = lambda v: np.take_along_axis(v, k[..., None], -1)[..., 0]; ddx, ddy, r = take(dx), take(dy), rad[k]
+    for a, v in zip(full, (take(q) <= 1, k/(len(path)-1), (ddx*tan[k, 1]-ddy*tan[k, 0])/r, ddx/r, ddy/r)): a[box] = v
     return full
-
-def ink(mask, shade, ramp, outline=True, dim=0):
-    """shade 0..1 -> ramp colour, dark 1px rim."""
-    o = blank(); n = len(ramp)
-    i = np.clip((shade*(n-1)).round().astype(int)+1-dim, 1, n-1)
-    o[..., :3] = ramp[i]; o[..., 3] = 255*mask
+def ink(mask, shade, ramp, outline=True):
+    """shade 0..1 -> ramp colour, dark rim."""
+    o = blank(); n = len(ramp); o[..., :3] = ramp[np.clip((shade*(n-1)).round().astype(int)+1, 1, n-1)]; o[..., 3] = 255*mask
     if outline: o[edge(mask), :3] = ramp[0]
     return o
+def line(o, a, b, col, dots=None, wide=1):
+    a, b = PAGE.px(a)[0], PAGE.px(b)[0]; n = int(max(abs(b-a)))+1
+    for i, (x, y) in enumerate(zip(np.linspace(a[0], b[0], n).round().astype(int), np.linspace(a[1], b[1], n).round().astype(int))):
+        if 0 <= x < W and 0 <= y < H-wide: o[y:y+wide, x] = [*(dots if dots is not None and i % 5 > 2 else col), 255]
 
-def light(nx, ny):
-    nz = np.sqrt(np.clip(1-nx**2-ny**2, 0, 1))
-    return np.clip(.38*nx-.55*ny+.48*nz, -.4, 1)*.62+.24
+# ---------- cutting up the portrait. Its pixel (x, y) is rig (47+(x-445)/10, 54+(y-580)/10) ----------
+ART = np.asarray(Image.open(os.path.join(HERE, 'portrait.png')).convert('RGB')).astype(np.float32); PH, PW = ART.shape[:2]; UNIT = 10.
+PAPER_COL = R(232,225,207); BARE = np.abs(ART-PAPER_COL).max(-1) < 40
+for x0, y0, x1, y1 in ((434,184,472,210),(486,184,514,210)): BARE[y0:y1, x0:x1] = False       # the whites of her eyes
+rig = lambda x, y: np.array([47+(x-445)/UNIT, 54+(y-580)/UNIT])
+def region(*pts, wide=0):
+    m = Image.new('1', (PW, PH)); d = ImageDraw.Draw(m); d.line(pts, fill=1, width=wide) if wide else d.polygon(pts, fill=1); return np.asarray(m).copy()
+def fill(rgb, bad, within, upright=1.):
+    """Paint over bad pixels with the nearest good ones. upright < 1 prefers those above and below."""
+    i = ndi.distance_transform_edt(~(within & ~bad), sampling=(upright, 1), return_distances=False, return_indices=True); rgb = rgb.copy(); q = bad & within; rgb[q] = rgb[i[0][q], i[1][q]]; return rgb
+def piece(mask, rgb=ART, keep=False): return dict(rgb=rgb, a=mask & (keep | ~BARE))
 
-# ---------- her bow, from the bow-shot art ----------
-ART = np.asarray(Image.open(os.path.join(HERE, 'reference_full.png')).convert('RGB')).astype(float); AX, AY = 3, 14
-CUT = np.load(os.path.join(HERE, 'reference_full_parts.npz'))
+BOW_AREA = region((116,418),(122,410),(142,412),(158,426),(170,448),(186,490),(200,540),(216,576),(240,598),(262,609),(276,607),(282,622),(300,636),(340,658),(354,668),(366,675),(374,686),(396,712),(418,722),(426,730),(470,734),(555,729),(590,736),(606,750),(619,770),(610,780),(600,770),(580,754),(555,746),(500,754),(440,758),(400,747),(370,732),(340,720),(337,704),(343,692),(322,682),(284,660),(268,646),(250,653),(243,640),(214,622),(199,600),(181,564),(174,520),(164,470),(149,440),(135,426),(116,426))
+STRINGS = region((160,434),(590,737), wide=16)
+r_, g_, b_ = ART[..., 0], ART[..., 1], ART[..., 2]; TROUSER = b_ > r_*1.25
+YS, XS = np.mgrid[0:PH, 0:PW]
+DYE = R((36,44,92),(40,66,122),(46,84,146),(52,100,166),(62,120,190))
+def cloth_part(poly):
+    """A trouser leg or the hips, with the bow, its string and her hand painted out."""
+    chain = (r_ > 120) & (r_-b_ > 45) & (YS < 628); bow = ndi.binary_dilation(BOW_AREA, iterations=5) & (YS > 640); hand = ~TROUSER & (YS > 628) & (YS < 770)
+    big = ndi.binary_closing(bow | ndi.binary_dilation(hand & (BOW_AREA | (XS < 345)), iterations=3), iterations=4) & poly; thin = (STRINGS & (YS > 545) | ~TROUSER & (YS > 556)) & ~chain & (YS < 770)
+    q = poly & (~BARE | big | thin & ndi.binary_erosion(poly, iterations=6)) & (TROUSER | (YS < 770) | (r_ < 90)); rgb = fill(ART, thin & ~big, q & ~big)
+    good = np.where(big | ~q, np.nan, 1.)
+    for x in np.nonzero(big.any(0))[0]:                                # carry the folds straight through, in the portrait's flat tones
+        ys = np.nonzero(big[:, x])[0]; ok = np.nonzero(good[:, x] == 1)[0]
+        if len(ok): ok = ok[(ok > ys[0]-30) & (ok < ys[-1]+30)]
+        if len(ok): v = np.stack([np.interp(ys, ok, ndi.uniform_filter1d(rgb[ok, x, c], 5)) for c in range(3)], 1); rgb[ys, x] = v
+        else: rgb[ys, x] = DYE[1]
+    v = np.stack([ndi.uniform_filter(rgb[..., c], 5) for c in range(3)], -1)[big]; rgb[big] = DYE[((v[:, None]-DYE)**2).sum(-1).argmin(1)]
+    return dict(rgb=rgb, a=q)
+LEG_N = cloth_part(region((346,556),(334,620),(324,690),(317,730),(299,800),(274,850),(260,885),(260,915),(271,945),(290,966),(318,976),(346,974),(382,956),(406,926),(414,860),(427,800),(440,768),(455,700),(486,640),(498,585),(440,556)))
+LEG_F = cloth_part(region((450,560),(448,700),(440,768),(438,820),(424,890),(424,920),(440,946),(470,966),(495,968),(520,964),(545,946),(562,915),(558,870),(549,800),(552,700),(553,600),(545,556)))
+HIPS = cloth_part(region((380,508),(420,520),(470,538),(510,532),(526,514),(537,540),(550,580),(554,622),(520,612),(500,640),(450,652),(400,636),(334,626),(340,586),(352,556),(366,540)))
+FOOT = piece(region((466,962),(495,966),(521,962),(521,984),(526,1000),(548,1020),(580,1033),(584,1052),(566,1061),(540,1058),(505,1046),(472,1046),(465,1034),(467,1012),(464,1000),(466,984)))
+FOOT['a'] &= ~((ART.max(-1)-ART.min(-1) < 45) & (ART.min(-1) > 130))                       # the shadow on the floor
+ARM = piece(region((330,362),(331,340),(337,322),(350,307),(366,304),(388,328),(404,350),(398,370),(374,394),(370,408),(362,440),(354,480),(344,530),(332,575),(335,600),(332,624),(339,650),(338,660),(322,664),(322,685),(326,694),(312,697),(290,681),(279,655),(284,630),(284,580),(292,572),(292,510),(304,470),(312,432),(312,414),(317,406),(310,396),(312,374),(318,352)))
+TORSO = piece(region((412,235),(465,262),(467,290),(486,300),(510,303),(530,328),(533,350),(541,350),(546,386),(541,408),(521,432),(520,470),(517,495),(526,520),(536,545),(480,592),(370,545),(380,512),(392,502),(362,442),(368,408),(394,378),(400,355),(394,366),(376,372),(356,366),(341,352),(334,338),(338,322),(350,306),(364,299),(398,298),(398,284),(411,270)))
+HEAD = region((349,200),(354,170),(362,146),(376,122),(400,97),(420,89),(472,90),(512,112),(532,135),(541,165),(541,196),(530,214),(518,218),(512,206),(509,222),(504,242),(492,260),(480,273),(464,273),(440,263),(420,246),(412,232),(400,226),(388,216),(385,200),(366,206))
+BACK = piece(region((440,150),(520,150),(541,190),(527,216),(526,236),(536,268),(532,290),(516,307),(490,307),(466,298),(440,260),(415,300),(372,297),(346,272),(336,240),(350,200)))
+JHUMKA = piece(region((399,221),(411,221),(412,238),(418,250),(417,268),(391,268),(391,250),(398,238)))     # her near earring
+JHUMKA['a'] &= (r_ > b_*1.5) & (r_ > 90)
+BACK = {**BACK, 'rgb': fill(ART, region((386,206),(420,206),(420,272),(386,272)), region((340,200),(425,200),(425,300),(340,300)) & (r_ > g_*1.7))}
+TORSO['rgb'] = fill(ART, region((330,330),(399,330),(399,376),(330,376)) & (b_ > r_*.8), region((330,300),(399,300),(399,376),(330,376)) & ~BARE & (r_ > b_*1.3))      # shoulder, under the sleeve
+ARM_F = {**ARM, 'a': ARM['a'] & ~region((374,290),(420,290),(420,400),(368,400),(372,350)) & ~region((325,290),(420,290),(420,322),(325,322))}
+def lids():
+    im = Image.fromarray(ART.astype(np.uint8)); d = ImageDraw.Draw(im)
+    for x0, y0, x1, y1 in ((437,188,468,208),(490,188,511,208)): d.rectangle((x0,y0,x1,y1), fill=(186,116,78)); d.line([(x0-2,y0+8),(x0+6,y0+14),((x0+x1)//2,y0+17),(x1-4,y0+15),(x1+1,y0+11)], fill=(48,22,24), width=4)
+    return np.asarray(im).astype(np.float32)
+FACE, BLINK = piece(HEAD), piece(HEAD, lids())
+QUIVER = piece(region((224,212),(238,180),(262,166),(302,170),(317,215),(314,240),(338,270),(352,268),(363,300),(345,310),(333,335),(322,356),(312,346),(288,306),(280,290),(255,262)))
+QUIVER['a'] &= ~((r_ > g_*1.45) & (b_ > g_*1.02))                                          # her hair between the arrows
+def bow_piece():
+    im = Image.fromarray(ART.astype(np.uint8)); d = ImageDraw.Draw(im)                      # the grip, where her hand hid it
+    for w, c in ((22,1),(17,2),(8,3)): d.line([(272,634),(344,682)], fill=tuple(LEATHER[c].astype(int).tolist()), width=w)
+    for i in range(6): x, y = 278+11*i, 638+7.4*i; d.line([(x+6,y-9),(x-6,y+9)], fill=tuple(LEATHER[0].astype(int).tolist()), width=2)
+    return piece(BOW_AREA | region((272,634),(344,682), wide=22), np.asarray(im).astype(np.float32), keep=BOW_AREA & False)
+BOW = bow_piece(); BOW['a'] |= region((272,634),(344,682), wide=22)
 
-# ---------- pieces of the standing figure. Its pixel (x, y) is (x-39, y-37) in rig coordinates ----------
-FIGURE = np.asarray(Image.open(os.path.join(HERE, 'figure.png'))).astype(float)
-def piece(pts):
-    m = Image.new('1', (W, H)); ImageDraw.Draw(m).polygon(pts, fill=1); a = FIGURE.copy(); a[~np.asarray(m)] = 0; return a[37:, 39:]
-HEAD = piece([(72,48),(76,41),(80,38),(88,38),(93,40),(96,45),(96,52),(93,54),(92,59),(90,61),(82,61),(80,60),(78,58),(76,55),(71,53)])
-TORSO = piece([(80,62),(90,62),(93,65),(94,69),(94,74),(91,77),(91,83),(92,86),(90,89),(85,88),(77,85),(80,82),(80,77),(77,74),(77,71),(80,69),(80,65)])
-HIPS = piece([(76,85),(92,85),(94,90),(95,97),(84,97),(74,96),(75,90)])
-DRAPE = piece([(76,87),(84,87),(85,93),(79,101),(74,107),(69,107),(69,103),(73,96)])
-SASH = piece([(86,89),(91,89),(91,105),(89,108),(87,107),(86,103)])
-for i in range(24):                                                    # strap that carries the bow
-    x, y = round(39+i*.62), round(27+i*.74)
-    if TORSO[y, x, 3] and y < 47: TORSO[y, x, :3] = LEATHER[2]; TORSO[y, x+1, :3] = LEATHER[1]
-for y, x in zip(*np.nonzero(edge(TORSO[..., 3] > 0))):                 # her arm used to cover this side
-    if x < 41 and y > 32: TORSO[y, x, :3] = BLUE[0] if y < 41 else SKIN[1]
-BLINK = HEAD.copy()
-for x in range(45, 50): BLINK[14:16, x, :3] = SKIN[3]; BLINK[16, x, :3] = SKIN[0]
-
-def epx(a):
-    p = np.pad(a, ((1,1),(1,1),(0,0)), mode='edge'); P = a
-    A, B, C, D = p[:-2,1:-1], p[1:-1,2:], p[1:-1,:-2], p[2:,1:-1]
-    eq = lambda x, y: (abs(x-y).sum(-1) < 24)[..., None]
-    o = np.zeros((a.shape[0]*2, a.shape[1]*2, a.shape[2]))
-    o[::2, ::2] = np.where(eq(C,A)&~eq(C,D)&~eq(A,B), A, P); o[::2, 1::2] = np.where(eq(A,B)&~eq(A,C)&~eq(B,D), B, P)
-    o[1::2, ::2] = np.where(eq(D,C)&~eq(D,B)&~eq(C,A), C, P); o[1::2, 1::2] = np.where(eq(B,D)&~eq(B,A)&~eq(D,C), D, P)
-    return o
-def big(a):
-    for _ in range(3): a = epx(a)
-    return a
-
-def stamp(src8, pivot, at, deg):
-    """Rotate an 8x-enlarged piece about pivot and drop it at `at` (clean pixel rotation)."""
-    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
-    ax, ay = round(at[0]), round(at[1]); dx, dy = XX-ax, YY-ay
-    sx, sy = c*dx+s*dy+pivot[0]+.5, -s*dx+c*dy+pivot[1]+.5
-    ix, iy = (sx*8).astype(int), (sy*8).astype(int)
-    ok = (ix >= 0)&(iy >= 0)&(ix < src8.shape[1])&(iy < src8.shape[0])
-    o = blank(); o[ok] = src8[iy[ok], ix[ok]]; return o
-
-HEAD8, BLINK8 = big(HEAD), big(BLINK)
-PELVIS, NECK = np.array([47., 54.]), np.array([47., 24.])
-LIFT = 0      # visible neck, px
-
-def spine(y, lean, bend, ext):
-    """x offset and new y (both from the pelvis) of torso row y: lean + curve, stretched at the midriff."""
-    h = 54.-y; v = np.clip(h/30, 0, 1.3)
-    return math.tan(math.radians(lean))*h+bend*v*v-.6*bend*np.sin(np.pi*np.clip(v, 0, 1)), -h-(ext if y < 44 else 0)
-def bend_stamp(src, at, lean, bend, ext):
-    """Whole-pixel row shifts, so the art flexes but stays crisp."""
-    o = blank(); ax, ay = round(at[0]), round(at[1]); e = round(ext)
-    rows = [(y, -(54-y)-(e if y < 44 else 0)) for y in range(src.shape[0]) if not (e < 0 and 44 <= y < 44-e)]
-    if e > 0: rows += [(44, -10-i) for i in range(1, e+1)]
-    for y, dy in rows:
-        xs = np.nonzero(src[y, :, 3])[0]
-        if len(xs): o[ay+dy, xs+ax-47+round(float(spine(y, lean, bend, 0)[0]))] = src[y, xs]
-    return o
-def tilt_stamp(src, at, deg):
-    o = blank(); k = math.tan(math.radians(deg)); ax, ay = round(at[0]), round(at[1])
-    for y in range(src.shape[0]):
-        xs = np.nonzero(src[y, :, 3])[0]
-        if len(xs): o[ay+y-24-LIFT, xs+ax-47+round(k*(17-y))] = src[y, xs]
-    return o
-
-HAIR_L, SCARF_L, HANG = 46., 45., 22.
-def stampraw(src, pel, chain=None):
-    """Stamp a piece at the hips. chain: lets it hang and swing, row by row."""
-    o = blank(); ys, xs = np.nonzero(src[..., 3]); dx = 0
-    if chain is not None: c = chain-chain[0]; dx = np.interp(ys-50, np.linspace(0, HANG, len(c)), c[:, 0]).round().astype(int)
-    y, x = ys+round(pel[1])-54, xs+round(pel[0])-47+dx; ok = (y >= 0)&(y < H)&(x >= 0)&(x < W); o[y[ok], x[ok]] = src[ys[ok], xs[ok]]; return o
+SUB = [(-.25,-.25),(.25,-.25),(-.25,.25),(.25,.25)]
+def sample(part, box, where, dim):
+    """Average four samples a pixel, so edges stay clean at any angle."""
+    o = blank(); shape = PAGE.x[box].shape
+    if not PAGE.x[box].size: return o
+    rgb = np.zeros((*shape, 3), np.float32); n = np.zeros(shape, np.float32)
+    for a, b in SUB:
+        d = PAGE.right*a+PAGE.down*b; u, v = where(PAGE.x[box]+d[0], PAGE.y[box]+d[1]); u, v = u.round().astype(int), v.round().astype(int)
+        ok = (u >= 0) & (v >= 0) & (u < PW) & (v < PH); u, v = np.where(ok, u, 0), np.where(ok, v, 0); ok &= part['a'][v, u]; rgb += part['rgb'][v, u]*ok[..., None]; n += ok
+    k = o[box]; k[..., :3] = rgb/np.maximum(n, 1)[..., None]*dim; k[..., 3] = 255*(n >= 2); return o
+def rigid(part, pivot, at_, deg=0, dim=1.):
+    """Turn a piece deg clockwise about its portrait pixel `pivot` and pin that to a rig point."""
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg)); ys, xs = np.nonzero(part['a']); q = np.array([(x, y) for x in (xs.min(), xs.max()) for y in (ys.min(), ys.max())])-pivot
+    box = PAGE.box(np.stack([c*q[:, 0]-s*q[:, 1], s*q[:, 0]+c*q[:, 1]], 1)/UNIT+at_, 0)
+    def where(x, y): x, y = x-at_[0], y-at_[1]; return (c*x+s*y)*UNIT+pivot[0], (-s*x+c*y)*UNIT+pivot[1]
+    return sample(part, box, where, dim)
+def bent(part, curve, axis, pad, dim=1.):
+    """Bend a piece so that its axis, in portrait pixels, follows a curve, point for point."""
+    curve, axis = np.asarray(curve, np.float32), np.asarray(axis, np.float32); (t, n), (tt, tn) = map(frame, (curve, axis)); t, n, tt, tn = (q.astype(np.float32) for q in (t, n, tt, tn))
+    k_ = np.linalg.norm(np.gradient(axis, axis=0), axis=1)/np.maximum(np.linalg.norm(np.gradient(curve, axis=0), axis=1), 1e-3); k_[[0, -1]] = UNIT; k_ = k_.astype(np.float32)
+    def where(x, y):
+        dx, dy = x[..., None]-curve[:, 0], y[..., None]-curve[:, 1]; k = (dx*dx+dy*dy).argmin(-1); x, y = x-curve[k, 0], y-curve[k, 1]
+        a, u = (x*t[k, 0]+y*t[k, 1])*k_[k], (x*n[k, 0]+y*n[k, 1])*UNIT; return axis[k, 0]+tt[k, 0]*a+tn[k, 0]*u, axis[k, 1]+tt[k, 1]*a+tn[k, 1]*u
+    return sample(part, PAGE.box(curve, pad), where, dim)
+def elbowed(a, b, c, soft, n=26):
+    """a to b to c with the corner at b rounded off; half the samples on each side."""
+    a, b, c = (np.asarray(q, float) for q in (a, b, c)); u = np.linspace(0, 1, n)[:, None]; p, q = a+(b-a)*(1-soft), b+(c-b)*soft; k = max(4, int(n*soft))
+    v = np.linspace(0, 1, 2*k+1)[:, None]; mid = (1-v)**2*p+2*v*(1-v)*b+v*v*q; m = n-k; u = np.linspace(0, 1, m)[:, None]
+    return np.vstack([(a+(p-a)*u)[:-1], mid, (q+(c-q)*u)[1:]])
 
 # ---------- body parts ----------
 def ik(a, b, l1, l2):
     d = b-a; L = np.linalg.norm(d); m = min(L, l1+l2-.2); d = d/max(L, .01)
     x = (l1*l1-l2*l2+m*m)/(2*m); h = math.sqrt(max(l1*l1-x*x, 0))
     return a+d*x+h*np.array([d[1], -d[0]]), a+d*m      # knee toward +x
+SHIN = 21.6
+AXIS_N = [(395,590),(364,794),(318,998)]; AXIS_F = [(498,590),(494,794),(495,998)]
+def leg(hip, ankle, foot, far):
+    knee, ankle = ik(hip, ankle, SHIN, SHIN); o = rigid(FOOT, (495,998), ankle, foot, .84 if far else 1)
+    over(o, bent(LEG_F if far else LEG_N, elbowed(hip, knee, ankle, .42), elbowed(*(AXIS_F if far else AXIS_N), .42), 11, .84 if far else 1)); return o
 
-def leg(hip, ankle, foot, dim, soft=(0,0)):
-    knee, ankle = ik(hip, ankle, 21.6, 21.6); o = blank()
-    # foot
-    a = math.radians(foot); f = np.array([math.cos(a), math.sin(a)]); dn = np.array([-f[1], f[0]])
-    heel = ankle+dn*2.6-f*1.4; toe = ankle+dn*3.3+f*8.6
-    m, t, s, nx, ny = tube(spline([ankle-(ankle-knee)*-.12, heel, (heel+toe)/2-dn*.8, toe], 24), np.interp(np.linspace(0,1,24), [0,.35,.7,1], [2.9,2.9,2.7,2.0]))
-    over(o, ink(m, light(nx, ny)*.85, SKIN, dim=dim))
-    sh = (ankle-knee)/22; m, t, s, nx, ny = tube(np.linspace(ankle-sh*9, ankle+sh, 12), np.linspace(4.2, 2.9, 12))
-    over(o, ink(m, light(nx, ny)*.9, SKIN, dim=dim))
-    al = (XX-ankle[0])*sh[0]+(YY-ankle[1])*sh[1]; m, t, s, nx, ny = tube(np.linspace(ankle-sh*2.6, ankle-sh*1.2, 4), [3.6]*4); m &= (al > -3.4) & (al < -.6)
-    over(o, ink(m, light(nx, ny)+.2, GOLD, dim=dim))
-    # trouser: baggy, gathered at the ankle
-    end = ankle-sh*8.6; sh_ = sh
-    sag = np.array([.8*soft[0], .7*soft[1]])
-    path = spline([hip, (hip+knee)/2, knee-(knee-(hip+end)/2)*.10, (knee+end)/2-(sh[[1,0]]*[1,-1])*-.6+sag, end], 46)
-    m, t, s, nx, ny = tube(path, np.interp(np.linspace(0,1,46), [0,.22,.5,.76,.91,1], [6.6,8.4,8.9+.5*soft[1],9.2+.9*soft[1],7.4+.6*soft[1],3.9]))
-    low = np.clip((t-.38)/.4, 0, 1)                                     # folds gather toward the ankle
-    sh = .40+.44*light(nx, ny)-.20*low+.13*np.sin(5.2*s-6*t+1.2)*(1-low*.4)+low*.17*np.sin(9*s*(1.25-.5*t)+7*t)
-    over(o, ink(m, sh-.06*dim, BLUE, dim=dim))
-    past = np.roll(m, (-round(sh_[1]*3.4), -round(sh_[0]*3.4)), (0, 1)); hem = m & ~edge(m) & ~past & (t > .8) & (np.hypot(XX-end[0], YY-end[1]) < 7.5); o[hem, :3] = GOLD[np.clip((3.2+1.2*nx-dim).round().astype(int), 1, 4)][hem]      # gold hem
-    return o
+UPPER, FORE, HAND = 14.6, 12.8, 3.4                                    # arm lengths
+def arm_at(sh, up, bend, wrist, short=1):
+    v = lambda d: np.array([math.sin(math.radians(d)), math.cos(math.radians(d))]); el = sh+v(up)*UPPER*short; wr = el+v(up+bend)*FORE; return el, wr, wr+v(up+bend+wrist)*HAND
+def hand_at(*a): return arm_at(*a)[2]
+def arm(sh, up, bend, wrist, far, short=1):
+    el, wr, hd = arm_at(sh, up, bend, wrist, short); c = elbowed(sh, el, wr, .22); axis = elbowed((358,335),(331,488),(312,622), .22)
+    return bent(ARM_F if far else ARM, np.vstack([c[:-1], elbowed(wr, (wr+hd)/2, hd, .5, 6)]), np.vstack([axis[:-1], elbowed((312,622),(311,640),(310,658), .5, 6)]), 7, .8 if far else 1)
 
-def arm(sh, up, bend, wrist, dim, short=1):
-    v = lambda d: np.array([math.sin(math.radians(d)), math.cos(math.radians(d))])
-    el = sh+v(up)*13.5*short; wr = el+v(up+bend)*12; o = blank()
-    def seg(p, r, ramp, k=1., b=0.):
-        n = 16; m, t, s, nx, ny = tube(np.linspace(p[0], p[1], n), np.linspace(*r, n)); over(o, ink(m, light(nx, ny)*k+b, ramp, dim=dim))
-    def band(c, d, hw, r):
-        al = (XX-c[0])*d[0]+(YY-c[1])*d[1]; la = (XX-c[0])*d[1]-(YY-c[1])*d[0]; m = (abs(al) <= hw)&(abs(la) <= r+.3)
-        q = np.clip((light(la/r*d[1], -la/r*d[0])*5).round().astype(int)+1-dim, 1, 5); k = blank()
-        k[..., :3] = GOLD[q]; k[..., 3] = 255*m; k[m & (abs(la) > r-.7), :3] = GOLD[0]; k[m & (al > hw-.9) & (abs(la) <= r-.7), :3] = GOLD[1]; over(o, k)
-    fo = up+bend+wrist; pm = wr+v(fo)*2.2                              # palm, curled fingers, thumb
-    parts = [((wr, pm+v(fo)*.8), (2.4, 2.8)), ((pm+v(fo)*.8, pm+v(fo+30)*3.7), (2.5, 1.9)), ((pm+v(fo+80)*1.0, pm+v(fo+48)*3.4), (1.4, 1.1))]
-    mm = np.zeros((H, W), bool); sh_ = np.zeros((H, W))
-    for q, rr in parts: m, t, s_, nx, ny = tube(np.linspace(*q, 12), np.linspace(*rr, 12)); sh_[m] = light(nx, ny)[m]; mm |= m
-    over(o, ink(mm, sh_*.6+.42, SKIN, dim=dim))
-    seg((sh, el), (3.5, 2.7), SKIN); seg((el, wr+v(up+bend)*.8), (2.7, 2.1), SKIN)
-    d = v(up+bend); band(sh+v(up)*7, v(up), .9, 3.1)                   # armlet, two bangles
-    band(wr-d*.8, d, .9, 2.9); band(wr-d*3.2, d, .9, 2.9)
-    return o
-
-GRIP, NOCKS = np.array([87., 21.]), np.array([[67.,-9.5],[75.,53.5]])     # her hand on the bow, and where the string ties on
-def bow_cut():
-    a = np.dstack([ART, CUT['bow']*255.]); yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]].astype(float); xx -= AX; yy -= AY
-    for y in range(13, 29):                                            # the grip was hidden by her hand
-        c = round(np.interp(y, [13, 28], [85.6, 87]))
-        for dx, g in ((-2,0),(-1,2),(0,4),(1,3),(2,0)):
-            if not a[y+AY, c+dx+AX, 3]: a[y+AY, c+dx+AX] = [*GOLD[g], 255]
-    return a
-BOW = bow_cut(); BOW8 = None
-def line(o, a, b, col, dots=None):
-    n = int(max(abs(b[0]-a[0]), abs(b[1]-a[1])))+1
-    for i, (x, y) in enumerate(zip(np.linspace(a[0], b[0], n).round().astype(int), np.linspace(a[1], b[1], n).round().astype(int))):
-        if 0 <= x < W and 0 <= y < H: o[y, x] = [*(dots if dots is not None and i % 3 == 2 else col), 255]
-STRING = R((120,190,206),(196,236,240),(70,136,158),(244,255,255))
+GRIP = np.array([310.,657.]); NOCKS = np.array([[578.,733.],[168.,441.]])  # her hand on the bow, and where the string ties on
 def bow(hand, deg, string=True):
-    """The bow in her hand, turned deg clockwise, string slack-straight unless she is shooting."""
-    global BOW8
-    if BOW8 is None: BOW8 = big(BOW)
+    """The bow in her hand, turned deg clockwise from upright. string: draw it straight."""
     o = blank(); n = nocks(hand, deg)
-    if string: line(o, n[0], n[1], STRING[0], STRING[1])
-    over(o, stamp(BOW8, GRIP+[AX, AY], hand, deg)); return o
+    if string: line(o, n[0], n[1], CYAN[0], CYAN[1])
+    over(o, rigid(BOW, GRIP, hand, deg-125)); return o
 def nocks(hand, deg):
-    k = math.radians(deg); return (NOCKS-GRIP)@np.array([[math.cos(k), -math.sin(k)], [math.sin(k), math.cos(k)]]).T+hand
+    k = math.radians(deg-125); return (NOCKS-GRIP)/UNIT@np.array([[math.cos(k), -math.sin(k)], [math.sin(k), math.cos(k)]]).T+hand
 def shot(o, fore, back, deg, string, arrow, spark):
     """String, arrow and flash. string: 1 = pulled to her hand, else sideways wobble of the straight string."""
-    N = nocks(fore, deg); tip = fore+[14,-.5]
+    N = nocks(fore, deg); tip = fore+[14,-.5]; d = (tip-back)/np.linalg.norm(tip-back); n = np.array([-d[1], d[0]])
     if arrow:
-        for q in N: line(o, q, back, STRING[0], STRING[1])
-        line(o, back+[0,1], tip+[0,1], STRING[2]); line(o, back, tip, STRING[3])
-        for d in (-3, 3): line(o, tip-[4,d], tip, STRING[1])
-    else: mid = N.mean(0)+[string,0]; line(o, N[0], mid, STRING[0], STRING[1]); line(o, mid, N[1], STRING[0], STRING[1])
+        for q in N: line(o, q, back, CYAN[0], CYAN[1])
+        line(o, back-n*.4, tip-n*.4, CYAN[1], wide=2); line(o, back, tip, CYAN[3], wide=2); line(o, back+n*.6, tip+n*.6, CYAN[2])
+        for k in np.linspace(0, 1, 9): line(o, tip-d*4*k+n*2.2*k, tip-d*4*k-n*2.2*k, CYAN[3 if k < .6 else 1])
+        for k in (1, 2.2, 3.4): line(o, back+d*k, back+d*(k-1.6)+n*1.8, CYAN[1]); line(o, back+d*k, back+d*(k-1.6)-n*1.8, CYAN[1])
+    else: mid = N.mean(0)+[string,0]; line(o, N[0], mid, CYAN[0], CYAN[1]); line(o, mid, N[1], CYAN[0], CYAN[1])
     r = [0,3,6,8,5][spark]
-    for j in range(8 if spark else 0):
-        g = math.pi*j/4+.12; e = tip+r*(1 if j % 2 == 0 else .62)*np.array([math.cos(g), math.sin(g)]); line(o, tip+(e-tip)*(.25 if arrow else .5), e, STRING[1] if j % 2 else STRING[3])
-def hand_at(sh, up, bend, wrist, short=1):
-    v = lambda d: np.array([math.sin(math.radians(d)), math.cos(math.radians(d))]); return sh+v(up)*13.5*short+v(up+bend)*12+v(up+bend+wrist)*3.4
+    for j in range(12 if spark else 0):
+        g = math.pi*j/6+.12; e = tip+r*(1 if j % 3 == 0 else .55)*np.array([math.cos(g), math.sin(g)]); line(o, tip+(e-tip)*(.2 if arrow else .5), e, CYAN[1] if j % 2 else CYAN[3], wide=2 if j % 3 == 0 else 1)
 
-def cloth(chain, w0, w1, dim=0, side=1, tip=.80):
-    n = 60; p = spline(chain, n); u = np.linspace(0, 1, n)
-    m, t, s, nx, ny = tube(p, np.interp(u, [0,.3,.8,1], [w0,(w0+w1)/2,w1,w1*1.3]))
-    d = p[-1]-p[-5]; d /= np.linalg.norm(d); al = (XX-p[-1, 0])*d[0]+(YY-p[-1, 1])*d[1]
-    m &= (t < .97) | (al <= 2.4*abs(s)-1+1.2*s*side)                  # swallowtail
-    o = ink(m, .50+.20*np.sin(8*t+1.2*s)-.16*s*side+.14*np.sin(5.5*s+5*t), BLUE, dim=dim); rim = edge(m)
-    g = m & ~rim & (s*side > .50); o[g, :3] = GOLD[3-dim]; o[g & (np.sin(26*t) > .75), :3] = GOLD[4-dim]
-    b = m & ~rim & (t > tip-.09) & (t < tip-.04); o[b, :3] = GOLD[2]
-    e = m & ~rim & (t > tip); o[e, :3] = GOLD[2]
-    o[e & ((XX+2*YY).astype(int) % 5 == 0), :3] = BLUE[2]; o[e & ((XX+2*YY).astype(int) % 5 == 2), :3] = GOLD[3]
+def cloth(chain, w0, w1, side=-1, tip=.80):
+    """Her scarf: folds along its length, gold hem, embroidered end."""
+    n = 60; p = spline(chain, n); u = np.linspace(0, 1, n); m, t, s, nx, ny = tube(p, np.interp(u, [0,.3,.8,1], [w0,(w0+w1)/2,w1,w1*1.3]))
+    d = p[-1]-p[-5]; d /= np.linalg.norm(d); al = (PAGE.x-p[-1, 0])*d[0]+(PAGE.y-p[-1, 1])*d[1]; m &= (t < .97) | (al <= 2.4*abs(s)-1+1.2*s*side)
+    fold = np.sin(7*s+5*t+2*np.sin(6*t)); o = ink(m, .46+.16*np.sin(8*t+1.2*s)-.14*s*side+.17*fold, BLUE); o[m & (abs(fold+.93) < .05), :3] = BLUE[0]; rim = edge(m)
+    hem = m & ~rim & (abs(s) > .76); o[hem, :3] = GOLD[np.where(np.sin(60*t) > .6, 4, 3)][hem]; o[m & ~rim & (abs(abs(s)-.66) < .06), :3] = GOLD[0]
+    for a, b in ((tip-.07, tip-.045), (tip-.02, tip+.01), (.965, 1.1)): q = m & ~rim & (t > a) & (t < b); o[q, :3] = GOLD[3]
+    e = m & ~rim & (t > tip+.02) & (t < .955); v = (abs(((t-tip)/.06) % 1-.5)*2+abs((s*2.2) % 1-.5)*2); o[e & (v < .55), :3] = GOLD[4]; o[e & (v >= .55) & (v < .95), :3] = GOLD[2]
     return o
 
-# hair locks: root on the head (reference coords), length, width, brightness
-# (root, length, width, brightness, phase, fan)
-LOCKS = [((38,20),34,4.4,-.30,.0,-11),((37,18),45,5.0,-.20,.35,-6),((36,16),54,5.2,-.06,.6,-1),((37,8),37,4.0,.04,1.7,12),((36,13),47,5.2,.05,.9,4),((37,10),55,5.0,.15,1.2,8)]
+# hair locks, back to front: root on her head (rig), length, width, brightness, phase, fan
+LOCKS = [((38,22),30,4.4,-.30,.0,-13),((37,20),38,4.4,-.26,.5,-9),((38,18),46,4.6,-.22,.9,-5),((37,17),53,4.4,-.16,.3,-1),((37,10),40,3.4,-.16,1.7,12),((37,14),50,4.4,-.12,1.4,3),((37,19),44,3.0,-.02,1.1,-7),((36.5,16),56,3.2,.0,.6,1),
+         ((37,12),52,3.4,.02,1.9,6),((38,9.5),34,2.6,.02,1.0,14),((37,18),36,2.2,.06,2.4,-10),((37,14.5),45,3.0,.08,.2,2),((38,11),58,2.8,.10,1.3,8),((37,17),50,1.3,.12,2.9,-4),((38,12.5),40,1.5,.16,2.2,10),((37,15.5),59,1.1,.10,3.4,4)]
 def hair(c):
-    """Loose locks that share one physics chain, fanned out and curling at the tips like the still."""
-    c = spline(c, 40); chains = []
+    """Loose locks that share one physics chain, each with its own strands and highlights, curling at the tips."""
+    c = spline(c, 40); o = blank(); un = np.zeros((H, W), bool); top = np.array([39.,14.])
     for root, L, w, b, ph, fan in LOCKS:
-        k = c[:max(8, int(40*L/58))]-c[0]; d = np.gradient(k, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]+1e-9; u = np.linspace(0, 1, len(k))
-        chains.append((k+c[0]+(np.array(root)-[39,14])*.8+np.stack([d[:, 1], -d[:, 0]], 1)*(-.95*fan*u**1.2+u**.8*(3.6*np.sin(6.8*u-1.1+.5*ph)+2.2*u*np.sin(10*u+2.4*ph)))[:, None])[::3])
-    o = blank(); un = np.zeros((H, W), bool)
-    for (root, L, w, b, ph, fan), c in zip(LOCKS, chains):
-        n = 70; u = np.linspace(0, 1, n); p = spline(c, n)
-        m, t, s, nx, ny = tube(p, np.interp(u, [0,.2,.55,.8,.93,1], [w,w*1.1,w*.95,w*.62,w*.34,.9]))
-        sh = .45+b-.26*s-.10*t+.10*np.sin(3.4*s+3*t+ph)+.12*np.sin(8*t+ph)*(1-abs(s))
-        k = ink(m, sh, PINK, outline=False); under = edge(m) & un & (t > .30) & (s < 0); k[under, :3] = PINK[1]
-        over(o, k); un |= m
-    un = ndi.binary_closing(un, iterations=1) & (o[..., 3] > 0); o[edge(un), :3] = PINK[0]; return o
-
-def dot(o, at_, c):
-    x, y = round(float(at_[0])), round(float(at_[1]))
-    if 0 <= x < W and 0 <= y < H: o[y, x] = [*c, 255]
+        k = c[:max(8, int(40*L/60))]-c[0]; _, nn = frame(k); u = np.linspace(0, 1, len(k)); a = k+c[0]+(np.array(root)-top)*.8
+        n = 70; p = spline((a+nn*(-.95*fan*u**1.2+u**.8*(3.2*np.sin(6.4*u-1.1+.5*ph)+2.*u*np.sin(9*u+2.4*ph)))[:, None])[::3], n); u = np.linspace(0, 1, n)
+        m, t, s, nx, ny = tube(p, np.interp(u, [0,.15,.45,.7,.88,1], [w,w*1.1,w,w*.66,w*.34,.5]))
+        wave = s*w+.5*np.sin(7*t+ph*3); strand = np.sin(wave*2.3+ph*4); fine = np.sin(wave*5.2+ph*7+3*t)
+        shine = np.exp(-((t-.26-.05*fine-.03*strand)/.07)**2)+.8*np.exp(-((t-.60-.05*fine)/.06)**2)
+        k = ink(m, .42+b-.10*s-.10*t+.13*strand+.07*fine+.26*shine, PINK, outline=False); rim = edge(m); k[rim, :3] = PINK[1]; k[rim & (s > 0) & (w > 2), :3] = PINK[0]; over(o, k); un |= m
+    o[edge(un), :3] = PINK[0]; return o
 
 def ripple(c, amp, ph, k=1.25, fan=0):
-    n = 16; c = spline(c, n); u = np.linspace(0, 1, n); d = np.gradient(c, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]+1e-9
-    return c+np.stack([d[:, 1], -d[:, 0]], 1)*(amp*u**.9*np.sin(2*math.pi*k*u-ph)-fan*u**1.7)[:, None]
+    n = 16; c = spline(c, n); u = np.linspace(0, 1, n); _, nn = frame(c); return c+nn*(amp*u**.9*np.sin(2*math.pi*k*u-ph)-fan*u**1.7)[:, None]
 
+HAIR_L, SCARF_L, HANG = 46., 45., 22.
 # ---------- cloth / hair physics ----------
 class Chain:
     def __init__(s, L, n, lift=0): s.n, s.l, s.p, s.lift = n, L/(n-1), None, lift
@@ -278,7 +251,7 @@ class Chain:
 # ---------- poses
 # hip: x,y offset (y down) | lean: whole torso, degrees | bend: chest ahead(+)/behind(-) of the hips, px | ext: torso stretch px
 # twist: near shoulder forward px | hipt: near hip forward px | tilt: head | hx,hy: head offset
-# back: how far the bow has moved from her back (0) to the hand that holds it (1) | hold: which hand, 'near' or 'far'
+# back: 1 once the bow is in the hand that holds it, 0 while she has no bow | hold: which hand, 'near' or 'far'
 # short: near upper arm drawn shorter, for when it points away from us
 # spin: whole body, degrees forward | shot: string, arrow, spark (see shot())
 # near/far: ankle from hip x,y + foot angle | na/fa: upper-arm angle, elbow bend, wrist | wind x,y
@@ -368,7 +341,7 @@ def jump(n=36):
 
 def reach(hand, short):
     """Upper-arm angle and elbow bend that put her near hand (from the shoulder) at hand, elbow behind."""
-    a, b = 13.5*short, 15.4; L = min(max(math.hypot(*hand), abs(a-b)+.05), a+b-.6); at_ = math.degrees(math.atan2(*hand))
+    a, b = UPPER*short, FORE+HAND; L = min(max(math.hypot(*hand), abs(a-b)+.05), a+b-.6); at_ = math.degrees(math.atan2(*hand))
     return at_-math.degrees(math.acos((a*a+L*L-b*b)/(2*a*L))), 180-math.degrees(math.acos((a*a+b*b-L*L)/(2*a*b)))
 
 def attack(stand=None, shots=1):
@@ -427,64 +400,56 @@ def flip(way, n=26):
     return P
 
 def skeleton(p):
-    pel = BASE+p['hip']; L, B, E = float(p['lean']), .3*float(p['bend']), float(p['ext'])
-    def at(r): x, y = spine(r[1], L, B, E); return pel+[r[0]-47+x, y]
-    neck = at(NECK)+p['head']*[.25,1]; k = math.tan(math.radians(.3*float(p['tilt'])))
-    hd = lambda r: neck+[r[0]-47+k*(17-r[1]), r[1]-24-LIFT]
-    return pel, at, neck, hd
+    """Her spine is a curve from the pelvis up: `lean` turns all of it, `bend` curls it, `ext` stretches it."""
+    pel = BASE+p['hip']; h = np.linspace(0, 1, 31); a = np.radians(float(p['lean'])+1.5*float(p['bend'])*(h-.3)); step = (30+float(p['ext']))/30
+    s = pel+np.vstack([[0,0], np.cumsum(np.stack([np.sin(a), -np.cos(a)], 1)[1:]*step, 0)])
+    def at(r):
+        k = np.clip(54-r[1], 0, 30); i = min(int(k), 29); f = k-i; g = a[i]+(a[i+1]-a[i])*f; o = 54-r[1]-k; c, q = math.cos(g), math.sin(g)
+        return s[i]*(1-f)+s[i+1]*f+(r[0]-47)*np.array([c, q])+o*np.array([q, -c])
+    neck = s[30]+p['head']*[.25,1]; t = math.radians(.35*float(p['tilt'])+.12*float(p['lean']))
+    hd = lambda r: neck+np.array([[math.cos(t), -math.sin(t)], [math.sin(t), math.cos(t)]])@(np.asarray(r, float)-[47,24])
+    return pel, at, neck, hd, s, math.degrees(t), math.degrees(a[24])
+SPINE = np.stack([np.full(31, 445.), np.linspace(580, 280, 31)], 1)
 
 def lowest(p, pel, at, hd, c):
     """How far down her body reaches once it is turned about c."""
-    pts = [(hd((44,12)), 10), (at((47,36)), 8), (pel, 8)]; r = math.radians(float(p['spin']))
-    for h, k in ((-3.5,'near'), (3.5,'far')): kn, an = ik(pel+[h,1], pel+p[k][:2], 21.6, 21.6); pts += [(kn, 9), (an, 5)]
+    pts = [(hd((44,12)), 9), (at((47,36)), 8), (pel, 7)]; r = math.radians(float(p['spin']))
+    for h, k in ((-4.5,'near'), (4.8,'far')): kn, an = ik(pel+[h,1], pel+p[k][:2], SHIN, SHIN); pts += [(kn, 7), (an, 5)]
     return max(c[1]+math.sin(r)*(q[0]-c[0])+math.cos(r)*(q[1]-c[1])+w for q, w in pts)
 
 def draw(p, ch):
-    pel, at, neck, hd = skeleton(p); o = blank(); tw, ht = float(p['twist']), float(p['hipt']); sh = p['shot']
-    hc = spline(ch['hair'], 40); rt = np.vstack([hd((41,12)), hd((38,15)), hc[9], hc[15]])       # full at the root, behind the head
-    sy = .25*abs(tw)+.45*p['soft'][1]; fs, ns = at((53,31))+[-tw,sy], at((38.5,31))+[tw,sy]; fh, nh = hand_at(fs, *p['fa']), hand_at(ns, *p['na'], float(p['short']))
-    over(o, cloth(ch['scarf'], 2.4, 3.8, 0, -1)); b = float(p['back']); away = b*b*(3-2*b); far = p['hold'] == 'far'
-    grip = at((25,46))*(1-away)+(fh if far else nh)*away; turn = (float(p['lean'])*.8-162)*(1-away)+float(p['bow'])*away; held = bow(grip, turn, sh is None and b > .3)      # slung: string side out, tilted
-    if b < .5: over(o, held)
-    m, t, s, nx, ny = tube(spline(rt, 24), np.interp(np.linspace(0,1,24), [0,.35,1], [8.5,8.2,5.5])); over(o, ink(m, .24+.22*light(nx, ny)+.08*np.sin(s*9+t*3), PINK, outline=False))
-    lk = hair(ch['hair']); over(o, lk); hm = m | (lk[..., 3] > 0); o[edge(hm), :3] = PINK[0]
-    if b >= .5 and far: over(o, held)
-    over(o, arm(fs, *p['fa'], 1))
-    over(o, leg(pel+[3.5-ht,1], pel+p['far'][:2], p['far'][2], 1, p['soft'])); over(o, stampraw(SASH, pel, ch['sash']))
-    over(o, leg(pel+[-3.5+ht,1], pel+p['near'][:2], p['near'][2], 0, p['soft'])); over(o, stampraw(HIPS, pel)); over(o, stampraw(DRAPE, pel, ch['drape']))
-    chest = bend_stamp(TORSO, pel, float(p['lean']), .3*float(p['bend']), float(p['ext']))
-    top = tilt_stamp(BLINK if p['blink'] else HEAD, neck, .3*float(p['tilt']))
-    m, t, s, nx, ny = tube(spline([at((45,29)), at((44.6,26)), (at((44.6,26))+hd((44.2,20)))/2, hd((44.2,19))], 24), np.interp(np.linspace(0,1,24), [0,.35,1], [4.0,3.4,3.3]))
-    n = ink(m, .62+.30*nx, SKIN); jaw = top[..., 3] > 0
-    shade = m & ~edge(m) & (np.roll(jaw, 1, 0) | np.roll(jaw, 2, 0) | (np.roll(jaw, 3, 0) & (nx < 0))); n[shade, :3] = SKIN[1]      # shadow under the jaw
-    over(o, n); over(o, chest); over(o, top)
-    q = np.clip((ch['sash'][-1]-ch['sash'][0])[0]/HANG, -1, 1); x, y = np.round(hd((41.5,23)))     # earring swings
-    for i, g in enumerate((3,4)): dot(o, (x+round(q*i*1.6), y+i), GOLD[g])
-    if b >= .5 and not far: over(o, held)
+    pel, at, neck, hd, back, nod, chest = skeleton(p); tw, ht = float(p['twist']), float(p['hipt']); sh = p['shot']; spin = float(p['spin']) % 360
+    PAGE.turn()
+    if spin:
+        c = pel+[5,-10]; to = c+[0, GROUND-lowest(p, pel, at, hd, c)] if p['floor'] and p['spin'] > 0 else c      # toppling: rest whatever is lowest on the floor
+        PAGE.turn(spin, c, to)
+    o = blank(); fs, ns = at((54.3,30))+[-tw,.25*abs(tw)], at((38.4,29.5))+[tw,.25*abs(tw)]; short = float(p['short']); fh, nh = hand_at(fs, *p['fa']), hand_at(ns, *p['na'], short)
+    out, far = float(p['back']) >= .35, p['hold'] == 'far'; held = bow(fh if far else nh, float(p['bow']), sh is None) if out else None      # she only has the bow while she attacks
+    over(o, cloth(ch['scarf'], 2.4, 3.8)); over(o, hair(ch['hair']))
+    q0, q1 = at((36.5,31)), at((42.5,45)); m, t, s, nx, ny = tube(np.linspace(q0, q1, 12), np.full(12, 3.1)); over(o, ink(m, .45+.35*nx, LEATHER)); over(o, rigid(QUIVER, (330,310), at((35.5,27)), chest))
+    if out and far: over(o, held)
+    over(o, arm(fs, *p['fa'], True)); over(o, leg(pel+[4.8-ht,1], pel+p['far'][:2], p['far'][2], True)); over(o, leg(pel+[-4.8+ht,1], pel+p['near'][:2], p['near'][2], False))
+    over(o, rigid(BACK, (445,280), neck, nod)); over(o, bent(TORSO, back, SPINE, 14)); over(o, rigid(HIPS, (445,580), pel, .3*float(p['lean'])))
+    over(o, rigid(BLINK if p['blink'] else FACE, (445,280), neck, nod)); d = ch['sash'][-1]-ch['sash'][0]
+    over(o, rigid(JHUMKA, (404,222), hd(rig(404,222)), float(np.clip(-math.degrees(math.atan2(d[0], max(d[1], 1))), -35, 35))))      # her earring swings
+    if out and not far: over(o, held)
     if sh: shot(o, fh, nh, float(p['bow']), *sh)
-    over(o, arm(ns, *p['na'], 0, float(p['short'])))
-    a = o[..., 3] > 0; lab, n = ndi.label(a, np.ones((3,3)))
-    if n > 1 and not sh:
-        sz = ndi.sum(a, lab, range(1, n+1)); o[a & (lab != 1+int(np.argmax(sz)))] = 0
-    if p['spin'] % 360:
-        c = pel+[5,-10]; to = c
-        if p['floor'] and p['spin'] > 0: to = c+[0, GROUND-lowest(p, pel, at, hd, c)]          # toppling: rest whatever is lowest on the floor
-        o = stamp(big(o), c, to, float(p['spin']))
-    if p['floor']: o[GROUND+2:] = 0                                     # nothing sinks into the floor
-    return o
+    over(o, arm(ns, *p['na'], False, short)); rim = edge(o[..., 3] > 0) & (o[..., :3].sum(-1) > 210); rim &= ~((o[..., 2] > o[..., 0]) & (o[..., 1] > 180)); o[rim, :3] *= .45
+    if p['floor']: o[int((GROUND+2)*SCALE):] = 0                       # nothing sinks into the floor
+    return o.clip(0, 255).round().astype(np.uint8)
 
 def render(poses, fps, loop, lead=None, settle=None):
-    first = None; ch = {'hair': Chain(HAIR_L*1.2, 7), 'scarf': Chain(SCARF_L, 9), 'drape': Chain(HANG, 5), 'sash': Chain(HANG, 5)}
+    first = None; ch = {'hair': Chain(HAIR_L*1.2, 7), 'scarf': Chain(SCARF_L, 9), 'sash': Chain(HANG, 5)}
     sub = max(1, round(60/fps)); n = len(poses); frames = []; warm = lead or poses
     seq = warm*(math.ceil(150/(len(warm)*sub))+1 if loop else 2)+poses; start = len(seq)-n
     for k, p in enumerate(seq):
         q = seq[k-1] if k else p
         for j in range(sub):
-            f = (j+1)/sub; mix = {a: q[a]*(1-f)+p[a]*f for a in KEYS}; pel, at, neck, hd = skeleton(mix); r = math.radians(float(mix['spin'])) if p['floor'] else 0; x, y = mix['wind']+[0,260]
+            f = (j+1)/sub; mix = {a: q[a]*(1-f)+p[a]*f for a in KEYS}; pel, at, neck, hd = skeleton(mix)[:4]; r = math.radians(float(mix['spin'])) if p['floor'] else 0; x, y = mix['wind']+[0,260]
             w = np.array([math.cos(r)*x+math.sin(r)*y, math.cos(r)*y-math.sin(r)*x-260])      # wind and gravity as she feels them mid-roll
             cyc = 2*math.pi*((k-start)*sub+j+1)/(n*sub) if loop else 2*math.pi*((k-start)*sub+j+1-(n+1)*sub)/60
             got = {'hair': ch['hair'].step(hd((40,13)), w, cyc), 'scarf': ch['scarf'].step(pel+[-9,-3], w*[1.1,1], cyc+2),
-                   'drape': ch['drape'].step(pel+[-6,-4], w*[.16,.3], cyc+3), 'sash': ch['sash'].step(pel+[2,-2], w*[.2,.3], cyc+1)}
+                   'sash': ch['sash'].step(pel+[2,-2], w*[.2,.3], cyc+1)}
         if k < start: continue
         left = n-(k-start)
         if settle is not None and left <= 10:                # ease the cloth into idle's first frame
@@ -492,7 +457,7 @@ def render(poses, fps, loop, lead=None, settle=None):
             got = {a: mv(v, settle[a]) for a, v in got.items()}
         if first is None: first = got
         k2 = 1. if loop else .7
-        frames.append(draw(p, {'hair': ripple(got['hair'], 4*k2, cyc, 1.1), 'scarf': ripple(got['scarf'], 3*k2, cyc+1), 'drape': got['drape'], 'sash': got['sash']}))
+        frames.append(draw(p, {'hair': ripple(got['hair'], 4*k2, cyc, 1.1), 'scarf': ripple(got['scarf'], 3*k2, cyc+1), 'sash': got['sash']}))
     return frames, first
 
 ANIMS = {'Idle': (idle(), 18, True), 'Sprint': (sprint(), 24, True), 'Jump': (jump(), 36, False), 'Attack': (attack(), 30, False), 'Dash': (dash(), 30, False), 'Hurt': (hurt(), 20, False),
@@ -500,41 +465,41 @@ ANIMS = {'Idle': (idle(), 18, True), 'Sprint': (sprint(), 24, True), 'Jump': (ju
          'Walk': (walk(), 20, True), 'Crouch': (crouch(), 12, True), 'CrouchWalk': (crouch_walk(), 18, True), 'CrouchAttack': (attack(CROUCHED), 30, False), 'Combo': (attack(shots=3), 30, False), 'Hit': (hit(), 24, False)}      # Walk onward: art only, the game has no such moves yet
 SETTLE = ('Jump', 'Attack', 'Combo', 'Hit')                             # moves that end back in idle
 JUMP_PARTS = {'JumpStart': [0,5], 'JumpRise': [6,13], 'JumpApex': [14,19], 'JumpFall': [20,25], 'JumpLand': [26,35]}   # first, last
-COLS = 12
+COLS = 20
 
 def main(only=None):
     moves = {k: v for k, v in ANIMS.items() if not only or k in only}
     with ProcessPoolExecutor() as pool:
         rest = pool.submit(render, *ANIMS['Idle']).result()             # cloth at rest, for the others to settle into
-        jobs = {k: pool.submit(render, p, fps, loop, None if loop else sprint() if k == 'Dash' else idle(), rest[1] if k in SETTLE else None) for k, (p, fps, loop) in moves.items() if k != 'Idle'}
+        jobs = {k: pool.submit(render, p, fps, loop, None if loop else sprint() if k == 'Dash' else idle(), rest[1] if k in SETTLE else None) for k, (p, fps, loop) in sorted(moves.items(), key=lambda m: -len(m[1][0])) if k != 'Idle'}
         out = {k: rest[0] if k == 'Idle' else jobs[k].result()[0] for k in moves}
-    # one shared palette, so colours never flicker between frames
-    px = np.concatenate([f[f[..., 3] > 0][:, :3] for v in out.values() for f in v]).astype(np.uint8)
-    pal = Image.fromarray(px[::7].reshape(1, -1, 3)).quantize(160, method=Image.Quantize.MEDIANCUT, dither=0)
-    keep = np.vstack([SKIN, GOLD, PINK, BLUE, LEATHER, STRING, [(250,242,232)]]).astype(np.uint8); raw = np.array(pal.getpalette()[:480], np.uint8).reshape(-1, 3)
-    raw = np.vstack([raw, keep]); pal = Image.new('P', (1, 1)); pal.putpalette(np.vstack([raw, np.repeat(raw[-1:], 256-len(raw), 0)]).tobytes())
-    rows = sum(math.ceil(len(v)/COLS) for v in out.values()); sheet = Image.new('RGBA', (W*COLS, H*rows)); row = 0
-    meta = {'frames': {}, 'meta': {'app': 'build_kaveri.py', 'image': 'Kaveri_Sheet.png', 'format': 'RGBA8888', 'scale': '1', 'size': {'w': W*COLS, 'h': H*rows}}}
-    for name, fr in out.items():
-        d = f'{OUT}/Frames/{name}'; os.makedirs(d, exist_ok=True); prev = []; strip = Image.new('RGBA', (W*len(fr), H))
-        for old in os.listdir(d):
-            if old.startswith(f'Kaveri_{name}_') and old.endswith('.png'): os.remove(f'{d}/{old}')
-        for i, f in enumerate(fr):
-            rgb = Image.fromarray(f[..., :3].astype(np.uint8)).quantize(palette=pal, dither=0).convert('RGB')
-            im = np.dstack([np.asarray(rgb), f[..., 3].astype(np.uint8)]); im[im[..., 3] == 0] = 0; im = Image.fromarray(im)
-            im.save(f'{d}/Kaveri_{name}_{i:02d}.png'); x, y = (i % COLS)*W, (row+i//COLS)*H
-            sheet.paste(im, (x, y)); strip.paste(im, (i*W, 0))
-            meta['frames'][f'Kaveri_{name}_{i:02d}'] = dict(frame=dict(x=x,y=y,w=W,h=H), rotated=False, trimmed=False, spriteSourceSize=dict(x=0,y=0,w=W,h=H),
-                sourceSize=dict(w=W,h=H), pivot=dict(x=CX/W, y=GROUND/H))
-            lift = 0
-            if name == 'Jump' and 5 < i < 26: q = (i-5)/21; lift = round(150*q*(1-q))      # preview only: show the arc
-            if 'Summersault' in name and i > 5: q = (i-5)/(len(fr)-5); lift = round(150*q*(1-q))
-            bg = Image.new('RGBA', (W, H+40), (44,56,64,255)); bg.paste((96,84,66,255), (0,GROUND+40,W,H+40)); bg.alpha_composite(im, (0, 40-lift)); prev.append(bg.convert('RGB').resize((W*3, (H+40)*3), 0))
-        row += math.ceil(len(fr)/COLS); strip.save(f'{OUT}/Kaveri_{name}.png'); t = [round(1000/ANIMS[name][1])]*len(prev)
-        if not ANIMS[name][2]: t[-1] = 500
-        prev[0].save(f'{OUT}/Preview_{name}.gif', save_all=True, append_images=prev[1:], duration=t, loop=0, disposal=1)
+        # one shared palette, so colours never flicker between frames
+        px = np.concatenate([f[f[..., 3] > 0][::23, :3] for v in out.values() for f in v])
+        pal = Image.fromarray(px.reshape(1, -1, 3)).quantize(224, method=Image.Quantize.MEDIANCUT, dither=0).getpalette()[:672]
+        pal = np.vstack([np.array(pal, np.uint8).reshape(-1, 3), GOLD, CYAN, PINK, [(250,246,238)]*3]).astype(np.uint8); pal = np.vstack([pal, np.repeat(pal[-1:], 256-len(pal), 0)]).tobytes()
+        total = sum(map(len, out.values())); size = (W*COLS, H*math.ceil(total/COLS)); sheet = Image.new('RGBA', size); n = 0
+        meta = {'frames': {}, 'meta': {'app': 'build_kaveri.py', 'image': 'Kaveri_Sheet.png', 'format': 'RGBA8888', 'scale': '1', 'size': {'w': size[0], 'h': size[1]}}}
+        for name, ims in zip(out, pool.map(save, out, out.values(), [pal]*len(out), [moves[k][1:] for k in out])):
+            for i, im in enumerate(ims):
+                x, y = n % COLS*W, n//COLS*H; n += 1; sheet.paste(im, (x, y))
+                meta['frames'][f'Kaveri_{name}_{i:02d}'] = dict(frame=dict(x=x,y=y,w=W,h=H), rotated=False, trimmed=False, spriteSourceSize=dict(x=0,y=0,w=W,h=H), sourceSize=dict(w=W,h=H), pivot=dict(x=CX/RW, y=GROUND/RH))
     sheet.save(f'{OUT}/Kaveri_Sheet.png'); json.dump(meta, open(f'{OUT}/Kaveri_Sheet.paper2dsprites', 'w'), indent=1)
-    json.dump({'cell': [W, H], 'pivot_px': [CX, GROUND], 'animations': {k: dict(frames=len(p), fps=f, loop=l) for k, (p, f, l) in moves.items()}, 'jump_parts_first_last': JUMP_PARTS}, open(f'{OUT}/Kaveri_Animations.json', 'w'), indent=1)
+    json.dump({'cell': [W, H], 'pivot_px': [CX*SCALE, GROUND*SCALE], 'animations': {k: dict(frames=len(p), fps=f, loop=l) for k, (p, f, l) in moves.items()}, 'jump_parts_first_last': JUMP_PARTS}, open(f'{OUT}/Kaveri_Animations.json', 'w'), indent=1)
+
+def save(name, frames, pal, timing):
+    """Single frames, a strip and a preview for one move."""
+    d = f'{OUT}/Frames/{name}'; os.makedirs(d, exist_ok=True); ims, prev = [], []; strip = Image.new('RGBA', (W*len(frames), H)); up = int(40*SCALE); table = Image.new('P', (1, 1)); table.putpalette(pal)
+    for old in os.listdir(d):
+        if old.startswith(f'Kaveri_{name}_') and old.endswith('.png'): os.remove(f'{d}/{old}')
+    for i, f in enumerate(frames):
+        im = np.dstack([np.asarray(Image.fromarray(f[..., :3]).quantize(palette=table, dither=0).convert('RGB')), f[..., 3]]); im[im[..., 3] == 0] = 0; im = Image.fromarray(im); ims.append(im)
+        im.save(f'{d}/Kaveri_{name}_{i:02d}.png'); strip.paste(im, (i*W, 0)); lift = 0
+        if name == 'Jump' and 5 < i < 26: q = (i-5)/21; lift = round(150*SCALE*q*(1-q))      # preview only: show the arc
+        if 'Summersault' in name and i > 5: q = (i-5)/(len(frames)-5); lift = round(150*SCALE*q*(1-q))
+        bg = Image.new('RGBA', (W, H+up), (44,56,64,255)); bg.paste((96,84,66,255), (0,int(GROUND*SCALE)+up+3,W,H+up)); bg.alpha_composite(im, (0, max(0, up-lift)), (0, max(0, lift-up))); prev.append(bg.convert('RGB'))
+    fps, loop = timing; strip.save(f'{OUT}/Kaveri_{name}.png'); t = [round(1000/fps)]*len(prev)
+    if not loop: t[-1] = 500
+    prev[0].save(f'{OUT}/Preview_{name}.gif', save_all=True, append_images=prev[1:], duration=t, loop=0, disposal=1); return ims
 
 if __name__ == '__main__':
     if len(sys.argv) > 1: OUT = sys.argv[1]

@@ -102,9 +102,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance", meta = (DisplayName = "Kaveri Color Palette"))
 	FKaveriPalette Palette;
 
-	// World units per sprite pixel. She is about 100 px tall, so 1.75 fills the default capsule
+	// World units per sprite pixel. She is about 250 px tall, so 0.7 fills the default capsule
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animation")
-	float SpriteScale = 1.75f;
+	float SpriteScale = 0.7f;
 
 	UPROPERTY(BlueprintReadOnly, Category = "Animation")
 	EKaveriAnim CurrentAnim = EKaveriAnim::Idle;
@@ -253,6 +253,8 @@ private:
 	UPROPERTY(Transient)
 	TMap<EKaveriAnim, UPaperFlipbook*> LoadedFlipbooks;
 	float AttackAnimTimer = 0.0f; // seconds left of the attack flipbook
+	float ShotTimer = 0.0f; // seconds until the arrow leaves the bow
+	bool bShotQueued = false; // attack was pressed again before the arrow left
 
 	bool bIsDead = false;
 	float DeathTimer = 0.0f; // seconds since she died
@@ -306,6 +308,8 @@ private:
 	void UpdateDash(float DeltaSeconds);
 	void MoveRight(float Value);
 	void UpdateAnimation();
+	void StartShot();
+	void UpdateShot(float DeltaSeconds);
 	void UpdateIdleJiggle(float DeltaSeconds);
 	void UpdateFluidMovement(float DeltaSeconds);
 	void HandleJumpBuffer(float DeltaSeconds);
