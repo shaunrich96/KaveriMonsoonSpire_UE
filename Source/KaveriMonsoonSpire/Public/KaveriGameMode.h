@@ -33,7 +33,7 @@ public:
 
 	// Maximum level permanently unlocked
 	UPROPERTY(BlueprintReadWrite, Category = "Game")
-	int32 MaxLevelUnlocked;
+	int32 MaxLevelUnlocked; // counts from 1, so 1 means only the first level
 
 	// Total levels in the game
 	UPROPERTY(EditDefaultsOnly, Category = "Game")
@@ -102,6 +102,25 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Game")
 	void RetryLevel();
 
+	// Wait before a level clear is skipped, for the same reason
+	UPROPERTY(EditDefaultsOnly, Category = "Game")
+	float ContinueDelay = 1.0f;
+
+	// Reaching the exit. Does nothing while a boss is alive
+	UFUNCTION(BlueprintCallable, Category = "Game")
+	void CompleteLevel();
+
+	// The level or the whole game has been won
+	UFUNCTION(BlueprintPure, Category = "Game")
+	bool HasWon() const;
+
+	UFUNCTION(BlueprintPure, Category = "Game")
+	bool CanContinue() const;
+
+	// Goes to the next level after a win, or starts over after the last one
+	UFUNCTION(BlueprintCallable, Category = "Game")
+	void ContinueAfterWin();
+
 	virtual void InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage) override;
 
 protected:
@@ -115,12 +134,14 @@ private:
 	void LoadProgress();
 
 	bool bIsRetry = false;
-	bool bRetryRequested = false;
+	bool bReloadRequested = false;
 	float GameOverTime = 0.0f;
+	float WinTime = 0.0f;
 	EGameState StateBeforePause = EGameState::Playing;
 
 	static bool IsPausedState(EGameState State);
 	bool CanPause() const;
 
+	void ReloadMap(int32 LevelIndex);
 	void StartRetriedLevel();
 };

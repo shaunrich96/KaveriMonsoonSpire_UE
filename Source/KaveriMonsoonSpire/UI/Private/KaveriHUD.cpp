@@ -44,37 +44,46 @@ void AKaveriHUD::DrawHUD()
 	if (!Canvas || !GM)
 		return;
 
-	// Text grows with the window; 1.0 is a 720-pixel-high one
-	const float UiScale = Canvas->SizeY / 720.0f;
-
 	switch (GM->CurrentGameState)
 	{
 	case EGameState::GameOver:
-		DrawBackdrop(TEXT("GAME OVER"));
-		if (GM->CanRetry())
-		{
-			DrawCentered(TEXT("Press jump to try again"), FLinearColor::White, Canvas->SizeY * 0.56f, 2.0f * UiScale);
-		}
+		DrawScreen(TEXT("GAME OVER"), TEXT("Press jump to try again"), GM->CanRetry());
+		break;
+	case EGameState::LevelEnd:
+		DrawScreen(TEXT("LEVEL CLEAR"), TEXT("Press jump to continue"), GM->CanContinue());
+		break;
+	case EGameState::Victory:
+		DrawScreen(TEXT("VICTORY"), TEXT("Press jump to play again"), GM->CanContinue());
 		break;
 	case EGameState::Paused:
-		DrawBackdrop(TEXT("PAUSED"));
-		DrawCentered(TEXT("Press Esc or Start to continue"), FLinearColor::White, Canvas->SizeY * 0.56f, 2.0f * UiScale);
+		DrawScreen(TEXT("PAUSED"), TEXT("Press Esc or Start to continue"), true);
 		break;
 	case EGameState::SkillTree:
+	{
 		// The title and hint sit at the edges to leave the middle to the widget
+		const float UiScale = Canvas->SizeY / 720.0f;
 		DrawRect(FLinearColor(0.02f, 0.01f, 0.06f, 0.7f), 0.0f, 0.0f, Canvas->SizeX, Canvas->SizeY);
 		DrawCentered(TEXT("SKILL TREE"), FLinearColor(0.96f, 0.76f, 0.15f, 1.0f), Canvas->SizeY * 0.03f, 2.5f * UiScale);
 		DrawCentered(TEXT("Press S or Y / Triangle to close"), FLinearColor::White, Canvas->SizeY * 0.94f, 1.5f * UiScale);
 		break;
+	}
 	default:
 		break;
 	}
 }
 
-void AKaveriHUD::DrawBackdrop(const FString& Title)
+void AKaveriHUD::DrawScreen(const FString& Title, const FString& Prompt, bool bShowPrompt)
 {
+	// Text grows with the window; 1.0 is a 720-pixel-high one
+	const float UiScale = Canvas->SizeY / 720.0f;
+
 	DrawRect(FLinearColor(0.02f, 0.01f, 0.06f, 0.7f), 0.0f, 0.0f, Canvas->SizeX, Canvas->SizeY);
-	DrawCentered(Title, FLinearColor(0.96f, 0.76f, 0.15f, 1.0f), Canvas->SizeY * 0.38f, 5.0f * Canvas->SizeY / 720.0f);
+	DrawCentered(Title, FLinearColor(0.96f, 0.76f, 0.15f, 1.0f), Canvas->SizeY * 0.38f, 5.0f * UiScale);
+
+	if (bShowPrompt)
+	{
+		DrawCentered(Prompt, FLinearColor::White, Canvas->SizeY * 0.56f, 2.0f * UiScale);
+	}
 }
 
 void AKaveriHUD::DrawCentered(const FString& Text, const FLinearColor& Color, float Y, float Scale)

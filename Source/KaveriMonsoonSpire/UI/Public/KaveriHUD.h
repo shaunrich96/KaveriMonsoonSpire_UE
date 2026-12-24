@@ -7,7 +7,7 @@
 
 class USkillTreeUI;
 
-// Draws the game over, pause and skill tree screens. Needs no widget assets
+// Draws the game over, level clear, victory, pause and skill tree screens. Needs no widget assets
 UCLASS()
 class KAVERIMONSOONSPIRE_API AKaveriHUD : public AHUD
 {
@@ -28,6 +28,6 @@ private:
 	UPROPERTY(Transient)
 	USkillTreeUI* SkillTree = nullptr;
 
-	void DrawBackdrop(const FString& Title);
+	void DrawScreen(const FString& Title, const FString& Prompt, bool bShowPrompt);
 	void DrawCentered(const FString& Text, const FLinearColor& Color, float Y, float Scale);
 };
