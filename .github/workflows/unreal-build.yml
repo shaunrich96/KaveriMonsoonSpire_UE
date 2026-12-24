@@ -1,0 +1,111 @@
+name: Unreal build
+
+# Compiles the project in Epic's Linux container, then runs the sprite import script.
+# Needs a repository secret, EPIC_GHCR_TOKEN: a classic GitHub token with only the
+# read:packages scope, from an account that is linked to Epic Games.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['Source/**', 'Config/**', 'Art/Kaveri/**', '*.uproject', '.github/workflows/unreal-build.yml']
+  pull_request:
+    paths: ['Source/**', 'Config/**', 'Art/Kaveri/**', '*.uproject', '.github/workflows/unreal-build.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unreal-build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: ghcr.io/epicgames/unreal-engine:dev-slim-5.9
+  ENGINE: /home/ue4/UnrealEngine/Engine
+
+jobs:
+  build:
+    # Forks don't get the token
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Check the token is set
+        env:
+          TOKEN: ${{ secrets.EPIC_GHCR_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Not built: the EPIC_GHCR_TOKEN repository secret is missing."
+            exit 1
+          fi
+
+      - name: Check access to Unreal
+        env:
+          TOKEN: ${{ secrets.EPIC_GHCR_TOKEN }}
+        run: |
+          # Say which part is wrong, before spending time on the download. Prints no secrets
+          LOGIN=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $TOKEN" https://api.github.com/user)
+          if [ "$LOGIN" = 401 ]; then
+            echo "::error::GitHub rejects the token: it was deleted, regenerated or has expired. Save a new one as EPIC_GHCR_TOKEN."
+            exit 1
+          fi
+          echo "GitHub sign-in: HTTP $LOGIN"
+          SCOPES=$(curl -sI -H "Authorization: Bearer $TOKEN" https://api.github.com/user | tr -d '\r' | sed -n 's/^x-oauth-scopes: *//Ip')
+          echo "Token scopes: ${SCOPES:-none reported}"
+          NAME=${IMAGE#ghcr.io/}; REPO=${NAME%%:*}; TAG=${NAME##*:}
+          BEARER=$(curl -s -u "$GITHUB_REPOSITORY_OWNER:$TOKEN" "https://ghcr.io/token?service=ghcr.io&scope=repository:$REPO:pull" | jq -r '.token // empty')
+          STATUS=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $BEARER" \
+            -H 'Accept: application/vnd.oci.image.index.v1+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.docker.distribution.manifest.v2+json' \
+            "https://ghcr.io/v2/$REPO/manifests/$TAG")
+          echo "Image $TAG: HTTP $STATUS"
+          case "$STATUS" in
+            200) ;;
+            404) echo "::error::Access works, but there is no image tagged $TAG."; exit 1 ;;
+            *) case "$SCOPES" in
+                 *packages*) echo "::error::The token is fine, but this GitHub account can't open Epic's packages. Link it to Epic Games and accept the EpicGames invitation." ;;
+                 *) echo "::error::The token lacks the read:packages scope. It must be a classic token." ;;
+               esac
+               exit 1 ;;
+          esac
+
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Make room for the engine
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/share/boost /usr/share/swift
+          docker image prune --all --force > /dev/null
+          df -h /
+
+      - name: Download Unreal
+        env:
+          TOKEN: ${{ secrets.EPIC_GHCR_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_REPOSITORY_OWNER" --password-stdin
+          docker pull --quiet "$IMAGE"
+          docker logout ghcr.io
+          df -h /
+
+      - name: Build the editor target
+        run: |
+          # The container's user is not the runner's user
+          chmod -R a+rwX .
+          docker run --rm -v "$PWD:/project" "$IMAGE" \
+            "$ENGINE/Build/BatchFiles/Linux/Build.sh" KaveriMonsoonSpireEditor Linux Development \
+            -project=/project/KaveriMonsoonSpire.uproject -NoUBA
+
+      - name: Import the sprites
+        run: |
+          # The full editor, not the pythonscript commandlet: the sprite sheet importer
+          # selects its result in the Content Browser, which crashes without an editor window
+          timeout 1200 docker run --rm -v "$PWD:/project" "$IMAGE" \
+            "$ENGINE/Binaries/Linux/UnrealEditor" /project/KaveriMonsoonSpire.uproject \
+            -ExecutePythonScript=/project/Art/Kaveri/import_to_unreal.py \
+            -unattended -nullrhi -RenderOffscreen -nosplash -stdout -FullStdOutLogOutput | tee import.log
+          # The script logs how many flipbooks it built; that many must be on disk
+          BUILT=$(sed -nE 's/.*Kaveri: imported [0-9]+ sprites and built ([0-9]+) flipbooks.*/\1/p' import.log | tail -1)
+          FOUND=$(find Content/Kaveri/Flipbooks -name 'FB_Kaveri_*.uasset' | wc -l)
+          echo "Built: ${BUILT:-none}, on disk: $FOUND"
+          test "${BUILT:-0}" -gt 0
+          test "$FOUND" -eq "$BUILT"

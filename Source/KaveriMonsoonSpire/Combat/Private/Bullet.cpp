@@ -21,7 +21,8 @@ ABullet::ABullet()
 	CollisionComponent = CreateDefaultSubobject<USphereComponent>(TEXT("Collision"));
 	CollisionComponent->SetupAttachment(RootComponent);
 	CollisionComponent->SetSphereRadius(8.0f);
-	CollisionComponent->SetCollisionProfileName(TEXT("Projectile"));
+	// Built-in profile. "Projectile" only exists in Unreal's template projects
+	CollisionComponent->SetCollisionProfileName(TEXT("OverlapAllDynamic"));
 	CollisionComponent->OnComponentBeginOverlap.AddDynamic(this, &ABullet::OnOverlapBegin);
 
 	// The collision sphere is what moves, so the picture has to hang off it
