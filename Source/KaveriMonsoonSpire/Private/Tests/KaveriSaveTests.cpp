@@ -14,7 +14,7 @@ namespace
 	USkillTreeUI* SkillTree()
 	{
 		TArray<UUserWidget*> Found;
-		UWidgetBlueprintLibrary::GetAllWidgetsOfClass(FPlay::World(), Found, USkillTreeUI::StaticClass(), false);
+		UWidgetBlueprintLibrary::GetAllWidgetsOfClass(FPlay::World(), Found, USkillTreeUI::StaticClass(), true); // only one that is on screen
 		return Found.Num() > 0 ? Cast<USkillTreeUI>(Found[0]) : nullptr;
 	}
 
