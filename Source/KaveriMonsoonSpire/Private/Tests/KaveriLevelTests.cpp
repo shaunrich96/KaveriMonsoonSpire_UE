@@ -1,0 +1,400 @@
+#include "KaveriPlay.h"
+
+#if WITH_DEV_AUTOMATION_TESTS
+
+#include "BossBase.h"
+#include "EnemyAI.h"
+#include "ItemSpawner.h"
+#include "KaveriBoss.h"
+#include "LevelGenerator.h"
+#include "LevelLoader.h"
+#include "LevelTiles.h"
+#include "PowerUp.h"
+#include "Engine/DamageEvents.h"
+#include "EngineUtils.h"
+
+using KaveriPlayTests::FPlay;
+
+// These play the levels the game builds by itself in an empty map
+namespace
+{
+	template <typename T>
+	int32 Count()
+	{
+		int32 Found = 0;
+		for (TActorIterator<T> It(FPlay::World()); It; ++It)
+		{
+			++Found;
+		}
+		return Found;
+	}
+
+	template <typename T>
+	T* First()
+	{
+		TActorIterator<T> It(FPlay::World());
+		return It ? *It : nullptr;
+	}
+
+	// Opens the map a fresh copy of the game starts in, and leaves everything as the game set it up
+	void OpenGame(const TSharedRef<FPlay>& P)
+	{
+		P->ExpectNewMap();
+		P->Do([]()
+		{
+			FApp::SetFixedDeltaTime(KaveriPlayTests::FrameTime);
+			FApp::SetUseFixedTimeStep(true);
+			UGameplayStatics::OpenLevel(FPlay::World(), TEXT("/Engine/Maps/Entry"));
+		});
+		P->UntilNewMap();
+		P->Until(TEXT("she lands on the floor of the level"), 2.0f, []() { return FPlay::OnGround(); });
+	}
+
+	void LoadLevel(const TSharedRef<FPlay>& P, int32 Index)
+	{
+		P->Do([Index]() { First<ALevelLoader>()->LoadLevel(Index); });
+		P->Until(TEXT("she lands in the new level"), 2.0f, []() { return FPlay::OnGround(); });
+	}
+
+	// The map has a level of its own far below, so a test has to keep hold of what it spawns
+	template <typename T>
+	T* SpawnBeside(float X, float Z = 0.0f)
+	{
+		FActorSpawnParameters Params;
+		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		return FPlay::World()->SpawnActor<T>(FPlay::Kaveri()->GetActorLocation() + FVector(X, 0.0f, Z), FRotator::ZeroRotator, Params);
+	}
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriFreshStartTest, "Kaveri.Play.StartsLevelOneInAnEmptyMap", KaveriPlayTests::Flags)
+bool FKaveriFreshStartTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	OpenGame(P);
+	P->Do([this]()
+	{
+		TestTrue(TEXT("The game is running"), FPlay::Game()->CurrentGameState == EGameState::Playing);
+		TestEqual(TEXT("It starts at level 1"), FPlay::Game()->CurrentLevelIndex, 0);
+		TestEqual(TEXT("There is one level generator"), Count<ALevelGenerator>(), 1);
+		TestTrue(TEXT("There is a floor"), Count<ALevelTile>() > 50);
+		TestTrue(TEXT("There are enemies"), Count<AEnemyBase>() > 0);
+		TestEqual(TEXT("There is an exit door"), Count<AExitDoor>(), 1);
+	});
+	P->Press(EKeys::A);
+	P->Wait(3.0f);
+	P->Release(EKeys::A);
+	P->Do([this]() { TestTrue(TEXT("She can't walk off the left end"), FPlay::Kaveri()->GetActorLocation().Z > 100.0f && !FPlay::Kaveri()->IsDead()); });
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriLevelShapeTest, "Kaveri.Play.LevelsCanBeCrossed", KaveriPlayTests::Flags)
+bool FKaveriLevelShapeTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	OpenGame(P);
+	P->Do([this]()
+	{
+		ALevelGenerator* Generator = First<ALevelGenerator>();
+		Generator->PitChance = 1.0f;
+		int32 TooLow = 0;
+		int32 InWall = 0;
+		for (int32 Try = 0; Try < 40; ++Try)
+		{
+			Generator->GenerateLevel();
+			for (TActorIterator<ALevelTile> It(FPlay::World()); It; ++It)
+			{
+				const FVector Location = It->GetActorLocation();
+				const bool bInside = Location.X > 0.0f && Location.X < Generator->GetLevelWidth() * Generator->TileSize;
+				// The floor's top is at 50 and she is 176 tall
+				if (bInside && It->GetClass() == ALevelTile::StaticClass() && Location.Z > 0.0f && Location.Z - 50.0f < 50.0f + 180.0f)
+				{
+					++TooLow;
+				}
+			}
+			for (TActorIterator<AEnemyBase> It(FPlay::World()); It; ++It)
+			{
+				if (FMath::Abs(It->GetActorLocation().Z - 145.0f) > 5.0f)
+				{
+					++InWall; // it was pushed out of something
+				}
+			}
+		}
+		TestEqual(TEXT("No platform hangs too low to walk under"), TooLow, 0);
+		TestEqual(TEXT("No enemy starts inside something"), InWall, 0);
+	});
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriPlayLevelTest, "Kaveri.Play.LevelOneFromStartToDoor", KaveriPlayTests::Flags)
+bool FKaveriPlayLevelTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	OpenGame(P);
+	P->Do([]()
+	{
+		// Pits everywhere they can be, and no dying: this is about the way to the door
+		First<ALevelGenerator>()->PitChance = 1.0f;
+		First<ALevelLoader>()->LoadLevel(0);
+		FPlay::Kaveri()->InvulnTimer = 1000.0f;
+	});
+	P->Wait(0.5f);
+	P->Press(EKeys::D);
+
+	// Runs right, jumps at pits and walls, and keeps attacking
+	P->Until(TEXT("she reaches the door with the real keys"), 120.0f, []()
+	{
+		AKaveriCharacter* Kaveri = FPlay::Kaveri();
+		if (FPlay::Game()->HasWon() || Kaveri->IsDead())
+		{
+			return FPlay::Game()->HasWon();
+		}
+
+		const FVector Ahead = Kaveri->GetActorLocation() + FVector(60.0f, 0.0f, 0.0f);
+		FHitResult Hit;
+		const bool bFloorAhead = FPlay::World()->LineTraceSingleByChannel(Hit, Ahead, Ahead - FVector(0.0f, 0.0f, 300.0f), ECC_WorldStatic);
+		const bool bBlocked = Kaveri->GetVelocity().X < 20.0f && GFrameCounter % 90 == 0;
+		if (FPlay::OnGround() && (!bFloorAhead || bBlocked))
+		{
+			FPlay::SendKey(EKeys::SpaceBar, IE_Pressed);
+		}
+		else if (!FPlay::OnGround() && Kaveri->GetVelocity().Z < 0.0f)
+		{
+			FPlay::SendKey(EKeys::SpaceBar, IE_Released);
+		}
+		if (GFrameCounter % 20 == 0)
+		{
+			FPlay::SendKey(EKeys::Z, IE_Pressed);
+			FPlay::SendKey(EKeys::Z, IE_Released);
+		}
+		return false;
+	});
+	P->Release(EKeys::SpaceBar);
+	P->Release(EKeys::D);
+	P->Do([this]()
+	{
+		TestTrue(TEXT("The level is won"), FPlay::Game()->CurrentGameState == EGameState::LevelEnd);
+		TestTrue(TEXT("Level 2 is unlocked"), FPlay::Game()->MaxLevelUnlocked >= 2);
+	});
+
+	P->Wait(1.1f);
+	P->Tap(EKeys::SpaceBar);
+	P->Wait(0.5f);
+	P->Do([this]()
+	{
+		TestTrue(TEXT("Jump goes on to the next level"), FPlay::Game()->CurrentGameState == EGameState::Playing);
+		TestEqual(TEXT("It is level 2"), FPlay::Game()->CurrentLevelIndex, 1);
+		TestTrue(TEXT("She is back at the start"), FPlay::Kaveri()->GetActorLocation().X < 500.0f);
+	});
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriPropsTest, "Kaveri.Play.PotsChestsAndWalls", KaveriPlayTests::Flags)
+bool FKaveriPropsTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	TSharedRef<int32> Before = MakeShared<int32>(0);
+	TSharedRef<TWeakObjectPtr<AActor>> Prop = MakeShared<TWeakObjectPtr<AActor>>();
+	constexpr float OnFloor = -38.0f; // a tile is lower than the middle of her body
+	P->Start();
+
+	P->Do([Prop]() { *Prop = SpawnBeside<ABreakableWall>(110.0f, OnFloor); });
+	P->Tap(EKeys::Z);
+	P->Until(TEXT("the blade breaks a breakable wall"), 1.5f, [Prop]() { return !Prop->IsValid(); });
+	P->Wait(1.0f);
+
+	P->Do([Before, Prop]()
+	{
+		*Before = FPlay::Game()->Raindrops;
+		*Prop = SpawnBeside<APot>(110.0f, OnFloor);
+	});
+	P->Tap(EKeys::Z);
+	P->Until(TEXT("the blade breaks a pot and a raindrop appears"), 1.5f, [Prop]() { return !Prop->IsValid() && Count<APowerUp>() == 1; });
+	P->Press(EKeys::D);
+	P->Until(TEXT("she picks the raindrop up"), 2.0f, []() { return Count<APowerUp>() == 0; });
+	P->Release(EKeys::D);
+	P->Do([this, Before]() { TestEqual(TEXT("A raindrop pickup is worth 10"), FPlay::Game()->Raindrops - *Before, 10); });
+	P->Wait(0.5f);
+
+	P->Do([Before, Prop]()
+	{
+		*Before = FPlay::Game()->Raindrops;
+		*Prop = SpawnBeside<AChest>(200.0f, OnFloor);
+	});
+	P->Press(EKeys::D);
+	P->Until(TEXT("walking into a chest opens it"), 2.0f, [Prop]() { return !Prop->IsValid(); });
+	P->Release(EKeys::D);
+	P->Do([this, Before]() { TestTrue(TEXT("A chest gives raindrops"), FPlay::Game()->Raindrops - *Before >= 10); });
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriLevelEnemyTest, "Kaveri.Play.LevelEnemies", KaveriPlayTests::Flags)
+bool FKaveriLevelEnemyTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	TSharedRef<TWeakObjectPtr<AEnemyAI>> Enemy = MakeShared<TWeakObjectPtr<AEnemyAI>>();
+	TSharedRef<int32> Before = MakeShared<int32>(0);
+	P->Start();
+
+	auto Spawn = [P, Enemy](EEnemyType Type, float X)
+	{
+		P->Do([Enemy, Type, X]()
+		{
+			if (Enemy->IsValid())
+			{
+				(*Enemy)->Destroy();
+			}
+			const FTransform Place(FPlay::Kaveri()->GetActorLocation() + FVector(X, 0.0f, 5.0f));
+			AEnemyAI* Spawned = FPlay::World()->SpawnActorDeferred<AEnemyAI>(AEnemyAI::StaticClass(), Place);
+			Spawned->EnemyType = Type;
+			Spawned->ItemDropChance = 0.0f;
+			Spawned->FinishSpawning(Place);
+			Spawned->SpawnDefaultController();
+			*Enemy = Spawned;
+			FPlay::Kaveri()->Stats->CurrentHp = 4;
+			FPlay::Kaveri()->InvulnTimer = 0.0f;
+		});
+	};
+
+	// Shots, from far enough away that nothing touches her
+	for (EEnemyType Type : { EEnemyType::Imp, EEnemyType::Guard, EEnemyType::Cultist, EEnemyType::Spirit })
+	{
+		Spawn(Type, 500.0f);
+		const FString Name = StaticEnum<EEnemyType>()->GetNameStringByValue(static_cast<int64>(Type));
+		P->Until(*(Name + TEXT("'s shots reach her")), 12.0f, []() { return FPlay::Kaveri()->GetCurrentHp() < 4; });
+		P->Wait(0.5f);
+	}
+
+	// Patrol: it walks both ways and stays on the floor
+	Spawn(EEnemyType::Guard, 900.0f);
+	TSharedRef<FVector2D> Range = MakeShared<FVector2D>(0.0, 0.0);
+	P->Do([Range, Enemy]() { Range->X = Range->Y = (*Enemy)->GetActorLocation().X; FPlay::Kaveri()->InvulnTimer = 1000.0f; });
+	P->Until(TEXT("a guard walks its whole patrol, both ways"), 15.0f, [Range, Enemy]()
+	{
+		const double X = (*Enemy)->GetActorLocation().X;
+		Range->X = FMath::Min(Range->X, X);
+		Range->Y = FMath::Max(Range->Y, X);
+		return Range->Y - Range->X > 580.0;
+	});
+	P->Do([this, Enemy]() { TestTrue(TEXT("It walks on the floor"), (*Enemy)->GetCharacterMovement()->IsMovingOnGround()); });
+
+	// Touching it hurts
+	Spawn(EEnemyType::Cultist, 200.0f);
+	P->Do([Enemy]() { (*Enemy)->ShootInterval = 1000.0f; });
+	P->Wait(0.2f);
+	P->Press(EKeys::D);
+	P->Until(TEXT("walking into an enemy hurts her"), 3.0f, []() { return FPlay::Kaveri()->GetCurrentHp() == 3; });
+	P->Release(EKeys::D);
+	P->Wait(1.0f);
+
+	// Beating it pays
+	Spawn(EEnemyType::Cultist, 110.0f);
+	P->Do([Enemy, Before]()
+	{
+		(*Enemy)->ShootInterval = 1000.0f;
+		FPlay::Kaveri()->InvulnTimer = 1000.0f;
+		FPlay::Kaveri()->bFacingRight = true;
+		*Before = FPlay::Game()->Raindrops;
+	});
+	P->Tap(EKeys::Z);
+	P->Until(TEXT("the blade beats it"), 2.0f, [Enemy]() { return !Enemy->IsValid() || (*Enemy)->bIsDead; });
+	P->Do([this, Before]() { TestEqual(TEXT("It gives a raindrop"), FPlay::Game()->Raindrops - *Before, 1); });
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriPatrolTest, "Kaveri.Play.ChaserPatrolsBothWays", KaveriPlayTests::Flags)
+bool FKaveriPatrolTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	TSharedRef<bool> bWentFar = MakeShared<bool>(false);
+	P->Start();
+	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 2000.0f, true); // too far away to notice her
+	P->Do([P]() { P->Enemy->SetState(EEnemyState::Patrol); });
+	P->Until(TEXT("it walks to the end of its patrol and back"), 10.0f, [P, bWentFar]()
+	{
+		const double Offset = P->Enemy->GetActorLocation().X - 2000.0;
+		*bWentFar |= Offset > 230.0;
+		return *bWentFar && Offset < 60.0;
+	});
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriBossLevelTest, "Kaveri.Play.BossLevels", KaveriPlayTests::Flags)
+bool FKaveriBossLevelTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	OpenGame(P);
+
+	for (int32 Index : { 2, 9 })
+	{
+		LoadLevel(P, Index);
+		P->Do([this, Index]()
+		{
+			const FString Level = FString::Printf(TEXT("Level %d "), Index + 1);
+			TestEqual(Level + TEXT("has one boss"), Count<AKaveriBoss>(), 1);
+			TestEqual(Level + TEXT("has no other enemies"), Count<AEnemyBase>(), 0);
+			TestTrue(Level + TEXT("knows about the boss"), FPlay::Game()->bIsBossAlive);
+			FPlay::Kaveri()->InvulnTimer = 1000.0f;
+			FPlay::Kaveri()->StartLevelAt(First<ALevelGenerator>()->GetExitPosition());
+		});
+		P->Wait(0.5f);
+		P->Do([this, Index]()
+		{
+			TestFalse(TEXT("The door stays shut while the boss lives"), FPlay::Game()->HasWon());
+			First<AKaveriBoss>()->ApplyHit(1000, FVector::ZeroVector, 0.0f);
+			TestTrue(TEXT("Beating the boss wins"), FPlay::Game()->CurrentGameState == (Index == 9 ? EGameState::Victory : EGameState::LevelEnd));
+		});
+		P->Wait(1.1f);
+		if (Index == 2)
+		{
+			P->Tap(EKeys::SpaceBar);
+			P->Wait(0.5f);
+			P->Do([this]()
+			{
+				TestEqual(TEXT("Level 4 comes after the first boss"), FPlay::Game()->CurrentLevelIndex, 3);
+				TestEqual(TEXT("The boss is gone"), Count<AKaveriBoss>(), 0);
+				TestTrue(TEXT("Normal enemies are back"), Count<AEnemyBase>() > 0);
+			});
+		}
+	}
+
+	// After the last boss, jump starts the climb again
+	P->ExpectNewMap();
+	P->Tap(EKeys::SpaceBar);
+	P->UntilNewMap();
+	P->Do([this]()
+	{
+		TestTrue(TEXT("A new climb starts"), FPlay::Game()->CurrentGameState == EGameState::Playing);
+		TestEqual(TEXT("It starts at level 1"), FPlay::Game()->CurrentLevelIndex, 0);
+		TestEqual(TEXT("The level is built once"), Count<AExitDoor>(), 1);
+		TestEqual(TEXT("She has full health"), FPlay::Kaveri()->GetCurrentHp(), FPlay::Kaveri()->GetMaxHp());
+	});
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriSimpleBossTest, "Kaveri.Play.SimpleBossChangesPhase", KaveriPlayTests::Flags)
+bool FKaveriSimpleBossTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	P->Start();
+	P->Do([this]()
+	{
+		ABossBase* Boss = SpawnBeside<ABossBase>(600.0f);
+		Boss->TakeDamage(Boss->GetMaxHp() / 2 - 1, FDamageEvent(), nullptr, nullptr);
+		TestEqual(TEXT("It starts in phase 1"), Boss->CurrentPhase, 1);
+		Boss->TakeDamage(1, FDamageEvent(), nullptr, nullptr);
+		TestEqual(TEXT("At half health, damage from her weapons brings on phase 2"), Boss->CurrentPhase, 2);
+		Boss->TakeDamage(1000, FDamageEvent(), nullptr, nullptr);
+		TestTrue(TEXT("Beating it wins the level"), FPlay::Game()->CurrentGameState == EGameState::LevelEnd);
+	});
+	P->Finish();
+	return true;
+}
+
+#endif // WITH_DEV_AUTOMATION_TESTS
