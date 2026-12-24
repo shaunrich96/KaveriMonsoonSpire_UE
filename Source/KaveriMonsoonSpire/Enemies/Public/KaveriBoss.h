@@ -46,7 +46,7 @@ struct FBossAttackPattern
 	TSubclassOf<class AActor> ProjectileClass;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	FVector ProjectileOffset;
+	FVector ProjectileOffset = FVector::ZeroVector;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int32 ProjectileCount = 1;

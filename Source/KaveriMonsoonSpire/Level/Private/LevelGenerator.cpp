@@ -1,9 +1,14 @@
 #include "LevelGenerator.h"
 #include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
+#include "EnemyAI.h"
+#include "ItemSpawner.h"
+#include "KaveriBoss.h"
+#include "LevelTiles.h"
 #include "Components/BoxComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/WorldSettings.h"
 
@@ -12,6 +17,14 @@ ALevelGenerator::ALevelGenerator()
 	PrimaryActorTick.bCanEverTick = false;
 
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
+
+	TileFloorPrefab = ALevelTile::StaticClass();
+	TileWallPrefab = ALevelTile::StaticClass();
+	BreakableWallPrefab = ABreakableWall::StaticClass();
+	ExitDoorPrefab = AExitDoor::StaticClass();
+	PotPrefab = APot::StaticClass();
+	ChestPrefab = AChest::StaticClass();
+	BossClasses = { AKaveriBoss::StaticClass() };
 
 	// Tiles are placed in world space, so the exit is too. It stays off until a level is built
 	ExitTrigger = CreateDefaultSubobject<UBoxComponent>(TEXT("ExitTrigger"));
@@ -56,6 +69,16 @@ void ALevelGenerator::GenerateLevel()
 		SpawnTile(TileFloorPrefab, FVector(x * TileSize, 0.0f, 0.0f), FName("Floor"));
 	}
 
+	// Walls at both ends, so she can't walk off the level
+	for (int32 z = 0; z < ChunkHeight; ++z)
+	{
+		SpawnTile(TileWallPrefab, FVector(-TileSize, 0.0f, z * TileSize), FName("Wall"));
+		SpawnTile(TileWallPrefab, FVector(TotalWidth * TileSize, 0.0f, z * TileSize), FName("Wall"));
+	}
+
+	// Floor tiles with something standing on them, so nothing is placed inside something else
+	TSet<int32> UsedTiles;
+
 	// Platforms and props per chunk
 	for (int32 c = 0; c < Chunks; ++c)
 	{
@@ -68,8 +91,10 @@ void ALevelGenerator::GenerateLevel()
 		for (int32 p = 0; p < PlatformCount; ++p)
 		{
 			int32 Px = ChunkStart + FMath::RandRange(FMath::Max(2, StartGap), ChunkWidth - 4);
-			int32 Py = FMath::RandRange(2, 5);
-			for (int32 q = 0; q < FMath::RandRange(2, 4); ++q)
+			// Lower than 3 leaves less room than her height underneath, and she can't jump on top either, so it would wall off the level
+			int32 Py = FMath::RandRange(3, 5);
+			const int32 Length = FMath::RandRange(2, 4);
+			for (int32 q = 0; q < Length; ++q)
 			{
 				// A platform over a pit would leave no headroom to jump it
 				if (IsNearPit(Px + q, 2))
@@ -87,6 +112,8 @@ void ALevelGenerator::GenerateLevel()
 			{
 				SpawnTile(BreakableWallPrefab, FVector(Bx * TileSize, 0.0f, TileSize), FName("Breakable"));
 				SpawnTile(ChestPrefab, FVector((Bx + 1) * TileSize, 0.0f, TileSize), FName("Chest"));
+				UsedTiles.Add(Bx);
+				UsedTiles.Add(Bx + 1);
 			}
 		}
 
@@ -94,9 +121,26 @@ void ALevelGenerator::GenerateLevel()
 		for (int32 i = 0; i < 2; ++i)
 		{
 			int32 Gx = ChunkStart + FMath::RandRange(FMath::Max(1, StartGap), ChunkWidth - 2);
-			if (!PitTiles.Contains(Gx))
+			if (!PitTiles.Contains(Gx) && !UsedTiles.Contains(Gx))
 			{
 				SpawnTile(PotPrefab, FVector(Gx * TileSize, 0.0f, TileSize), FName("Pot"));
+				UsedTiles.Add(Gx);
+			}
+		}
+
+		// Enemies
+		if (c > 0 && !IsBossLevel())
+		{
+			for (int32 i = 0; i < EnemiesPerChunk; ++i)
+			{
+				const int32 Ex = ChunkStart + FMath::RandRange(2, ChunkWidth - 4);
+				const bool bInWall = UsedTiles.Contains(Ex - 1) || UsedTiles.Contains(Ex) || UsedTiles.Contains(Ex + 1);
+				if (!IsNearPit(Ex, 1) && !bInWall)
+				{
+					// Just above the floor, which it settles on
+					SpawnEnemy(FVector(Ex * TileSize, 0.0f, TileSize + 45.0f));
+					UsedTiles.Add(Ex);
+				}
 			}
 		}
 	}
@@ -171,6 +215,34 @@ void ALevelGenerator::SpawnBoss()
 	SpawnedTiles.Add(Boss);
 }
 
+void ALevelGenerator::SpawnEnemy(const FVector& Position)
+{
+	const bool bUseDefault = EnemyClasses.Num() == 0;
+	const TSubclassOf<AEnemyBase> EnemyClass = bUseDefault
+		? TSubclassOf<AEnemyBase>(AEnemyAI::StaticClass())
+		: EnemyClasses[FMath::RandRange(0, EnemyClasses.Num() - 1)];
+	if (!EnemyClass)
+		return;
+
+	const FTransform Transform(Position);
+	AEnemyBase* Enemy = GetWorld()->SpawnActorDeferred<AEnemyBase>(EnemyClass, Transform, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn);
+	if (!Enemy)
+		return;
+
+	if (bUseDefault)
+	{
+		Enemy->EnemyType = static_cast<EEnemyType>(FMath::RandRange(0, static_cast<int32>(EEnemyType::Cultist)));
+	}
+	Enemy->FinishSpawning(Transform);
+
+	// It can't walk or fall without a controller
+	if (!Enemy->GetController())
+	{
+		Enemy->SpawnDefaultController();
+	}
+	SpawnedTiles.Add(Enemy);
+}
+
 void ALevelGenerator::OnBossGone(AActor* DestroyedActor)
 {
 	// Also covers a boss that falls off the level or is cleared away, so the exit never stays locked
@@ -199,6 +271,11 @@ void ALevelGenerator::ClearLevel()
 			Tile->Destroy();
 	}
 	SpawnedTiles.Empty();
+
+	for (TActorIterator<AItemSpawner> It(GetWorld()); It; ++It)
+	{
+		It->ClearItems();
+	}
 }
 
 void ALevelGenerator::SpawnTile(TSubclassOf<AActor> Prefab, FVector Position, FName Tag)
@@ -207,6 +284,7 @@ void ALevelGenerator::SpawnTile(TSubclassOf<AActor> Prefab, FVector Position, FN
 		return;
 
 	FActorSpawnParameters SpawnParams;
+	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 	AActor* Tile = GetWorld()->SpawnActor<AActor>(Prefab, Position, FRotator::ZeroRotator, SpawnParams);
 	if (Tile)
 	{

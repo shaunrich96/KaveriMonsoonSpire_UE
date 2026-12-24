@@ -33,6 +33,6 @@ The jump is drawn in place; the character's movement supplies the height (the pr
 
 1. Build and open the project.
 2. **Tools > Execute Python Script**, pick `Art/Kaveri/import_to_unreal.py`. It imports the sheet and makes 17 flipbooks in `Content/Kaveri/Flipbooks`, which `AKaveriCharacter` loads by name.
-3. Open a level with a floor and a Player Start, then press Play.
+3. Press Play. The game builds its first level by itself.
 
 Run the script again whenever the art changes. If you import by hand instead, set the texture's filter to Bilinear and compression to UserInterface2D so she stays sharp.

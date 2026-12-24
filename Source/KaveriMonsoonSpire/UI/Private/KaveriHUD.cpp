@@ -1,6 +1,8 @@
 #include "KaveriHUD.h"
+#include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
 #include "SkillTreeUI.h"
+#include "WeaponSystem.h"
 #include "Blueprint/UserWidget.h"
 #include "Engine/Canvas.h"
 #include "Engine/World.h"
@@ -50,6 +52,8 @@ void AKaveriHUD::DrawHUD()
 	if (!Canvas || !GM)
 		return;
 
+	DrawStatus(*GM);
+
 	switch (GM->CurrentGameState)
 	{
 	case EGameState::GameOver:
@@ -81,6 +85,19 @@ void AKaveriHUD::DrawHUD()
 		}
 		break;
 	}
+}
+
+void AKaveriHUD::DrawStatus(const AKaveriGameMode& GM)
+{
+	const AKaveriCharacter* Kaveri = Cast<AKaveriCharacter>(GetOwningPawn());
+	if (!Kaveri)
+		return;
+
+	const float UiScale = Canvas->SizeY / 720.0f;
+	const FString Weapon = Kaveri->WeaponSystem ? Kaveri->WeaponSystem->GetCurrentWeaponName() : FString();
+	const FString Status = FString::Printf(TEXT("HP %d/%d     LV %d/%d     Raindrops %d     %s"),
+		Kaveri->GetCurrentHp(), Kaveri->GetMaxHp(), GM.CurrentLevelIndex + 1, GM.TotalLevels, GM.Raindrops, *Weapon);
+	DrawText(Status, FLinearColor::White, 24.0f * UiScale, 20.0f * UiScale, nullptr, 1.5f * UiScale);
 }
 
 void AKaveriHUD::DrawScreen(const FString& Title, const FString& Prompt, bool bShowPrompt, float Darkness)

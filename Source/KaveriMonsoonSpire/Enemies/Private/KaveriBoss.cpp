@@ -5,7 +5,6 @@
 #include "KaveriMusicManager.h"
 #include "PaperFlipbookComponent.h"
 #include "Components/SphereComponent.h"
-#include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Particles/ParticleSystemComponent.h"
 #include "Kismet/GameplayStatics.h"
@@ -418,14 +417,9 @@ void AKaveriBoss::SpawnProjectiles(const FBossAttackPattern& Attack)
 		{
 			Bullet->Initialize(Direction, Attack.ProjectileSpeed, Attack.Damage, false, FLinearColor::Red, TEXT("Enemy"));
 
-			if (bUseDefault && DefaultProjectileMesh)
+			if (bUseDefault)
 			{
-				UStaticMeshComponent* Orb = NewObject<UStaticMeshComponent>(Bullet);
-				Orb->SetStaticMesh(DefaultProjectileMesh);
-				Orb->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-				Orb->SetupAttachment(Bullet->CollisionComponent);
-				Orb->SetRelativeScale3D(FVector(0.25f, 0.25f, 0.25f));
-				Orb->RegisterComponent();
+				Bullet->AddOrb(DefaultProjectileMesh, 0.3f);
 			}
 		}
 		else if (Projectile)

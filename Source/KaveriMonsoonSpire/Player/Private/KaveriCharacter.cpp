@@ -1,4 +1,5 @@
 #include "KaveriCharacter.h"
+#include "AudioManager.h"
 #include "KaveriGameMode.h"
 #include "SkillTreeUI.h"
 #include "WeaponSystem.h"
@@ -81,7 +82,7 @@ AKaveriCharacter::AKaveriCharacter()
 	AddFlipbook(EKaveriAnim::Attack, TEXT("FB_Kaveri_Attack"));
 	AddFlipbook(EKaveriAnim::Dash, TEXT("FB_Kaveri_Dash"));
 	AddFlipbook(EKaveriAnim::Hurt, TEXT("FB_Kaveri_Hurt"));
-	AddFlipbook(EKaveriAnim::Turn, TEXT("FB_Kaveri_Turn"));
+	// Turn has no art yet, so she keeps the animation she was in
 
 	bFacingRight = true;
 }
@@ -246,6 +247,7 @@ void AKaveriCharacter::HandleJumpBuffer(float DeltaSeconds)
 		bJumpInputHeld = true;
 		bJumpReleased = false;
 		Jump();
+		AAudioManager::Play(this, &AAudioManager::PlayJump);
 
 		GetWorldTimerManager().SetTimer(JumpTimerHandle, FTimerDelegate::CreateWeakLambda(this, [this]()
 		{
@@ -827,6 +829,7 @@ void AKaveriCharacter::TakeKaveriDamage(int32 Amount)
 	}
 
 	InvulnTimer = InvulnDuration;
+	AAudioManager::Play(this, &AAudioManager::PlayHit);
 
 	FVector KnockbackDir = bFacingRight ? FVector(-1.0f, 0.0f, 1.0f) : FVector(1.0f, 0.0f, 1.0f);
 	LaunchCharacter(KnockbackDir * 600.0f, false, false);
@@ -855,6 +858,7 @@ void AKaveriCharacter::Die()
 		Stats->CurrentHp = 0;
 	}
 
+	AAudioManager::Play(this, &AAudioManager::PlayDie);
 	PlayAnim(EKaveriAnim::Hurt);
 	Sprite->SetPlayRate(1.0f);
 
@@ -955,6 +959,8 @@ void AKaveriCharacter::Dash()
 
 	// Set timer to end dash
 	GetWorldTimerManager().SetTimer(DashTimerHandle, this, &AKaveriCharacter::EndDash, DashDuration, false);
+
+	AAudioManager::Play(this, &AAudioManager::PlayDash);
 
 	// Trigger dash animation
 	PlayAnim(EKaveriAnim::Dash);

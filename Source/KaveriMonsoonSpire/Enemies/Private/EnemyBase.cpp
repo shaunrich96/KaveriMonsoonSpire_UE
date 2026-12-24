@@ -2,6 +2,11 @@
 #include "BossBase.h"
 #include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
+#include "AudioManager.h"
+#include "ItemSpawner.h"
+#include "PlaceholderShape.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Engine/DamageEvents.h"
 #include "Engine/World.h"
@@ -14,6 +19,16 @@ AEnemyBase::AEnemyBase()
 	GetCharacterMovement()->MaxWalkSpeed = 160.0f;
 	GetCharacterMovement()->AirControl = 0.3f;
 
+	// Side-on movement
+	GetCharacterMovement()->SetPlaneConstraintEnabled(true);
+	GetCharacterMovement()->SetPlaneConstraintNormal(FVector(0.0f, 1.0f, 0.0f));
+	bUseControllerRotationYaw = false;
+
+	// About the size of the default capsule
+	Placeholder = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Placeholder"));
+	Placeholder->SetupAttachment(GetRootComponent());
+	PlaceholderShape::Setup(Placeholder, TEXT("Cylinder"), FVector(0.65f, 0.65f, 1.75f));
+
 	bIsDead = false;
 }
 
@@ -21,6 +36,27 @@ void AEnemyBase::BeginPlay()
 {
 	Super::BeginPlay();
 	CurrentHp = MaxHp;
+
+	Placeholder->SetVisibility(!PlaceholderShape::HasArt(this, Placeholder));
+	PlaceholderShape::SetColor(Placeholder, GetPlaceholderColor());
+}
+
+FLinearColor AEnemyBase::GetPlaceholderColor() const
+{
+	return FLinearColor(0.7f, 0.7f, 0.7f, 1.0f);
+}
+
+void AEnemyBase::NotifyHit(UPrimitiveComponent* MyComp, AActor* Other, UPrimitiveComponent* OtherComp, bool bSelfMoved, FVector HitLocation, FVector HitNormal, FVector NormalImpulse, const FHitResult& Hit)
+{
+	Super::NotifyHit(MyComp, Other, OtherComp, bSelfMoved, HitLocation, HitNormal, NormalImpulse, Hit);
+
+	if (bIsDead || ContactDamage <= 0)
+		return;
+
+	if (AKaveriCharacter* Kaveri = Cast<AKaveriCharacter>(Other))
+	{
+		Kaveri->TakeKaveriDamage(ContactDamage); // knocks her back too
+	}
 }
 
 void AEnemyBase::Tick(float DeltaSeconds)
@@ -45,6 +81,7 @@ float AEnemyBase::TakeDamage(float Amount, FDamageEvent const& DamageEvent, ACon
 
 	Super::TakeDamage(Amount, DamageEvent, EventInstigator, DamageCauser);
 	CurrentHp -= FMath::FloorToInt(Amount);
+	AAudioManager::Play(this, &AAudioManager::PlayEnemyHit);
 
 	if (CurrentHp <= 0)
 	{
@@ -65,12 +102,14 @@ float AEnemyBase::TakeDamage(float Amount, FDamageEvent const& DamageEvent, ACon
 			}
 		}
 
-		// Drop item chance
-		if (FMath::FRand() < 0.12f)
+		if (FMath::FRand() < ItemDropChance)
 		{
-			// Item spawning handled by LevelGenerator/ItemSpawner
+			if (AItemSpawner* Items = AItemSpawner::Get(GetWorld()))
+				Items->SpawnItem(GetActorLocation());
 		}
 
+		// Shots and Kaveri pass through it from now on
+		GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		SetLifeSpan(0.5f);
 		GetCharacterMovement()->DisableMovement();
 	}

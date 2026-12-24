@@ -5,6 +5,7 @@
 #include "LevelGenerator.generated.h"
 
 class ACharacter;
+class AEnemyBase;
 class UBoxComponent;
 
 UCLASS()
@@ -42,6 +43,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pits")
 	float KillDepth = 600.0f;
 
+	// These start as plain built-in blocks. Set Blueprints here to give the level real art
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Prefabs")
 	TSubclassOf<AActor> TileFloorPrefab;
 
@@ -63,6 +65,14 @@ public:
 	// One per boss level, in order. The last one repeats if there are too few. With none set, the exit door ends boss levels too
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Prefabs")
 	TArray<TSubclassOf<ACharacter>> BossClasses;
+
+	// Picked at random. With none set, plain Imps, Guards, Spirits and Cultists are used
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemies")
+	TArray<TSubclassOf<AEnemyBase>> EnemyClasses;
+
+	// The chunk she starts in and boss levels have none
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemies")
+	int32 EnemiesPerChunk = 1;
 
 	UFUNCTION(BlueprintCallable, Category = "Level")
 	void GenerateLevel();
@@ -97,6 +107,7 @@ private:
 	TSet<int32> PickPitTiles() const;
 	void SpawnTile(TSubclassOf<AActor> Prefab, FVector Position, FName Tag);
 	void SpawnBoss();
+	void SpawnEnemy(const FVector& Position);
 
 	UFUNCTION()
 	void OnExitReached(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);

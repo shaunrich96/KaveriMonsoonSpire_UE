@@ -34,6 +34,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PowerUp")
 	float Duration = 6.0f;
 
+	// Plain shape shown while a Blueprint gives it no picture of its own
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "PowerUp")
+	class UStaticMeshComponent* Placeholder;
+
 protected:
 	virtual void BeginPlay() override;
 
@@ -43,4 +47,5 @@ protected:
 private:
 	void Apply(class AKaveriCharacter* Player);
 	void ShowMessage(const FString& Text, float Seconds) const;
+	FLinearColor GetColor() const;
 };

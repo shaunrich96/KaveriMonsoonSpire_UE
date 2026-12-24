@@ -1,6 +1,7 @@
 #include "KaveriEnemy.h"
 #include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
+#include "AudioManager.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -157,8 +158,8 @@ void AKaveriEnemy::UpdateIdle(float DeltaSeconds)
 		}
 	}
 
-	// Random chance to start patrolling
-	if (FMath::FRand() < 0.001f)
+	// Starts patrolling after about 16 seconds on average, whatever the frame rate
+	if (FMath::FRand() < 0.06f * DeltaSeconds)
 	{
 		SetState(EEnemyState::Patrol);
 	}
@@ -269,9 +270,6 @@ void AKaveriEnemy::PatrolMovement(float DeltaSeconds)
 	if (Distance < 50.0f)
 	{
 		bPatrolDirection = !bPatrolDirection;
-		FVector Temp = PatrolStartPosition;
-		PatrolStartPosition = PatrolEndPosition;
-		PatrolEndPosition = Temp;
 	}
 }
 
@@ -290,7 +288,6 @@ void AKaveriEnemy::OnAttackHit()
 {
 	if (TargetPlayer)
 	{
-		FVector KnockbackDir = (TargetPlayer->GetActorLocation() - GetActorLocation()).GetSafeNormal2D();
 		TargetPlayer->TakeKaveriDamage(AttackDamage);
 	}
 }
@@ -309,6 +306,7 @@ void AKaveriEnemy::ApplyHit(int32 Damage, FVector KnockbackDirection, float Knoc
 	if (CurrentHealth <= 0) return;
 
 	CurrentHealth -= Damage;
+	AAudioManager::Play(this, &AAudioManager::PlayEnemyHit);
 	ApplyVisualDamageFeedback();
 
 	// Check for stun
@@ -357,14 +355,10 @@ void AKaveriEnemy::Die()
 	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	GetCharacterMovement()->DisableMovement();
 
-	// Award experience and currency
-	if (AKaveriCharacter* Player = Cast<AKaveriCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0)))
+	// There are no levels to gain, so ExperienceReward isn't used yet
+	if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(UGameplayStatics::GetGameMode(GetWorld())))
 	{
-		// Award experience/currency through game mode
-		if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(UGameplayStatics::GetGameMode(GetWorld())))
-		{
-			// Award through game mode
-		}
+		GM->AddRaindrops(CurrencyReward);
 	}
 
 	// Spawn loot
@@ -427,12 +421,6 @@ void AKaveriEnemy::SpawnLoot()
 				GetWorld()->SpawnActor<AActor>(LootClass, GetActorLocation() + FVector(FMath::FRandRange(-50.0f, 50.0f), 0.0f, 50.0f), FRotator::ZeroRotator, SpawnParams);
 			}
 		}
-	}
-
-	// Always drop some currency
-	if (CurrencyReward > 0)
-	{
-		// Spawn currency pickup
 	}
 }
 

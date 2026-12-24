@@ -46,10 +46,10 @@ struct FLevelSegment
 	TSubclassOf<class AActor> RoomBlueprint;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	FVector RelativePosition;
+	FVector RelativePosition = FVector::ZeroVector;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	FRotator RelativeRotation;
+	FRotator RelativeRotation = FRotator::ZeroRotator;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float Width = 1000.0f;
@@ -70,7 +70,7 @@ struct FLevelSegment
 	bool bHasSecret = false;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	FVector SecretPosition;
+	FVector SecretPosition = FVector::ZeroVector;
 };
 
 USTRUCT(BlueprintType)
@@ -94,7 +94,7 @@ struct FLevelData
 	TSubclassOf<class AActor> BossClass;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	FVector BossPosition;
+	FVector BossPosition = FVector::ZeroVector;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString MusicTrack;

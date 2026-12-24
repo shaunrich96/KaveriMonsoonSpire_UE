@@ -22,15 +22,13 @@ void ALevelLoader::LoadLevel(int32 Index)
 			return;
 		}
 
+		Index = FMath::Clamp(Index, 0, GM->TotalLevels - 1);
 		GM->CurrentLevelIndex = Index;
-		bool bIsBoss = (Index + 1) % 3 == 0 || Index == GM->TotalLevels - 1;
+		Generator->LevelIndex = Index;
 
-		if (bIsBoss)
+		if (Generator->IsBossLevel())
 		{
-			if (AAudioManager* AM = Cast<AAudioManager>(UGameplayStatics::GetActorOfClass(GetWorld(), AAudioManager::StaticClass())))
-			{
-				AM->PlayBossAlert();
-			}
+			AAudioManager::Play(this, &AAudioManager::PlayBossAlert);
 		}
 
 		// Move her first: every level's exit is in the same place, and she may still be standing in it
@@ -39,7 +37,6 @@ void ALevelLoader::LoadLevel(int32 Index)
 			Player->StartLevelAt(Generator->GetPlayerStartPosition());
 		}
 
-		Generator->LevelIndex = Index;
 		Generator->GenerateLevel();
 
 		GM->SetGameState(EGameState::Playing);
