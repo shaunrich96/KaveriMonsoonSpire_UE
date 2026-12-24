@@ -6,7 +6,7 @@
 	"Modules": [
 		{
 			"Name": "KaveriMonsoonSpire",
-			"Type": "Game",
+			"Type": "Runtime",
 			"LoadingPhase": "Default"
 		}
 	],
