@@ -44,6 +44,12 @@ jobs:
           TOKEN: ${{ secrets.EPIC_GHCR_TOKEN }}
         run: |
           # Say which part is wrong, before spending time on the download. Prints no secrets
+          LOGIN=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $TOKEN" https://api.github.com/user)
+          if [ "$LOGIN" = 401 ]; then
+            echo "::error::GitHub rejects the token: it was deleted, regenerated or has expired. Save a new one as EPIC_GHCR_TOKEN."
+            exit 1
+          fi
+          echo "GitHub sign-in: HTTP $LOGIN"
           SCOPES=$(curl -sI -H "Authorization: Bearer $TOKEN" https://api.github.com/user | tr -d '\r' | sed -n 's/^x-oauth-scopes: *//Ip')
           echo "Token scopes: ${SCOPES:-none reported}"
           NAME=${IMAGE#ghcr.io/}; REPO=${NAME%%:*}; TAG=${NAME##*:}
