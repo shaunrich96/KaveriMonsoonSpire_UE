@@ -1,581 +1,441 @@
-#!/usr/bin/env python3
-"""Builds Kaveri's idle / sprint / jump / attack sprites. Needs numpy, scipy and pillow.
-Usage: python build_kaveri.py   (writes to the folder above this one)"""
-import json, math, os
+"""Builds every Kaveri sprite from the hand-drawn poses in moves_light.png and bow_shot.png.
+
+Each drawing is cut out, dyed to the portrait's colours, enlarged with crisp clusters and fine strands, and given joints.
+In-between frames bend one drawing towards the next, so her body changes shape instead of swinging on hinges.
+Joints and drawings are in sheet pixels; everything is drawn K times larger. Run: python3 build_kaveri.py [out folder] [moves...]
+"""
+import json, math, os, sys
+from concurrent.futures import ProcessPoolExecutor
+from scipy.spatial import cKDTree
 import numpy as np
-from PIL import Image
-from scipy import ndimage as ndi
-from scipy.interpolate import PchipInterpolator, CubicSpline
+import scipy.ndimage as ni
+from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.dirname(HERE)
-W, H, GROUND, CX = 160, 144, 138, 84
-YY, XX = np.mgrid[0:H, 0:W].astype(float)
-R = lambda *c: np.array(c, float)
-BLUE = R((12,18,42),(24,36,80),(27,50,100),(32,78,132),(42,114,168),(66,158,204))
-SKIN = R((52,20,14),(104,50,36),(146,80,52),(184,110,72),(208,134,90),(222,154,108))
-GOLD = R((66,34,12),(134,80,24),(190,126,38),(228,172,66),(248,216,112),(255,240,170))
-PINK = R((58,14,34),(98,26,62),(142,34,80),(188,50,98),(224,78,118),(246,118,138))
+K, W, H, PX, GROUND = 1.5, 400, 360, 140, 230                          # scale, cell, and in sheet pixels: pivot x, floor y
+TAU = 2*math.pi
+G = ni.gaussian_filter
 
-# ---------- raster helpers ----------
-def over(dst, src):
-    m = src[..., 3] > 0; dst[m] = src[m]
+# ---------- cutting the drawings out ----------
+SHEET = np.asarray(Image.open(os.path.join(HERE, 'moves_light.png')).convert('RGB')).astype(int)
+mx,mn=SHEET.max(-1),SHEET.min(-1); light=(mn>205)&(mx-mn<28)
+grey=(mn>120)&(mx-mn<16)
+def row(y0,y1,x0=145):
+    L=(light|grey)[y0:y1,x0:]; fg=~L; lab,n=ni.label(fg,np.ones((3,3)))
+    sz=ni.sum(fg,lab,range(1,n+1)); ob=ni.find_objects(lab); out=[]
+    big=[i for i in range(n) if sz[i]>3000]
+    big.sort(key=lambda i:ob[i][1].start)
+    for i in big:
+        m=lab==i+1; b=ob[i]
+        for j in range(n):
+            if j!=i and sz[j]>=4 and sz[j]<3000:
+                c=ob[j]
+                if c[1].start>=b[1].start-6 and c[1].stop<=b[1].stop+6 and c[0].start>=b[0].start-6 and c[0].stop<=b[0].stop+1: m|=lab==j+1
+        # fill small light holes (eyes), keep larger see-through gaps
+        h,k=ni.label(ni.binary_fill_holes(m)&~m)
+        for q in range(1,k+1):
+            if (h==q).sum()<14: m|=h==q
+        ys,xs=np.where(m); a=slice(ys.min(),ys.max()+1),slice(xs.min(),xs.max()+1)
+        im=np.dstack([SHEET[y0:y1,x0:][a],m[a]*255]).astype(np.uint8); out.append((im,a[1].start+x0,a[0].start+y0))
+    return out
+def clean(im):
+    im=im.astype(np.float32).copy(); a=im[...,3]>0; rgb=im[...,:3]
+    for _ in range(3):                                   # white fringe left by the paper
+        rim=a&~ni.binary_erosion(a,np.ones((3,3))); a&=~(rim&(rgb.min(-1)>118))
+    lab,n=ni.label(a,np.ones((3,3))); sz=ni.sum(a,lab,range(1,n+1)); a=np.isin(lab,[i+1 for i in range(n) if sz[i]>40])
+    im[...,3]=a*255; return im
+def rgb2hsv(c):
+    mx,mn=c.max(-1),c.min(-1); d=mx-mn+1e-6; r,g,b=c[...,0],c[...,1],c[...,2]
+    h=np.where(mx==r,((g-b)/d)%6,np.where(mx==g,(b-r)/d+2,(r-g)/d+4))*60; return h,d/(mx+1e-6),mx/255
+def hsv2rgb(h,s,v):
+    f=lambda n:v-v*s*np.clip(np.minimum((n+h/60)%6,4-(n+h/60)%6),0,1); return np.stack([f(5),f(3),f(1)],-1)*255
+def dye(im):                                             # hair and cloth take the portrait's colours
+    c=im[...,:3]; h,s,v=rgb2hsv(c)
+    pk=(h>290)&(h<=360)&(s>.25); bl=(h>185)&(h<250)&(s>.25)
+    h=np.where(pk,344-(344-h)*.35,h); s=np.where(pk,np.clip(s*1.0,0,.72),s); v=np.where(pk,v*.90,v)
+    h=np.where(bl,213+(h-213)*.4,h); s=np.where(bl,np.clip(s*.95,0,.78),s); v=np.where(bl,v*.97,v)
+    sk=(h>14)&(h<40)&(s>.3)&(s<.78)&(v>.35); h=np.where(sk,h-3,h); s=np.where(sk,s*.90,s); v=np.where(sk,v*.94,v)      # skin
+    im=im.copy(); im[...,:3]=hsv2rgb(h,s,v); return im
+def scrub(im,J):                                         # specks of paper caught between hair, arm and scarf
+    im=im.copy(); c=im[...,:3].astype(int); y,x=np.mgrid[0:im.shape[0],0:im.shape[1]]; f=np.array(J['h'])*.5+np.array(J['n'])*.5+[14,2]
+    a=im[...,3]>0; far=np.hypot(x-f[0],y-f[1])>17; p=a&far&(c.min(-1)>165)&(c.max(-1)-c.min(-1)<50); p|=ni.binary_dilation(p)&a&far&(c.min(-1)>125)&(c.max(-1)-c.min(-1)<75)
+    lab,n=ni.label(p,np.ones((3,3))); im[p,3]=0; a=im[...,3]>0; i=ni.distance_transform_edt(~a,return_indices=True)[1]
+    for k in range(1,n+1):                               # small ones are closed again, wide ones become see-through
+        m=lab==k
+        if m.sum()<14: im[m]=im[i[0][m],i[1][m]]
+    return im
+BONES=[('p','n'),('n','h'),('n','sN'),('sN','eN'),('eN','hN'),('n','sF'),('sF','eF'),('eF','hF'),('p','kN'),('kN','aN'),('aN','tN'),('p','kF'),('kF','aF'),('aF','tF'),('r','m'),('m','t'),('c0','c1'),('c1','c2'),('h','r')]
+RAD={('p','n'):15,('n','h'):16,('p','kN'):15,('p','kF'):15,('kN','aN'):9,('kF','aF'):9,('r','m'):16,('m','t'):16,('h','r'):12}
+def segd(P,a,b):
+    d=b-a; t=np.clip(((P-a)@d)/(d@d+1e-6),0,1); return np.hypot(*(P-a-t[...,None]*d).transpose(2,0,1))
 
-def blank(): return np.zeros((H, W, 4))
+# ---------- more pixels ----------
+def lum(c): return c@np.array([.35,.5,.15])
+def sharp(c,n=14,s=1.1):
+    """Shock filter: colours run towards the nearest edge, so blurred steps turn into crisp clusters."""
+    for _ in range(n):
+        L=G(lum(c),s); gy,gx=np.gradient(L); gyy,gyx=np.gradient(gy); gxy,gxx=np.gradient(gx); eta=gxx*gx*gx+2*gxy*gx*gy+gyy*gy*gy
+        hi=ni.maximum_filter(c,(3,3,1)); lo=ni.minimum_filter(c,(3,3,1)); k=np.tanh(eta/ (3.0))[...,None]*.35
+        c=np.where(k>0,c+(lo-c)*k,c+(hi-c)*-k)
+    return c
+def flow(L,s=2.2,t=4):
+    gy,gx=np.gradient(G(L,.9)); a,b,c=G(gx*gx,s*t/2),G(gx*gy,s*t/2),G(gy*gy,s*t/2); th=.5*np.arctan2(2*b,a-c)+np.pi/2; return np.cos(th),np.sin(th)
+def strands(L,seed,n=9,w=.75):
+    """Fine lines that run along the drawing's own strokes."""
+    vx,vy=flow(L); r=np.random.default_rng(seed).normal(size=L.shape); r=G(r,w); o=np.zeros_like(r); y,x=np.mgrid[0:L.shape[0],0:L.shape[1]].astype(float)
+    for d in (1,-1):
+        px,py=x.copy(),y.copy(); ux,uy=vx*d,vy*d
+        for _ in range(n):
+            o+=ni.map_coordinates(r,[py,px],order=1,mode='nearest'); qx=ni.map_coordinates(vx,[py,px],order=0,mode='nearest'); qy=ni.map_coordinates(vy,[py,px],order=0,mode='nearest'); s=np.sign(qx*ux+qy*uy); s[s==0]=1; ux,uy=qx*s,qy*s; px+=ux; py+=uy
+    return o/o.std()
+def enlarge(im,K=1.5,seed=3,detail=1.,face=None):
+    """im: float RGBA, cleaned. Returns it K times larger with crisp clusters, thin outlines, strands and folds."""
+    a=im[...,3]>127; h,w=a.shape; P=4; im=np.pad(im,((P,P),(P,P),(0,0))); a=np.pad(a,P); h+=2*P; w+=2*P
+    i=ni.distance_transform_edt(~a,return_indices=True)[1]; rgb=im[...,:3][i[0],i[1]]; F=4
+    big=np.stack([ni.zoom(rgb[...,k],F,order=3,mode='nearest',grid_mode=True) for k in range(3)],-1).clip(0,255); A=ni.zoom(G(a.astype(float),.75),F,order=1,mode='nearest',grid_mode=True)
+    big=sharp(big,6,2.2).clip(0,255); L=lum(big); y,x=np.mgrid[0:L.shape[0],0:L.shape[1]]; f=np.ones_like(L,bool)
+    if face is not None: f=np.hypot(x-(face[0]+P)*F,y-(face[1]+P)*F)>15*F
+    for dy,dx in ((0,1),(0,-1),(1,0),(-1,0),):      # thinner ink lines
+        q=np.roll(big,(dy,dx),(0,1)); l=lum(q); m=f&(L<70)&(l>L+14); big[m]=q[m]; L=lum(big)
+    H_,W_=int(h*K),int(w*K); yy=((np.arange(H_)+.5)*F/K).astype(int); xx=((np.arange(W_)+.5)*F/K).astype(int)
+    c=G(big,(.7,.7,0))[np.ix_(yy,xx)]; al=A[np.ix_(yy,xx)]>.5
+    Hh,Ss,Vv=rgb2hsv(c); L=lum(c); hair=(Hh>320)&(Ss>.35)&al; cloth=(Hh>195)&(Hh<232)&(Ss>.4)&al
+    s=strands(L,seed); m=np.ones_like(L); inside=ni.binary_erosion(al,iterations=2)
+    m=np.where(hair&inside&(Vv>.42),1+detail*(-.17*(s<-1.1)+.12*(s>1.2)),m); m=np.where(cloth&inside&(Vv>.36),1+detail*(-.10*(s<-1.2)+.09*(s>1.3)),m); c=c*m[...,None]
+    c=c+.30*(c-G(c,(1.3,1.3,0)))                             # definition
+    return np.dstack([c.clip(0,255),al*255.]),P*K
+TINT=[((320,361),(62,14,38)),((195,250),(16,22,50)),((0,40),(58,26,20)),((40,70),(72,42,12))]
+def outline(f):
+    """A clean, unbroken edge: strays and stubble go, then one thin line in a dark shade of whatever it surrounds."""
+    a=f[...,3]>127; s=ni.convolve(a.astype(int),np.ones((3,3),int),mode='constant'); a=(a&(s>=4))|(~a&(s>=7)); lab,n=ni.label(a,np.ones((3,3)))
+    if n>1: z=ni.sum(a,lab,range(1,n+1)); a=np.isin(lab,1+np.where(z>25)[0])
+    src=f[...,3]>127; i=ni.distance_transform_edt(~src,return_indices=True)[1]; c=f[...,:3][i[0],i[1]].astype(float)
+    core=ni.binary_erosion(a,iterations=2); j=ni.distance_transform_edt(~(core&(c.max(-1)>95)),return_indices=True)[1]; near=c[j[0],j[1]]; h,s_,v=rgb2hsv(near)
+    rim=a&~ni.binary_erosion(a); t=np.full(c.shape,(40,24,30),float)
+    for (lo,hi),col in TINT: t[(h>=lo)&(h<hi)]=col
+    in2=a&~ni.binary_erosion(a,iterations=2); H2,S2,V2=rgb2hsv(c); junk=in2&(S2<.42)&(V2>.33); c[junk]=near[junk]*.6; ring=in2&~rim&(c.max(-1)>120); c[ring]*=.8
+    c[rim]=t[rim]; o=np.zeros(f.shape,np.float32); o[...,:3]=np.where(a[...,None],c,0); o[...,3]=a*255; return o
 
-def edge(mask):
-    return mask & ~ndi.binary_erosion(mask, structure=ndi.generate_binary_structure(2, 1), border_value=1)
+# ---------- drawings ----------
+def parse(s):
+    n = 'h n p sN eN hN sF eF hF kN aN tN kF aF tF r m t c0 c1 c2'.split(); v = [tuple(map(float, a.split(','))) for a in s.split()]; return {k: np.array(q) for k, q in zip(n, v)}
+# joints: head top, neck, hips | near then far: shoulder elbow hand | near then far: knee ankle toe | hair root middle tip | scarf root middle tip
+RUN = {3: '107,3 104,48 95,97 98,62 105,85 138,87 92,62 75,78 57,92 65,145 15,172 8,195 122,130 103,172 118,190 88,28 50,48 10,60 82,85 50,103 10,115',
+       1: '103,3 100,48 95,102 92,60 92,90 130,93 82,66 64,79 39,87 50,155 22,182 25,203 113,140 105,192 125,205 80,30 45,50 8,62 80,85 45,107 8,112',
+       4: '110,3 106,45 97,97 100,57 105,85 138,82 90,62 70,75 45,83 75,150 38,150 22,162 108,135 93,190 112,205 85,28 50,45 14,55 82,80 50,98 10,105',
+       5: '103,3 98,45 90,97 88,58 88,85 130,72 78,66 58,79 33,87 105,138 85,150 80,152 72,140 46,188 58,206 78,28 40,48 8,62 72,85 40,103 8,112',
+       0: '111,7 106,52 95,100 98,64 113,89 136,92 88,66 73,79 55,96 118,145 82,165 85,180 60,150 32,192 45,210 86,32 48,52 13,69 86,92 53,112 16,122',
+       2: '103,3 98,48 87,97 90,60 105,85 128,88 80,62 65,75 47,92 118,133 88,165 92,178 58,135 20,180 20,203 78,28 40,48 5,65 78,88 45,108 8,118'}
+FALL = ['80,5 82,45 80,90 60,55 48,82 42,110 93,58 100,88 108,113 60,135 47,178 55,196 95,135 97,178 113,193 62,25 35,55 5,82 62,85 38,112 12,132',
+        '72,3 80,42 100,85 72,52 55,72 50,97 103,55 122,78 137,95 75,130 55,163 62,184 112,130 106,163 122,181 55,22 35,52 5,85 78,82 52,112 30,135',
+        '78,3 85,38 95,78 72,48 50,60 45,85 100,55 118,72 136,82 65,120 47,140 55,161 105,118 84,142 95,157 58,22 35,50 5,72 70,78 45,103 18,118',
+        '90,3 92,40 88,80 72,48 55,65 42,82 102,55 115,75 132,95 72,125 40,120 25,133 105,120 85,128 84,132 75,20 45,38 5,50 60,72 35,88 10,102',
+        '105,3 98,42 65,62 80,42 84,70 103,98 100,52 108,75 125,96 62,95 25,88 10,100 82,92 60,98 55,102 85,15 50,25 5,22 50,60 40,70 25,80',
+        '115,3 105,38 70,50 90,38 95,62 130,67 110,45 120,60 142,66 60,62 25,55 8,65 80,62 60,66 50,68 95,15 60,22 20,20 55,48 45,47 32,45',
+        '150,16 115,32 75,35 105,32 90,45 125,45 115,38 135,45 155,44 40,35 25,35 8,42 45,25 30,30 20,36 130,18 105,15 80,5 70,30 50,25 35,25',
+        '172,16 130,32 92,38 125,32 105,45 140,45 132,38 150,45 183,44 50,35 28,35 8,42 60,25 35,30 20,36 150,18 125,14 105,5 85,30 65,25 50,25']
+CROUCH = '112,4 106,48 72,84 88,52 72,84 90,118 116,58 114,88 130,122 66,120 50,122 50,104 124,80 112,104 112,124 90,22 50,45 4,64 68,74 36,96 6,118'
+LUNGE = '120,4 118,48 92,84 105,48 76,62 70,92 124,55 115,72 125,80 48,122 20,148 6,174 122,108 86,120 78,138 95,22 60,45 22,35 82,72 48,84 12,100'
+LEAP = '105,4 100,48 84,86 100,52 120,76 147,55 85,55 80,60 84,66 50,132 18,162 8,186 122,102 86,122 82,148 82,22 45,45 5,50 75,80 45,102 8,115'
+LEGS = 'kN aN tN kF aF tF'.split()
 
-def spline(pts, n):
-    """Catmull-Rom through pts, n samples."""
-    p = np.array(pts, float); p = np.vstack([2*p[0]-p[1], p, 2*p[-1]-p[-2]])
-    u = np.linspace(0, len(p)-3-1e-6, n); i = u.astype(int); f = (u-i)[:, None]
-    a, b, c, d = p[i], p[i+1], p[i+2], p[i+3]
-    return .5*(2*b+(c-a)*f+(2*a-5*b+4*c-d)*f**2+(3*b-a-3*c+d)*f**3)
+def poly(shape, pts):
+    m = Image.new('L', (shape[1], shape[0])); ImageDraw.Draw(m).polygon([tuple(p) for p in pts], fill=255); return np.array(m) > 0
+def erase(im, pts):
+    """Takes out a stray hand drawn beside her chest and closes the outline."""
+    m = poly(im.shape, pts) & (im[..., 3] > 0); im[m, 3] = 0; r = ni.binary_dilation(m) & (im[..., 3] > 0); im[r, :3] = (24,22,34)
+def cut(im, pts, keep):
+    im = im.copy(); m = poly(im.shape, pts); im[~m if keep else m, 3] = 0; return im
+def under(top, low, dx, dy):
+    """`low` with `top` pasted over it at (dx, dy)."""
+    h, w = max(low.shape[0], dy+top.shape[0]), max(low.shape[1], dx+top.shape[1]); o = np.zeros((h, w, 4), np.uint8); o[:low.shape[0], :low.shape[1]] = low
+    m = top[..., 3] > 0; o[dy:dy+top.shape[0], dx:dx+top.shape[1]][m] = top[m]; return o
 
-def tube(path, rad):
-    """mask, t (0..1 along), s (-1..1 across; + is left of travel), for a variable-width tube."""
-    path = np.asarray(path); rad = np.asarray(rad)
-    tan = np.gradient(path, axis=0); tan /= np.linalg.norm(tan, axis=1)[:, None]+1e-9
-    dx = XX[..., None]-path[:, 0]; dy = YY[..., None]-path[:, 1]
-    q = np.hypot(dx, dy)/np.maximum(rad, .01)
-    k = q.argmin(-1); t = k/(len(path)-1)
-    take = lambda v: np.take_along_axis(v, k[..., None], -1)[..., 0]
-    ddx, ddy, r = take(dx), take(dy), np.maximum(rad[k], .01)
-    s = (ddx*tan[k, 1]-ddy*tan[k, 0])/r
-    return take(q) <= 1, t, s, ddx/r, ddy/r
+def run_drawings():
+    """Six drawings of one step. Two lack her far arm and one has a half-faded arm, so those borrow from their neighbours."""
+    im = {k: v[0].copy() for k, v in enumerate(row(40, 276))}; src = im[4].copy()
+    m = poly(src.shape, [(84,60),(60,66),(38,80),(38,90),(52,88),(70,80),(84,74)]) & (src[..., 3] > 0); r, g, b = (src[..., i].astype(int) for i in range(3)); m &= (r-b > 20) & (g > b-8)
+    m = ni.binary_dilation(ni.binary_opening(m)) & (src[..., 3] > 0); ys, xs = np.where(m)
+    for k, dx, dy in ((1, -6, 4), (5, -12, 4)): q = xs+dx >= 0; im[k][ys[q]+dy, xs[q]+dx] = src[ys[q], xs[q]]
+    for k, p in {3: [(118,50),(147,48),(147,70),(121,74),(121,62)], 1: [(115,52),(126,50),(126,72),(118,72),(116,62)], 4: [(113,50),(126,50),(126,68),(118,66)], 2: [(113,50),(132,48),(132,72),(118,72),(115,60)]}.items(): erase(im[k], p)
+    up = cut(im[2], [(64,104),(76,92),(102,102),(138,118),(138,207),(0,207),(0,150),(58,120)], False); low = cut(im[0], [(77,86),(102,95),(108,100),(135,130),(135,214),(15,214),(15,185),(44,142),(58,106)], True)
+    o = np.zeros((214, 152, 4), np.uint8); o[4:4+up.shape[0], 8:8+up.shape[1]] = up; m = low[..., 3] > 0; o[:, :low.shape[1]][m] = low[m]; im[0] = o; return im
 
-def ink(mask, shade, ramp, outline=True, dim=0):
-    """shade 0..1 -> ramp colour, dark 1px rim."""
-    o = blank(); n = len(ramp)
-    i = np.clip((shade*(n-1)).round().astype(int)+1-dim, 1, n-1)
-    o[..., :3] = ramp[i]; o[..., 3] = 255*mask
-    if outline: o[edge(mask), :3] = ramp[0]
-    return o
-
-def light(nx, ny):
-    nz = np.sqrt(np.clip(1-nx**2-ny**2, 0, 1))
-    return np.clip(.38*nx-.55*ny+.48*nz, -.4, 1)*.62+.24
-
-# ---------- pieces lifted from the reference still ----------
-REF = np.asarray(Image.open(os.path.join(HERE, 'reference_native.png')).convert('RGB')).astype(float)
-Z = dict(np.load(os.path.join(HERE, 'reference_parts.npz')))
-# the uncropped still (whole bow, whole scarf). Its pixel [0, 0] is at (-3, -14) in reference_native coordinates
-ART = np.asarray(Image.open(os.path.join(HERE, 'reference_full.png')).convert('RGB')).astype(float); AX, AY = 3, 14
-CUT = dict(np.load(os.path.join(HERE, 'reference_full_parts.npz')))
-def grade():
-    """Colour map that takes the old, more saturated still to the current one, fitted on her own pixels."""
-    m = np.any([Z[k] > 0 for k in ('wrap','tail','drape','legN','legF','wrapF')], axis=0); m[32:56, 41:55] = True; m[5:14, 38:48] = True; m = m[:ART.shape[0]-AY]
-    new = ART[AY:, AX:AX+REF.shape[1]][:len(m)]; m = m[:len(new)]; a = np.c_[REF[:len(m)][m], np.ones(m.sum())]
-    return np.linalg.lstsq(a, new[m], rcond=None)[0]
-GRADE = grade(); regrade = lambda c: np.clip(np.c_[c.reshape(-1, 3), np.ones(c.size//3)]@GRADE, 0, 255).reshape(c.shape)
-REF, BLUE, SKIN, GOLD, PINK = map(regrade, (REF, BLUE, SKIN, GOLD, PINK)); Z['hair_rgb'] = regrade(Z['hair_rgb'].astype(float))
-def royal(c):
-    """Push silks to the royal blue, and hair to the warmer pink, of the standing portrait."""
-    c = c.copy(); r, g, b = c[..., 0], c[..., 1], c[..., 2]; q = (b > r*1.3) & (b > g*1.15); c[q] *= [.84,.97,1.17]
-    q = (r > g*1.5) & (b > g*1.08); c[q] *= [1.10,.95,.99]; return np.clip(c, 0, 255)
-REF, ART, BLUE, PINK = map(royal, (REF, ART, BLUE, PINK)); Z['hair_rgb'] = royal(Z['hair_rgb'])
-PINK[5] = PINK[4]*.55+PINK[5]*.45; BLUE[5] = BLUE[4]*.55+BLUE[5]*.45
-q = CUT['armF'] & (ART[..., 0] > 95) & (ART[..., 2] > ART[..., 0]); ART[q] = BLUE[3]      # bow string across her sleeve
-STILL = np.asarray(Image.open(os.path.join(HERE, 'idle_native.png'))).astype(float)      # the standing portrait, at sprite size
-def cut(rows, fixes=()):
-    m = np.zeros(REF.shape[:2], bool)
-    for y, (a, b) in rows.items(): m[y, a:b+1] = True
+# ---------- the bow shot picture ----------
+SHOT = np.asarray(Image.open(os.path.join(HERE, 'bow_shot.png')).convert('RGB')).astype(np.float32)
+DRAW_ARM = [(90,170),(92,160),(104,150),(130,150),(131,146),(152,146),(158,146),(165,141),(178,139),(185,143),(188,150),(190,162),(176,166),(152,168),(130,171),(124,178),(100,180),(91,176)]
+BOW_ARM = [(240,146),(256,143),(290,139),(318,134),(324,127),(332,125),(353,123),(356,140),(351,152),(338,155),(318,154),(300,161),(285,166),(250,174),(240,172)]
+BOW = [[(262,0),(278,0),(278,18),(290,27),(302,32),(330,51),(345,65),(349,80),(343,85),(343,100),(353,104),(351,115),(340,118),(326,115),(322,107),(332,100),(320,92),(320,82),(327,82),(317,64),(300,49),(282,39),(269,28),(265,18),(262,14)],
+       [(336,112),(348,112),(350,154),(336,154)],
+       [(338,150),(352,151),(355,161),(360,163),(359,174),(353,177),(365,187),(363,199),(355,216),(341,234),(318,255),(319,268),(315,274),(320,281),(320,290),(306,287),(300,270),(301,259),(310,249),(322,235),(333,220),(335,202),(333,176),(327,172),(335,160)]]
+def lift(polys, holes=(), lines=()):
+    """Cuts a piece of the picture free: whatever looks like the wall behind and touches the edge goes."""
+    m = np.zeros(SHOT.shape[:2], bool); c = G(SHOT, (1.3, 0, 0))                # the picture has scan lines
+    for p in polys: m |= poly(m.shape, p)
+    for p in holes: m &= ~poly(m.shape, p)
     bad = np.zeros_like(m)
-    for (x0, y0, x1, y1, w) in fixes:      # bow string / arrow drawn over her
-        gy, gx = np.mgrid[0:m.shape[0], 0:m.shape[1]]
-        L = math.hypot(x1-x0, y1-y0); u = ((gx-x0)*(x1-x0)+(gy-y0)*(y1-y0))/L
-        d = abs((gx-x0)*(y1-y0)-(gy-y0)*(x1-x0))/L
-        bad |= (d <= w) & (u > -1) & (u < L+1)
-    ok = m & ~bad
-    ind = ndi.distance_transform_edt(~ok, return_distances=False, return_indices=True)
-    rgb = REF[ind[0], ind[1]]
-    return np.dstack([rgb, m*255.])
+    for a, b, w in lines: g = Image.new('L', m.shape[::-1]); ImageDraw.Draw(g).line([a, b], fill=255, width=w); bad |= np.array(g) > 0
+    bad &= (c[..., 2] > c[..., 0]+12) & (c[..., 1] > 95) | (c.min(-1) > 170); bad = ni.binary_dilation(bad, iterations=1) & (bad | (lum(c) < 200))
+    i = ni.distance_transform_edt(bad, return_indices=True)[1]; c = c[i[0], i[1]]
+    wall = m & (c.max(-1)-c.min(-1) < 46) & (c.max(-1) > 52) & (c.max(-1) < 190)
+    for _ in range(4): m &= ~(wall & ni.binary_dilation(~m))
+    m = ni.binary_opening(m, np.ones((2, 2))); k = K/2; h, w = m.shape; size = (int(w*k), int(h*k)); f = lambda a: np.asarray(Image.fromarray(a.astype(np.float32)).resize(size, Image.BOX))
+    i = ni.distance_transform_edt(~m, return_indices=True)[1]; c = c[i[0], i[1]]; rgb = np.stack([f(c[..., j]) for j in range(3)], -1); im = dye(np.dstack([rgb, (f(m*1.) > .5)*255.]))
+    q = im[..., :3]; q = q+.45*(q-G(q, (1.2, 1.2, 0))); h_, s_, v_ = rgb2hsv(q.clip(0, 255)); skin = (h_ > 4) & (h_ < 32) & (s_ > .25) & (v_ > .3); h_ = np.where(skin, 23+(h_-20)*.5, h_); s_ = np.where(skin, np.clip(s_*1.2, 0, .74), np.clip(s_*1.12, 0, 1)); v_ = np.where(skin, np.clip(v_*1.36, 0, .97), np.clip(v_*1.08, 0, 1)); im[..., :3] = hsv2rgb(h_, s_, v_); return im
+GRIP, NOCK = np.array([169., 70.]), (np.array([134., 11.]), np.array([151., 131.]))      # in half-size pixels: her fist, and where the string ties on
 
-def lerp_rows(keys):
-    ys = sorted(keys); r = range(ys[0], ys[-1]+1)
-    return {y: (int(round(np.interp(y, ys, [keys[k][0] for k in ys]))),
-                int(round(np.interp(y, ys, [keys[k][1] for k in ys])))) for y in r}
+class Drawing:
+    """A drawing K times enlarged, its joints in world coordinates, and how strongly each bone holds each pixel."""
+    def __init__(s, im, J, off, big=None):
+        off = np.array(off, float); s.J = {k: np.array(v, float)+off for k, v in J.items()}
+        if big is None:
+            face = np.array(J['h'])*.45+np.array(J['n'])*.55+[9, 2]; im = dye(clean(scrub(im, J))); s.im, p = enlarge(im, K, 3, face=face); s.o = off*K-p
+        else: s.im, s.o = big, off*K
+        pad = 40; s.im = np.pad(s.im, ((pad, pad), (pad, pad), (0, 0))); s.o = s.o-pad; h, w = s.im.shape[:2]
+        y, x = np.mgrid[0:h, 0:w]; s.P = (np.stack([x, y], -1)+s.o)/K; hue, sat, _ = rgb2hsv(s.im[..., :3]); s.hair = G(((hue > 300) & (sat > .3) & (s.im[..., 3] > 0)).astype(float), 3.2); hold = []
+        for a, b in BONES:
+            d = np.maximum(segd(s.P, s.J[a], s.J[b])-RAD.get((a, b), 5)*.8, 0); q = 1/(d+2.2)**4
+            hold.append(q*(np.clip(s.hair*3, .0001, 1) if a in 'rm' else np.clip(1-s.hair, .02, 1) if (a, b) not in (('n','h'),('h','r')) else 1))
+        hold = np.stack(hold, -1); s.hold = hold/hold.sum(-1, keepdims=True); s.far = np.hypot(*(s.P-s.J['r']).transpose(2, 0, 1)); s.tail = np.clip(s.far/max(np.hypot(*(s.J['r']-s.J['t'])), 1), 0, 1.3)
+    def bend(s, T, wave):
+        """How far each pixel moves (in sheet pixels) to bring the joints to T, plus a wave running down her hair."""
+        D = np.zeros(s.P.shape)
+        for i, (a, b) in enumerate(BONES):
+            A, B, A2, B2 = s.J[a], s.J[b], T[a], T[b]; u, v = B-A, B2-A2; z = complex(*v)/complex(*u) if np.hypot(*u) > 3 else 1; r = abs(z); z = z/r*np.clip(r, .6, 1.6) if r > 1e-3 else 1
+            q = (s.P[..., 0]-A[0]+1j*(s.P[..., 1]-A[1]))*z; c = complex(*((A2+B2)/2))-complex(*((B-A)/2))*z; D += s.hold[..., i, None]*(np.stack([q.real+c.real, q.imag+c.imag], -1)-s.P)
+        amp, ph = wave; g = amp*np.clip(s.hair*1.6, 0, 1)*s.tail**1.5; D[..., 1] += g*np.sin(s.far/17-ph); D[..., 0] += .45*g*np.cos(s.far/21-ph+.6); return G(D, (2.4, 2.4, 0))*K
+    def paint(s, canvas, T, wave=(0, 0)):
+        D = s.bend(T, wave); h, w = D.shape[:2]; y, x = np.mgrid[0:canvas.shape[0], 0:canvas.shape[1]]; Y = np.stack([x, y], -1)-s.o; X = Y.copy()
+        near = lambda X: [np.clip(X[..., 1], 0, h-1), np.clip(X[..., 0], 0, w-1)]; at = lambda X: np.stack([ni.map_coordinates(D[..., k], near(X), order=1) for k in (0, 1)], -1)
+        for _ in range(12): X = X*.4+.6*(Y-at(X))
+        ok = np.hypot(*(X+at(X)-Y).transpose(2, 0, 1)) < 3.5; i = np.round(X).astype(int); ok &= (i[..., 0] >= 0) & (i[..., 0] < w) & (i[..., 1] >= 0) & (i[..., 1] < h); i[~ok] = 0; q = s.im[i[..., 1], i[..., 0]]; m = ok & (q[..., 3] > 127); canvas[m] = q[m]; return canvas
 
-HEAD = cut(lerp_rows({3:(40,47),4:(38,49),5:(36,51),7:(34,52),10:(34,53),14:(34,53),16:(34,52),18:(35,51),20:(37,50),22:(42,50),23:(44,49)}),
-           [(54,14,50,24,.9)])
-TORSO = cut(lerp_rows({24:(44,50),25:(43,51),26:(42,53),27:(40,55),28:(39,57),30:(38,58),33:(38,58),36:(38,57),39:(39,56),42:(39,54),45:(38,54),47:(36,55),49:(37,56),50:(38,56),51:(40,54),53:(43,53),55:(45,52),57:(48,51)}),
-            [(49,22,59,35,1.5), (47,23,60,20,1.6)])
-# the drawing forearm hid her near shoulder: repaint skin there
-for y in range(24, 31):
-    for x in range(36, 44):
-        if TORSO[y, x, 3]: TORSO[y, x, :3] = BLUE[0] if not TORSO[y, x-1, 3] else BLUE[4 if y < 27 else 3 if x > 38 else 2]
-# bow glow tinted the far shoulder: repaint the sleeve
-for y in range(24, 31):
-    xs = [x for x in range(52, 60) if TORSO[y, x, 3]]
-    for x in xs: TORSO[y, x, :3] = BLUE[0] if x == xs[-1] else BLUE[4 if y < 27 and x < 56 else 3 if x < 57 else 2]
-for y in range(24, 30):                    # any cyan left in the necklace area becomes skin
-    for x in range(42, 52):
-        c = TORSO[y, x]
-        if c[3] and c[2] > c[0]+4: TORSO[y, x, :3] = SKIN[3]
-def clean(a, box=None):
-    """Replace arrow/background tint with the nearest untouched pixel."""
-    c = a[..., :3]; m = a[..., 3] > 0; x = np.arange(a.shape[1])[None]*np.ones((a.shape[0], 1)); y = np.arange(a.shape[0])[:, None]*np.ones((1, a.shape[1]))
-    bad = m & (c[..., 1] > c[..., 0]*.98) & (c[..., 2] > c[..., 0]) & box(x, y)
-    ind = ndi.distance_transform_edt(~(m & ~bad), return_distances=False, return_indices=True); a[bad, :3] = c[ind[0], ind[1]][bad]
-clean(HEAD, lambda x, y: ~((x > 41) & (x < 47) & (y > 12) & (y < 17)))
-m = HEAD[..., 3] > 0
-for y, x in zip(*np.nonzero(edge(m))):
-    if y <= 6 or x >= 46 or y >= 22: HEAD[y, x, :3] = PINK[0] if y < 19 else SKIN[0]
-for y in range(7, 21):                     # no hard line where her hair leaves the head
-    for x in range(33, 40):
-        if HEAD[y, x, 3] and HEAD[y, x, :3].sum() < 190 and HEAD[y, x, 0] < 110: HEAD[y, x, :3] = PINK[2]
-EYE = R((232,234,238),(62,104,150),(40,20,24))
-HEAD[15, 44, :3], HEAD[15, 45, :3], HEAD[15, 43, :3] = EYE; HEAD[15, 50, :3] = EYE[1]; HEAD[16:21, 38:41, :3][HEAD[16:21, 38:41, 3] > 0] = PINK[1]
-HEAD[8, 48, :3], HEAD[9, 48, :3] = GOLD[4], GOLD[2]                    # forehead jewel, from her portrait
-clean(TORSO, lambda x, y: (y > 41) | ((x < 53) & (y < 28)))
-for y, x in zip(*np.nonzero(edge(TORSO[..., 3] > 0))):
-    if y < 30: TORSO[y, x, :3] = BLUE[0] if x >= 52 or x < 42 else SKIN[1] if x < 44 else SKIN[3]
-    else: TORSO[y, x, :3] = BLUE[0] if y < 42 else SKIN[0] if y < 47 else GOLD[0]
-# necklace, drawn clean: two gold strands and a pendant
-for x, y in [(43,25),(44,26),(45,27),(46,28),(47,28),(48,28),(49,27),(50,26),(51,25)]:
-    TORSO[y-1, x, :3] = SKIN[3]; TORSO[y, x, :3] = GOLD[4 if x % 2 else 3]; TORSO[y+1, x, :3] = GOLD[1]; TORSO[y+2, x, :3] = GOLD[3 if x % 2 else 2]
-TORSO[31, 47, :3] = GOLD[4]; TORSO[32, 47, :3] = GOLD[3]; TORSO[31, 46, :3] = TORSO[31, 48, :3] = GOLD[1]
-for x, y, g in ((36,13,3),(38,13,2),(40,12,4),(42,11,2),(44,9,3),(46,7,2),(48,10,3)): HEAD[y, x, :3] = GOLD[g]      # hair chain and forehead jewel
-HEAD[12, 48, :3] = (168,40,44)                                         # bindi
-BLINK = HEAD.copy(); BLINK[14:16, 42:47, :3] = SKIN[3]; BLINK[15, 42:47, :3] = SKIN[0]; BLINK[14, 49:51, :3] = SKIN[2]; BLINK[15, 49:51, :3] = SKIN[0]
+def grown(im, J):
+    """A cleaned, enlarged piece without joints."""
+    f = np.array(J['h'])*.45+np.array(J['n'])*.55+[9, 2]; return enlarge(dye(clean(scrub(im, J))), K, 3, face=f)
+def scarfed(im, d):
+    "Her scarf from the leaping drawing, tied behind her waist. d: as in armed()."
+    s = cut(row(540, 752)[3][0], [(0,98),(30,91),(50,85),(66,77),(75,75),(75,86),(70,93),(60,99),(48,111),(38,114),(0,126)], True)[70:, :100]; x, y = int(d[0]-9), int(d[1]+62); return under(im, np.pad(s, ((max(y, 0), 0), (max(x, 0), 0), (0, 0))), 0, 0)
+def armed(im, J, off, d, both=True):
+    """Her own body with the two arms of the bow shot, or only the one that holds the bow. d: where the kneeling drawing's corner lies in this one."""
+    d = np.array(d)
+    if both: im = cut(im, np.array([(66,41),(66,60),(72,60),(72,72),(66,78),(63,86),(48,104),(34,104),(38,72),(46,59),(56,47)])+d, False)
+    im = cut(im, np.array([(103,45),(146,58),(146,106),(116,102),(102,66)])+d, False); im = scarfed(im, d)
+    p = 40; im = np.pad(im, ((p, 0), (0, 2*p), (0, 0))); d = d+[0, p]; J = {k: np.array(v)+[0, p] for k, v in J.items()}; a, q = grown(im, J)
+    arm = None
+    for pts, at in ((BOW_ARM, FAR), (DRAW_ARM, NEAR))[:1+both]:
+        up = lift([pts]); x, y = np.round((d+at)*K+q).astype(int); m = up[..., 3] > 127; ys, xs = np.where(m)
+        if at is NEAR: arm = up, np.array([x, y])                       # stays loose, so it can draw the string
+        else: a[ys+y, xs+x] = up[ys, xs]
+    for k, v in dict(sF=(102,52), eF=(125,47), hF=(149,42), **(dict(sN=(74,50), eN=(49,57), hN=(94,47)) if both else {})).items(): J[k] = d+v
+    o = np.array(off)-[0, p]-q/K; r = Drawing(None, {k: v+q/K for k, v in J.items()}, o, a)
+    if arm: r.arm = arm[0], arm[1]+np.round(o*K).astype(int)
+    return r
+FAR, NEAR = np.array([-20, -28]), np.array([1.5, -27])
 
-def epx(a):
-    p = np.pad(a, ((1,1),(1,1),(0,0)), mode='edge'); P = a
-    A, B, C, D = p[:-2,1:-1], p[1:-1,2:], p[1:-1,:-2], p[2:,1:-1]
-    eq = lambda x, y: (abs(x-y).sum(-1) < 24)[..., None]
-    o = np.zeros((a.shape[0]*2, a.shape[1]*2, a.shape[2]))
-    o[::2, ::2] = np.where(eq(C,A)&~eq(C,D)&~eq(A,B), A, P); o[::2, 1::2] = np.where(eq(A,B)&~eq(A,C)&~eq(B,D), B, P)
-    o[1::2, ::2] = np.where(eq(D,C)&~eq(D,B)&~eq(C,A), C, P); o[1::2, 1::2] = np.where(eq(B,D)&~eq(B,A)&~eq(D,C), D, P)
-    return o
-def big(a):
-    for _ in range(3): a = epx(a)
-    return a
+def make(name):
+    X0 = 66
+    if name[0] == 'run':
+        k = name[1]; J = parse(RUN[k]); im = run_drawings()[k]; base = {3: 217, 1: 226, 4: 230, 5: 229, 0: 229, 2: 226}[k]; return Drawing(im, J, (PX-J['p'][0], base-im.shape[0]))
+    fall = [o[0] for o in row(785, 998)]; J = [parse(j) for j in FALL]; ox = [0,-8,0,12,22,24,22,9]; off = lambda i: (X0+ox[i], GROUND-fall[i].shape[0])
+    y, x = np.mgrid[0:fall[0].shape[0], 0:fall[0].shape[1]]; fall[0][(np.abs(x-89) < 7) & (np.abs(y-46) < 5) & (fall[0][..., :3].min(-1) > 120), :3] = (52,22,34)      # a white speck under her chin
+    if name[0] == 'fall': i = name[1]; return Drawing(fall[i], J[i], off(i))
+    up4 = [(74,74),(96,84),(103,80),(116,102),(140,120),(140,140),(8,140),(8,108),(42,104),(60,92)]
+    low = {1: [(76,78),(112,82),(121,100),(140,130),(143,186),(30,186),(30,155),(55,132),(66,122),(76,100)], 2: [(72,70),(102,78),(106,86),(125,110),(141,163),(20,163),(20,140),(48,112),(62,104),(64,86)]}
+    c = fall[3][..., :3].astype(int); y, x = np.mgrid[0:c.shape[0], 0:c.shape[1]]; m = (y > 74) & (y < 109) & (x < 46) & ((c[..., 2] > c[..., 0]) | (x < 37)); fall[3][m, 3] = 0      # its scarf is cut in two by her arm, so she wears the leaping one, see scarfed()
+    fall[3] = cut(fall[3], [(66,60),(72,59),(73,64),(72,71),(66,77),(56,79),(50,87),(47,88),(50,80),(52,72),(57,65)], False); fall[3] = cut(fall[3], [(41,64),(46,64),(46,69),(41,72)], False)      # bits of the quiver strap
+    fall[3] = np.pad(fall[3], ((0, 0), (20, 0), (0, 0)))
+    for k in J[3]: J[3][k] = J[3][k]+[20, 0]
+    J[3].update(c0=np.array([88., 74.]), c1=np.array([60., 94.]), c2=np.array([18., 107.])); ox[3] -= 20; up4 = [(94,74),(116,84),(123,80),(136,102),(160,120),(160,140),(0,140),(0,122),(50,112),(80,92)]
+    if name[0] in ('reach', 'half', 'raise', 'aim'):                            # level head and open arms of the kneeling drawing on standing or half-crouched legs
+        i = 2 if name[0] == 'half' else 1; hip = np.array(J[i]['p'])-J[3]['p']; hip = np.round(hip+([0, 0] if i == 2 else [2, -2])).astype(int); top = cut(fall[3], up4, False); lo = cut(fall[i], low[i], True)
+        g = np.array([24, max(0, -hip[1])]); lo = np.pad(lo, ((g[1], 0), (g[0], 0), (0, 0))); im = under(top, lo, *(hip+g)); q = {k: np.array(J[i][k] if k in LEGS+['p'] else J[3][k]+hip)+g for k in J[i]}
+        return armed(im, q, np.array(off(i))-g, hip+g+[20, 0], name[0] == 'aim') if name[0] in ('aim', 'raise') else Drawing(scarfed(im, hip+g+[20, 0]), q, np.array(off(i))-g)
+    if name[0] in ('kneel', 'kneelraise'): return armed(fall[3], J[3], off(3), (20, 0), name[0] == 'kneel')
+    if name[0] == 'crouch': im = row(325, 488)[2][0]; return Drawing(im, parse(CROUCH), (PX-78, GROUND-im.shape[0]))
+    if name[0] == 'lunge': im = row(540, 752)[5][0]; return Drawing(im, parse(LUNGE), (PX-88, GROUND-3-im.shape[0]))
+    if name[0] == 'leap': im = row(540, 752)[3][0]; return Drawing(im, parse(LEAP), (PX-84, GROUND-14-im.shape[0]))
+NAMES = [('run', k) for k in (3,1,4,5,0,2)]+[('fall', k) for k in range(8)]+[(n,) for n in ('reach','half','raise','aim','kneelraise','kneel','crouch','lunge','leap')]
 
-def stamp(src8, pivot, at, deg):
-    """Rotate an 8x-enlarged piece about pivot and drop it at `at` (clean pixel rotation)."""
-    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
-    ax, ay = round(at[0]), round(at[1]); dx, dy = XX-ax, YY-ay
-    sx, sy = c*dx+s*dy+pivot[0]+.5, -s*dx+c*dy+pivot[1]+.5
-    ix, iy = (sx*8).astype(int), (sy*8).astype(int)
-    ok = (ix >= 0)&(iy >= 0)&(ix < src8.shape[1])&(iy < src8.shape[0])
-    o = blank(); o[ok] = src8[iy[ok], ix[ok]]; return o
+# ---------- the magic bow ----------
+CYAN = np.array([(236,255,255),(150,236,244),(74,184,212),(34,104,140)], np.float32)
+def bow_piece(): return lift(BOW)
+def dot(c, x, y, col, r=0):
+    x, y = int(round(x)), int(round(y))
+    if r <= y < c.shape[0]-r and r <= x < c.shape[1]-r: c[y-r:y+r+1, x-r:x+r+1] = [*col, 255]
+def beam(c, a, b, cols):
+    """A line of light, bright in the middle."""
+    a, b = np.array(a)*K, np.array(b)*K; n = int(np.abs(b-a).max())+1; up = abs(b[0]-a[0]) > abs(b[1]-a[1])
+    for t in np.linspace(0, 1, n):
+        p = a+(b-a)*t
+        for off, col in cols: dot(c, p[0]+(0 if up else off), p[1]+(off if up else 0), CYAN[col])
+def star(c, p, r, turn=0):
+    p = np.array(p)*K
+    for k in range(8):
+        a = k*TAU/8+turn; l = r*K*(1 if k % 2 == 0 else .55)
+        for q in np.arange(2, l): dot(c, *(p+q*np.array([math.cos(a), math.sin(a)])), CYAN[0 if q < l*.5 else 1 if q < l*.8 else 2])
+    dot(c, *p, CYAN[0], 2)
+def draw_bow(c, hand, there, seed):
+    """The bow, `there` from 0 (gone) to 1 (solid). It grows out of her fist in light, and leaves the same way."""
+    b = BOWART; o = np.round((np.array(hand)-GRIP)*K).astype(int); ys, xs = np.where(b[..., 3] > 127); g = np.hypot(xs/K-GRIP[0], ys/K-GRIP[1]); reach = there*82; m = g < reach; col = b[ys, xs, :3].copy()
+    hot = np.clip(1-(reach-g)/(26 if there < 1 else 1e-3), 0, 1) if there < 1 else np.zeros(len(g)); dither = (xs+ys) % 2 == 0
+    col[(hot > .62)] = CYAN[0]; col[(hot > .3) & (hot <= .62)] = CYAN[1]; col[(hot > .05) & (hot <= .3) & dither] = CYAN[2]; X, Y = xs+o[0], ys+o[1]; m &= (X >= 0) & (X < c.shape[1]) & (Y >= 0) & (Y < c.shape[0]); solid = np.zeros(c.shape[:2], bool); solid[Y[m], X[m]] = True
+    if there < 1:                                                      # a checkered halo, and motes that drift in
+        halo = ni.binary_dilation(solid, iterations=3) & ~solid; y, x = np.where(halo); q = (x+y) % 2 == 0; c[y[q], x[q]] = [*CYAN[2], 255]
+        r = np.random.default_rng(5)
+        for k in range(16): a, l = r.uniform(0, TAU), r.uniform(10, 46)*(1.15-there); s = r.uniform(.6, 1); p = np.array(hand)+[l*math.cos(a+seed*.25), l*1.5*math.sin(a+seed*.25)*s]; dot(c, *(p*K), CYAN[k % 3], 1 if k % 4 == 0 else 0)
+    c[Y[m], X[m], :3] = col[m]; c[Y[m], X[m], 3] = 255
+def string(c, hand, pull):
+    for n in NOCK: beam(c, np.array(hand)-GRIP+n, pull, [(1, 2), (0, 0)])
+def arrow(c, a, b, power=1):
+    a, b = np.array(a, float), np.array(b, float); d = (b-a)/np.hypot(*(b-a)); n = np.array([-d[1], d[0]]); beam(c, a, b, [(-1, 2), (1, 2), (0, 0)])
+    for k in range(9): beam(c, b-d*k*.9+n*k*.42, b-d*k*.9-n*k*.42, [(0, 0 if k < 6 else 1)])
+    for s in (1, -1):
+        for k in (2, 5, 8): beam(c, a+d*k, a+d*(k-4)+n*s*3.4, [(0, 1)])
 
-HEAD8, BLINK8 = big(HEAD), big(BLINK)
-T2 = TORSO.copy(); T2[23:43] = TORSO[24:44]; TORSO_IN = T2     # chest lifted 1px: inhale
-PELVIS, NECK = np.array([47., 54.]), np.array([47., 24.])
-LIFT = 2      # visible neck, px
+# ---------- moves ----------
+def mix(A, B, t): return {k: A[k]*(1-t)+B[k]*t for k in A}
+def ease(t): return t*t*(3-2*t)
+def shifted(J, **k): J = {a: v.copy() for a, v in J.items()}; [J.__setitem__(a, J[a]+v) for a, v in k.items()]; return J
+def turned(J, deg, about='p', only=None):
+    r = math.radians(deg); M = np.array([[math.cos(r), -math.sin(r)], [math.sin(r), math.cos(r)]]); return {k: (J[about]+M@(v-J[about]) if only is None or k in only else v.copy()) for k, v in J.items()}
+UPPER = 'h n sN eN hN sF eF hF r m t c0 c1 c2'.split(); TORSO = 'h n sN eN hN sF eF hF r m t'.split()
+def other(J): return {**J, **{a+'N': J[a+'F'] for a in 'kat'}, **{a+'F': J[a+'N'] for a in 'kat'}}
+def canvas(): return np.zeros((H, W, 4), np.float32)
+def between(a, b, t, wave=(0, 0), at=.5, A=None, B=None):
+    """Drawing a on its way to drawing b: it bends towards b, and b takes over half way."""
+    A, B = A or D[a].J, B or D[b].J; return D[a if t < at else b].paint(canvas(), mix(A, B, t), wave)
+def pose_to_pose(a, b, t, A, B, wave):
+    """For drawings further apart: each bends only part of the way before the swap, and a limb heads for whichever limb of
+    the other drawing is nearest, since near and far trade places between some of them."""
+    if a == b: return D[a].paint(canvas(), mix(A, B, t), wave)
+    def match(X, Y):                                                   # Y with its limbs named to suit X
+        Y = dict(Y)
+        for limb in (('kN','aN','tN'), ('eN','hN')):
+            far = [k[0]+'F' for k in limb]; d = lambda p, q: sum(np.hypot(*(X[u]-X['p']-Y[v]+Y['p'])) for u, v in zip(p, q))
+            if d(limb, far)+d(far, limb) < d(limb, limb)+d(far, far): Y.update({**{u: Y[v] for u, v in zip(limb, far)}, **{v: Y[u] for u, v in zip(limb, far)}})
+        return Y
+    q, X = (a, mix(A, match(A, B), t*.6)) if t < .5 else (b, mix(B, match(B, A), (1-t)*.6)); return D[q].paint(canvas(), X, wave)
+def track(keys, i):
+    """keys: (frame, drawing, joints). Finds the pair around frame i and eases between them."""
+    for (f, a, A), (g, b, B) in zip(keys, keys[1:]):
+        if i <= g: return a, b, ease(max(0, i-f)/(g-f)), A, B
+    return b, b, 0, B, B
+STEP = [('run', k) for k in (3,1,4,5,0,2)]                             # one stride; then the legs swap roles
+S = ('fall', 0)
 
-def spine(y, lean, bend, ext):
-    """x offset and new y (both from the pelvis) of torso row y: lean + curve, stretched at the midriff."""
-    h = 54.-y; v = np.clip(h/30, 0, 1.3)
-    return math.tan(math.radians(lean))*h+bend*v*v-.6*bend*np.sin(np.pi*np.clip(v, 0, 1)), -h-(ext if y < 44 else 0)
-def bend_stamp(src, at, lean, bend, ext):
-    """Whole-pixel row shifts, so the art flexes but stays crisp."""
-    o = blank(); ax, ay = round(at[0]), round(at[1]); e = round(ext)
-    rows = [(y, -(54-y)-(e if y < 44 else 0)) for y in range(src.shape[0]) if not (e < 0 and 44 <= y < 44-e)]
-    if e > 0: rows += [(44, -10-i) for i in range(1, e+1)]
-    for y, dy in rows:
-        xs = np.nonzero(src[y, :, 3])[0]
-        if len(xs): o[ay+dy, xs+ax-47+round(float(spine(y, lean, bend, 0)[0]))] = src[y, xs]
-    return o
-def tilt_stamp(src, at, deg):
-    o = blank(); k = math.tan(math.radians(deg)); ax, ay = round(at[0]), round(at[1])
-    for y in range(src.shape[0]):
-        xs = np.nonzero(src[y, :, 3])[0]
-        if len(xs): o[ay+y-24-LIFT, xs+ax-47+round(k*(17-y))] = src[y, xs]
-    return o
+def idle(i, n=36):
+    t = TAU*i/n; b = .5-.5*math.cos(t); J = shifted(D[S].J, **{k: np.array([0, -a*b]) for k, a in dict(h=1.9, n=1.8, sN=1.9, sF=1.9, eN=1.3, eF=1.3, hN=.7, hF=.7, p=.5, r=1.8, c0=.6, m=1.2).items()})
+    J['h'][0] += .8*math.sin(t-.6); J['eN'][0] -= .8*b; J['eF'][0] += .6*b; J['c2'] += [2*math.sin(t-1.2), 2.5*math.cos(t-1.2)]; J['c1'][1] += 1.2*math.cos(t-.5); J['t'] += [2.5*math.sin(t-1), 2*math.cos(t-1)]; return D[S].paint(canvas(), J, (3.4, t))
+def sprint(i, n=2):
+    k, r = divmod(i, n); f = r/n; a, b = STEP[k], STEP[(k+1) % 6]; A = D[a].J; B = other(D[b].J) if k == 5 else D[b].J; J = mix(A, B, f)
+    if k == 2 and f:                                                   # her knees pass: the free leg swings through ahead
+        for q in 'kat': J[q+'N'] = A[q+'N']*.12+B[q+'N']*.88; J[q+'F'] = A[q+'F']*.45+B[q+'F']*.55
+    late = f >= .5 and k != 3; J = other(J) if late and k == 5 else J; return D[b if late else a].paint(canvas(), J, (1.6, TAU*i/(6*n)))
+def walk(i, n=5):
+    P = [('run', 1), ('run', 5), ('run', 0)]; pose = lambda q: turned(D[q].J, -7, only=TORSO); k, r = divmod(i, n); f = r/n; a, b = P[k], P[(k+1) % 3]; A, B = pose(a), pose(b); B = other(B) if k == 2 else B; J = mix(A, B, f); late = f >= .5; J = other(J) if late and k == 2 else J
+    J['t'] = J['t']+[8, 14]; J['m'] = J['m']+[3, 5]; J['c2'] = J['c2']+[5, 9]; return D[b if late else a].paint(canvas(), J, (2.4, TAU*i/(3*n)))
+def crouch(i, n=24):
+    t = TAU*i/n; b = .5-.5*math.cos(t); q = ('crouch',); return D[q].paint(canvas(), shifted(D[q].J, **{k: np.array([0, a*b]) for k, a in dict(h=2, n=1.8, sN=1.6, sF=1.6, eN=.8, r=1.8, m=1, p=.6).items()}, c2=np.array([1.5*math.sin(t), 2*math.cos(t)])), (3, t))
+def crouch_walk(i, n=20):
+    t = TAU*i/n; q = ('crouch',); s, c = math.sin(t), math.cos(t); up = lambda v: min(0, v)*4; near, far = np.array([7*s, up(c)]), np.array([-7*s, up(-c)]); bob = np.array([1.5*c*s, 1.6*abs(s)])
+    J = shifted(D[q].J, kN=near*.7+bob*.5, aN=near, tN=near, kF=far*.7+bob*.5, aF=far, tF=far, hF=far, eF=far*.6+bob*.5, hN=-far*.2+near*.8, eN=near*.5+bob*.5, **{k: bob for k in ('h','n','p','sN','sF','r','c0')}); return D[q].paint(canvas(), J, (3, t))
 
-# ---------- her own hair, silks and limbs, unrolled from the artwork ----------
-Q = 4       # Q texture samples per pixel
-def unroll(name, axis, half, fill=None):
-    ax = np.array(axis, float)
-    if name in CUT: m = CUT[name].copy(); src = ART.copy(); ax = ax+[AX, AY]
-    else: m = Z[name]; src = REF.copy()
-    L = np.hypot(*np.diff(spline(ax, 200), axis=0).T).sum(); n = int(L*Q)
-    p = spline(ax, n); t = np.gradient(p, axis=0); t /= np.linalg.norm(t, axis=1)[:, None]; v = np.arange(-half*Q, half*Q+1)/Q
-    x = p[:, :1]+t[:, 1:]*v; y = p[:, 1:]-t[:, :1]*v; ix, iy = np.clip(x.round().astype(int), 0, m.shape[1]-1), np.clip(y.round().astype(int), 0, m.shape[0]-1)
-    ok = m.copy(); c = src
-    bg = ok & edge(ok) & (src.sum(-1) > 95) & (src.max(-1)-src.min(-1) < 62); ok &= ~bg      # scenery tint on the rim
-    if fill:
-        core = ok & ~edge(ok); ind = ndi.distance_transform_edt(~core, return_distances=False, return_indices=True); c = src[ind[0], ind[1]]
-    return dict(rgb=c[iy, ix], a=ok[iy, ix], L=L, half=half)
-def wrap(tex, curve, rad=None, rim=None, dim=1., tmap=None):
-    """Draw an unrolled part along a new curve. rad: force a width profile (for limbs whose edges were hidden)."""
-    n = 90; p = spline(curve, n); half = tex['half']; m, t, s, nx, ny = tube(p, np.full(n, float(half)) if rad is None else np.interp(np.linspace(0, 1, n), rad[0], rad[1]))
-    d0, d1 = p[1]-p[0], p[-1]-p[-2]; cap = ((XX-p[0,0])*d0[0]+(YY-p[0,1])*d0[1] >= -.5*np.hypot(*d0)) | (t > .02)
-    lat = s*(half if rad is None else 1)
-    if rad is None: m &= cap & (((XX-p[-1,0])*d1[0]+(YY-p[-1,1])*d1[1] <= .5*np.hypot(*d1)) | (t < .98)); w = lat
-    else: w = lat*np.interp(t, *(rad[0], rad[2] if len(rad) > 2 else rad[1]))
-    tt = np.clip(t if tmap is None else np.interp(t, *tmap), 0, 1); N, V = tex['a'].shape
-    i = (tt*(N-1)).round().astype(int); j = np.clip((w*Q+half*Q).round().astype(int), 0, V-1)
-    o = blank(); o[..., :3] = tex['rgb'][i, j]*dim; a = m & (tex['a'][i, j] if rad is None else True)
-    if rad is None: a = ndi.binary_opening(a, np.ones((2, 1))) | (a & ndi.binary_dilation(ndi.binary_erosion(a), iterations=2))
-    o[..., 3] = 255*a
-    if rim is not None: o[edge(a), :3] = rim
-    return o
-HAIR_L = 44.
-SCARF = unroll('scarf', [(37.5,31),(35,39),(29,45),(23,46.8),(17,44.5),(11,43.5),(5,47.5),(-1,54)], 6)
-TAIL = unroll('tail', [(45,57),(37,63.5),(28,67),(18,69),(8,70)], 7)
-DRAPE = unroll('drape', [(49.5,57),(48,66),(44.5,75),(40,85)], 8)
-ARM = unroll('armF', [(54,28),(62,26.4),(73,24.8),(80,22.8),(88,21.6)], 5, fill=True)
-def stampraw(name, pel):
-    o = blank(); ys, xs = np.nonzero(Z[name]); o[ys+round(pel[1])-54, xs+round(pel[0])-47, :3] = REF[ys, xs]; o[ys+round(pel[1])-54, xs+round(pel[0])-47, 3] = 255; return o
+def shoot(i, shots=1, low=False):
+    """0-6 she reaches out and the bow forms in her hand; nine frames a shot, the arrow leaves on the sixth; ten to let the bow go."""
+    A, R = ('kneel',) if low else ('aim',), ('fall', 3) if low else ('reach',); start = ('crouch',) if low else S; e = 7+9*shots; Ja, Jr = D[A].J, D[R].J
+    U = ('kneelraise',) if low else ('raise',); Ju = D[U].J; pulling = shifted(Ju, eN=[-3, -9], hN=[16, -13]); ph = i*.35; c = canvas(); tip = Ja['hF']+[70, -13]
+    if i < 7 or i >= e+3:
+        j = i if i < 7 else e+9-i; a, b, t, P, Q = track([(-1, start, D[start].J), (2.4, R, Jr), (5, U, Ju), (7, U, pulling)], j); J = mix(P, Q, t); there = float(np.interp(j, [2.5, 6.8], [0, .97]))
+        if there > 0: draw_bow(c, J['hF'], there, i)
+        c = D[a if t < .5 else b].paint(c, J, (2.4, ph))
+        if 0 < there: star(c, J['hF']+[2, -1], 3+9*there*(1-there)*2, i*.4)
+        return c
+    k = (i-7) % 9 if i < e else 9+i-e; pull = [.35,.62,.84,1,1,-.12,-.05,.02,.16,.1,.0,0][k]      # how far the string is drawn
+    J = shifted(Ja, hN=[(1-pull)*10, (1-pull)*1.5], hF=[-1.5 if k == 5 else 0, 0], h=[-.8*max(pull, 0), 0], t=[-3 if k in (5,6) else 0, 0])
+    there = float(np.interp(i, [e, e+3], [.999, .8])) if i >= e else 1; draw_bow(c, J['hF'], there, i); c = D[A].paint(c, J, (2.4, ph)); im, o = D[A].arm; ys, xs = np.where(im[..., 3] > 127); go = np.round((J['hN']-Ja['hN'])*K).astype(int)+o; c[ys+go[1], xs+go[0]] = im[ys, xs]; c[ys+go[1], xs+go[0], 3] = 255; hand = J['hN']+[4, 0]; mid = sum(np.array(n) for n in NOCK)/2-GRIP+J['hF']; fire = J['hF']+[2, -8]
+    if there == 1: string(c, J['hF'], hand if 0 <= k < 5 or k == 8 else mid+[(-3 if k == 5 else 2 if k == 6 else 0), 0])
+    if k < 5: arrow(c, hand, hand+(tip-hand)/np.hypot(*(tip-hand))*78)
+    if k in (3, 4): star(c, hand+(tip-hand)/np.hypot(*(tip-hand))*78, 7 if k == 3 else 10, .3*k)
+    if k == 5: star(c, fire+[8, 0], 15, .2)
+    if k == 6: star(c, fire+[12, -1], 9, .5)
+    return c
 
-# ---------- body parts ----------
-def ik(a, b, l1, l2):
-    d = b-a; L = np.linalg.norm(d); m = min(L, l1+l2-.2); d = d/max(L, .01)
-    x = (l1*l1-l2*l2+m*m)/(2*m); h = math.sqrt(max(l1*l1-x*x, 0))
-    return a+d*x+h*np.array([d[1], -d[0]]), a+d*m      # knee toward +x
+def jump(i):
+    """In place: crouch 0-5, rise 6-13, apex 14-19, fall 20-25, land 26-35."""
+    h, up, top, down = ('half',), ('run', 2), ('leap',), ('run', 5); dip = shifted(D[h].J, **{k: np.array([1, 7]) for k in UPPER+['p']}, kN=[2, 4], kF=[3, 4]); T = turned(D[up].J, -8, only=TORSO); fall = turned(D[down].J, -4, only=TORSO); fall['t'] = fall['t']+[6, -14]; fall['m'] = fall['m']+[3, -7]; fall['c2'] = fall['c2']+[5, -12]; fall['c1'] = fall['c1']+[2, -4]
+    drag = shifted(T, t=[8, 16], m=[3, 7], c2=[8, 14]); L = shifted(D[top].J, t=[4, -6]); keys = [(-1, S, D[S].J), (2, h, D[h].J), (3.5, h, dip), (7, up, drag), (12, up, T), (16, top, L), (18, top, L), (22, down, fall), (25.5, down, fall), (28, h, dip), (30, h, D[h].J), (36, S, D[S].J)]
+    a, b, t, A, B = track(keys, i); return pose_to_pose(a, b, t, A, B, (2.6 if i > 26 else 1.8, i*.35))
+def dash(i):
+    q = ('lunge',); J = turned(D[q].J, 5, only=UPPER); J['t'] = J['t']+[-6, 4*math.sin(i*1.2)]; J['c2'] = J['c2']+[-5, 5*math.sin(i*1.2+1)]
+    if i < 1: return pose_to_pose(('run', 2), q, .6, D['run', 2].J, J, (1.6, 0))
+    return D[q].paint(canvas(), shifted(J, **{k: np.array([min(i, 3)*1.2, 0]) for k in UPPER}), (2.6, i*1.3))
+def hurt(i):
+    """Staggers back, knees give way, hands down, sinks onto her arms and ends flat. The last frame is held."""
+    legs = [(0,2,'l'),(1,4,'o'),(1.12,4,'l'),(2,5,'i'),(3,5,'i'),(3.1,4,'o'),(3.24,2,'l'),(3.82,1,'l'),(4,2,'o'),(4.12,6,'l'),(5,6,'i'),(5.1,3,'o'),(5.36,3,'i'),(5.86,1,'l'),(6,2,'l'),(6.08,4,'o'),(7,10,'s'),(7,8,'l')]
+    how = {'l': lambda t: t, 'i': lambda t: t**1.7, 'o': lambda t: 1-(1-t)**2, 's': ease}; pos = [0.]
+    for q, n, e in legs: a = pos[-1]; pos += [a+(q-a)*how[e]((k+1)/n) for k in range(n)]
+    k = min(int(pos[i]), 6); f = pos[i]-k; still = max(0, (i-(len(pos)-20))/20); amp = (3.2 if pos[i] < 5 else 2.4)*(1-still)**1.3; return between(('fall', k), ('fall', k+1), f, (amp, i*.42))
+def hit(i):
+    a, b, t, A, B = track([(-1, S, D[S].J), (2, ('fall', 1), D['fall', 1].J), (5, ('fall', 1), turned(D['fall', 1].J, 2, only=TORSO)), (10, S, D[S].J)], i); return between(a, b, t, (3, i*.5), A=A, B=B)
+def flip(i, way):
+    """Half crouch, push off, one tucked turn in the air, open out. way: 1 forward, -1 back."""
+    h, up, ball, down = ('half',), ('run', 2) if way > 0 else ('fall', 1), ('crouch',), ('run', 5); dip = shifted(D[h].J, **{k: np.array([1, 7]) for k in UPPER+['p']}, kN=[2, 4], kF=[3, 4]); fall = turned(D[down].J, -4, only=TORSO); fall['t'] = fall['t']+[6, -14]; fall['m'] = fall['m']+[3, -7]; fall['c2'] = fall['c2']+[5, -12]
+    if i < 7: a, b, t, A, B = track([(-1, S, D[S].J), (2.5, h, D[h].J), (4, h, dip), (7, up, D[up].J)], i); return pose_to_pose(a, b, t, A, B, (2, i*.35))
+    if i > 20: return D[down].paint(canvas(), mix(turned(fall, 14*way, only=TORSO), fall, min(1, (i-20)/4)), (2, i*.35))
+    J = shifted(D[ball].J, h=[0, 9], n=[-1, 7], sN=[-1, 6], sF=[-1, 6], hN=[9, -3], eN=[5, 3], hF=[-8, -5], eF=[-1, 2], aF=[-8, -5], tF=[-8, -5], kF=[-4, -3], t=[30, 24], m=[10, 14], c2=[22, 2], c1=[7, 1]); up = np.array([0, -30]); J = {k: v+up for k, v in J.items()}; deg = way*float(np.interp(i, [6.5, 9, 18, 20.5], [15, 75, 300, 352]))
+    f = D[ball].paint(canvas(), J, (2, i*.5)); m = np.array([PX+16, GROUND-88])*K; to = np.array([PX, GROUND-100])*K; r = math.radians(deg); y, x = np.mgrid[0:H, 0:W]; u, v = x-to[0], y-to[1]; X = np.round(m[0]+u*math.cos(r)+v*math.sin(r)).astype(int); Y = np.round(m[1]-u*math.sin(r)+v*math.cos(r)).astype(int); ok = (X >= 0) & (X < W) & (Y >= 0) & (Y < H); o = canvas(); o[ok] = f[Y[ok], X[ok]]; return o
 
-def leg(hip, ankle, foot, dim, soft=(0,0)):
-    knee, ankle = ik(hip, ankle, 22, 22); o = blank()
-    # foot
-    a = math.radians(foot); f = np.array([math.cos(a), math.sin(a)]); dn = np.array([-f[1], f[0]])
-    heel = ankle+dn*2.6-f*1.4; toe = ankle+dn*3.3+f*8.6
-    m, t, s, nx, ny = tube(spline([ankle-(ankle-knee)*-.12, heel, (heel+toe)/2-dn*.8, toe], 24), np.interp(np.linspace(0,1,24), [0,.35,.7,1], [2.9,2.9,2.7,2.0]))
-    over(o, ink(m, light(nx, ny)*.85, SKIN, dim=dim))
-    sh = (ankle-knee)/22; m, t, s, nx, ny = tube(np.linspace(ankle-sh*9, ankle+sh, 12), np.linspace(4.2, 2.9, 12))
-    over(o, ink(m, light(nx, ny)*.9, SKIN, dim=dim))
-    al = (XX-ankle[0])*sh[0]+(YY-ankle[1])*sh[1]; m, t, s, nx, ny = tube(np.linspace(ankle-sh*2.6, ankle-sh*1.2, 4), [3.6]*4); m &= (al > -3.4) & (al < -.6)
-    over(o, ink(m, light(nx, ny)+.2, GOLD, dim=dim))
-    # dhoti trouser: baggy volume gathered at the ankle
-    end = ankle-sh*8.6; sh_ = sh
-    sag = np.array([.8*soft[0], .7*soft[1]])
-    path = spline([hip, (hip+knee)/2, knee-(knee-(hip+end)/2)*.10, (knee+end)/2-(sh[[1,0]]*[1,-1])*-.6+sag, end], 46)
-    r = np.interp(np.linspace(0,1,46), [0,.22,.5,.76,.91,1], [7.0,8.8,9.3,9.4,7.6,4.2])
-    m, t, s, nx, ny = tube(path, np.interp(np.linspace(0,1,46), [0,.22,.5,.76,.91,1], [6.6,8.4,8.9+.5*soft[1],9.2+.9*soft[1],7.4+.6*soft[1],3.9]))
-    low = np.clip((t-.38)/.4, 0, 1)                                     # folds gather toward the ankle
-    sh = .40+.44*light(nx, ny)-.20*low+.13*np.sin(5.2*s-6*t+1.2)*(1-low*.4)+low*.17*np.sin(9*s*(1.25-.5*t)+7*t)
-    over(o, ink(m, sh-.06*dim, BLUE, dim=dim))
-    past = np.roll(m, (-round(sh_[1]*3.4), -round(sh_[0]*3.4)), (0, 1)); hem = m & ~edge(m) & ~past & (t > .8) & (np.hypot(XX-end[0], YY-end[1]) < 7.5); o[hem, :3] = GOLD[np.clip((3.2+1.2*nx-dim).round().astype(int), 1, 4)][hem]      # gold hem
-    return o
+MOVES = {'Idle': (idle, 36, 18, True), 'Sprint': (sprint, 12, 30, True), 'Jump': (jump, 36, 36, False), 'Attack': (shoot, 26, 30, False), 'Dash': (dash, 8, 30, False), 'Hurt': (hurt, 73, 24, False),
+         'JumpSummersaultForward': (lambda i: flip(i, 1), 26, 30, False), 'JumpSummersaultBackward': (lambda i: flip(i, -1), 26, 30, False),
+         'Walk': (walk, 15, 20, True), 'Crouch': (crouch, 24, 12, True), 'CrouchWalk': (crouch_walk, 20, 18, True), 'CrouchAttack': (lambda i: shoot(i, low=True), 26, 30, False), 'Combo': (lambda i: shoot(i, 3), 44, 30, False), 'Hit': (hit, 10, 24, False)}      # Walk onward: art only, the game has no such moves yet
+JUMP_PARTS = {'JumpStart': [0,5], 'JumpRise': [6,13], 'JumpApex': [14,19], 'JumpFall': [20,25], 'JumpLand': [26,35]}   # first, last
+COLS = 20
+LIGHT = {'Attack', 'CrouchAttack', 'Combo'}
 
-def arm(sh, up, bend, wrist, dim, sleeve):
-    v = lambda d: np.array([math.sin(math.radians(d)), math.cos(math.radians(d))])
-    el = sh+v(up)*13.5; wr = el+v(up+bend)*12; hd = wr+v(up+bend+wrist)*3.4; o = blank()
-    def seg(p, r, ramp, k=1., b=0.):
-        n = 16; m, t, s, nx, ny = tube(np.linspace(p[0], p[1], n), np.linspace(*r, n)); over(o, ink(m, light(nx, ny)*k+b, ramp, dim=dim))
-    def band(c, d, hw, r):
-        al = (XX-c[0])*d[0]+(YY-c[1])*d[1]; la = (XX-c[0])*d[1]-(YY-c[1])*d[0]; m = (abs(al) <= hw)&(abs(la) <= r+.3)
-        q = np.clip((light(la/r*d[1], -la/r*d[0])*5).round().astype(int)+1-dim, 1, 5); k = blank()
-        k[..., :3] = GOLD[q]; k[..., 3] = 255*m; k[m & (abs(la) > r-.7), :3] = GOLD[0]; k[m & (al > hw-.9) & (abs(la) <= r-.7), :3] = GOLD[1]; over(o, k)
-    fo = up+bend+wrist; pm = wr+v(fo)*2.2                              # palm, curled fingers, thumb
-    parts = [((wr, pm+v(fo)*.8), (2.4, 2.8)), ((pm+v(fo)*.8, pm+v(fo+30)*3.7), (2.5, 1.9)), ((pm+v(fo+80)*1.0, pm+v(fo+48)*3.4), (1.4, 1.1))]
-    mm = np.zeros((H, W), bool); sh_ = np.zeros((H, W))
-    for q, rr in parts: m, t, s_, nx, ny = tube(np.linspace(*q, 12), np.linspace(*rr, 12)); sh_[m] = light(nx, ny)[m]; mm |= m
-    over(o, ink(mm, sh_*.6+.42, SKIN, dim=dim))
-    path = [sh, (sh+el)/2, el, (el+wr)/2, wr+v(up+bend)*.8]
-    tm = ([0,.20,.25,.33,.72,.77,1],[0,.13,.17,.245,.545,.57,.74]) if sleeve else ([0,.28,.30,.38,.72,.77,1],[.27,.42,.175,.245,.50,.57,.74])
-    over(o, wrap(ARM, path, ([0,.28,.5,.65,1],[4.4 if sleeve else 3.9,3.5,3.0,3.0,2.3],[3.4,3.2,3.0,2.8,2.4]), SKIN[0], 1-.10*dim, tm))
-    d = v(up+bend); band(wr-d*1.0, d, 1.0, 3.0); band(wr-d*3.6, d, 1.0, 3.2); band(sh+v(up)*(5.4 if sleeve else 6.0), v(up), 1.1, 3.9)
-    if sleeve: q = (o[..., 2] > o[..., 0]*1.1) & (o[..., 3] > 0); o[edge(o[..., 3] > 0) & ndi.binary_dilation(q), :3] = BLUE[0]
-    return o
+def prepare():
+    global D, BOWART
+    with ProcessPoolExecutor() as p: art = p.submit(bow_piece); D = dict(zip(NAMES, p.map(make, NAMES))); BOWART = art.result()
+def draw(job):
+    name, i = job; f = MOVES[name][0](i)
+    if name in LIGHT:                                                  # the outline goes round her and the bow, not round the light
+        g = f[..., :3]; glow = (f[..., 3] > 0) & np.any([np.abs(g-c).max(-1) < 1 for c in CYAN], 0); o = f.copy(); body = f[..., 3] > 0; body &= ~(glow & ~ni.binary_opening(body & ~glow, np.ones((2, 2)))); o[~body] = 0; o = outline(o); o[glow] = f[glow]; o[glow, 3] = 255; return o.clip(0, 255).astype(np.uint8)
+    return outline(f).clip(0, 255).astype(np.uint8)
 
-GRIP, NOCKS = np.array([87., 21.]), np.array([[67.,-9.5],[75.,53.5]])     # her hand on the bow, and where the string ties on
-def bow_cut():
-    a = np.dstack([ART, CUT['bow']*255.]); yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]].astype(float); xx -= AX; yy -= AY
-    for y in range(13, 29):                                            # the grip was hidden by her hand
-        c = round(np.interp(y, [13, 28], [85.6, 87]))
-        for dx, g in ((-2,0),(-1,2),(0,4),(1,3),(2,0)):
-            if not a[y+AY, c+dx+AX, 3]: a[y+AY, c+dx+AX] = [*GOLD[g], 255]
-    return a
-BOW = bow_cut(); BOW8 = None
-def line(o, a, b, col, dots=None):
-    n = int(max(abs(b[0]-a[0]), abs(b[1]-a[1])))+1
-    for i, (x, y) in enumerate(zip(np.linspace(a[0], b[0], n).round().astype(int), np.linspace(a[1], b[1], n).round().astype(int))):
-        if 0 <= x < W and 0 <= y < H: o[y, x] = [*(dots if dots is not None and i % 3 == 2 else col), 255]
-STRING = R((120,190,206),(196,236,240),(70,136,158),(244,255,255))
-def bow(hand, deg):
-    """The bow at rest in her hand, turned deg clockwise, string slack-straight."""
-    global BOW8
-    if BOW8 is None: BOW8 = big(BOW)
-    k = math.radians(deg); rot = np.array([[math.cos(k), -math.sin(k)], [math.sin(k), math.cos(k)]]); o = blank()
-    n = (NOCKS-GRIP)@rot.T+hand; line(o, n[0], n[1], STRING[0], STRING[1])
-    over(o, stamp(BOW8, GRIP+[AX, AY], hand, deg)); return o
-def hand_at(sh, up, bend, wrist):
-    v = lambda d: np.array([math.sin(math.radians(d)), math.cos(math.radians(d))]); return sh+v(up)*13.5+v(up+bend)*12+v(up+bend+wrist)*3.4
-
-def quiver_cut():
-    """Arrows and quiver mouth from the portrait; the rest of the quiver is hidden by her back."""
-    a = STILL.copy(); y, x = np.mgrid[0:a.shape[0], 0:a.shape[1]]; r, g, b = a[..., 0], a[..., 1], a[..., 2]
-    ok = (a[..., 3] > 0) & (((x > 23) & (x < 35) & (y > 18) & (y < 30)) | ((x > 27) & (x < 37) & (y > 27) & (y < 38)))
-    ok &= ~((r > g*1.55) & (b > g*1.0)) & ~(b > r*1.15); a[..., 3] = 255*ndi.binary_opening(ok, np.ones((2,2))); return a
-QUIVER = quiver_cut()
-def quiver(at_):
-    """at_: her near shoulder."""
-    o = blank(); at_ = np.round(at_); m, t, s_, nx, ny = tube(np.linspace(at_+[-3,1], at_+[6,19], 20), np.full(20, 3.2)); over(o, ink(m, .35+.3*nx, SKIN))
-    ys, xs = np.nonzero(QUIVER[..., 3]); y, x = (ys+at_[1]-35).astype(int), (xs+at_[0]-36).astype(int); ok = (x >= 0)&(x < W)&(y >= 0)&(y < H); o[y[ok], x[ok]] = QUIVER[ys[ok], xs[ok]]; return o
-
-def cloth(chain, w0, w1, dim=0, side=1, tip=.80):
-    n = 60; p = spline(chain, n); u = np.linspace(0, 1, n)
-    m, t, s, nx, ny = tube(p, np.interp(u, [0,.3,.8,1], [w0,(w0+w1)/2,w1,w1*1.3]))
-    d = p[-1]-p[-5]; d /= np.linalg.norm(d); al = (XX-p[-1, 0])*d[0]+(YY-p[-1, 1])*d[1]
-    m &= (t < .97) | (al <= 2.4*abs(s)-1+1.2*s*side)                  # swallowtail
-    o = ink(m, .50+.20*np.sin(8*t+1.2*s)-.16*s*side+.14*np.sin(5.5*s+5*t), BLUE, dim=dim); rim = edge(m)
-    g = m & ~rim & (s*side > .50); o[g, :3] = GOLD[3-dim]; o[g & (np.sin(26*t) > .75), :3] = GOLD[4-dim]
-    b = m & ~rim & (t > tip-.09) & (t < tip-.04); o[b, :3] = GOLD[2]
-    e = m & ~rim & (t > tip); o[e, :3] = GOLD[2]
-    o[e & ((XX+2*YY).astype(int) % 5 == 0), :3] = BLUE[2]; o[e & ((XX+2*YY).astype(int) % 5 == 2), :3] = GOLD[3]
-    return o
-
-# hair locks: root on the head (reference coords), length, width, brightness
-# (root, length, width, brightness, phase, fan)
-LOCKS = [((38,20),34,4.4,-.30,.0,-11),((37,18),45,5.0,-.20,.35,-6),((36,16),54,5.2,-.06,.6,-1),((37,8),37,4.0,.04,1.7,12),((36,13),47,5.2,.05,.9,4),((37,10),55,5.0,.15,1.2,8)]
-def hair(c):
-    """Loose locks that share one physics chain, fanned out and curling at the tips like the still."""
-    c = spline(c, 40); chains = []
-    for root, L, w, b, ph, fan in LOCKS:
-        k = c[:max(8, int(40*L/58))]-c[0]; d = np.gradient(k, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]+1e-9; u = np.linspace(0, 1, len(k))
-        chains.append((k+c[0]+(np.array(root)-[39,14])*.8+np.stack([d[:, 1], -d[:, 0]], 1)*(-.95*fan*u**1.2+u**.8*(2.6*np.sin(6.2*u-1.1+.5*ph)+1.6*u*np.sin(9*u+2.4*ph)))[:, None])[::3])
-    o = blank(); un = np.zeros((H, W), bool)
-    for (root, L, w, b, ph, fan), c in zip(LOCKS, chains):
-        n = 70; u = np.linspace(0, 1, n); p = spline(c, n)
-        m, t, s, nx, ny = tube(p, np.interp(u, [0,.2,.55,.8,.93,1], [w,w*1.1,w*.95,w*.62,w*.34,.9]))
-        sh = .45+b-.26*s-.10*t+.10*np.sin(3.4*s+3*t+ph)+.12*np.sin(8*t+ph)*(1-abs(s))
-        k = ink(m, sh, PINK, outline=False); under = edge(m) & un & (t > .30) & (s < 0); k[under, :3] = PINK[1]
-        over(o, k); un |= m
-    un = ndi.binary_closing(un, iterations=1) & (o[..., 3] > 0); o[edge(un), :3] = PINK[0]; return o
-
-def ripple(c, amp, ph, k=1.25, fan=0):
-    n = 16; c = spline(c, n); u = np.linspace(0, 1, n); d = np.gradient(c, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]+1e-9
-    return c+np.stack([d[:, 1], -d[:, 0]], 1)*(amp*u**.9*np.sin(2*math.pi*k*u-ph)-fan*u**1.7)[:, None]
-
-# ---------- cloth / hair physics ----------
-class Chain:
-    def __init__(s, L, n, lift=0): s.n, s.l, s.p, s.lift = n, L/(n-1), None, lift
-    def step(s, root, wind, ph, dt=1/60):
-        if s.p is None: s.p = np.array([root+np.array([-.8, .6])*s.l*i for i in range(s.n)], float); s.q = s.p.copy()
-        v = (s.p-s.q)*.90; s.q = s.p.copy(); i = np.arange(s.n)
-        f = np.zeros_like(s.p); f[:, 0] = wind[0]; f[:, 1] = 260+wind[1]-s.lift
-        a = np.hypot(*wind)*.42+25; f[:, 1] += a*np.sin(ph-i*.95); f[:, 0] += .3*a*np.cos(ph-i*.7)
-        s.p = s.p+v+f*dt*dt*2.2
-        for _ in range(8):
-            s.p[0] = root; d = s.p[1:]-s.p[:-1]; L = np.linalg.norm(d, axis=1)[:, None]+1e-9
-            for j in range(s.n-1):
-                e = s.p[j+1]-s.p[j]; k = np.linalg.norm(e)+1e-9; e *= (k-s.l)/k
-                if j: s.p[j] += e*.5; s.p[j+1] -= e*.5
-                else: s.p[1] -= e
-        return s.p.copy()
-
-# ---------- poses
-# hip: x,y offset (y down) | lean: whole torso, degrees | bend: chest ahead(+)/behind(-) of the hips, px | ext: torso stretch px
-# twist: near shoulder forward px | hipt: near hip forward px | tilt: head | hx,hy: head offset
-# near/far: ankle from hip x,y + foot angle | na/fa: upper-arm angle, elbow bend, wrist | wind x,y
-KEYS = ('hip','lean','bend','ext','twist','hipt','tilt','head','near','far','na','fa','wind','soft','bow')
-def pose(blink=0, **k):
-    d = dict(hip=(0,0), lean=0, bend=0, ext=0, twist=0, hipt=0, tilt=0, head=(0,0), near=(-7,42,0), far=(10,42,0),
-             na=(-40,76,8), fa=(11,30,8), wind=(-270,-10), soft=(0,0), bow=16); d.update(k)
-    d = {a: np.array(v, float) for a, v in d.items()}; d['blink'] = blink; return d
-BASE = np.array([CX, GROUND-6-42.])
-
-def idle(n=24):
-    """Relaxed standing: slow breath, weight easing from one foot to the other, arms hanging. Head stays level over the shoulders."""
-    P = []; drop = lambda u: .5-.5*math.cos(math.pi*min(u/.32, 1)) if u < .55 else .5+.5*math.cos(math.pi*(u-.55)/.45)
-    ring = lambda u: math.exp(-5.5*u)*math.sin(2*math.pi*2.6*u) if u >= 0 else 0.                                    # small damped wobble
-    for i in range(n):
-        u = i/n; a = 2*math.pi*u; dn = drop(u); up = 1-dn; sw = math.sin(a); w = ring((u-.16) % 1); w2 = ring((u-.24) % 1)
-        hx = .8*sw; hy = 1.4*dn
-        P.append(pose(hip=(hx,hy), lean=2, ext=1.0*up, near=(-8-hx,42-hy,0), far=(8-hx,42-hy,0), soft=(1.5*w2-.5*math.cos(a), 1.6*w),
-            na=(-15-1.5*up,24+2.5*sw+2*w2,6+3*w2), fa=(24+1.5*up,30-2.5*sw+2*w2,8+3*w2), wind=(-250-45*sw,60-30*up-90*w), blink=int(i in (15,16))))
-    return P
-
-def sprint(n=12):
-    foot = np.array([(24,34.5,-18),(11,33.6,0),(-7,37,5),(-26,34,46),(-33,19,84),(-20,9,100),(6,12,50),(23,23,2)], float)
-    bob = np.array([5,7.5,4,-1]*2, float)
-    cyc = lambda k: CubicSpline(np.arange(9), np.vstack([k, k[:1]]) if k.ndim > 1 else np.append(k, k[0]), bc_type='periodic')
-    F, B = cyc(foot), cyc(bob); P = []
-    for i in range(n):
-        u = 8*i/n; a = 2*math.pi*i/n; c = lambda lag=0: math.cos(a-.25-lag); d = lambda lag=0: math.cos(2*(a-2*math.pi*3/8)-lag)   # d peaks in flight
-        P.append(pose(hip=(3+1.2*d(1.2),float(B(u%8))), lean=19-4*d(.3), bend=2.5+3*d(.9), ext=1.7*d(.2), twist=-3.2*c(.15), hipt=2.6*c(),
-            tilt=-2-6*d(1.3), head=(.8*d(1.6),-.9*d(1.1)), near=F(u%8), far=F((u+4)%8),
-            na=(-10-62*c(.2),84-30*c(.75),8+26*math.sin(a-.9)), fa=(16+40*c(.2),62+16*c(.75),6-12*math.sin(a-.9)), bow=30-8*c(.3), wind=(-1000,-60+260*d(2.4))))
-    return P
-
-def jump(n=18):
-    """A running leap: coil, drive off the back leg with the front knee high, curl over the top, reach, land in a lunge.
-    Feet are given from the standing hip (x, y, foot angle); y 42 is the ground."""
-    I = idle()[0]; stand = {**I, 'near': I['near']+np.append(I['hip'], 0), 'far': I['far']+np.append(I['hip'], 0)}
-    K = [(-1, stand),
-      (.9,  pose(hip=(0,10),  near=(-11,41,8),  far=(12,42,0),  lean=20, bend=5,  ext=-1.5, tilt=-7, twist=-2, na=(-62,48,14), fa=(-34,62,14), wind=(-330,-200))),
-      (2.3, pose(hip=(7,-1),  near=(-14,38,48), far=(18,26,24), lean=15, bend=-4, ext=2.5,tilt=4,  twist=-1, na=(-52,22,-16), fa=(44,52,-10), wind=(-450,300))),
-      (4,   pose(hip=(7,-7),  near=(-16,34,78), far=(21,12,32), lean=4,  bend=-8, ext=3,  tilt=9,  twist=-3, hipt=-2, na=(-40,10,-16), fa=(62,38,-6), wind=(-480,520))),
-      (6,   pose(hip=(6,-8),  near=(-20,28,86), far=(23,7,30),  lean=10, bend=-5, ext=2,  tilt=5,  twist=-3, hipt=-2, na=(-52,18,-4), fa=(64,36,0), wind=(-600,260))),
-      (8,   pose(hip=(4,-9),  near=(-17,11,98), far=(22,8,20),  lean=33, bend=8,  ext=-2, tilt=-9, twist=-1, hipt=-1, head=(1,1), na=(-78,34,16), fa=(44,52,14), wind=(-760,-60))),
-      (10,  pose(hip=(4,-8),  near=(-15,26,66), far=(23,14,14), lean=17, bend=1,  ext=0,  tilt=-7, twist=0,  hipt=-1, na=(-104,18,28), fa=(66,30,10), wind=(-1000,-330))),
-      (12,  pose(hip=(4,-5),  near=(-11,37,48), far=(22,27,2),  lean=9,  bend=-4, ext=2.5,tilt=-6, twist=1,  na=(-116,16,30), fa=(76,22,10), wind=(-1050,-480))),
-      (13,  pose(hip=(4,1),   near=(-13,38,36), far=(21,37,-8), lean=13, bend=-2, ext=1.5,tilt=-7, twist=1,  na=(-102,24,24), fa=(66,30,10), wind=(-900,-380))),
-      (14.2,pose(hip=(6,16),  near=(-19,37,40), far=(20,42,0),  lean=27, bend=6,  ext=-2, tilt=-11, twist=2, head=(1,2), na=(-66,46,-16), fa=(24,72,-20), wind=(-420,160))),
-      (15.6,pose(hip=(4,9),   near=(-15,40,16), far=(16,42,0),  lean=16, bend=2,  ext=-.5,tilt=-2, twist=1,  na=(-50,58,-8), fa=(10,56,-8), wind=(-260,60))),
-      (17,  pose(hip=(0,1.5), near=(-9,42,0),   far=(12,42,0),  lean=3,  bend=-3, ext=1.6,tilt=5,  na=(-40,72,8), fa=(8,34,10), wind=(-270,-30))),
-      (18,  stand)]
-    t = np.array([k for k, _ in K]); lag = dict(na=.35, fa=.35, tilt=.5, head=.4, bend=.25)     # follow-through
-    C = {a: PchipInterpolator(t, np.array([q[a] for _, q in K])) for a in KEYS}; P = []
-    for i in range(n):
-        q = {a: C[a](np.clip(i-lag.get(a, 0), t[0], t[-1])) for a in KEYS}
-        q['near'] = q['near']-np.append(q['hip'], 0); q['far'] = q['far']-np.append(q['hip'], 0); P.append(pose(**q))
-    return P
-
-def skeleton(p):
-    pel = BASE+p['hip']; L, B, E = float(p['lean']), .3*float(p['bend']), float(p['ext'])
-    def at(r): x, y = spine(r[1], L, B, E); return pel+[r[0]-47+x, y]
-    neck = at(NECK)+p['head']*[.25,1]; k = math.tan(math.radians(.3*float(p['tilt'])))
-    hd = lambda r: neck+[r[0]-47+k*(17-r[1]), r[1]-24-LIFT]
-    return pel, at, neck, hd
-
-def draw(p, ch):
-    pel, at, neck, hd = skeleton(p); o = blank(); tw, ht = float(p['twist']), float(p['hipt'])
-    hc = spline(ch['hair'], 40); rt = np.vstack([hd((41,13)), hd((38,15)), hc[12], hc[20]])       # full at the root, behind the head
-    m, t, s, nx, ny = tube(spline(rt, 24), np.interp(np.linspace(0,1,24), [0,.35,1], [8.5,8.6,6.5])); q = ink(m, .24+.22*light(nx, ny)+.08*np.sin(s*9+t*3), PINK, outline=False)
-    over(o, q); over(o, hair(ch['hair'])); hm = o[..., 3] > 0; o[edge(hm), :3] = PINK[0]
-    over(o, cloth(ch['scarf'], 2.6, 3.9, 0, -1))
-    over(o, quiver(at((38.5,28))))
-    fs = at((55,30.5))+[-tw,.25*abs(tw)+.45*p['soft'][1]]; over(o, bow(hand_at(fs, *p['fa']), float(p['bow'])))
-    over(o, arm(at((55,30.5))+[-tw,.25*abs(tw)+.45*p['soft'][1]], *p['fa'], 1, True))
-    over(o, leg(pel+[3.5-ht,1], pel+p['far'][:2], p['far'][2], 1, p['soft']))
-    over(o, leg(pel+[-3.5+ht,1], pel+p['near'][:2], p['near'][2], 0, p['soft']))
-    over(o, cloth(ch['tail'], 2.2, 4.2, 0, -1)); over(o, wrap(DRAPE, ch['drape']))
-    over(o, stampraw('wrapF', pel)); over(o, stampraw('wrap', pel))
-    chest = bend_stamp(TORSO, pel, float(p['lean']), .3*float(p['bend']), float(p['ext']))
-    top = tilt_stamp(BLINK if p['blink'] else HEAD, neck, .3*float(p['tilt']))
-    m, t, s, nx, ny = tube(spline([at((46.5,29)), at((46.3,26)), (at((46.3,26))+hd((44.6,20)))/2, hd((44.6,19))], 24), np.interp(np.linspace(0,1,24), [0,.35,1], [4.8,3.9,3.5]))
-    n = ink(m, .62+.30*nx, SKIN); jaw = top[..., 3] > 0
-    shade = m & ~edge(m) & (np.roll(jaw, 1, 0) | np.roll(jaw, 2, 0) | (np.roll(jaw, 3, 0) & (nx < 0))); n[shade, :3] = SKIN[1]      # shadow under the jaw
-    over(o, n); over(o, chest); over(o, top)
-    sx, sy = p['soft']                                                    # earring and necklace pendant
-    for r, g in enumerate((3,4,3,4,2)):
-        x, y = hd((39.5, 16.4+r)); a, b = round(y), round(x+.45*sx*r/2)
-        o[a, b] = [*GOLD[g], 255]; o[a, b+1] = [*GOLD[max(g-2, 0)], 255]
-    x, y = at((47, 32)); a, b = round(y+.5*max(sy, 0)), round(x+.7*sx); o[a, b] = [*GOLD[5], 255]; o[a+1, b] = [*GOLD[3], 255]; o[a, b-1] = o[a, b+1] = [*GOLD[1], 255]
-    over(o, arm(at((41,30))+[tw,.25*abs(tw)+.45*p['soft'][1]], *p['na'], 0, True))
-    a = o[..., 3] > 0; lab, n = ndi.label(a, np.ones((3,3)))
-    if n > 1:
-        sz = ndi.sum(a, lab, range(1, n+1)); o[a & (lab != 1+int(np.argmax(sz)))] = 0
-    return o
-
-def render(poses, fps, loop, lead=None, settle=None):
-    first = None; ch = {'hair': Chain(HAIR_L*1.3, 7), 'scarf': Chain(SCARF['L'], 9), 'tail': Chain(TAIL['L'], 7), 'drape': Chain(DRAPE['L'], 5)}
-    sub = max(1, round(60/fps)); n = len(poses); frames = []; warm = lead or poses
-    seq = warm*(math.ceil(150/(len(warm)*sub))+1 if loop else 2)+poses; start = len(seq)-n
-    for k, p in enumerate(seq):
-        q = seq[k-1] if k else p
-        for j in range(sub):
-            f = (j+1)/sub; mix = {a: q[a]*(1-f)+p[a]*f for a in KEYS}; pel, at, neck, hd = skeleton(mix); w = mix['wind']
-            cyc = 2*math.pi*((k-start)*sub+j+1)/(n*sub) if loop else 2*math.pi*((k-start)*sub+j+1-(n+1)*sub)/60
-            got = {'hair': ch['hair'].step(hd((40,14)), w, cyc), 'scarf': ch['scarf'].step(at((38,32)), w*[1.1,1], cyc+2),
-                   'tail': ch['tail'].step(pel+[-2,3], w*[1,.8], cyc+3.4), 'drape': ch['drape'].step(pel+[2.5,3], w*[.32,.5], cyc+1)}
-        if k < start: continue
-        left = n-(k-start)
-        if settle is not None and left <= 4:                 # ease the cloth into idle's first frame
-            f = (.3, .6, .85, 1)[4-left]; mv = lambda g, q0: g[0]+(g-g[0])*(1-f)+(q0-q0[0])*f
-            got = {a: mv(v, settle[a]) for a, v in got.items()}
-        if first is None: first = got
-        k2 = 1. if loop else .7
-        sh = {'hair': ripple(got['hair'], 2.2*k2, cyc, .9), 'scarf': ripple(got['scarf'], 3.2*k2, cyc+1), 'tail': ripple(got['tail'], 2.4*k2, cyc+3, 1.), 'drape': ripple(got['drape'], 1.2*k2, cyc, .8)}
-        frames.append(draw(p, sh))
-    return frames, first
-
-# ---------- the bow shot: her pose straight from the still ----------
-SHOT = np.array([37, 30])                                              # still -> cell: planted foot on the ground line
-# drawing hand x offset, string (1 = drawn to the hand, else sideways wobble of the straight string), arrow, spark size
-SHOTS = [(7,1,1,1), (0,1,1,3), (-2,-2.,0,4), (-4,2.,0,2), (-4,-1.,0,0), (-3,1.,0,0), (-1,0.,0,0), (2,0.,0,0)]
-def shoot():
-    out = []; n = len(SHOTS)
-    def put(o, rgb, mask, off, wave=None):
-        ys, xs = np.nonzero(mask); x, y = xs-off[0]+SHOT[0], ys-off[1]+SHOT[1]
-        if wave is not None:                                           # whole columns ride up and down, so it stays crisp
-            for c in np.unique(x):
-                q = x == c; d = round(wave(c-SHOT[0])); y[q] += d
-        ok = (x >= 0)&(x < W)&(y >= 0)&(y < H); o[y[ok], x[ok]] = np.c_[rgb[ys[ok], xs[ok]], np.full(ok.sum(), 255.)]
-    def tidy(m, rgb):
-        m = m.copy(); sat = rgb.max(-1)-rgb.min(-1); green = rgb[..., 1] >= rgb.max(-1)-6
-        for _ in range(2): m &= ~(edge(m) & (rgb.sum(-1) > 170) & ((sat < 48) | green | ((rgb[..., 0] > 150) & (sat < 80))))
-        return m
-    old = lambda o, k, rgb=None, wave=None: put(o, REF if rgb is None else rgb, tidy(Z[k] > 0, REF if rgb is None else rgb), (0, 0), wave)
-    new = lambda o, k, wave=None, dx=0: put(o, ART, tidy(CUT[k], ART) if k[:4] == 'foot' else CUT[k], (AX-dx, AY), wave)
-    for i, (dx, string, arrow, spark) in enumerate(SHOTS):
-        o = blank(); a = 2*math.pi*i/n; flow = lambda x0, amp, ph: lambda x: amp*np.clip((x0-x)/30, 0, 1.2)*math.sin(a+(x0-x)*.16+ph)
-        still = i == 1                                                 # frame 1 is the still itself
-        old(o, 'hair', Z['hair_rgb'], None if still else flow(34, 2.2, 0)); new(o, 'scarf', None if still else flow(32, 2.4, 1.5))
-        put(o, BOW[..., :3], BOW[..., 3] > 0, (AX, AY)); new(o, 'armF'); over(o, quiver(SHOT+[38.5,28]))
-        old(o, 'legF'); new(o, 'footF'); old(o, 'legN');
-        for k, y0 in (('legF',74),('legN',86)):                        # gold hems
-            q = Z[k] > 0; low = q & ~np.roll(q, -4, 0) & np.roll(q, -1, 0); low[:y0] = False; g = np.zeros_like(REF); g[:] = GOLD[3]; g[~np.roll(q, -3, 0)] = GOLD[2]; put(o, g, low, (0, 0))
-        new(o, 'footN'); old(o, 'tail', None, None if still else flow(26, 2.2, 3)); old(o, 'drape'); old(o, 'wrapF'); old(o, 'wrap')
-        put(o, TORSO[..., :3], TORSO[..., 3] > 0, (0, 0)); put(o, HEAD[..., :3], HEAD[..., 3] > 0, (0, 0))
-        hand = np.array([49.+dx, 23.5]); N = NOCKS+SHOT
-        if string == 1 and arrow:
-            for q in N: line(o, q, hand+SHOT, STRING[0], STRING[1])
-        else: mid = N.mean(0)+[string, 0]; line(o, N[0], mid, STRING[0], STRING[1]); line(o, mid, N[1], STRING[0], STRING[1])
-        new(o, 'armN', None, dx)
-        if arrow:
-            tip = np.array([97.+dx*.6, 15.2]); s0, s1 = hand+SHOT-[3,-.6], tip+SHOT
-            line(o, s0+[0,1], s1+[0,1], STRING[2]); line(o, s0-[0,1], s1-[0,1], STRING[0]); line(o, s0, s1, STRING[1]); line(o, s1-[7,1.5], s1, STRING[3]); line(o, s1-[6,-3.5], s1, STRING[3])
-        if spark:
-            c = np.array([97. if arrow else 99., 15.])+SHOT; r = [0,3,8,10,5][spark]
-            for j in range(8):
-                g = math.pi*j/4+.12; L = r*(1 if j % 2 == 0 else .62); e = c+L*np.array([math.cos(g), math.sin(g)]); line(o, c+(e-c)*(.25 if arrow else .5), e, STRING[1] if j % 2 else STRING[3])
-            if arrow: o[(np.hypot(XX-c[0], YY-c[1]) < r*.28)] = [*STRING[3], 255]
-        out.append(o)
-    return out
-
-# ---------- idle: the standing portrait, breathing ----------
-def stand(n=24):
-    out = []; y, x = np.mgrid[0:STILL.shape[0], 0:STILL.shape[1]]; r, g, b, al = np.moveaxis(STILL, -1, 0); on = al > 0
-    pink = on & (x < 39) & (y > 30) & (y < 53) & (r > g*1.45) & (b > g*1.02) & ~((x > 33) & (y > 38)); pink = ndi.binary_closing(pink, iterations=2) & on & (x < 34)
-    sash = on & (x < 31) & (y > 72) & (y < 88)
-    for i in range(n):
-        a = 2*math.pi*i/n; f = STILL.copy(); lift = lambda lag: int(.5-.5*math.cos(a-lag) > .5); body, head = lift(0), lift(.55)
-        if i in (15, 16):                                              # blink
-            for q in (47, 48, 49, 50, 52, 53): f[20, q, :3] = SKIN[3]; f[21, q, :3] = SKIN[1]
-        for part, wave in ((pink, lambda: (np.round(1.9*np.clip((y-32)/18, 0, 1)*np.sin(a-(y-32)*.16)), 0)), (sash, lambda: (0, np.round(1.7*np.clip((31-x)/12, 0, 1)*np.sin(a-1-(31-x)*.22))))):
-            dx, dy = wave(); core = ndi.binary_erosion(part | (on & ~part), iterations=2)
-            f[part & ~core] = 0                                        # clear the loose rim, keep the inside as backing
-            sx = np.clip(x-dx, 0, x.max()).astype(int); sy = np.clip(y-dy, 0, y.max()).astype(int); hit = part[sy, sx] & (part | ~on); f[hit] = STILL[sy[hit], sx[hit]]
-        o = blank(); rows = [(q, -(head if q < 28 else body if q <= 47 else 0)) for q in range(f.shape[0])]
-        if body: rows.append((47, 0))                                  # breath: the midriff stretches one pixel
-        if head > body: rows.append((27, 0))
-        for q, d in rows:
-            if not 0 <= q+23+d < H: continue
-            c = np.nonzero(f[q, :, 3])[0]; o[q+23+d, c+40] = f[q, c]
-        out.append(o)
-    return out
-
-ANIMS = {'Idle': (idle(), 12, True), 'Sprint': (sprint(), 20, True), 'Jump': (jump(), 18, False), 'Attack': (SHOTS, 20, False)}
-JUMP_PARTS = {'JumpStart': [0,2], 'JumpRise': [3,6], 'JumpApex': [7,9], 'JumpFall': [10,12], 'JumpLand': [13,17]}   # first, last
-COLS = 12
-
-def main():
-    import shutil
-    out, rest = {}, None
-    for k, (p, fps, loop) in ANIMS.items():
-        if k == 'Attack': out[k] = shoot(); continue
-        if k == 'Idle': rest = render(p, fps, loop)[1]; out[k] = stand(len(p)); continue      # cloth at rest, for the jump to settle into
-        out[k], f0 = render(p, fps, loop, idle() if k == 'Jump' else None, rest if k == 'Jump' else None)
-    # one shared palette, so colours never flicker between frames
-    px = np.concatenate([f[f[..., 3] > 0][:, :3] for v in out.values() for f in v]).astype(np.uint8)
-    pal = Image.fromarray(px[::7].reshape(1, -1, 3)).quantize(160, method=Image.Quantize.MEDIANCUT, dither=0)
-    keep = np.vstack([SKIN, GOLD, PINK, BLUE, EYE, STRING]).astype(np.uint8); raw = np.array(pal.getpalette()[:480], np.uint8).reshape(-1, 3)
-    raw = np.vstack([raw, keep]); pal = Image.new('P', (1, 1)); pal.putpalette(np.vstack([raw, np.repeat(raw[-1:], 256-len(raw), 0)]).tobytes())
-    rows = sum(math.ceil(len(v)/COLS) for v in out.values()); sheet = Image.new('RGBA', (W*COLS, H*rows)); row = 0
-    meta = {'frames': {}, 'meta': {'app': 'build_kaveri.py', 'image': 'Kaveri_Sheet.png', 'format': 'RGBA8888', 'scale': '1', 'size': {'w': W*COLS, 'h': H*rows}}}
-    for name, fr in out.items():
-        d = f'{OUT}/Frames/{name}'; os.makedirs(d, exist_ok=True); prev = []; strip = Image.new('RGBA', (W*len(fr), H))
-        for old in os.listdir(d):
-            if old.startswith(f'Kaveri_{name}_') and old.endswith('.png'): os.remove(f'{d}/{old}')
-        for i, f in enumerate(fr):
-            rgb = Image.fromarray(f[..., :3].astype(np.uint8)).quantize(palette=pal, dither=0).convert('RGB')
-            im = np.dstack([np.asarray(rgb), f[..., 3].astype(np.uint8)]); im[im[..., 3] == 0] = 0; im = Image.fromarray(im)
-            im.save(f'{d}/Kaveri_{name}_{i:02d}.png'); x, y = (i % COLS)*W, (row+i//COLS)*H
-            sheet.paste(im, (x, y)); strip.paste(im, (i*W, 0))
-            meta['frames'][f'Kaveri_{name}_{i:02d}'] = dict(frame=dict(x=x,y=y,w=W,h=H), rotated=False, trimmed=False, spriteSourceSize=dict(x=0,y=0,w=W,h=H),
-                sourceSize=dict(w=W,h=H), pivot=dict(x=CX/W, y=GROUND/H))
-            lift = 0
-            if name == 'Jump' and 2 < i < 13: q = (i-2)/11; lift = round(150*q*(1-q))      # preview only: show the arc
-            bg = Image.new('RGBA', (W, H+40), (44,56,64,255)); bg.paste((96,84,66,255), (0,GROUND+40,W,H+40)); bg.alpha_composite(im, (0, 40-lift)); prev.append(bg.convert('RGB').resize((W*3, (H+40)*3), 0))
-        row += math.ceil(len(fr)/COLS); strip.save(f'{OUT}/Kaveri_{name}.png'); t = [round(1000/ANIMS[name][1])]*len(prev)
-        if name == 'Jump': t[-1] = 500
-        prev[0].save(f'{OUT}/Preview_{name}.gif', save_all=True, append_images=prev[1:], duration=t, loop=0, disposal=1)
+# ---------- files ----------
+def main(only=()):
+    prepare(); names = [k for k in MOVES if not only or k in only]; jobs = [(k, i) for k in names for i in range(MOVES[k][1])]
+    with ProcessPoolExecutor() as pool:
+        frames = iter(pool.map(draw, jobs, chunksize=4)); out = {k: [next(frames) for _ in range(MOVES[k][1])] for k in names}
+        # one shared palette, so colours never flicker between frames
+        px = np.concatenate([f[f[..., 3] > 0][::23, :3] for v in out.values() for f in v])
+        pal = Image.fromarray(px.reshape(1, -1, 3)).quantize(240, method=Image.Quantize.MEDIANCUT, dither=0).getpalette()[:720]
+        pal = np.vstack([np.array(pal, np.uint8).reshape(-1, 3), CYAN, [(250,246,238)]]).astype(np.float32)
+        size = (W*COLS, H*math.ceil(len(jobs)/COLS)); sheet = Image.new('RGBA', size); n = 0
+        meta = {'frames': {}, 'meta': {'app': 'build_kaveri.py', 'image': 'Kaveri_Sheet.png', 'format': 'RGBA8888', 'scale': '1', 'size': {'w': size[0], 'h': size[1]}}}
+        for name, ims in zip(out, pool.map(save, out, out.values(), [pal]*len(out))):
+            for i, im in enumerate(ims):
+                x, y = n % COLS*W, n//COLS*H; n += 1; sheet.paste(im, (x, y))
+                meta['frames'][f'Kaveri_{name}_{i:02d}'] = dict(frame=dict(x=x,y=y,w=W,h=H), rotated=False, trimmed=False, spriteSourceSize=dict(x=0,y=0,w=W,h=H), sourceSize=dict(w=W,h=H), pivot=dict(x=PX*K/W, y=GROUND*K/H))
+    if only: return                                                    # the sheet needs every move
     sheet.save(f'{OUT}/Kaveri_Sheet.png'); json.dump(meta, open(f'{OUT}/Kaveri_Sheet.paper2dsprites', 'w'), indent=1)
-    json.dump({'cell': [W, H], 'pivot_px': [CX, GROUND], 'animations': {k: dict(frames=len(p), fps=f, loop=l) for k, (p, f, l) in ANIMS.items()}, 'jump_parts_first_last': JUMP_PARTS}, open(f'{OUT}/Kaveri_Animations.json', 'w'), indent=1)
+    json.dump({'cell': [W, H], 'pivot_px': [PX*K, GROUND*K], 'animations': {k: dict(frames=c, fps=f, loop=l) for k, (_, c, f, l) in MOVES.items()}, 'jump_parts_first_last': JUMP_PARTS}, open(f'{OUT}/Kaveri_Animations.json', 'w'), indent=1)
 
-if __name__ == '__main__': main()
+def save(name, frames, pal):
+    """Single frames, a strip and a preview for one move."""
+    _, _, fps, loop = MOVES[name]; d = f'{OUT}/Frames/{name}'; os.makedirs(d, exist_ok=True); ims, prev = [], []; strip = Image.new('RGBA', (W*len(frames), H)); up = 60; table = cKDTree(pal)
+    for old in os.listdir(d):
+        if old.startswith(f'Kaveri_{name}_') and old.endswith('.png'): os.remove(f'{d}/{old}')
+    for i, f in enumerate(frames):
+        m = f[..., 3] > 0; im = np.zeros_like(f); im[m, :3] = pal[table.query(f[m, :3])[1]]; im[m, 3] = 255; im = Image.fromarray(im); ims.append(im)
+        im.save(f'{d}/Kaveri_{name}_{i:02d}.png'); strip.paste(im, (i*W, 0)); lift = 0
+        if name == 'Jump' and 5 < i < 26: q = (i-5)/21; lift = round(225*q*(1-q))      # preview only: show the arc
+        if 'Summersault' in name and i > 5: q = (i-5)/(len(frames)-5); lift = round(225*q*(1-q))
+        bg = Image.new('RGBA', (W, H+up), (44,56,64,255)); bg.paste((96,84,66,255), (0, int(GROUND*K)+up-2, W, H+up)); bg.alpha_composite(im, (0, max(0, up-lift)), (0, max(0, lift-up))); prev.append(bg.convert('RGB'))
+    strip.save(f'{OUT}/Kaveri_{name}.png'); t = [round(1000/fps)]*len(prev)
+    if not loop: t[-1] = 500
+    prev[0].save(f'{OUT}/Preview_{name}.gif', save_all=True, append_images=prev[1:], duration=t, loop=0, disposal=1); return ims
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1: OUT = sys.argv[1]
+    main(sys.argv[2:])

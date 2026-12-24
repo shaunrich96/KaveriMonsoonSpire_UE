@@ -47,7 +47,8 @@ void AKaveriHUD::DrawHUD()
 	switch (GM->CurrentGameState)
 	{
 	case EGameState::GameOver:
-		DrawScreen(TEXT("GAME OVER"), TEXT("Press jump to try again"), GM->CanRetry());
+		// Darkens slowly, so her defeat animation (3 seconds) can be seen
+		DrawScreen(TEXT("GAME OVER"), TEXT("Press jump to try again"), GM->CanRetry(), FMath::Clamp(GM->GetGameOverSeconds() / 3.0f, 0.0f, 1.0f));
 		break;
 	case EGameState::LevelEnd:
 		DrawScreen(TEXT("LEVEL CLEAR"), TEXT("Press jump to continue"), GM->CanContinue());
@@ -72,12 +73,12 @@ void AKaveriHUD::DrawHUD()
 	}
 }
 
-void AKaveriHUD::DrawScreen(const FString& Title, const FString& Prompt, bool bShowPrompt)
+void AKaveriHUD::DrawScreen(const FString& Title, const FString& Prompt, bool bShowPrompt, float Darkness)
 {
 	// Text grows with the window; 1.0 is a 720-pixel-high one
 	const float UiScale = Canvas->SizeY / 720.0f;
 
-	DrawRect(FLinearColor(0.02f, 0.01f, 0.06f, 0.7f), 0.0f, 0.0f, Canvas->SizeX, Canvas->SizeY);
+	DrawRect(FLinearColor(0.02f, 0.01f, 0.06f, 0.7f * Darkness), 0.0f, 0.0f, Canvas->SizeX, Canvas->SizeY);
 	DrawCentered(Title, FLinearColor(0.96f, 0.76f, 0.15f, 1.0f), Canvas->SizeY * 0.38f, 5.0f * UiScale);
 
 	if (bShowPrompt)

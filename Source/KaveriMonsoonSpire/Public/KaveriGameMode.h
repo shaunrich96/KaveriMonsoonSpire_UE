@@ -85,6 +85,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Game")
 	bool CanRetry() const;
 
+	// Seconds since the game over screen came up
+	float GetGameOverSeconds() const { return GetWorld()->GetTimeSeconds() - GameOverTime; }
+
 	// Reloads the map and puts her back at the start of the level she died in
 	UFUNCTION(BlueprintCallable, Category = "Game")
 	void RetryLevel();

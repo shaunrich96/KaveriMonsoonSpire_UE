@@ -28,6 +28,6 @@ private:
 	UPROPERTY(Transient)
 	USkillTreeUI* SkillTree = nullptr;
 
-	void DrawScreen(const FString& Title, const FString& Prompt, bool bShowPrompt);
+	void DrawScreen(const FString& Title, const FString& Prompt, bool bShowPrompt, float Darkness = 1.0f);
 	void DrawCentered(const FString& Text, const FLinearColor& Color, float Y, float Scale);
 };
