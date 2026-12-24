@@ -99,9 +99,13 @@ bool FKaveriLevelShapeTest::RunTest(const FString& Parameters)
 		Generator->PitChance = 1.0f;
 		int32 TooLow = 0;
 		int32 InWall = 0;
+		int32 High = 0;
+		int32 OutOfReach = 0;
 		for (int32 Try = 0; Try < 40; ++Try)
 		{
+			Generator->PitChance = Try % 2 ? 1.0f : 0.25f;
 			Generator->GenerateLevel();
+			TArray<FVector> Platforms;
 			for (TActorIterator<ALevelTile> It(FPlay::World()); It; ++It)
 			{
 				const FVector Location = It->GetActorLocation();
@@ -110,6 +114,23 @@ bool FKaveriLevelShapeTest::RunTest(const FString& Parameters)
 				if (bInside && It->GetClass() == ALevelTile::StaticClass() && Location.Z > 0.0f && Location.Z - 50.0f < 50.0f + 180.0f)
 				{
 					++TooLow;
+				}
+				if (bInside && It->GetClass() == ALevelTile::StaticClass() && Location.Z > 0.0f)
+				{
+					Platforms.Add(Location);
+				}
+			}
+			for (const FVector& Tile : Platforms)
+			{
+				if (Tile.Z > 300.0f)
+				{
+					++High;
+					const bool bStep = Platforms.ContainsByPredicate([&Tile](const FVector& Other)
+					{
+						// Up to two open tiles and the rest of the same platform between them
+						return Other.Z == 300.0f && FMath::Abs(Other.X - Tile.X) < 650.0f;
+					});
+					OutOfReach += bStep ? 0 : 1;
 				}
 			}
 			for (TActorIterator<AEnemyBase> It(FPlay::World()); It; ++It)
@@ -121,8 +142,44 @@ bool FKaveriLevelShapeTest::RunTest(const FString& Parameters)
 			}
 		}
 		TestEqual(TEXT("No platform hangs too low to walk under"), TooLow, 0);
+		TestTrue(TEXT("Some platforms are higher than one jump"), High > 0);
+		TestEqual(TEXT("Every high platform has a low one beside it"), OutOfReach, 0);
 		TestEqual(TEXT("No enemy starts inside something"), InWall, 0);
 	});
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriPlatformTest, "Kaveri.Play.JumpsOntoPlatforms", KaveriPlayTests::Flags)
+bool FKaveriPlatformTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	P->Start();
+	P->Do([]()
+	{
+		// The furthest apart the generator puts them: a low platform, two open tiles, then the highest one
+		for (const FVector2D& Tile : { FVector2D(300.0, 250.0), FVector2D(400.0, 250.0), FVector2D(700.0, 450.0), FVector2D(800.0, 450.0) })
+		{
+			FPlay::World()->SpawnActor<ALevelTile>(FVector(Tile.X, 0.0f, KaveriPlayTests::FloorZ + Tile.Y), FRotator::ZeroRotator);
+		}
+	});
+
+	const auto JumpOnto = [P](const TCHAR* What, float RunTo, float X, float Top)
+	{
+		P->Press(EKeys::D);
+		P->Until(TEXT("she runs up to it"), 2.0f, [RunTo]() { return FPlay::Kaveri()->GetActorLocation().X > RunTo; });
+		P->Press(EKeys::SpaceBar);
+		P->Until(What, 2.0f, [X, Top]()
+		{
+			const FVector Location = FPlay::Kaveri()->GetActorLocation();
+			return FPlay::OnGround() && Location.X > X && Location.Z > KaveriPlayTests::FloorZ + Top;
+		});
+		P->Release(EKeys::D);
+		P->Release(EKeys::SpaceBar);
+		P->Wait(0.5f);
+	};
+	JumpOnto(TEXT("she jumps from the floor onto a low platform"), 60.0f, 240.0f, 300.0f);
+	JumpOnto(TEXT("she jumps from there onto the highest kind"), 420.0f, 640.0f, 500.0f);
 	P->Finish();
 	return true;
 }
