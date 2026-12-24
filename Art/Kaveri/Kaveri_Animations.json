@@ -14,18 +14,18 @@
    "loop": true
   },
   "Sprint": {
-   "frames": 12,
-   "fps": 20,
+   "frames": 7,
+   "fps": 14,
    "loop": true
   },
   "Jump": {
-   "frames": 18,
+   "frames": 9,
    "fps": 18,
    "loop": false
   },
   "Attack": {
-   "frames": 8,
-   "fps": 20,
+   "frames": 6,
+   "fps": 18,
    "loop": false
   },
   "Dash": {
@@ -33,14 +33,9 @@
    "fps": 20,
    "loop": false
   },
-  "Turn": {
-   "frames": 3,
-   "fps": 20,
-   "loop": false
-  },
   "Hurt": {
-   "frames": 10,
-   "fps": 14,
+   "frames": 8,
+   "fps": 10,
    "loop": false
   },
   "JumpSummersaultForward": {
@@ -52,28 +47,58 @@
    "frames": 10,
    "fps": 20,
    "loop": false
+  },
+  "Walk": {
+   "frames": 8,
+   "fps": 12,
+   "loop": true
+  },
+  "Crouch": {
+   "frames": 6,
+   "fps": 8,
+   "loop": true
+  },
+  "CrouchWalk": {
+   "frames": 6,
+   "fps": 10,
+   "loop": true
+  },
+  "CrouchAttack": {
+   "frames": 5,
+   "fps": 14,
+   "loop": false
+  },
+  "Combo": {
+   "frames": 12,
+   "fps": 16,
+   "loop": false
+  },
+  "Hit": {
+   "frames": 3,
+   "fps": 12,
+   "loop": false
   }
  },
  "jump_parts_first_last": {
   "JumpStart": [
    0,
-   2
+   1
   ],
   "JumpRise": [
-   3,
-   6
+   2,
+   2
   ],
   "JumpApex": [
-   7,
-   9
+   3,
+   3
   ],
   "JumpFall": [
-   10,
-   12
+   4,
+   4
   ],
   "JumpLand": [
-   13,
-   17
+   5,
+   8
   ]
  }
 }
