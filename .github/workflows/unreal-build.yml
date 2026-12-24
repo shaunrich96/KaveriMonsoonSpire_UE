@@ -39,6 +39,29 @@ jobs:
             exit 1
           fi
 
+      - name: Check access to Unreal
+        env:
+          TOKEN: ${{ secrets.EPIC_GHCR_TOKEN }}
+        run: |
+          # Say which part is wrong, before spending time on the download. Prints no secrets
+          SCOPES=$(curl -sI -H "Authorization: Bearer $TOKEN" https://api.github.com/user | tr -d '\r' | sed -n 's/^x-oauth-scopes: *//Ip')
+          echo "Token scopes: ${SCOPES:-none reported}"
+          NAME=${IMAGE#ghcr.io/}; REPO=${NAME%%:*}; TAG=${NAME##*:}
+          BEARER=$(curl -s -u "$GITHUB_REPOSITORY_OWNER:$TOKEN" "https://ghcr.io/token?service=ghcr.io&scope=repository:$REPO:pull" | jq -r '.token // empty')
+          STATUS=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $BEARER" \
+            -H 'Accept: application/vnd.oci.image.index.v1+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.docker.distribution.manifest.v2+json' \
+            "https://ghcr.io/v2/$REPO/manifests/$TAG")
+          echo "Image $TAG: HTTP $STATUS"
+          case "$STATUS" in
+            200) ;;
+            404) echo "::error::Access works, but there is no image tagged $TAG."; exit 1 ;;
+            *) case "$SCOPES" in
+                 *packages*) echo "::error::The token is fine, but this GitHub account can't open Epic's packages. Link it to Epic Games and accept the EpicGames invitation." ;;
+                 *) echo "::error::The token lacks the read:packages scope. It must be a classic token." ;;
+               esac
+               exit 1 ;;
+          esac
+
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
