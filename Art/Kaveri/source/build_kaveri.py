@@ -150,15 +150,24 @@ def under(top, low, dx, dy):
     h, w = max(low.shape[0], dy+top.shape[0]), max(low.shape[1], dx+top.shape[1]); o = np.zeros((h, w, 4), np.uint8); o[:low.shape[0], :low.shape[1]] = low
     m = top[..., 3] > 0; o[dy:dy+top.shape[0], dx:dx+top.shape[1]][m] = top[m]; return o
 
+STRAY = {3: [(118,50),(147,48),(147,70),(121,74),(121,62)], 1: [(115,52),(126,50),(126,72),(118,72),(116,62)], 4: [(113,50),(126,50),(126,68),(118,66)], 2: [(113,50),(132,48),(132,72),(118,72),(115,60)]}
 def run_drawings():
     """Six drawings of one step. Two lack her far arm and one has a half-faded arm, so those borrow from their neighbours."""
     im = {k: v[0].copy() for k, v in enumerate(row(40, 276))}; src = im[4].copy()
     m = poly(src.shape, [(84,60),(60,66),(38,80),(38,90),(52,88),(70,80),(84,74)]) & (src[..., 3] > 0); r, g, b = (src[..., i].astype(int) for i in range(3)); m &= (r-b > 20) & (g > b-8)
     m = ni.binary_dilation(ni.binary_opening(m)) & (src[..., 3] > 0); ys, xs = np.where(m)
     for k, dx, dy in ((1, -6, 4), (5, -12, 4)): q = xs+dx >= 0; im[k][ys[q]+dy, xs[q]+dx] = src[ys[q], xs[q]]
-    for k, p in {3: [(118,50),(147,48),(147,70),(121,74),(121,62)], 1: [(115,52),(126,50),(126,72),(118,72),(116,62)], 4: [(113,50),(126,50),(126,68),(118,66)], 2: [(113,50),(132,48),(132,72),(118,72),(115,60)]}.items(): erase(im[k], p)
+    for k, p in STRAY.items(): erase(im[k], p)
     up = cut(im[2], [(64,104),(76,92),(102,102),(138,118),(138,207),(0,207),(0,150),(58,120)], False); low = cut(im[0], [(77,86),(102,95),(108,100),(135,130),(135,214),(15,214),(15,185),(44,142),(58,106)], True)
     o = np.zeros((214, 152, 4), np.uint8); o[4:4+up.shape[0], 8:8+up.shape[1]] = up; m = low[..., 3] > 0; o[:, :low.shape[1]][m] = low[m]; im[0] = o; return im
+
+def stride_drawing(k, p, p2):
+    """Legs of run drawing k under the upper body of run drawing 2, whose arms are taken off. p, p2: the hips of the two."""
+    im = [v[0].copy() for v in row(40, 276)]; up, low = im[2], im[k]; at = lambda q, v: np.array(v, float)+q
+    erase(up, STRAY[2])
+    for pts in ([(66,60),(79,58),(82,66),(80,78),(64,88),(56,104),(36,106),(34,88),(52,70)], [(101,84),(106,81),(115,80),(142,70),(142,106),(101,106)]): up = cut(up, pts, False)
+    up = cut(up, at(p2, [(-23,10),(-11,2),(15,10),(51,24),(51,140),(-90,140),(-90,60),(-29,26)]), False); low = cut(low, at(p, [(-20,-4),(-8,-3),(14,4),(48,26),(60,130),(-110,130),(-110,80),(-50,42),(-36,12)]), True)
+    g = np.round(np.maximum(p2-p, 0)).astype(int); low = np.pad(low, ((g[1], 0), (g[0], 0), (0, 0))); d = np.round(p-p2).astype(int)+g; return under(low, up, 0, 0) if not d.any() else under(low, np.pad(up, ((d[1], 0), (d[0], 0), (0, 0))), 0, 0), up
 
 # ---------- the bow shot picture ----------
 SHOT = np.asarray(Image.open(os.path.join(HERE, 'bow_shot.png')).convert('RGB')).astype(np.float32)
@@ -198,10 +207,17 @@ class Drawing:
             d = np.maximum(segd(s.P, s.J[a], s.J[b])-RAD.get((a, b), 5)*.8, 0); q = 1/(d+2.2)**4
             hold.append(q*(np.clip(s.hair*3, .0001, 1) if a in 'rm' else np.clip(1-s.hair, .02, 1) if (a, b) not in (('n','h'),('h','r')) else 1))
         hold = np.stack(hold, -1); s.hold = hold/hold.sum(-1, keepdims=True); s.far = np.hypot(*(s.P-s.J['r']).transpose(2, 0, 1)); s.tail = np.clip(s.far/max(np.hypot(*(s.J['r']-s.J['t'])), 1), 0, 1.3)
-    def slim(s, a, b, by=.34, R=21):
+    def slim(s, a, b, by=.17, R=21):
         """Draws in the shoulder and upper arm between joints a and b; what lies around them follows smoothly."""
-        A, B = s.J[a], s.J[b]; u = B-A; t = np.clip(((s.P-A)@u)/max(u@u, 1), 0, 1)[..., None]; C = A+t*u; v = s.P-C; d = np.hypot(v[..., 0], v[..., 1]); g = by*np.clip(1-(d/R)**2, 0, 1)**2*(1-.45*t[..., 0])
+        A, B = s.J[a], s.J[b]; u = B-A; t = np.clip(((s.P-A)@u)/max(u@u, 1), 0, 1)[..., None]; C = A+t*u; v = s.P-C; d = np.hypot(v[..., 0], v[..., 1]); g = by*np.clip(1-(d/R)**2, 0, 1)**2*(1-.8*t[..., 0])
         X = np.round((C+v*(1+g[..., None]))*K-s.o).astype(int); h, w = s.im.shape[:2]; s.im = s.im[X[..., 1].clip(0, h-1), X[..., 0].clip(0, w-1)]
+    def shine(s):
+        """Turns skin-coloured glints on the crown of her head into pink ones."""
+        hue, sat, v = rgb2hsv(s.im[..., :3]); m = ((hue < 65) | (sat < .25)) & (v > .7) & (s.hair > .5) & (np.hypot(*(s.P-s.J['h']-[-2, 12]).transpose(2, 0, 1)) < 24); s.im[m, :3] = s.im[m, :3]*.35+np.array([250, 120, 165])*.65
+    def face(s, other):
+        """Puts on the face of another drawing, lined up by the eye. For the kneeling head, whose profile is pinched."""
+        eye = np.array([-1.5, -17])+other.J['n']; at = np.array([6., -12.])+s.J['n']; h, w = s.im.shape[:2]; to = lambda o: [((x+at[0])*K-o[0], (y+at[1])*K-o[1]) for x, y in [(-9,-3),(-3,-8),(2,-13),(5,-20),(12,-27),(26,-27),(26,8),(14,17.5),(2,17.5),(-4,13),(-9,7)]]
+        m = poly((h, w), to(s.o)); ys, xs = np.where(m); d = np.round((eye-at)*K+s.o-other.o).astype(int); s.im[ys, xs] = other.im[ys+d[1], xs+d[0]]
     def bend(s, T, wave):
         """How far each pixel moves (in sheet pixels) to bring the joints to T, plus a wave running down her hair."""
         D = np.zeros(s.P.shape)
@@ -242,6 +258,9 @@ def make(name):
     X0 = 66
     if name[0] == 'run':
         k = name[1]; J = parse(RUN[k]); im = run_drawings()[k]; base = {3: 217, 1: 226, 4: 230, 5: 229, 0: 229, 2: 226}[k]; return Drawing(im, J, (PX-J['p'][0], base-im.shape[0]))
+    if name[0] == 'stride':                                            # the same legs under one armless upper body; sprint() paints both arms
+        k = name[1]; J, J2 = parse(RUN[k]), parse(RUN[2]); im, top = stride_drawing(k, J['p'], J2['p']); g = np.round(np.maximum(J2['p']-J['p'], 0)); d = J['p']-J2['p']+g; base = {3: 217, 1: 226, 4: 230, 5: 229, 0: 229, 2: 226}[k]
+        return Drawing(im, {q: (J[q]+g if q in LEGS+['p'] else J2[q]+d) for q in J}, (PX-J['p'][0]-g[0], base-g[1]-row(40, 276)[k][0].shape[0]))
     fall = [o[0] for o in row(785, 998)]; J = [parse(j) for j in FALL]; ox = [0,-8,0,12,22,24,22,9]; off = lambda i: (X0+ox[i], GROUND-fall[i].shape[0])
     y, x = np.mgrid[0:fall[0].shape[0], 0:fall[0].shape[1]]; fall[0][(np.abs(x-89) < 7) & (np.abs(y-46) < 5) & (fall[0][..., :3].min(-1) > 120), :3] = (52,22,34)      # a white speck under her chin
     if name[0] == 'fall': i = name[1]; return Drawing(fall[i], J[i], off(i))
@@ -258,7 +277,7 @@ def make(name):
         return armed(im, q, np.array(off(i))-g, hip+g+[20, 0], name[0] == 'aim') if name[0] in ('aim', 'raise') else Drawing(scarfed(im, hip+g+[20, 0]), q, np.array(off(i))-g)
     if name[0] == 'crouch': im = row(325, 488)[2][0]; return Drawing(im, parse(CROUCH), (PX-78, GROUND-im.shape[0]))
     if name[0] == 'leap': im = row(540, 752)[3][0]; return Drawing(im, parse(LEAP), (PX-84, GROUND-14-im.shape[0]))
-NAMES = [('run', k) for k in (3,1,4,5,0,2)]+[('fall', k) for k in range(8)]+[(n,) for n in ('reach','half','raise','aim','crouch','leap')]
+NAMES = [('run', k) for k in (2,5)]+[('stride', k) for k in (3,1,4,5,0,2)]+[('fall', k) for k in range(8)]+[(n,) for n in ('reach','half','raise','aim','crouch','leap')]
 
 # ---------- jointed pieces, for the moves the sheet has no drawings of ----------
 S = ("fall", 0)                                                        # the standing drawing
@@ -273,7 +292,7 @@ class Piece:
         s.im[~poly((h, w), to(pts)), 3] = 0; s.im[..., :3] *= dim
     def bare(s):
         """Keeps only the arm itself, with a dark edge: no slivers of the hair and cloth around it."""
-        hue, sat, v = rgb2hsv(s.im[..., :3]); a = s.im[..., 3] > 127; m = a & (hue > 12) & (hue < 62) & (sat > .25) & (v > .42); m = ni.binary_opening(ni.binary_closing(np.pad(m, 9), iterations=5)[9:-9, 9:-9] & a, iterations=2)
+        hue, sat, v = rgb2hsv(s.im[..., :3]); a = s.im[..., 3] > 127; m = a & (hue > 12) & (hue < 62) & (sat > .25) & (v > .34); m = ni.binary_opening(ni.binary_closing(np.pad(m, 9), iterations=5)[9:-9, 9:-9] & a, iterations=2)
         n, k = ni.label(m); m = n == 1+np.argmax(ni.sum(m, n, range(1, k+1))); m = ni.binary_fill_holes(m); rim = ni.binary_dilation(m, iterations=2) & ~m; s.im[~m, 3] = 0; s.im[rim] = [30, 15, 24, 255]; return s
     def paint(s, c, T, wave=(0, 0)):
         y, x = np.mgrid[0:c.shape[0], 0:c.shape[1]]; P = np.stack([x, y], -1)/K; fit = True; R = [cmath.phase(complex(*(s.J[b]-s.J[a]))/complex(*(T[b]-T[a]))) for a, b in s.bones]
@@ -335,12 +354,12 @@ def whirl(f, mid, to, deg):
     """The finished picture turned about `mid`, which lands on `to`."""
     r = math.radians(deg); (a, b), (p, q) = np.array(mid)*K, np.array(to)*K; y, x = np.mgrid[0:H, 0:W]; u, v = x-p, y-q; X = np.round(a+u*math.cos(r)+v*math.sin(r)).astype(int); Y = np.round(b-u*math.sin(r)+v*math.cos(r)).astype(int)
     ok = (X >= 0) & (X < W) & (Y >= 0) & (Y < H); o = np.zeros_like(f); o[ok] = f[Y[ok], X[ok]]; return o
-# The sheet smears the arm she swings back in a run. Each entry: the arm drawn there, her shoulder, the ways her upper arm and forearm point, and whether it is her far arm.
-NEAR_OLD, FAR_OLD = [(134,77),(134,92),(118,102),(108,117),(98,117),(86,112),(90,99),(108,90),(122,78)], [(130,80),(130,96),(112,101),(92,112),(74,110),(76,97),(100,90),(120,81)]
-BACK_ARM = {3: (NEAR_OLD, (139,78), -62, -20, False), 1: (FAR_OLD, (138,78), -61, -15, True), 4: (FAR_OLD, (137,80), -56, -9, True), 5: (FAR_OLD, (138,78), -51, -5, True), 0: (NEAR_OLD, (139,79), -52, -6, False), 2: (NEAR_OLD, (139,79), -58, -14, False)}
+# The sheet smears the arm she swings back in the two run drawings the jump uses, and breaks or fades it where she staggers and kneels. Each entry: the arm drawn there, her shoulder, the ways her upper arm and forearm point, and whether it is her far arm.
+KNEEL_ARM = np.array([(-26,13),(-26,24),(-34,29),(-42,41),(-47,51),(-57,51),(-58,40),(-51,27),(-43,15)]); KNEELERS = [('fall', 3), ('reach',), ('half',), ('raise',)]      # these four share an upper body
+BACK_ARM = {('run', 5): ([(130,80),(130,96),(112,101),(92,112),(74,110),(76,97),(100,90),(120,81)], (138,78), -51, -5, True), ('fall', 1): ([(124,90),(131,108),(126,122),(130,138),(126,143),(100,146),(98,134),(107,128),(107,112),(113,98)], (130,97), -36, -12, False), ('fall', 2): ([(134,106),(137,120),(125,128),(125,150),(116,158),(98,158),(98,147),(107,140),(107,122),(120,112)], (139,115), -58, -16, False), ('run', 2): ([(134,77),(134,92),(118,102),(108,117),(98,117),(86,112),(90,99),(108,90),(122,78)], (139,79), -58, -14, False)}
 def rearm(k):
-    """Swaps the smeared arm of a run drawing for her own clean one, elbow bent behind her."""
-    old, at, up, fore, far = BACK_ARM[k]; d = D['run', k]; h, w = d.im.shape[:2]; hue, sat, _ = rgb2hsv(d.im[..., :3]); hair, blue = (sat > .35) & (hue > 300), (sat > .35) & (hue > 185) & (hue < 260)
+    """Swaps the smeared arm of a drawing for her own clean one, elbow bent behind her."""
+    old, at, up, fore, far = BACK_ARM[k]; d = D[k]; h, w = d.im.shape[:2]; hue, sat, _ = rgb2hsv(d.im[..., :3]); hair, blue = (sat > .35) & (hue > 300), (sat > .35) & (hue > 185) & (hue < 260)
     gone = poly((h, w), [(x*K-d.o[0], y*K-d.o[1]) for x, y in old]) & ~ni.binary_opening(hair | blue, np.ones((3, 3))); d.im[gone, 3] = 0
     T = limb('armN', at, up, fore); full = Q['armN'].paint(canvas(), T); y, x = np.mgrid[0:h, 0:w]; i = np.round(np.stack([y, x], -1)+d.o[::-1]).astype(int); ok = (i >= 0).all(-1) & (i[..., 0] < H) & (i[..., 1] < W); i[~ok] = 0
     a = full[i[..., 0], i[..., 1]]; m = ok & (a[..., 3] > 127)
@@ -422,16 +441,18 @@ def track(keys, i):
     for (f, a, A), (g, b, B) in zip(keys, keys[1:]):
         if i <= g: return a, b, ease(max(0, i-f)/(g-f)), A, B
     return b, b, 0, B, B
-STEP = [('run', k) for k in (3,1,4,5,0,2)]                             # one stride; then the legs swap roles
+STEP = [('stride', k) for k in (3,1,4,5,0,2)]                             # one step; then the legs swap roles
 
 def idle(i, n=36):
     t = TAU*i/n; b = .5-.5*math.cos(t); J = shifted(D[S].J, **{k: np.array([0, -a*b]) for k, a in dict(h=1.9, n=1.8, sN=1.9, sF=1.9, eN=1.3, eF=1.3, hN=.7, hF=.7, p=.5, r=1.8, c0=.6, m=1.2).items()})
     J['h'][0] += .8*math.sin(t-.6); J['eN'][0] -= .8*b; J['eF'][0] += .6*b; J['c2'] += [2*math.sin(t-1.2), 2.5*math.cos(t-1.2)]; J['c1'][1] += 1.2*math.cos(t-.5); J['t'] += [2.5*math.sin(t-1), 2*math.cos(t-1)]; return D[S].paint(canvas(), J, (3.4, t))
 def sprint(i, n=2):
-    k, r = divmod(i, n); f = r/n; a, b = STEP[k], STEP[(k+1) % 6]; A = D[a].J; B = other(D[b].J) if k == 5 else D[b].J; J = mix(A, B, f)
+    """Two steps. The legs of the second are drawn like the first; her two arms swing once through both, so neither ever jumps."""
+    k, r = divmod(i % (6*n), n); f = r/n; a, b = STEP[k], STEP[(k+1) % 6]; A = D[a].J; B = other(D[b].J) if k == 5 else D[b].J; J = mix(A, B, f)
     if k == 2 and f:                                                   # her knees pass: the free leg swings through ahead
         for q in 'kat': J[q+'N'] = A[q+'N']*.12+B[q+'N']*.88; J[q+'F'] = A[q+'F']*.45+B[q+'F']*.55
-    late = f >= .5 and k != 3; J = other(J) if late and k == 5 else J; return D[b if late else a].paint(canvas(), J, (1.6, TAU*i/(6*n)))
+    late = f >= .5 and k != 3; T = other(J) if late and k == 5 else J; t = TAU*i/(6*n); s = math.cos(t/2-.3); near, far = (J['n']+v for v in ([-14, 17], [6, 19])); up = lambda s: -12-44*s; bend = lambda s: 88-18*s
+    c = Q['armF'].paint(canvas(), limb('armF', far, up(-s), up(-s)+bend(-s))); D[b if late else a].paint(c, T, (1.6, t)); return Q['armN'].paint(c, limb('armN', near, up(s), up(s)+bend(s)))
 def walk(i, n=24):
     t = i/n; a = TAU*t; sw = math.cos(a); c = canvas(); P = np.array([PX+4., 122+2*math.cos(2*a-.3)])      # her hips rise and fall alike on both steps
     hips = dict(legN=(-6,5), legF=(5,9))                               # her far leg is drawn shorter
@@ -511,7 +532,12 @@ def hurt(i):
     legs = [(0,2,'l'),(1,4,'o'),(1.12,4,'l'),(2,5,'i'),(3,5,'i'),(3.1,4,'o'),(3.24,2,'l'),(3.82,1,'l'),(4,2,'o'),(4.12,6,'l'),(5,6,'i'),(5.1,3,'o'),(5.36,3,'i'),(5.86,1,'l'),(6,2,'l'),(6.08,4,'o'),(7,10,'s'),(7,8,'l')]
     how = {'l': lambda t: t, 'i': lambda t: t**1.7, 'o': lambda t: 1-(1-t)**2, 's': ease}; pos = [0.]
     for q, n, e in legs: a = pos[-1]; pos += [a+(q-a)*how[e]((k+1)/n) for k in range(n)]
-    k = min(int(pos[i]), 6); f = pos[i]-k; still = max(0, (i-(len(pos)-20))/20); amp = (3.2 if pos[i] < 5 else 2.4)*(1-still)**1.3; return between(('fall', k), ('fall', k+1), f, (amp, i*.42))
+    k = min(int(pos[i]), 6); f = pos[i]-k; still = max(0, (i-(len(pos)-20))/20); amp = (3.2 if pos[i] < 5 else 2.4)*(1-still)**1.3; A, B = D['fall', k].J, D['fall', k+1].J
+    if k in (3, 4):                                                    # her near arm turns too far to bend from one drawing to the next: it keeps its shape and swings a little
+        X, Y = (A, B) if f < .5 else (B, A); g = f if f < .5 else 1-f; hang = {q: X[q]+(Y['sN']-X['sN'])*g+(Y[q]-Y['sN']-X[q]+X['sN'])*g*.3 for q in ('eN', 'hN')}
+        if k == 4: hang['hN'][1] = X['hN'][1]                          # planted on the floor
+        J = {**mix(X, Y, g), **hang}; return D['fall', k if f < .5 else k+1].paint(canvas(), J, (amp, i*.42))
+    return between(('fall', k), ('fall', k+1), f, (amp, i*.42))
 def hit(i):
     a, b, t, A, B = track([(-1, S, D[S].J), (2, ('fall', 1), D['fall', 1].J), (5, ('fall', 1), turned(D['fall', 1].J, 2, only=TORSO)), (10, S, D[S].J)], i); return between(a, b, t, (3, i*.5), A=A, B=B)
 TUCK = dict(lean=36, head=10, legN=(112,-24,16), legF=(104,-32,8), armN=(30,66), armF=(34,50), scarf=(-20,-30), tab=60)
@@ -549,7 +575,7 @@ def swirl(f, i, side):
     big = lambda a: np.kron(a, np.ones((B, B)+(1,)*(a.ndim-2), a.dtype)); out = f.copy(); gone = np.zeros((H, W), bool); g = big(np.random.default_rng(7).random((h, w)) < there*1.02); gone[:h*B, :w*B] = g; out[gone] = 0
     m = np.zeros((H, W), bool); m[:h*B, :w*B] = big(on); C = np.zeros((H, W, 3), np.float32); C[:h*B, :w*B] = np.repeat(np.repeat(col, B, 0), B, 1); out[m, :3] = C[m]; out[m, 3] = 255; return out
 
-MOVES = {'Idle': (idle, 36, 18, True), 'Sprint': (sprint, 12, 30, True), 'Jump': (jump, 36, 36, False), 'Attack': (shoot, 26, 30, False), 'Dash': (dash, 8, 30, False), 'Hurt': (hurt, 73, 24, False),
+MOVES = {'Idle': (idle, 36, 18, True), 'Sprint': (sprint, 24, 30, True), 'Jump': (jump, 36, 36, False), 'Attack': (shoot, 26, 30, False), 'Dash': (dash, 8, 30, False), 'Hurt': (hurt, 73, 24, False),
          'JumpSummersaultForward': (lambda i: flip(i, 1), 26, 30, False), 'JumpSummersaultBackward': (lambda i: flip(i, -1), 26, 30, False),
          'Walk': (walk, 24, 24, True), 'Crouch': (crouch, 24, 12, True), 'CrouchWalk': (crouch_walk, 20, 18, True), 'CrouchAttack': (crouch_shot, 26, 30, False), 'Combo': (lambda i: shoot(i, 3), 44, 30, False), 'Hit': (hit, 10, 24, False)}      # Walk onward: art only, the game has no such moves yet
 JUMP_PARTS = {'JumpStart': [0,5], 'JumpRise': [6,13], 'JumpApex': [14,19], 'JumpFall': [20,25], 'JumpLand': [26,35]}   # first, last
@@ -559,8 +585,9 @@ LIGHT = {'Attack', 'CrouchAttack', 'Combo', 'Dash'}
 def prepare():
     global D, BOWART, Q
     with ProcessPoolExecutor() as p: art = p.submit(bow_piece); D = dict(zip(NAMES, p.map(make, NAMES))); BOWART = art.result()
-    for d in D.values(): d.slim('sN', 'eN'); d.slim('sF', 'eF', .2)
-    Q = pieces()
+    for d in D.values(): d.shine(); d.slim('sN', 'eN'); d.slim('sF', 'eF', .2)
+    for k in KNEELERS+[('aim',)]: D[k].face(D[S])
+    Q = pieces(); BACK_ARM.update({k: (KNEEL_ARM+D[k].J['n'], D[k].J['n']+[-20, 8], -50, -24, False) for k in KNEELERS})
     for k in BACK_ARM: rearm(k)
 def draw(job):
     name, i = job; f = MOVES[name][0](i)

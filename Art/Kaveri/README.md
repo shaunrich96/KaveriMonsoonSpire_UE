@@ -5,7 +5,7 @@
 | Animation | Frames | FPS | Loops |
 |---|---|---|---|
 | Idle | 36 | 18 | yes |
-| Sprint | 12 | 30 | yes |
+| Sprint | 24 | 30 | yes |
 | Jump | 36 | 36 | no |
 | Attack | 26 | 30 | no |
 | Dash | 8 | 30 | no |
