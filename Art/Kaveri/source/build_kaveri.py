@@ -407,12 +407,10 @@ def crouch_walk(i, n=20):
     J = shifted(D[q].J, kN=near*.7+bob*.5, aN=near, tN=near, kF=far*.7+bob*.5, aF=far, tF=far, hF=far, eF=far*.6+bob*.5, hN=-far*.2+near*.8, eN=near*.5+bob*.5, **{k: bob for k in ('h','n','p','sN','sF','r','c0')}); return D[q].paint(canvas(), J, (3, t))
 
 PULL = [.35,.62,.84,1,1,-.12,-.05,.02,.16,.1,0,0]                     # how far the string is drawn, frame by frame; it slips on the sixth
-def loose(c, k, solid, fist, hand, tip, front=None):
-    """String, arrow and sparks over the drawn figure. The string passes behind whatever `front` covers."""
-    was = c.copy()
+def loose(c, k, solid, fist, hand, tip):
+    """String, arrow and sparks over the drawn figure."""
     d = (tip-hand)/np.hypot(*(tip-hand)); mid = sum(np.array(n) for n in NOCK)/2-GRIP+fist; fire = fist+[2, -8]
     if solid: string(c, fist, hand if 0 <= k < 5 or k == 8 else mid+[(-3 if k == 5 else 2 if k == 6 else 0), 0])
-    if front is not None: c[front] = was[front]
     if k < 5: arrow(c, hand, hand+d*78)
     if k in (3, 4): star(c, hand+d*78, 7 if k == 3 else 10, .3*k)
     if k == 5: star(c, fire+[8, 0], 15, .2)
@@ -446,12 +444,13 @@ def crouch_shot(i):
         for (f, A), (g, B) in zip(F, F[1:]):
             if j <= g: pose = blend(A, B, ease((j-f)/(g-f))); break
     at = figure(canvas(), **pose, bow=True); P = at['P']+[-10, 0]; fist = at['hF']+[-10, 0]
-    if there > 0: draw_bow(c, fist, there, i)
-    at = figure(c, P, bow=True, near=not aim, **pose)
+    bow = canvas()
+    if there > 0: draw_bow(bow, fist, there, i)
+    c = bow.copy(); at = figure(c, P, bow=True, near=not aim, **pose); m = (Q['legF'].paint(canvas(), {a: at['legF'+a] for a in 'pkat'})[..., 3] > 0) & (bow[..., 3] > 0); c[m] = bow[m]      # the bow is behind her hand but in front of her knee
     if not aim:
         if there > 0: star(c, fist+[2, -1], 3+9*there*(1-there)*2, i*.4)
         return c
-    J = D['aim',].J; by = P-J['p']+[(1-PULL[k])*10, (1-PULL[k])*1.5]; draw_arm(c, by); hand = J['hN']+by+[4, 0]; knee = Q['legF'].paint(canvas(), {a: at['legF'+a] for a in 'pkat'})[..., 3] > 0; return loose(c, k, there == 1, fist, hand, fist+[70, -13], knee)
+    J = D['aim',].J; by = P-J['p']+[(1-PULL[k])*10, (1-PULL[k])*1.5]; draw_arm(c, by); hand = J['hN']+by+[4, 0]; return loose(c, k, there == 1, fist, hand, fist+[70, -13])
 
 def jump(i):
     """In place: crouch 0-5, rise 6-13, apex 14-19, fall 20-25, land 26-35."""
