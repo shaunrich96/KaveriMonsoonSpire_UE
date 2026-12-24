@@ -5,7 +5,9 @@
 #include "KaveriEnemy.generated.h"
 
 class AKaveriCharacter;
+class UMaterialInstanceDynamic;
 class UPaperFlipbookComponent;
+class UStaticMeshComponent;
 
 UENUM(BlueprintType)
 enum class EKaveriEnemyType : uint8
@@ -40,6 +42,10 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	UPaperFlipbookComponent* Sprite;
+
+	// Plain shape shown while the sprite has no flipbook, so unfinished enemies can still be seen
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
+	UStaticMeshComponent* Placeholder;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemy")
 	EKaveriEnemyType EnemyType = EKaveriEnemyType::Basic;
@@ -138,6 +144,7 @@ protected:
 
 	void MoveTowardsTarget(float DeltaSeconds);
 	float GetDistanceToTarget() const;
+	void SetBodyColor(const FLinearColor& Color);
 
 	virtual void UpdateState(float DeltaSeconds);
 	virtual void UpdateAttack(float DeltaSeconds);
@@ -153,6 +160,9 @@ private:
 	void PatrolMovement(float DeltaSeconds);
 	void AttemptAttack();
 	void OnAttackHit();
+
+	UPROPERTY(Transient)
+	UMaterialInstanceDynamic* PlaceholderMaterial = nullptr;
 
 	FTimerHandle StunTimer;
 	FTimerHandle DamageFlashTimer;

@@ -67,13 +67,13 @@ struct FInstrumentLayer
 	GENERATED_BODY()
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	EInstrumentType InstrumentType;
+	EInstrumentType InstrumentType = EInstrumentType::ElectricSitar;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	USoundWave* SoundWave;
+	USoundWave* SoundWave = nullptr;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	UAudioComponent* AudioComponent;
+	UAudioComponent* AudioComponent = nullptr;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float Volume = 1.0f;
@@ -106,7 +106,7 @@ struct FMusicTrack
 	GENERATED_BODY()
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	EMusicState MusicState;
+	EMusicState MusicState = EMusicState::Menu;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString TrackName;
@@ -133,7 +133,7 @@ struct FMusicTrack
 	bool bLoop = true;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	USoundMix* SoundMix;
+	USoundMix* SoundMix = nullptr;
 };
 
 UCLASS()

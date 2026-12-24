@@ -39,8 +39,8 @@ void AEnemyAI::Tick(float DeltaSeconds)
 	if (bIsDead)
 		return;
 
+	// The base class Tick already runs UpdateAI
 	ShootTimer += DeltaSeconds;
-	UpdateAI();
 }
 
 void AEnemyAI::UpdateAI()
@@ -106,8 +106,8 @@ void AEnemyAI::SpiritBehavior()
 {
 	float Time = GetWorld()->GetTimeSeconds();
 	float OffsetX = FMath::Sin(Time * 2.0f) * 80.0f;
-	float OffsetY = FMath::Cos(Time * 1.5f) * 40.0f;
-	SetActorLocation(StartPosition + FVector(OffsetX, OffsetY, 0.0f));
+	float OffsetZ = FMath::Cos(Time * 1.5f) * 40.0f;
+	SetActorLocation(StartPosition + FVector(OffsetX, 0.0f, OffsetZ));
 
 	if (ShootTimer >= ShootInterval)
 	{
@@ -141,8 +141,9 @@ void AEnemyAI::ShootRadial(int32 Count)
 
 	for (int32 i = 0; i < Count; ++i)
 	{
+		// Pitch, not yaw: shots must stay in the side-on play plane
 		float Angle = (360.0f / Count) * i;
-		FRotator Rot(0.0f, Angle, 0.0f);
+		FRotator Rot(Angle, 0.0f, 0.0f);
 		FVector Dir = Rot.RotateVector(FVector(1.0f, 0.0f, 0.0f));
 		SpawnBullet(Dir);
 	}
@@ -154,12 +155,12 @@ void AEnemyAI::ShootBurst(int32 Count)
 		return;
 
 	FVector BaseDir = (Player->GetActorLocation() - FirePoint->GetComponentLocation()).GetSafeNormal();
-	float BaseAngle = FMath::Atan2(BaseDir.Y, BaseDir.X) * 180.0f / PI;
+	float BaseAngle = FMath::Atan2(BaseDir.Z, BaseDir.X) * 180.0f / PI;
 
 	for (int32 i = 0; i < Count; ++i)
 	{
 		float Angle = BaseAngle + (i - 1) * 12.0f;
-		FRotator Rot(0.0f, Angle, 0.0f);
+		FRotator Rot(Angle, 0.0f, 0.0f);
 		FVector Dir = Rot.RotateVector(FVector(1.0f, 0.0f, 0.0f));
 		SpawnBullet(Dir);
 	}

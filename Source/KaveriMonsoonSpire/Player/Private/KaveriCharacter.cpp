@@ -39,7 +39,7 @@ AKaveriCharacter::AKaveriCharacter()
 	Sprite = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Sprite"));
 	Sprite->SetupAttachment(GetCapsuleComponent());
 	Sprite->SetRelativeLocation(FVector(0.0f, 0.0f, -GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight()));
-	Sprite->SetRelativeScale3D(FVector(SpriteScale));
+	Sprite->SetRelativeScale3D(FVector(SpritePixelScale));
 	Sprite->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Sprite->SetGenerateOverlapEvents(false);
 
@@ -88,7 +88,7 @@ void AKaveriCharacter::BeginPlay()
 		Stats->CurrentHp = Stats->MaxHp;
 	}
 
-	Sprite->SetRelativeScale3D(FVector(SpriteScale));
+	Sprite->SetRelativeScale3D(FVector(SpritePixelScale));
 	for (const TPair<EKaveriAnim, TSoftObjectPtr<UPaperFlipbook>>& Pair : Flipbooks)
 	{
 		if (UPaperFlipbook* Flipbook = Pair.Value.LoadSynchronous())
@@ -193,6 +193,7 @@ void AKaveriCharacter::HandleCoyoteTime(float DeltaSeconds)
 	if (bOnGround)
 	{
 		CoyoteTimer = CoyoteTime;
+		AirDashesUsed = 0;
 	}
 	else
 	{
@@ -732,7 +733,7 @@ void AKaveriCharacter::UpdateDeath(float DeltaSeconds)
 
 	// Without that art she topples backwards and stays down
 	const float Fall = FMath::Clamp(DeathTimer / 0.4f, 0.0f, 1.0f);
-	const float Lift = 50.0f * SpriteScale * Fall; // keeps the lying sprite above the floor
+	const float Lift = 50.0f * SpritePixelScale * Fall; // keeps the lying sprite above the floor
 	Sprite->SetRelativeRotation(FRotator(90.0f * Fall * Fall, bFacingRight ? 0.0f : 180.0f, 0.0f));
 	Sprite->SetRelativeLocation(FVector(0.0f, 0.0f, Lift - GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight()));
 }
@@ -799,12 +800,6 @@ void AKaveriCharacter::EndDash()
 {
 	bIsDashing = false;
 	DashTimer = 0.0f;
-
-	// Reset air dashes when landing
-	if (GetCharacterMovement()->IsMovingOnGround())
-	{
-		AirDashesUsed = 0;
-	}
 }
 
 void AKaveriCharacter::UpdateDash(float DeltaSeconds)

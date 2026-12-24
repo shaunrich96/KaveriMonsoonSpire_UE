@@ -2,12 +2,17 @@
 #include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Materials/MaterialInterface.h"
 #include "PaperFlipbookComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "TimerManager.h"
 #include "Engine/DamageEvents.h"
 #include "Engine/World.h"
+#include "UObject/ConstructorHelpers.h"
 
 AKaveriEnemy::AKaveriEnemy()
 {
@@ -34,8 +39,18 @@ AKaveriEnemy::AKaveriEnemy()
 	Sprite = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Sprite"));
 	Sprite->SetupAttachment(GetRootComponent());
 	Sprite->SetRelativeLocation(FVector(0.0f, 0.0f, -90.0f));
-	Sprite->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
 	Sprite->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+
+	// Placeholder, about the size of the default capsule
+	Placeholder = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Placeholder"));
+	Placeholder->SetupAttachment(GetRootComponent());
+	Placeholder->SetRelativeScale3D(FVector(0.65f, 0.65f, 1.75f));
+	Placeholder->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Placeholder->SetGenerateOverlapEvents(false);
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> PlaceholderMesh(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+	static ConstructorHelpers::FObjectFinder<UMaterialInterface> PlaceholderBase(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
+	Placeholder->SetStaticMesh(PlaceholderMesh.Object);
+	Placeholder->SetMaterial(0, PlaceholderBase.Object);
 
 	CurrentHealth = MaxHealth;
 }
@@ -43,6 +58,9 @@ AKaveriEnemy::AKaveriEnemy()
 void AKaveriEnemy::BeginPlay()
 {
 	Super::BeginPlay();
+
+	Placeholder->SetVisibility(Sprite->GetFlipbook() == nullptr);
+	PlaceholderMaterial = Placeholder->CreateDynamicMaterialInstance(0);
 
 	CurrentHealth = MaxHealth;
 	GetCharacterMovement()->MaxWalkSpeed = MoveSpeed;
@@ -93,12 +111,8 @@ void AKaveriEnemy::Tick(float DeltaSeconds)
 		FVector DirectionToPlayer = (TargetPlayer->GetActorLocation() - GetActorLocation()).GetSafeNormal2D();
 		if (FMath::Abs(DirectionToPlayer.X) > 0.1f)
 		{
-			bool bShouldFaceRight = DirectionToPlayer.X > 0.0f;
-			if (bShouldFaceRight != bPatrolDirection)
-			{
-				// Flip sprite
-				Sprite->SetRelativeScale3D(FVector(1.0f, DirectionToPlayer.X > 0.0f ? 1.0f : -1.0f, 1.0f));
-			}
+			// Sprites are drawn facing right, like Kaveri's
+			Sprite->SetRelativeRotation(FRotator(0.0f, DirectionToPlayer.X > 0.0f ? 0.0f : 180.0f, 0.0f));
 		}
 	}
 }
@@ -422,19 +436,28 @@ void AKaveriEnemy::SpawnLoot()
 	}
 }
 
+void AKaveriEnemy::SetBodyColor(const FLinearColor& Color)
+{
+	Sprite->SetSpriteColor(Color);
+	if (PlaceholderMaterial)
+	{
+		PlaceholderMaterial->SetVectorParameterValue(TEXT("Color"), Color);
+	}
+}
+
 void AKaveriEnemy::ApplyVisualDamageFeedback()
 {
 	if (Sprite)
 	{
 		// Flash red
-		Sprite->SetSpriteColor(FLinearColor(1.0f, 0.2f, 0.2f, 1.0f));
+		SetBodyColor(FLinearColor(1.0f, 0.2f, 0.2f, 1.0f));
 		
 		// Reset after short delay
 		GetWorldTimerManager().SetTimer(DamageFlashTimer, [this]()
 		{
 			if (Sprite)
 			{
-				Sprite->SetSpriteColor(FLinearColor::White);
+				SetBodyColor(FLinearColor::White);
 			}
 		}, 0.1f, false);
 	}

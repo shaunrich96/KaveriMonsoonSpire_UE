@@ -37,6 +37,7 @@ public class KaveriMonsoonSpire : ModuleRules
 				"GameplayAbilities",
 				"GameplayTags",
 				"GameplayTasks",
+				"CascadeRuntime",
 			}
 		);
 
