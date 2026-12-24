@@ -26,7 +26,6 @@ The jump is drawn in place; the character's movement supplies the height (the pr
 - `Preview_*.gif`: previews
 - `source/moves_light.png`: the hand-drawn move sheet; every pose is one of its drawings
 - `source/bow_shot.png`: the bow shot picture, for the bow and the two arms that hold and draw it
-- `source/moves_dark.png`, `source/portrait.png`: references only (her colours follow the portrait)
 - `import_to_unreal.py`: imports the sprites and builds the flipbooks (run inside the editor)
 - `source/build_kaveri.py`: cuts out the drawings, recolours and enlarges them 1.5 times, bends each one towards the next for the in-between frames, and rebuilds everything here (needs numpy, scipy, pillow; about a minute). `K` is the scale; the source drawings are 195 pixels tall, so a larger original sheet would add more real detail than a larger `K`.
 
