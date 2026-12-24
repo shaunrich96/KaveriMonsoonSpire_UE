@@ -333,11 +333,11 @@ void AKaveriEnemy::Stun(float Duration)
 {
 	bIsStunned = true;
 	SetState(EEnemyState::Stunned);
-	GetWorldTimerManager().SetTimer(StunTimer, [this]()
+	GetWorldTimerManager().SetTimer(StunTimer, FTimerDelegate::CreateWeakLambda(this, [this]()
 	{
 		bIsStunned = false;
 		SetState(EEnemyState::Idle);
-	}, Duration, false);
+	}), Duration, false);
 }
 
 void AKaveriEnemy::Knockback(FVector Direction, float Force, float Duration)
@@ -453,12 +453,12 @@ void AKaveriEnemy::ApplyVisualDamageFeedback()
 		SetBodyColor(FLinearColor(1.0f, 0.2f, 0.2f, 1.0f));
 		
 		// Reset after short delay
-		GetWorldTimerManager().SetTimer(DamageFlashTimer, [this]()
+		GetWorldTimerManager().SetTimer(DamageFlashTimer, FTimerDelegate::CreateWeakLambda(this, [this]()
 		{
 			if (Sprite)
 			{
 				SetBodyColor(FLinearColor::White);
 			}
-		}, 0.1f, false);
+		}), 0.1f, false);
 	}
 }

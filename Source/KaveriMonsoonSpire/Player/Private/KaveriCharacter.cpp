@@ -247,10 +247,10 @@ void AKaveriCharacter::HandleJumpBuffer(float DeltaSeconds)
 		bJumpReleased = false;
 		Jump();
 
-		GetWorldTimerManager().SetTimer(JumpTimerHandle, [this]()
+		GetWorldTimerManager().SetTimer(JumpTimerHandle, FTimerDelegate::CreateWeakLambda(this, [this]()
 		{
 			bJumpReleased = true;
-		}, VariableJumpHoldTime, false);
+		}), VariableJumpHoldTime, false);
 	}
 }
 
