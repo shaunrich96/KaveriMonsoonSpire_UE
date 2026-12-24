@@ -9,96 +9,96 @@
  ],
  "animations": {
   "Idle": {
+   "frames": 36,
+   "fps": 18,
+   "loop": true
+  },
+  "Sprint": {
+   "frames": 16,
+   "fps": 24,
+   "loop": true
+  },
+  "Jump": {
+   "frames": 36,
+   "fps": 36,
+   "loop": false
+  },
+  "Attack": {
+   "frames": 26,
+   "fps": 30,
+   "loop": false
+  },
+  "Dash": {
+   "frames": 8,
+   "fps": 30,
+   "loop": false
+  },
+  "Hurt": {
+   "frames": 22,
+   "fps": 20,
+   "loop": false
+  },
+  "JumpSummersaultForward": {
+   "frames": 26,
+   "fps": 30,
+   "loop": false
+  },
+  "JumpSummersaultBackward": {
+   "frames": 26,
+   "fps": 30,
+   "loop": false
+  },
+  "Walk": {
+   "frames": 20,
+   "fps": 20,
+   "loop": true
+  },
+  "Crouch": {
    "frames": 24,
    "fps": 12,
    "loop": true
   },
-  "Sprint": {
-   "frames": 7,
-   "fps": 14,
-   "loop": true
-  },
-  "Jump": {
-   "frames": 9,
-   "fps": 18,
-   "loop": false
-  },
-  "Attack": {
-   "frames": 6,
-   "fps": 18,
-   "loop": false
-  },
-  "Dash": {
-   "frames": 5,
-   "fps": 20,
-   "loop": false
-  },
-  "Hurt": {
-   "frames": 8,
-   "fps": 10,
-   "loop": false
-  },
-  "JumpSummersaultForward": {
-   "frames": 10,
-   "fps": 20,
-   "loop": false
-  },
-  "JumpSummersaultBackward": {
-   "frames": 10,
-   "fps": 20,
-   "loop": false
-  },
-  "Walk": {
-   "frames": 8,
-   "fps": 12,
-   "loop": true
-  },
-  "Crouch": {
-   "frames": 6,
-   "fps": 8,
-   "loop": true
-  },
   "CrouchWalk": {
-   "frames": 6,
-   "fps": 10,
+   "frames": 20,
+   "fps": 18,
    "loop": true
   },
   "CrouchAttack": {
-   "frames": 5,
-   "fps": 14,
+   "frames": 26,
+   "fps": 30,
    "loop": false
   },
   "Combo": {
-   "frames": 12,
-   "fps": 16,
+   "frames": 44,
+   "fps": 30,
    "loop": false
   },
   "Hit": {
-   "frames": 3,
-   "fps": 12,
+   "frames": 10,
+   "fps": 24,
    "loop": false
   }
  },
  "jump_parts_first_last": {
   "JumpStart": [
    0,
-   1
+   5
   ],
   "JumpRise": [
-   2,
-   2
+   6,
+   13
   ],
   "JumpApex": [
-   3,
-   3
+   14,
+   19
   ],
   "JumpFall": [
-   4,
-   4
+   20,
+   25
   ],
   "JumpLand": [
-   5,
-   8
+   26,
+   35
   ]
  }
 }

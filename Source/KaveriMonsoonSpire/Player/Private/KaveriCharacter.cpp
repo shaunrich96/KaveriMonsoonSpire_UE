@@ -553,9 +553,22 @@ void AKaveriCharacter::OnAttackPressed()
 	{
 		if (LoadedFlipbooks.Contains(EKaveriAnim::Attack))
 		{
+			// Seconds into the 30 fps flipbook: the bow is in her hand from BowOut until BowAway
+			constexpr float BowOut = 8.0f / 30.0f;
+			constexpr float BowAway = 17.0f / 30.0f;
+			const bool bAlreadyShooting = CurrentAnim == EKaveriAnim::Attack && AttackAnimTimer > 0.0f;
+			const float Position = bAlreadyShooting ? Sprite->GetPlaybackPosition() : 0.0f;
+
 			PlayAnim(EKaveriAnim::Attack);
-			Sprite->PlayFromStart(); // quick repeat shots restart the draw
-			AttackAnimTimer = Sprite->GetFlipbookLength();
+			if (!bAlreadyShooting || Position >= BowAway)
+			{
+				Sprite->PlayFromStart(); // pull the bow off her back first
+			}
+			else if (Position >= BowOut)
+			{
+				Sprite->SetPlaybackPosition(BowOut, false); // quick repeat shots only draw the string again
+			}
+			AttackAnimTimer = Sprite->GetFlipbookLength() - Sprite->GetPlaybackPosition();
 		}
 		WeaponSystem->TryShoot();
 	}

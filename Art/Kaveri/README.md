@@ -4,27 +4,30 @@
 
 | Animation | Frames | FPS | Loops |
 |---|---|---|---|
-| Idle | 24 | 12 | yes |
-| Sprint | 7 | 14 | yes |
-| Jump | 9 | 18 | no |
-| Attack | 6 | 18 | no |
-| Dash | 5 | 20 | no |
-| Hurt (played on defeat) | 8 | 10 | no, holds the last frame |
-| JumpSummersaultForward, JumpSummersaultBackward | 10 | 20 | no, holds the last frame |
-| Walk, Crouch, CrouchWalk, CrouchAttack, Combo, Hit | 8, 6, 6, 5, 12, 3 | | art only: the game has no such moves yet |
+| Idle | 36 | 18 | yes |
+| Sprint | 16 | 24 | yes |
+| Jump | 36 | 36 | no |
+| Attack | 26 | 30 | no |
+| Dash | 8 | 30 | no |
+| Hurt (played on defeat) | 22 | 20 | no, holds the last frame |
+| JumpSummersaultForward, JumpSummersaultBackward | 26 | 30 | no, holds the last frame |
+| Walk, Crouch, CrouchWalk, CrouchAttack, Combo, Hit | 20, 24, 20, 26, 44, 10 | 20, 12, 18, 30, 30, 24 | art only: the game has no such moves yet |
 
-She wears one outfit in every move: loose magenta hair, blue top, trousers, embroidered drape and scarf, gold belt and bangles, bare feet. The bow is only out when she shoots.
+She wears one outfit in every move: loose magenta hair, blue top, trousers, embroidered drape and scarf, gold belt and bangles, bare feet. The bow hangs on her back until she shoots.
+Attack frames: 0-6 bow off her back and into the front hand, 7-15 draw and shoot (the arrow leaves on 12), 16-25 bow away. Quick repeat shots in the game jump back to frame 8.
+Both flips open with a half crouch and push-off (0-6).
 
-Jump frames by phase: start 0-1, rise 2, apex 3, fall 4, land 5-8. Hold rise and fall for as long as she is in the air.
+Jump frames by phase: start 0-5, rise 6-13, apex 14-19, fall 20-25, land 26-35. Hold rise and fall for as long as she is in the air.
 The jump is drawn in place; the character's movement supplies the height (the preview GIF adds an arc to show it).
 
 - `Kaveri_Sheet.png` + `Kaveri_Sheet.paper2dsprites`: all frames, for Unreal's Paper2D sprite sheet importer
 - `Kaveri_<Animation>.png`: one strip per animation
 - `Frames/`: single frames
 - `Preview_*.gif`: previews
-- `source/moves_dark.png`, `source/moves_light.png`: the two move sheets the poses are lifted from; `source/cut_sheets.py` says where each row is
+- `source/moves_dark.png`, `source/moves_light.png`: the two move sheets her look and poses follow
+- `source/figure.png`: the standing figure her head, body and clothes are cut from; `source/reference_full.png` and its `_parts.npz` hold her bow
 - `import_to_unreal.py`: imports the sprites and builds the flipbooks (run inside the editor)
-- `source/build_kaveri.py`: rebuilds everything (needs numpy, scipy, pillow). `LOOK` sets her colours, `SIZE` evens out the rows, `animations()` picks the frames for each move.
+- `source/build_kaveri.py`: poses one jointed figure for every frame and rebuilds everything (needs numpy, scipy, pillow). Each move is a function of key poses; `ELBOW` limits how far her elbows bend.
 
 ## Getting her into Unreal
 
