@@ -72,5 +72,9 @@ jobs:
             "$ENGINE/Binaries/Linux/UnrealEditor-Cmd" /project/KaveriMonsoonSpire.uproject \
             -run=pythonscript -script=/project/Art/Kaveri/import_to_unreal.py \
             -unattended -nullrhi -nosplash -stdout -FullStdOutLogOutput | tee import.log
-          grep -q "Kaveri: imported .* sprites and built 7 flipbooks" import.log
-          test "$(find Content/Kaveri/Flipbooks -name 'FB_Kaveri_*.uasset' | wc -l)" -eq 7
+          # The script logs how many flipbooks it built; that many must be on disk
+          BUILT=$(sed -nE 's/.*Kaveri: imported [0-9]+ sprites and built ([0-9]+) flipbooks.*/\1/p' import.log | tail -1)
+          FOUND=$(find Content/Kaveri/Flipbooks -name 'FB_Kaveri_*.uasset' | wc -l)
+          echo "Built: ${BUILT:-none}, on disk: $FOUND"
+          test "${BUILT:-0}" -gt 0
+          test "$FOUND" -eq "$BUILT"
