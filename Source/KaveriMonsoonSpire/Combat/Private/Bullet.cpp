@@ -8,10 +8,13 @@
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Materials/MaterialInterface.h"
 #include "PaperSpriteComponent.h"
 #include "Engine/DamageEvents.h"
 #include "GameFramework/ProjectileMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
+#include "UObject/ConstructorHelpers.h"
 
 ABullet::ABullet()
 {
@@ -39,6 +42,9 @@ ABullet::ABullet()
 	MovementComponent->bRotationFollowsVelocity = true;
 	MovementComponent->bShouldBounce = false;
 	MovementComponent->ProjectileGravityScale = 0.0f;
+
+	static ConstructorHelpers::FObjectFinder<UMaterialInterface> GlowMaterial(TEXT("/Engine/EngineMaterials/EmissiveMeshMaterial.EmissiveMeshMaterial"));
+	OrbMaterial = GlowMaterial.Object;
 
 	SetLifeSpan(2.0f);
 }
@@ -71,6 +77,7 @@ void ABullet::Initialize(FVector InDir, float InSpeed, float InDmg, bool bInPier
 	Damage = InDmg;
 	bPierces = bInPierces;
 	BulletOwner = InOwner;
+	Color = InColor;
 
 	if (SpriteComponent)
 	{
@@ -97,6 +104,11 @@ void ABullet::AddOrb(UStaticMesh* Mesh, float Scale)
 	Orb->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Orb->SetupAttachment(CollisionComponent);
 	Orb->SetRelativeScale3D(FVector(Scale));
+	if (UMaterialInstanceDynamic* Glow = UMaterialInstanceDynamic::Create(OrbMaterial, this))
+	{
+		Glow->SetVectorParameterValue(TEXT("Color"), Color);
+		Orb->SetMaterial(0, Glow);
+	}
 	Orb->RegisterComponent();
 }
 

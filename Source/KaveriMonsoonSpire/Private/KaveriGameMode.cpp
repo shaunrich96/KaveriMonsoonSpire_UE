@@ -54,7 +54,7 @@ void AKaveriGameMode::FurnishBlankMap()
 	GetWorld()->SpawnActor<ALevelLoader>();
 
 	// Kaveri's sprites light themselves, but the plain blocks would be black. The camera looks along -Y, and so does this
-	if (ADirectionalLight* Light = GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, FRotator(-35.0f, -70.0f, 0.0f)))
+	if (ADirectionalLight* Light = GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, FRotator(-12.0f, -75.0f, 0.0f)))
 	{
 		Light->SetMobility(EComponentMobility::Movable);
 	}

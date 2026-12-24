@@ -224,7 +224,7 @@ void UWeaponSystem::FireBullet(const FWeaponData& Weapon, float AngleOffset, con
 
 		if (bUseDefault)
 		{
-			Bullet->AddOrb(DefaultBulletMesh, 0.15f);
+			Bullet->AddOrb(DefaultBulletMesh, 0.25f);
 		}
 	}
 }

@@ -419,7 +419,7 @@ void AKaveriBoss::SpawnProjectiles(const FBossAttackPattern& Attack)
 
 			if (bUseDefault)
 			{
-				Bullet->AddOrb(DefaultProjectileMesh, 0.25f);
+				Bullet->AddOrb(DefaultProjectileMesh, 0.3f);
 			}
 		}
 		else if (Projectile)

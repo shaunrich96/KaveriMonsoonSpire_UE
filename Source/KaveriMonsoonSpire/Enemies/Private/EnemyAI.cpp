@@ -224,7 +224,7 @@ void AEnemyAI::SpawnBullet(FVector Dir)
 		Bullet->Initialize(Dir, BulletSpeed, BulletDamage, false, FLinearColor::Red, TEXT("Enemy"));
 		if (EnemyBulletClass == ABullet::StaticClass())
 		{
-			Bullet->AddOrb(DefaultBulletMesh, 0.2f);
+			Bullet->AddOrb(DefaultBulletMesh, 0.3f);
 		}
 	}
 }
