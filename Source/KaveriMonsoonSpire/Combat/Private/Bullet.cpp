@@ -1,10 +1,13 @@
 #include "Bullet.h"
 #include "EnemyBase.h"
+#include "LevelTiles.h"
 #include "KaveriEnemy.h"
 #include "KaveriCharacter.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SphereComponent.h"
 #include "Components/SceneComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
 #include "PaperSpriteComponent.h"
 #include "Engine/DamageEvents.h"
 #include "GameFramework/ProjectileMovementComponent.h"
@@ -84,6 +87,19 @@ void ABullet::Initialize(FVector InDir, float InSpeed, float InDmg, bool bInPier
 	}
 }
 
+void ABullet::AddOrb(UStaticMesh* Mesh, float Scale)
+{
+	if (!Mesh)
+		return;
+
+	UStaticMeshComponent* Orb = NewObject<UStaticMeshComponent>(this);
+	Orb->SetStaticMesh(Mesh);
+	Orb->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Orb->SetupAttachment(CollisionComponent);
+	Orb->SetRelativeScale3D(FVector(Scale));
+	Orb->RegisterComponent();
+}
+
 void ABullet::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
 	if (!OtherActor || OtherActor == GetOwner())
@@ -95,7 +111,7 @@ void ABullet::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherA
 		AKaveriEnemy* KaveriEnemy = Cast<AKaveriEnemy>(OtherActor);
 		const bool bHitBody = KaveriEnemy && OtherComp == KaveriEnemy->GetCapsuleComponent();
 
-		if (bHitBody || OtherActor->IsA<AEnemyBase>())
+		if (bHitBody || OtherActor->IsA<AEnemyBase>() || OtherActor->IsA<ALevelProp>())
 		{
 			OtherActor->TakeDamage(FMath::FloorToInt(Damage), FDamageEvent(), nullptr, this);
 			if (!bPierces)

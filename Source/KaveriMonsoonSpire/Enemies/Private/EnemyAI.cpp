@@ -3,18 +3,49 @@
 #include "KaveriCharacter.h"
 #include "Kismet/GameplayStatics.h"
 #include "Components/SceneComponent.h"
+#include "Engine/StaticMesh.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "PaperSpriteComponent.h"
 #include "Engine/World.h"
+#include "UObject/ConstructorHelpers.h"
 
 AEnemyAI::AEnemyAI()
 {
 	PrimaryActorTick.bCanEverTick = true;
+
+	EnemyBulletClass = ABullet::StaticClass();
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> SphereMesh(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+	DefaultBulletMesh = SphereMesh.Object;
+
+	GetCharacterMovement()->bCanWalkOffLedges = false;
+}
+
+FLinearColor AEnemyAI::GetPlaceholderColor() const
+{
+	switch (EnemyType)
+	{
+	case EEnemyType::Imp:
+		return FLinearColor(0.85f, 0.25f, 0.1f, 1.0f);
+	case EEnemyType::Guard:
+		return FLinearColor(0.5f, 0.45f, 0.3f, 1.0f);
+	case EEnemyType::Spirit:
+		return FLinearColor(0.4f, 0.75f, 0.85f, 1.0f);
+	case EEnemyType::Cultist:
+		return FLinearColor(0.45f, 0.15f, 0.55f, 1.0f);
+	default:
+		return Super::GetPlaceholderColor();
+	}
 }
 
 void AEnemyAI::BeginPlay()
 {
 	Super::BeginPlay();
 	StartPosition = GetActorLocation();
+	GetCharacterMovement()->MaxWalkSpeed = MoveSpeed;
+	if (EnemyType == EEnemyType::Spirit)
+	{
+		GetCharacterMovement()->GravityScale = 0.0f; // it floats
+	}
 
 	if (!Player)
 	{
@@ -64,17 +95,35 @@ void AEnemyAI::UpdateAI()
 	}
 }
 
-void AEnemyAI::ImpBehavior()
+void AEnemyAI::Patrol(float DeltaSeconds)
 {
-	FVector NewLoc = GetActorLocation();
-	NewLoc.X += MoveSpeed * Direction * GetWorld()->DeltaTimeSeconds;
-	SetActorLocation(NewLoc);
+	// Set from the side it is on, not flipped, so one long frame can't leave it turning back and forth outside its range
+	const float Offset = GetActorLocation().X - StartPosition.X;
+	int32 NewDirection = Direction;
+	if (Offset > PatrolDistance)
+		NewDirection = -1;
+	else if (Offset < -PatrolDistance)
+		NewDirection = 1;
 
-	if (FMath::Abs(NewLoc.X - StartPosition.X) > PatrolDistance)
+	// Also turn at walls and ledges, where it stops
+	BlockedTime = FMath::Abs(GetVelocity().X) < 5.0f ? BlockedTime + DeltaSeconds : 0.0f;
+	if (BlockedTime > 0.25f)
 	{
-		Direction *= -1;
+		NewDirection = -Direction;
+		BlockedTime = 0.0f;
+	}
+
+	if (NewDirection != Direction)
+	{
+		Direction = NewDirection;
 		FlipSprite();
 	}
+	AddMovementInput(FVector(1.0f, 0.0f, 0.0f), Direction);
+}
+
+void AEnemyAI::ImpBehavior()
+{
+	Patrol(GetWorld()->GetDeltaSeconds());
 
 	if (ShootTimer >= ShootInterval && Player)
 	{
@@ -85,15 +134,7 @@ void AEnemyAI::ImpBehavior()
 
 void AEnemyAI::GuardBehavior()
 {
-	FVector NewLoc = GetActorLocation();
-	NewLoc.X += MoveSpeed * Direction * GetWorld()->DeltaTimeSeconds;
-	SetActorLocation(NewLoc);
-
-	if (FMath::Abs(NewLoc.X - StartPosition.X) > PatrolDistance)
-	{
-		Direction *= -1;
-		FlipSprite();
-	}
+	Patrol(GetWorld()->GetDeltaSeconds());
 
 	if (ShootTimer >= ShootInterval && Player)
 	{
@@ -181,6 +222,10 @@ void AEnemyAI::SpawnBullet(FVector Dir)
 	if (Bullet)
 	{
 		Bullet->Initialize(Dir, BulletSpeed, BulletDamage, false, FLinearColor::Red, TEXT("Enemy"));
+		if (EnemyBulletClass == ABullet::StaticClass())
+		{
+			Bullet->AddOrb(DefaultBulletMesh, 0.2f);
+		}
 	}
 }
 

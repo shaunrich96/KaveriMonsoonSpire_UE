@@ -26,6 +26,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
 	TSubclassOf<ABullet> EnemyBulletClass;
 
+	// Look of the plain shot, used until EnemyBulletClass is set to a Blueprint
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	class UStaticMesh* DefaultBulletMesh = nullptr;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
 	float BulletSpeed = 400.0f;
 
@@ -42,12 +46,15 @@ protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void UpdateAI() override;
+	virtual FLinearColor GetPlaceholderColor() const override;
 
 private:
 	FVector StartPosition;
 	float ShootTimer = 0.0f;
 	int32 Direction = 1;
+	float BlockedTime = 0.0f;
 
+	void Patrol(float DeltaSeconds);
 	void ImpBehavior();
 	void GuardBehavior();
 	void SpiritBehavior();

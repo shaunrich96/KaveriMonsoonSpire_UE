@@ -22,6 +22,10 @@ class KAVERIMONSOONSPIRE_API AEnemyBase : public ACharacter
 public:
 	AEnemyBase();
 
+	// Plain shape shown while a Blueprint gives it no picture of its own
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
+	class UStaticMeshComponent* Placeholder;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stats")
 	EEnemyType EnemyType = EEnemyType::Imp;
 
@@ -40,6 +44,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
 	int32 ContactDamage = 1;
 
+	// Chance to drop an item when beaten, 0 to 1
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	float ItemDropChance = 0.12f;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
 	float ContactKnockback = 400.0f;
 
@@ -47,6 +55,9 @@ public:
 	bool bIsDead = false;
 
 	virtual float TakeDamage(float Amount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
+
+	// Walking into her, or her walking into it, hurts her
+	virtual void NotifyHit(UPrimitiveComponent* MyComp, AActor* Other, UPrimitiveComponent* OtherComp, bool bSelfMoved, FVector HitLocation, FVector HitNormal, FVector NormalImpulse, const FHitResult& Hit) override;
 
 	UFUNCTION(BlueprintCallable, Category = "Combat")
 	void ApplyKnockback(FVector Force);
@@ -62,6 +73,7 @@ protected:
 	virtual void Tick(float DeltaSeconds) override;
 
 	virtual void UpdateAI();
+	virtual FLinearColor GetPlaceholderColor() const;
 
 protected:
 	FTimerHandle AI_TimerHandle;

@@ -2,7 +2,9 @@
 #include "KaveriCharacter.h"
 #include "KaveriHUD.h"
 #include "KaveriSaveGame.h"
+#include "LevelGenerator.h"
 #include "LevelLoader.h"
+#include "Engine/DirectionalLight.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
@@ -27,10 +29,34 @@ void AKaveriGameMode::BeginPlay()
 {
 	Super::BeginPlay();
 
-	if (bIsRetry)
+	const bool bBlank = IsBlankMap();
+	if (bBlank)
+	{
+		FurnishBlankMap();
+	}
+
+	if (bIsRetry || bBlank)
 	{
 		// Next tick, once everything else in the map has started
-		GetWorldTimerManager().SetTimerForNextTick(this, &AKaveriGameMode::StartRetriedLevel);
+		GetWorldTimerManager().SetTimerForNextTick(this, &AKaveriGameMode::StartLevel);
+	}
+}
+
+bool AKaveriGameMode::IsBlankMap() const
+{
+	// Play In Editor adds a prefix to the name
+	return UWorld::RemovePIEPrefix(GetWorld()->GetOutermost()->GetName()) == TEXT("/Engine/Maps/Entry");
+}
+
+void AKaveriGameMode::FurnishBlankMap()
+{
+	GetWorld()->SpawnActor<ALevelGenerator>();
+	GetWorld()->SpawnActor<ALevelLoader>();
+
+	// Kaveri's sprites light themselves, but the plain blocks would be black. The camera looks along -Y, and so does this
+	if (ADirectionalLight* Light = GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, FRotator(-35.0f, -70.0f, 0.0f)))
+	{
+		Light->SetMobility(EComponentMobility::Movable);
 	}
 }
 
@@ -284,7 +310,7 @@ void AKaveriGameMode::InitGame(const FString& MapName, const FString& Options, F
 	}
 }
 
-void AKaveriGameMode::StartRetriedLevel()
+void AKaveriGameMode::StartLevel()
 {
 	SetGameState(EGameState::Playing);
 

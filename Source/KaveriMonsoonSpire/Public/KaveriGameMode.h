@@ -151,6 +151,12 @@ private:
 	static bool IsPausedState(EGameState State);
 	bool CanPause() const;
 
+	// The engine's empty Entry map, which the game starts in. Other maps are left as they were made
+	bool IsBlankMap() const;
+
+	// Adds what a map needs before levels can be built in it
+	void FurnishBlankMap();
+
 	void ReloadMap(int32 LevelIndex);
-	void StartRetriedLevel();
+	void StartLevel();
 };

@@ -7,6 +7,7 @@
 class UPaperSpriteComponent;
 class UProjectileMovementComponent;
 class USphereComponent;
+class UStaticMesh;
 
 UCLASS()
 class KAVERIMONSOONSPIRE_API ABullet : public AActor
@@ -51,6 +52,9 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Combat")
 	void Initialize(FVector InDir, float InSpeed, float InDmg, bool bInPierces, FLinearColor InColor, FString InOwner);
+
+	// Gives it a plain round shape, for shots that have no picture of their own
+	void AddOrb(UStaticMesh* Mesh, float Scale);
 
 protected:
 	virtual void BeginPlay() override;

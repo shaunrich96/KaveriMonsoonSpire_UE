@@ -54,6 +54,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
 	class USoundBase* FinalMusic;
 
+	// Plays one of the sounds below if the map has an audio manager, for example Play(this, &AAudioManager::PlayJump)
+	static void Play(const UObject* WorldContext, void (AAudioManager::*Sound)());
+
 	UFUNCTION(BlueprintCallable, Category = "Audio")
 	void PlaySfx(class USoundBase* Clip, float Volume = 0.5f, float Pitch = 1.0f);
 
@@ -95,4 +98,8 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Audio")
 	void StopMusic();
+
+private:
+	UPROPERTY(Transient)
+	class UAudioComponent* Music = nullptr;
 };

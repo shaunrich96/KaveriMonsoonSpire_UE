@@ -4,9 +4,10 @@
 #include "KaveriEnemy.h"
 #include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
+#include "LevelTiles.h"
+#include "AudioManager.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SphereComponent.h"
-#include "Components/StaticMeshComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/DamageEvents.h"
 #include "Engine/OverlapResult.h"
@@ -71,6 +72,7 @@ void UWeaponSystem::TryShoot()
 	float Rate = Weapon.FireRate * (PlayerCharacter ? PlayerCharacter->Stats->GetFireRateMultiplier() : 1.0f);
 	float CurrentTime = GetWorld()->GetTimeSeconds();
 	NextFireTime = CurrentTime + Rate;
+	AAudioManager::Play(this, Weapon.bIsMelee ? &AAudioManager::PlayShoot2 : &AAudioManager::PlayShoot);
 
 	int32 Count = Weapon.ProjectileCount + (PlayerCharacter ? PlayerCharacter->Stats->ExtraProjectiles : 0);
 	if (PlayerCharacter && PlayerCharacter->Stats->bSpreadShotActive)
@@ -220,14 +222,9 @@ void UWeaponSystem::FireBullet(const FWeaponData& Weapon, float AngleOffset, con
 		const bool bPierces = Weapon.bPierces || (PlayerCharacter && PlayerCharacter->Stats->bPiercingShots);
 		Bullet->Initialize(Dir, Weapon.BulletSpeed, BulletDmg, bPierces, Weapon.BulletColor, TEXT("Player"));
 
-		if (bUseDefault && DefaultBulletMesh)
+		if (bUseDefault)
 		{
-			UStaticMeshComponent* Orb = NewObject<UStaticMeshComponent>(Bullet);
-			Orb->SetStaticMesh(DefaultBulletMesh);
-			Orb->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-			Orb->SetupAttachment(Bullet->CollisionComponent);
-			Orb->SetRelativeScale3D(FVector(0.15f, 0.15f, 0.15f));
-			Orb->RegisterComponent();
+			Bullet->AddOrb(DefaultBulletMesh, 0.15f);
 		}
 	}
 }
@@ -245,9 +242,6 @@ void UWeaponSystem::PerformMeleeAttack(const FWeaponData& Weapon, const FVector2
 	}
 
 	FVector Center = GetOwner()->GetActorLocation() + Dir * (Weapon.MeleeRange * 0.5f);
-	TArray<AActor*> OverlappingActors;
-	GetOwner()->GetOverlappingActors(OverlappingActors, nullptr);
-
 	const int32 Dmg = PlayerCharacter ? PlayerCharacter->Stats->GetWeaponDamage(Weapon.Damage, true) : FMath::FloorToInt(Weapon.Damage);
 
 	// Sphere overlap for melee
@@ -274,6 +268,10 @@ void UWeaponSystem::PerformMeleeAttack(const FWeaponData& Weapon, const FVector2
 					{
 						KaveriEnemy->TakeDamage(Dmg, FDamageEvent(), nullptr, GetOwner());
 					}
+				}
+				else if (ALevelProp* Prop = Cast<ALevelProp>(Other))
+				{
+					Prop->TakeDamage(Dmg, FDamageEvent(), nullptr, GetOwner());
 				}
 			}
 		}

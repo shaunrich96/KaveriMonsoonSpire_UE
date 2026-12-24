@@ -29,6 +29,8 @@ void UUIManager::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 {
 	Super::NativeTick(MyGeometry, InDeltaTime);
 
+	RefreshHUD();
+
 	if (MessageTimer > 0.0f)
 	{
 		MessageTimer -= InDeltaTime;
@@ -139,7 +141,11 @@ void UUIManager::OnCloseSkillTree()
 void UUIManager::OnResume()
 {
 	if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
-		GM->SetGameState(EGameState::Playing);
+	{
+		// Back to whatever was paused
+		if (GM->CurrentGameState == EGameState::Paused)
+			GM->TogglePause();
+	}
 }
 
 void UUIManager::OnRestart()
