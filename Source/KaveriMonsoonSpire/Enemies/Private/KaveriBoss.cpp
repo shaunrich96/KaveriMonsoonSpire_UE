@@ -172,7 +172,7 @@ void AKaveriBoss::UpdateAttack(float DeltaSeconds)
 
 	if (bWindingUp)
 	{
-		Sprite->SetSpriteColor(AttackWarningColor);
+		SetBodyColor(AttackWarningColor);
 		WindupTimer -= DeltaSeconds;
 		if (WindupTimer <= 0.0f)
 		{
@@ -340,7 +340,7 @@ void AKaveriBoss::CancelWindup()
 	if (bWindingUp)
 	{
 		bWindingUp = false;
-		Sprite->SetSpriteColor(FLinearColor::White);
+		SetBodyColor(FLinearColor::White);
 	}
 }
 

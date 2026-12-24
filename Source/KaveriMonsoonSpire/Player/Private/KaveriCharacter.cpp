@@ -182,6 +182,7 @@ void AKaveriCharacter::HandleCoyoteTime(float DeltaSeconds)
 	if (bOnGround)
 	{
 		CoyoteTimer = CoyoteTime;
+		AirDashesUsed = 0;
 	}
 	else
 	{
@@ -697,12 +698,6 @@ void AKaveriCharacter::EndDash()
 {
 	bIsDashing = false;
 	DashTimer = 0.0f;
-
-	// Reset air dashes when landing
-	if (GetCharacterMovement()->IsMovingOnGround())
-	{
-		AirDashesUsed = 0;
-	}
 }
 
 void AKaveriCharacter::UpdateDash(float DeltaSeconds)
