@@ -40,7 +40,7 @@ struct FLevelSegment
 	GENERATED_BODY()
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	ERoomType RoomType;
+	ERoomType RoomType = ERoomType::Combat;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TSubclassOf<class AActor> RoomBlueprint;
@@ -82,7 +82,7 @@ struct FLevelData
 	FString LevelName;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	ELevelTheme Theme;
+	ELevelTheme Theme = ELevelTheme::Temple;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int32 LevelIndex = 0;
