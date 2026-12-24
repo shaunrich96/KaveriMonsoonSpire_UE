@@ -58,6 +58,20 @@ void USkillTreeUI::NativeConstruct()
 {
 	Super::NativeConstruct();
 	Refresh();
+	FocusFirstBuyable();
+}
+
+void USkillTreeUI::FocusFirstBuyable()
+{
+	// A controller can only move between buttons once one of them has focus
+	for (USkillBuyButton* Button : BuyButtons)
+	{
+		if (Button->GetIsEnabled())
+		{
+			Button->SetFocus();
+			return;
+		}
+	}
 }
 
 void USkillTreeUI::BuildDefaultLayout()
@@ -182,5 +196,6 @@ bool USkillTreeUI::BuySkill(int32 Index)
 	}
 
 	Refresh();
+	FocusFirstBuyable(); // the button just used is now switched off
 	return true;
 }

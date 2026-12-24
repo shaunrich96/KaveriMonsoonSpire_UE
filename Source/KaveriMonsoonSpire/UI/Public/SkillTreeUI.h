@@ -93,6 +93,7 @@ private:
 
 	void BuildDefaultLayout();
 	void BuildSkillRows();
+	void FocusFirstBuyable();
 	bool PrerequisitesMet(const TArray<int32>& Reqs) const;
 	FString DescribeSkill(int32 Index) const;
 };
