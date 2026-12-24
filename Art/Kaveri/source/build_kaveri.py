@@ -291,22 +291,22 @@ class Piece:
             hole = poly((h, w), to(fill)); i = ni.distance_transform_edt(hole | (s.im[..., 2] < s.im[..., 0]+45), return_indices=True)[1]; s.im[hole, :3] = G(s.im[i[0], i[1], :3], (1.5, 1.5, 0))[hole]; s.im[hole, 3] = 255
         s.im[~poly((h, w), to(pts)), 3] = 0; s.im[..., :3] *= dim
     def bare(s):
-        """Keeps only the arm itself, with a dark edge: no slivers of the hair and cloth around it."""
+        """Keeps only the arm itself, with a dark edge below the shoulder, where it joins her body: no slivers of the hair and cloth around it."""
         hue, sat, v = rgb2hsv(s.im[..., :3]); a = s.im[..., 3] > 127; m = a & (hue > 12) & (hue < 62) & (sat > .25) & (v > .34); m = ni.binary_opening(ni.binary_closing(np.pad(m, 9), iterations=5)[9:-9, 9:-9] & a, iterations=2)
-        n, k = ni.label(m); m = n == 1+np.argmax(ni.sum(m, n, range(1, k+1))); m = ni.binary_fill_holes(m); rim = ni.binary_dilation(m, iterations=2) & ~m; s.im[~m, 3] = 0; s.im[rim] = [30, 15, 24, 255]; return s
+        n, k = ni.label(m); m = n == 1+np.argmax(ni.sum(m, n, range(1, k+1))); m = ni.binary_fill_holes(m); rim = ni.binary_dilation(m, iterations=2) & ~m; y, x = np.mgrid[0:m.shape[0], 0:m.shape[1]]; u = s.J['k']-s.J['p']; along = ((np.stack([x, y], -1)+s.o)/K-s.J['p'])@u/np.hypot(*u); rim &= along > 7; m &= (along > -4) | (np.hypot(*((np.stack([x, y], -1)+s.o)/K-s.J['p']).transpose(2, 0, 1)) < 8.5); s.im[~m, 3] = 0; s.im[rim] = [30, 15, 24, 255]; return s
     def paint(s, c, T, wave=(0, 0)):
         y, x = np.mgrid[0:c.shape[0], 0:c.shape[1]]; P = np.stack([x, y], -1)/K; fit = True; R = [cmath.phase(complex(*(s.J[b]-s.J[a]))/complex(*(T[b]-T[a]))) for a, b in s.bones]
         w = np.stack([1/(segd(P, T[a], T[b])+s.soft)**4 for a, b in s.bones]); w /= w.sum(0); X = np.zeros(P.shape)
         if s.head is not None:                                         # her face stays stiff: only the neck and the loose hair may bend
-            i = s.bones.index(('n','h')); v = complex(*(s.head-s.J['n']))*np.exp(-1j*R[i]); r = np.hypot(P[..., 0]-T['n'][0]-v.real, P[..., 1]-T['n'][1]-v.imag); g = np.clip((31-r)/11, 0, 1); g = g*g*(3-2*g); w *= 1-g; w[i] += g
-        def turn(j, r): t = (P[..., 0]-T[j][0]+1j*(P[..., 1]-T[j][1]))*np.exp(1j*r); return np.stack([t.real+s.J[j][0], t.imag+s.J[j][1]], -1)
+            i = s.bones.index(('n','h')); v = complex(*(s.head-s.J['n']))*np.exp(-1j*R[i]); o = T.get('neck', T['n']); r = np.hypot(P[..., 0]-o[0]-v.real, P[..., 1]-o[1]-v.imag); g = np.clip((31-r)/11, 0, 1); g = g*g*(3-2*g); w *= 1-g; w[i] += g
+        def turn(j, r, at=None): at = T[j] if at is None else at; t = (P[..., 0]-at[0]+1j*(P[..., 1]-at[1]))*np.exp(1j*r); return np.stack([t.real+s.J[j][0], t.imag+s.J[j][1]], -1)
         if all(a[1] == b[0] for a, b in zip(s.bones, s.bones[1:])) and len(R) > 1:      # a limb: turn about the joints it shares, so a sharp knee keeps its thickness
             for k in range(1, len(R)): R[k] = R[k-1]+(R[k]-R[k-1]+math.pi) % TAU-math.pi
             r = sum(q*v for q, v in zip(w, R)); u = w[:-1]*w[1:]+1e-9*(w[:-1]+w[1:]); u /= u.sum(0)
             for q, (_, b) in zip(u, s.bones): X += q[..., None]*turn(b, r)
             fit = np.min([segd(P, T[a], T[b]) for a, b in s.bones], 0) < 23      # nothing sits further from the bone than her trousers do
         else:
-            for q, v, (a, _) in zip(w, R, s.bones): X += q[..., None]*turn(a, v)
+            for q, v, (a, b) in zip(w, R, s.bones): X += q[..., None]*turn(a, v, T.get('neck') if b == 'h' else None)
         X = X*K-s.o; h, n = s.im.shape[:2]
         if wave[0]:
             i = [np.clip(X[..., 1], 0, h-1), np.clip(X[..., 0], 0, n-1)]; at = lambda f: ni.map_coordinates(f, i, order=1); f, g = at(s.fr), wave[0]*np.clip(at(s.hair)*1.6, 0, 1)*at(s.tail)**1.5; X = X-K*np.stack([.45*g*np.cos(f/21-wave[1]+.6), g*np.sin(f/17-wave[1])], -1)
@@ -318,10 +318,10 @@ def pieces():
     q['legF'] = Piece(S, [(147,128),(158,126),(170,146),(180,170),(180,196),(172,203),(188,220),(188,231),(150,231),(155,200),(146,190),(147,165)], dict(p=(156,128), k=(162,172), a=(163,209), t=(180,225)), L, dim=.86, fill=[(147,126),(160,126),(166,142),(159,144),(159,170),(147,170)])
     q['kneelN'] = Piece(('fall', 3), [(143,164),(160,174),(161,222),(158,233),(130,233),(110,222),(106,233),(88,233),(88,215),(104,196),(118,206),(114,198),(120,188),(134,178)], dict(p=(150,176), k=(146,217), a=(116,213), t=(101,226)), L, 5)      # drawn kneeling
     q['belt'] = Piece(A, [(139,120),(147,120),(158,125),(168,122),(169,136),(169,168),(163,173),(157,168),(157,137),(140,131)], dict(p=(158,129), a=(158,137), t=(163,170)), [('p','a'), ('a','t')])
-    q['armN'] = Piece(S, [(118,79),(132,79),(136,85),(136,92),(129,104),(123,112),(119,127),(116,148),(104,147),(101,142),(100,132),(107,112),(116,93)], dict(p=(128,88), k=(115,112), a=(109,131), t=(107,146)), L, 1.5).bare()
-    q['armF'] = Piece(('fall', 3), [(177,137),(188,145),(206,165),(212,175),(220,180),(220,194),(205,193),(196,178),(180,161),(177,150)], dict(p=(181,145), k=(191,163), a=(204,180), t=(214,190)), L, 1.5, .9)
+    arm = (S, [(118,79),(132,79),(136,85),(136,92),(129,104),(123,112),(119,127),(116,148),(104,147),(101,142),(100,132),(107,112),(116,93)], dict(p=(128,88), k=(115,112), a=(109,131), t=(107,146)), L, 1.5)
+    q['armN'], q['armF'] = Piece(*arm).bare(), Piece(*arm, .84).bare()      # the sheet never shows her far arm whole, so it is the near one in shade
     q['bowF'] = Piece(A, [(170,89),(200,84),(230,78),(230,104),(200,101),(178,106),(170,103)], dict(p=(172,98), k=(197,94), a=(221,89)), M, 1.5)
-    q['body'] = Piece(A, [(60,20),(200,20),(200,88),(186,88),(180,92.5),(174,92.5),(172,95),(172,101),(176,106),(174,118),(166,120),(167,131),(141,128),(141,110),(120,110),(112,118),(60,118)], dict(p=(158,129), n=(161,92), h=(163,60), r=(146,70), m=(117,85), t=(78,96)), [('p','n'), ('n','h'), ('r','m'), ('m','t')], 4, head=np.array([168., 76.]))
+    q['body'] = Piece(A, [(60,20),(200,20),(200,88),(186,88),(180,92.5),(174,92.5),(172,93),(169,97),(170,103),(174,109),(174,118),(166,120),(167,131),(141,128),(141,110),(120,110),(112,118),(60,118)], dict(p=(158,129), n=(161,92), h=(163,60), r=(146,70), m=(117,85), t=(78,96)), [('p','n'), ('n','h'), ('r','m'), ('m','t')], 4, head=np.array([168., 76.]))
     q['scarf'] = Piece(A, [(58,138),(88,130),(110,124),(126,114),(139,112),(139,130),(130,138),(118,147),(100,153),(58,167)], dict(p=(138,122), k=(112,138), a=(70,150)), M, 4); return q
 def limb(name, at, *deg):
     """Joints of a limb hanging from `at`, its bones pointing the given ways. A hand left out follows its forearm."""
@@ -330,9 +330,9 @@ def limb(name, at, *deg):
     k = list('pkat')[:len(deg)+1]; T = {'p': np.array(at, float)}
     for a, b, d in zip(k, k[1:], deg): T[b] = T[a]+np.hypot(*(J[b]-J[a]))*way(d)
     return T
-POSE = dict(lean=0, head=0, legN=(-14,-10,25), legF=(6,0,45), armN=(-20,-12), armF=(25,45), hair=(0,0), scarf=(0,0), tab=0, wave=(2,0))
+POSE = dict(lean=0, head=0, lift=(0,0), legN=(-14,-10,25), legF=(6,0,45), armN=(-20,-12), armF=(25,45), hair=(0,0), scarf=(0,0), tab=0, wave=(2,0))
 def figure(c, at=None, floor=GROUND-1, bow=False, near=True, kneel=False, hips=None, **q):
-    """Paints her in a pose, standing on the floor unless `at` says where her hips are. Leans and hair turn from how they were drawn."""
+    """Paints her in a pose, standing on the floor unless `at` says where her hips are. Leans and hair turn from how they were drawn; `lift` moves her head, and her neck stretches to follow."""
     q = {**POSE, **q}; spin = lambda v, d: (lambda r: np.array([v[0]*math.cos(r)-v[1]*math.sin(r), v[0]*math.sin(r)+v[1]*math.cos(r)]))(math.radians(d)); hip = hips or {'legN': (-6,5), 'legF': (5,5)}
     legN = 'kneelN' if kneel else 'legN'; P = np.array([PX+4., 100.]) if at is None else np.array(at, float)
     if kneel: hip['legN'] = (-13,4)
@@ -343,8 +343,8 @@ def figure(c, at=None, floor=GROUND-1, bow=False, near=True, kneel=False, hips=N
             if kneel and k == 'legN': low = max(low, T['k'][1]+12); continue
             J = Q[k].J; r = math.atan2(*(T['t']-T['a']))-math.atan2(*(J['t']-J['a'])); low = max(low, T['k'][1]+21, *[(T['a']+spin(np.array(v), -math.degrees(r)))[1] for v in SOLE[k]])
         up = np.array([0, floor-low]); P = P+up; legs = {k: {a: v+up for a, v in T.items()} for k, T in legs.items()}
-    B = Q['body'].J; T = {'p': P}; T['n'] = P+spin(B['n']-B['p'], q['lean']); T['h'] = T['n']+spin(B['h']-B['n'], q['lean']+q['head']); T['r'] = T['n']+spin(B['r']-B['n'], q['lean']+q['head']); T['m'] = T['r']+spin(B['m']-B['r'], q['hair'][0]); T['t'] = T['m']+spin(B['t']-B['m'], q['hair'][1])
-    on = lambda x, y: P+spin(np.array([x, y])-B['p'], q['lean']); s = Q['scarf'].J; b = Q['belt'].J; far = 'bowF' if bow else 'armF'; F, N = limb(far, on(174, 99), *q['armF']), limb('armN', on(146, 97), *q['armN'])
+    B = Q['body'].J; T = {'p': P}; T['n'] = P+spin(B['n']-B['p'], q['lean']); T['neck'] = T['n']+q['lift']; T['h'] = T['neck']+spin(B['h']-B['n'], q['lean']+q['head']); T['r'] = T['neck']+spin(B['r']-B['n'], q['lean']+q['head']); T['m'] = T['r']+spin(B['m']-B['r'], q['hair'][0]); T['t'] = T['m']+spin(B['t']-B['m'], q['hair'][1])
+    on = lambda x, y: P+spin(np.array([x, y])-B['p'], q['lean']); s = Q['scarf'].J; b = Q['belt'].J; far = 'bowF' if bow else 'armF'; F, N = limb(far, on(*((174, 99) if bow else (169, 98))), *q['armF']), limb('armN', on(146, 97)+np.array(q['lift'])*[.3, .7], *q['armN'])
     S0 = P+spin(s['p']-B['p']+[3, 2], q['lean']*.5); S1 = S0+spin(s['k']-s['p'], q['scarf'][0]); Q['scarf'].paint(c, dict(p=S0, k=S1, a=S1+spin(s['a']-s['k'], q['scarf'][1])))
     Q[far].paint(c, F); Q['legF'].paint(c, legs['legF']); front = q['legN'][0] > 70; front or Q[legN].paint(c, legs['legN']); a = P+spin(b['a']-b['p'], q['lean']*.4); Q['body'].paint(c, T, q['wave']); Q['belt'].paint(c, dict(p=P, a=a, t=a+spin(b['t']-b['a'], q['tab'])))
     if front: Q[legN].paint(c, legs['legN'])                         # curled up, her knee is in front of her chest
@@ -458,12 +458,12 @@ def sprint(i, n=2):
     k, r = divmod(i % (6*n), n); f = r/n; a, b = STEP[k], STEP[(k+1) % 6]; A = D[a].J; B = other(D[b].J) if k == 5 else D[b].J; J = mix(A, B, f)
     if k == 2 and f:                                                   # her knees pass: the free leg swings through ahead
         for q in 'kat': J[q+'N'] = A[q+'N']*.12+B[q+'N']*.88; J[q+'F'] = A[q+'F']*.45+B[q+'F']*.55
-    late = f >= .5 and k != 3; T = other(J) if late and k == 5 else J; t = TAU*i/(6*n); s = t/2-.3; near, far = (J['n']+v for v in ([-14+2.5*math.cos(s), 17-math.cos(2*s)], [6-2.5*math.cos(s), 19-math.cos(2*s)]))      # her shoulders turn with the arms
+    late = f >= .5 and k != 3; T = other(J) if late and k == 5 else J; t = TAU*i/(6*n); s = t/2-.3; near, far = (J['n']+v for v in ([-12.5+2*math.cos(s), 13.5-math.cos(2*s)], [6-2.5*math.cos(s), 19-math.cos(2*s)]))      # her shoulders turn with the arms
     c = Q['armF'].paint(canvas(), limb('armF', far, *swing('armF', s+math.pi, -15, 44, 82, 12, 14))); D[b if late else a].paint(c, T, (1.6, t)); return Q['armN'].paint(c, limb('armN', near, *swing('armN', s, -15, 44, 82, 12, 14)))
 def walk(i, n=24):
     t = i/n; a = TAU*t; sw = math.cos(a); c = canvas(); P = np.array([PX+4., 122+2*math.cos(2*a-.3)])      # her hips rise and fall alike on both steps
     hips = dict(legN=(-6,5), legF=(5,9))                               # her far leg is drawn shorter
-    figure(c, P, hips=hips, lean=-3+math.cos(2*a), head=1, legN=step('legN', t, P+hips['legN'], P[0]-4), legF=step('legF', t+.5, P+hips['legF'], P[0]+2), armN=swing('armN', a+math.pi, -5, 20, 19, 9, 0, 9), armF=swing('armF', a, 3, 20, 21, 9, 0, 9), hair=(-14+2*math.sin(2*a), -16+4*math.sin(2*a-1)), scarf=(-16+4*math.sin(2*a-.5), -20+7*math.sin(2*a-1.4)), tab=-4*sw, wave=(2.6, 2*a)); return c
+    figure(c, P, hips=hips, lean=-3+math.cos(2*a), head=0, lift=(-4,-4.5), legN=step('legN', t, P+hips['legN'], P[0]-4), legF=step('legF', t+.5, P+hips['legF'], P[0]+2), armN=swing('armN', a+math.pi, -5, 20, 19, 9, 0, 9), armF=swing('armF', a, 3, 20, 21, 9, 0, 9), hair=(-14+2*math.sin(2*a), -16+4*math.sin(2*a-1)), scarf=(-16+4*math.sin(2*a-.5), -20+7*math.sin(2*a-1.4)), tab=-4*sw, wave=(2.6, 2*a)); return c
 def crouch(i, n=24):
     t = TAU*i/n; b = .5-.5*math.cos(t); q = ('crouch',); return D[q].paint(canvas(), shifted(D[q].J, **{k: np.array([0, a*b]) for k, a in dict(h=2, n=1.8, sN=1.6, sF=1.6, eN=.8, r=1.8, m=1, p=.6).items()}, c2=np.array([1.5*math.sin(t), 2*math.cos(t)])), (3, t))
 def crouch_walk(i, n=20):
