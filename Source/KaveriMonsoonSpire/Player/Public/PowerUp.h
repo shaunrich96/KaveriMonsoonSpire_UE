@@ -42,10 +42,4 @@ protected:
 
 private:
 	void Apply(class AKaveriCharacter* Player);
-	void ResetRapid();
-	void ResetSpread();
-	void ResetDamage();
-	void ResetSpeed();
-
-	FTimerHandle ResetTimerHandle;
 };

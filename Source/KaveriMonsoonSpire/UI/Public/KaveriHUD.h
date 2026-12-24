@@ -2,17 +2,32 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/HUD.h"
+#include "Templates/SubclassOf.h"
 #include "KaveriHUD.generated.h"
 
-// Draws the game over screen. Needs no widget assets
+class USkillTreeUI;
+
+// Draws the game over, pause and skill tree screens. Needs no widget assets
 UCLASS()
 class KAVERIMONSOONSPIRE_API AKaveriHUD : public AHUD
 {
 	GENERATED_BODY()
 
 public:
+	AKaveriHUD();
+
+	// Widget shown over the skill tree screen. A Blueprint based on USkillTreeUI can replace it
+	UPROPERTY(EditDefaultsOnly, Category = "UI")
+	TSubclassOf<USkillTreeUI> SkillTreeClass;
+
+	void ShowSkillTree(bool bShow);
+
 	virtual void DrawHUD() override;
 
 private:
+	UPROPERTY(Transient)
+	USkillTreeUI* SkillTree = nullptr;
+
+	void DrawBackdrop(const FString& Title);
 	void DrawCentered(const FString& Text, const FLinearColor& Color, float Y, float Scale);
 };
