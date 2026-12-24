@@ -147,6 +147,7 @@ bool FKaveriBowTest::RunTest(const FString& Parameters)
 {
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	P->Start();
+	P->OwnSkill(TEXT("wbow"));
 	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 600.0f, false);
 	P->Tap(EKeys::Two);
 	P->Tap(EKeys::Z);
@@ -162,6 +163,16 @@ bool FKaveriWeaponKeysTest::RunTest(const FString& Parameters)
 {
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	P->Start();
+
+	P->Tap(EKeys::Two);
+	P->Do([this]()
+	{
+		TestTrue(TEXT("A weapon she hasn't bought stays locked"), FPlay::Kaveri()->WeaponSystem->CurrentWeapon == EWeaponType::VeenaBlade);
+	});
+	P->OwnSkill(TEXT("wbow"));
+	P->OwnSkill(TEXT("wgourd"));
+	P->OwnSkill(TEXT("wbell"));
+	P->OwnSkill(TEXT("wlotus"));
 
 	// Ends on 1, because she already holds that weapon at the start
 	const TArray<TPair<FKey, EWeaponType>> Keys = {

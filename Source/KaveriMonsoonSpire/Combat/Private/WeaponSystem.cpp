@@ -126,20 +126,20 @@ void UWeaponSystem::SwitchWeapon(int32 Direction)
 	if (CurrentTime < NextWeaponSwitchTime)
 		return;
 
-	int32 CurrentIdx = (int32)CurrentWeapon;
-	int32 NextIdx = CurrentIdx + Direction;
-	if (NextIdx < 0) NextIdx = Weapons.Num() - 1;
-	if (NextIdx >= Weapons.Num()) NextIdx = 0;
+	if (Direction == 0)
+		return;
 
-	EWeaponType NextType = (EWeaponType)NextIdx;
-	if (CanUnlockWeapon(NextType))
+	// Step past locked weapons, so one she hasn't bought doesn't block the ones after it
+	const int32 Step = Direction > 0 ? 1 : -1;
+	const int32 Count = Weapons.Num();
+	for (int32 Offset = 1; Offset < Count; ++Offset)
 	{
-		CurrentWeapon = NextType;
-		NextWeaponSwitchTime = CurrentTime + 0.25f;
-
-		if (PlayerCharacter)
+		const EWeaponType NextType = (EWeaponType)(((int32)CurrentWeapon + Step * Offset + Count) % Count);
+		if (CanUnlockWeapon(NextType))
 		{
-			// Rumble would be handled via Blueprint or GameplayStatics
+			CurrentWeapon = NextType;
+			NextWeaponSwitchTime = CurrentTime + 0.25f;
+			return;
 		}
 	}
 }
@@ -158,20 +158,28 @@ void UWeaponSystem::SelectWeapon(int32 Index)
 
 bool UWeaponSystem::CanUnlockWeapon(EWeaponType Type) const
 {
-	int32 Index = (int32)Type;
+	const int32 Index = (int32)Type;
 	if (Index < 0 || Index >= Weapons.Num())
 		return false;
 
-	// Check save system for unlock flag
-	if (Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
+	// Test maps with another game mode have no save, so everything is available there
+	const AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode());
+	if (!GM)
+		return true;
+
+	switch (Type)
 	{
-		// Veena blade is unlocked by default
-		if (Type == EWeaponType::VeenaBlade)
-			return true;
-		// Other weapons checked via save game
-		return true; // Save system check would go here
+	case EWeaponType::ThunderBow:
+		return GM->IsSkillOwned(TEXT("wbow"));
+	case EWeaponType::MonsoonGourd:
+		return GM->IsSkillOwned(TEXT("wgourd"));
+	case EWeaponType::TempleBell:
+		return GM->IsSkillOwned(TEXT("wbell"));
+	case EWeaponType::LotusShuriken:
+		return GM->IsSkillOwned(TEXT("wlotus"));
+	default:
+		return true; // she starts with the Veena Blade
 	}
-	return true;
 }
 
 void UWeaponSystem::FireBullet(const FWeaponData& Weapon, float AngleOffset, const FVector2D& OverrideAimDir)
@@ -208,8 +216,9 @@ void UWeaponSystem::FireBullet(const FWeaponData& Weapon, float AngleOffset, con
 	ABullet* Bullet = GetWorld()->SpawnActor<ABullet>(ShotClass, SpawnLoc, Dir.Rotation(), SpawnParams);
 	if (Bullet)
 	{
-		float BulletDmg = Weapon.Damage + (PlayerCharacter ? PlayerCharacter->Stats->ExtraDamage : 0.0f);
-		Bullet->Initialize(Dir, Weapon.BulletSpeed, BulletDmg, Weapon.bPierces, Weapon.BulletColor, TEXT("Player"));
+		const float BulletDmg = PlayerCharacter ? PlayerCharacter->Stats->GetWeaponDamage(Weapon.Damage, false) : Weapon.Damage;
+		const bool bPierces = Weapon.bPierces || (PlayerCharacter && PlayerCharacter->Stats->bPiercingShots);
+		Bullet->Initialize(Dir, Weapon.BulletSpeed, BulletDmg, bPierces, Weapon.BulletColor, TEXT("Player"));
 
 		if (bUseDefault && DefaultBulletMesh)
 		{
@@ -239,6 +248,8 @@ void UWeaponSystem::PerformMeleeAttack(const FWeaponData& Weapon, const FVector2
 	TArray<AActor*> OverlappingActors;
 	GetOwner()->GetOverlappingActors(OverlappingActors, nullptr);
 
+	const int32 Dmg = PlayerCharacter ? PlayerCharacter->Stats->GetWeaponDamage(Weapon.Damage, true) : FMath::FloorToInt(Weapon.Damage);
+
 	// Sphere overlap for melee
 	TArray<FOverlapResult> Overlaps;
 	FCollisionShape Sphere = FCollisionShape::MakeSphere(Weapon.MeleeRange * 0.6f);
@@ -253,8 +264,7 @@ void UWeaponSystem::PerformMeleeAttack(const FWeaponData& Weapon, const FVector2
 				// Damage enemy
 				if (AEnemyBase* Enemy = Cast<AEnemyBase>(Other))
 				{
-					float Dmg = Weapon.Damage + (PlayerCharacter ? PlayerCharacter->Stats->ExtraDamage : 0.0f);
-					Enemy->TakeDamage(FMath::FloorToInt(Dmg), FDamageEvent(), nullptr, GetOwner());
+					Enemy->TakeDamage(Dmg, FDamageEvent(), nullptr, GetOwner());
 					Enemy->ApplyKnockback(Dir * 600.0f);
 				}
 				else if (AKaveriEnemy* KaveriEnemy = Cast<AKaveriEnemy>(Other))
@@ -262,8 +272,7 @@ void UWeaponSystem::PerformMeleeAttack(const FWeaponData& Weapon, const FVector2
 					// Only the body counts: a boss also carries a large arena trigger
 					if (Overlap.GetComponent() == KaveriEnemy->GetCapsuleComponent())
 					{
-						float Dmg = Weapon.Damage + (PlayerCharacter ? PlayerCharacter->Stats->ExtraDamage : 0.0f);
-						KaveriEnemy->TakeDamage(FMath::FloorToInt(Dmg), FDamageEvent(), nullptr, GetOwner());
+						KaveriEnemy->TakeDamage(Dmg, FDamageEvent(), nullptr, GetOwner());
 					}
 				}
 			}

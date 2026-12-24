@@ -55,6 +55,37 @@ public:
 	UPROPERTY(BlueprintReadWrite, Category = "RuntimeModifiers")
 	float ShieldEndTime = 0.0f;
 
+	// Bought skills. These last, so ResetRunModifiers and expiring power-ups leave them alone
+	UPROPERTY(BlueprintReadOnly, Category = "Skills")
+	float MeleeDamageBonus = 0.0f;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Skills")
+	int32 DamageBonusPercent = 0;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Skills")
+	float FireRateBonus = 0.0f;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Skills")
+	bool bPiercingShots = false;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Skills")
+	bool bHasStartingShield = false;
+
+	// True until the starting shield absorbs its one hit
+	UPROPERTY(BlueprintReadOnly, Category = "Skills")
+	bool bStartingShieldReady = false;
+
+	// Call once for each owned skill. Weapon unlocks are checked by UWeaponSystem instead
+	void ApplySkill(const FString& SkillId);
+
+	// Gives the starting shield back at the start of a run, if she owns it
+	UFUNCTION(BlueprintCallable, Category = "Stats")
+	void RestoreStartingShield();
+
+	// Whole damage for one hit with a weapon, after skills and power-ups
+	UFUNCTION(BlueprintPure, Category = "Stats")
+	int32 GetWeaponDamage(float WeaponDamage, bool bIsMelee) const;
+
 	UFUNCTION(BlueprintCallable, Category = "Stats")
 	void ResetRunModifiers();
 

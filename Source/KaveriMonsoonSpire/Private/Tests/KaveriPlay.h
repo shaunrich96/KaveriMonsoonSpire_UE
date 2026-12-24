@@ -153,10 +153,29 @@ namespace KaveriPlayTests
 				// The same steps on every machine, as fast as it can run them
 				FApp::SetFixedDeltaTime(FrameTime);
 				FApp::SetUseFixedTimeStep(true);
+				// An empty save. The game that is closing still writes to its own, so two take turns
+				static bool bSecondSlot = false;
+				bSecondSlot = !bSecondSlot;
+				AKaveriGameMode::SaveSlotName = bSecondSlot ? TEXT("KaveriTestB") : TEXT("KaveriTestA");
+				UGameplayStatics::DeleteGameInSlot(AKaveriGameMode::SaveSlotName, 0);
 				Self->OldWorld = World();
 				UGameplayStatics::OpenLevel(World(), TEXT("/Engine/Maps/Entry"));
 			});
 			StandInNewMap();
+		}
+
+		// Leaves the game and comes back to it, with only the save file to go by
+		void QuitAndPlayAgain()
+		{
+			ExpectNewMap();
+			Do([]() { UGameplayStatics::OpenLevel(World(), TEXT("/Engine/Maps/Entry")); });
+			StandInNewMap();
+		}
+
+		void OwnSkill(const TCHAR* Id)
+		{
+			TSharedRef<FPlay> Self = AsShared();
+			Do([Self, Id = FString(Id)]() { Self->Test.TestTrue(TEXT("She gets the skill ") + Id, Game()->PurchaseSkill(Id, 0)); });
 		}
 
 		void UntilNewMap()

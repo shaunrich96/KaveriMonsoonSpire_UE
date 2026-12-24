@@ -18,6 +18,8 @@ enum class EGameState : uint8
 	Victory
 };
 
+class UKaveriSaveGame;
+
 UCLASS()
 class KAVERIMONSOONSPIRE_API AKaveriGameMode : public AGameModeBase
 {
@@ -58,6 +60,20 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Currency")
 	void SpendRaindrops(int32 Amount);
+
+	UFUNCTION(BlueprintPure, Category = "Skills")
+	bool IsSkillOwned(const FString& SkillId) const;
+
+	// Takes the raindrops, records the skill and saves. Changes nothing and returns false if any of that can't be done
+	UFUNCTION(BlueprintCallable, Category = "Skills")
+	bool PurchaseSkill(const FString& SkillId, int32 Cost);
+
+	// Where the next game loads and saves. The automatic tests use their own, so they never touch a player's progress
+	static FString SaveSlotName;
+
+	// Writes raindrops, unlocked levels and owned skills to disk
+	UFUNCTION(BlueprintCallable, Category = "Save")
+	bool SaveProgress();
 
 	UFUNCTION(BlueprintCallable, Category = "Game")
 	void SetBossAlive(bool bAlive);
@@ -116,8 +132,16 @@ public:
 
 protected:
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 private:
+	UPROPERTY()
+	UKaveriSaveGame* SaveData = nullptr;
+
+	FString LoadedSlotName; // this game keeps saving where it loaded from
+
+	void LoadProgress();
+
 	bool bIsRetry = false;
 	bool bReloadRequested = false;
 	float GameOverTime = 0.0f;

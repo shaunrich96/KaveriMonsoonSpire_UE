@@ -1,19 +1,117 @@
 #include "SkillTreeUI.h"
-#include "KaveriSaveGame.h"
 #include "KaveriGameMode.h"
 #include "KaveriCharacter.h"
-#include "Components/Button.h"
-#include "Components/TextBlock.h"
-#include "Components/Image.h"
+#include "Blueprint/WidgetTree.h"
+#include "Components/Border.h"
 #include "Components/ScrollBox.h"
+#include "Components/TextBlock.h"
+#include "Components/VerticalBox.h"
+#include "Components/VerticalBoxSlot.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
+
+void USkillBuyButton::Setup(USkillTreeUI* InTree, int32 InSkillIndex)
+{
+	Tree = InTree;
+	SkillIndex = InSkillIndex;
+	OnClicked.AddDynamic(this, &USkillBuyButton::HandleClicked);
+}
+
+void USkillBuyButton::HandleClicked()
+{
+	if (Tree)
+		Tree->BuySkill(SkillIndex);
+}
+
+const TArray<FSkillNodeEntry>& USkillTreeUI::GetDefaultSkills()
+{
+	// Prerequisites are positions in this list
+	static const TArray<FSkillNodeEntry> DefaultSkills = {
+		FSkillNodeEntry{ TEXT("blade"), TEXT("Blade Mastery"), TEXT("Melee damage +1"), 10, {} },
+		FSkillNodeEntry{ TEXT("rapid"), TEXT("Rapid Draw"), TEXT("Fire rate +20%"), 15, {} },
+		FSkillNodeEntry{ TEXT("iron"), TEXT("Iron Skin"), TEXT("Max HP +2"), 20, {} },
+		FSkillNodeEntry{ TEXT("step"), TEXT("Monsoon Step"), TEXT("Move speed +20%"), 15, {} },
+		FSkillNodeEntry{ TEXT("pierce"), TEXT("Piercing Shot"), TEXT("Bullets pierce enemies"), 25, {1} },
+		FSkillNodeEntry{ TEXT("spread"), TEXT("Spread Shot"), TEXT("Extra projectile"), 25, {1} },
+		FSkillNodeEntry{ TEXT("shield"), TEXT("Shield of Ganesha"), TEXT("Start runs with 1-hit shield"), 30, {2} },
+		FSkillNodeEntry{ TEXT("wbow"), TEXT("Unlock: Thunder Bow"), TEXT("Sniper playstyle"), 40, {1} },
+		FSkillNodeEntry{ TEXT("wgourd"), TEXT("Unlock: Monsoon Gourd"), TEXT("Crowd control"), 40, {5} },
+		FSkillNodeEntry{ TEXT("wbell"), TEXT("Unlock: Temple Bell"), TEXT("Heavy knockback"), 45, {2} },
+		FSkillNodeEntry{ TEXT("wlotus"), TEXT("Unlock: Lotus Shuriken"), TEXT("Fast dual throws"), 45, {4} },
+		FSkillNodeEntry{ TEXT("arch"), TEXT("Archmage"), TEXT("All damage +30%"), 60, {0, 1, 2} },
+	};
+	return DefaultSkills;
+}
+
+void USkillTreeUI::NativeOnInitialized()
+{
+	Super::NativeOnInitialized();
+
+	Skills = GetDefaultSkills();
+
+	if (WidgetTree && !WidgetTree->RootWidget)
+		BuildDefaultLayout();
+	BuildSkillRows();
+}
 
 void USkillTreeUI::NativeConstruct()
 {
 	Super::NativeConstruct();
-	SetupDefaultSkills();
 	Refresh();
+	FocusFirstBuyable();
+}
+
+void USkillTreeUI::FocusFirstBuyable()
+{
+	// A controller can only move between buttons once one of them has focus
+	for (USkillBuyButton* Button : BuyButtons)
+	{
+		if (Button->GetIsEnabled())
+		{
+			Button->SetFocus();
+			return;
+		}
+	}
+}
+
+void USkillTreeUI::BuildDefaultLayout()
+{
+	// AKaveriHUD darkens the game and draws the title above this and the closing hint below it
+	UBorder* Frame = WidgetTree->ConstructWidget<UBorder>();
+	Frame->SetBrushColor(FLinearColor(0.0f, 0.0f, 0.0f, 0.0f));
+	Frame->SetPadding(FMargin(160.0f, 130.0f, 160.0f, 100.0f));
+	WidgetTree->RootWidget = Frame;
+
+	UVerticalBox* Column = WidgetTree->ConstructWidget<UVerticalBox>();
+	Frame->SetContent(Column);
+
+	RaindropsText = WidgetTree->ConstructWidget<UTextBlock>();
+	Column->AddChildToVerticalBox(RaindropsText)->SetPadding(FMargin(0.0f, 0.0f, 0.0f, 16.0f));
+
+	NodeContainer = WidgetTree->ConstructWidget<UScrollBox>();
+	Column->AddChildToVerticalBox(NodeContainer)->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
+}
+
+void USkillTreeUI::BuildSkillRows()
+{
+	if (!WidgetTree || !NodeContainer)
+		return;
+
+	NodeContainer->ClearChildren();
+
+	for (int32 i = 0; i < Skills.Num(); ++i)
+	{
+		USkillBuyButton* Button = WidgetTree->ConstructWidget<USkillBuyButton>();
+		Button->Setup(this, i);
+		Button->SetBackgroundColor(FLinearColor(0.12f, 0.28f, 0.58f, 1.0f));
+
+		UTextBlock* Label = WidgetTree->ConstructWidget<UTextBlock>();
+		Button->AddChild(Label);
+		NodeContainer->AddChild(Button);
+
+		BuyButtons.Add(Button);
+		BuyLabels.Add(Label);
+	}
 }
 
 void USkillTreeUI::Refresh()
@@ -26,130 +124,78 @@ void USkillTreeUI::Refresh()
 			RaindropsText->SetText(FText::FromString(FString::Printf(TEXT("Raindrops: %d"), GM->Raindrops)));
 	}
 
-	if (NodeContainer)
+	for (int32 i = 0; i < BuyButtons.Num(); ++i)
 	{
-		NodeContainer->ClearChildren();
-	}
-
-	for (int32 i = 0; i < Skills.Num(); ++i)
-	{
-		const FSkillNodeEntry& Data = Skills[i];
-		bool bOwned = false;
-
-		// Check save game for owned status
-		if (UKaveriSaveGame* Save = Cast<UKaveriSaveGame>(UGameplayStatics::LoadGameFromSlot(TEXT("KaveriSave"), 0)))
-		{
-			if (i < Save->Skills.Num())
-				bOwned = Save->Skills[i].bOwned;
-		}
-
-		bool bCanAfford = false;
-		if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
-			bCanAfford = GM->CanAfford(Data.Cost) && PrerequisitesMet(Data.Prerequisites);
-
-		// Create skill node widget (would be a UserWidget in practice)
-		// For now, this is a placeholder - actual nodes created in UMG Blueprint
+		BuyButtons[i]->SetIsEnabled(CanBuy(i));
+		BuyLabels[i]->SetText(FText::FromString(DescribeSkill(i)));
 	}
 }
 
-void USkillTreeUI::SetupDefaultSkills()
+FString USkillTreeUI::DescribeSkill(int32 Index) const
 {
-	Skills.SetNum(12);
+	const FSkillNodeEntry& Skill = Skills[Index];
 
-	Skills[0] = FSkillNodeEntry{ TEXT("blade"), TEXT("Blade Mastery"), TEXT("Melee damage +1"), 10, {} };
-	Skills[1] = FSkillNodeEntry{ TEXT("rapid"), TEXT("Rapid Draw"), TEXT("Fire rate +20%"), 15, {} };
-	Skills[2] = FSkillNodeEntry{ TEXT("iron"), TEXT("Iron Skin"), TEXT("Max HP +2"), 20, {} };
-	Skills[3] = FSkillNodeEntry{ TEXT("step"), TEXT("Monsoon Step"), TEXT("Move speed +20%"), 15, {} };
-	Skills[4] = FSkillNodeEntry{ TEXT("pierce"), TEXT("Piercing Shot"), TEXT("Bullets pierce enemies"), 25, {1} };
-	Skills[5] = FSkillNodeEntry{ TEXT("spread"), TEXT("Spread Shot"), TEXT("Extra projectile"), 25, {1} };
-	Skills[6] = FSkillNodeEntry{ TEXT("shield"), TEXT("Shield of Ganesha"), TEXT("Start runs with 1-hit shield"), 30, {2} };
-	Skills[7] = FSkillNodeEntry{ TEXT("wbow"), TEXT("Unlock: Thunder Bow"), TEXT("Sniper playstyle"), 40, {1} };
-	Skills[8] = FSkillNodeEntry{ TEXT("wgourd"), TEXT("Unlock: Monsoon Gourd"), TEXT("Crowd control"), 40, {5} };
-	Skills[9] = FSkillNodeEntry{ TEXT("wbell"), TEXT("Unlock: Temple Bell"), TEXT("Heavy knockback"), 45, {2} };
-	Skills[10] = FSkillNodeEntry{ TEXT("wlotus"), TEXT("Unlock: Lotus Shuriken"), TEXT("Fast dual throws"), 45, {4} };
-	Skills[11] = FSkillNodeEntry{ TEXT("arch"), TEXT("Archmage"), TEXT("All damage +30%"), 60, {0, 1, 2} };
+	FString Status = FString::Printf(TEXT("%d raindrops"), Skill.Cost);
+	if (IsOwned(Index))
+	{
+		Status = TEXT("Owned");
+	}
+	else
+	{
+		for (int32 Req : Skill.Prerequisites)
+		{
+			if (!IsOwned(Req))
+				Status += FString::Printf(TEXT(", needs %s"), *Skills[Req].Name);
+		}
+	}
+
+	return FString::Printf(TEXT("%s - %s (%s)"), *Skill.Name, *Skill.Description, *Status);
+}
+
+bool USkillTreeUI::IsOwned(int32 Index) const
+{
+	if (!Skills.IsValidIndex(Index) || !GetWorld())
+		return false;
+
+	const AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode());
+	return GM && GM->IsSkillOwned(Skills[Index].Id);
 }
 
 bool USkillTreeUI::PrerequisitesMet(const TArray<int32>& Reqs) const
 {
 	for (int32 Req : Reqs)
 	{
-		if (UKaveriSaveGame* Save = Cast<UKaveriSaveGame>(UGameplayStatics::LoadGameFromSlot(TEXT("KaveriSave"), 0)))
-		{
-			if (Req < Save->Skills.Num() && !Save->Skills[Req].bOwned)
-				return false;
-		}
-		else
-		{
+		if (!IsOwned(Req))
 			return false;
-		}
 	}
 	return true;
 }
 
-void USkillTreeUI::BuySkill(int32 Index)
+bool USkillTreeUI::CanBuy(int32 Index) const
 {
-	if (Index < 0 || Index >= Skills.Num())
-		return;
+	if (!Skills.IsValidIndex(Index) || !GetWorld())
+		return false;
 
-	const FSkillNodeEntry& Data = Skills[Index];
-	if (!GetWorld()) return;
+	const AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode());
+	return GM && !IsOwned(Index) && GM->CanAfford(Skills[Index].Cost) && PrerequisitesMet(Skills[Index].Prerequisites);
+}
 
-	if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
+bool USkillTreeUI::BuySkill(int32 Index)
+{
+	if (!CanBuy(Index))
+		return false;
+
+	AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode());
+	if (!GM->PurchaseSkill(Skills[Index].Id, Skills[Index].Cost))
+		return false;
+
+	if (AKaveriCharacter* Player = Cast<AKaveriCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0)))
 	{
-		if (!GM->CanAfford(Data.Cost) || !PrerequisitesMet(Data.Prerequisites))
-			return;
-
-		GM->SpendRaindrops(Data.Cost);
-	}
-
-	if (UKaveriSaveGame* Save = Cast<UKaveriSaveGame>(UGameplayStatics::LoadGameFromSlot(TEXT("KaveriSave"), 0)))
-	{
-		if (Index < Save->Skills.Num())
-			Save->Skills[Index].bOwned = true;
-		UGameplayStatics::SaveGameToSlot(Save, TEXT("KaveriSave"), 0);
-	}
-
-	ApplySkillEffect(Data.Id);
-
-	if (Data.Id.StartsWith(TEXT("w")))
-	{
-		int32 WeaponIndex = Index - 7;
-		if (UKaveriSaveGame* Save2 = Cast<UKaveriSaveGame>(UGameplayStatics::LoadGameFromSlot(TEXT("KaveriSave"), 0)))
-		{
-			if (WeaponIndex >= 0 && WeaponIndex < Save2->Weapons.Num())
-				Save2->Weapons[WeaponIndex].bUnlocked = true;
-			UGameplayStatics::SaveGameToSlot(Save2, TEXT("KaveriSave"), 0);
-		}
+		if (Player->Stats)
+			Player->Stats->ApplySkill(Skills[Index].Id);
 	}
 
 	Refresh();
-}
-
-void USkillTreeUI::ApplySkillEffect(const FString& SkillId)
-{
-	if (AKaveriCharacter* Player = Cast<AKaveriCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0)))
-	{
-		if (!Player->Stats) return;
-
-		if (SkillId == TEXT("blade"))
-			Player->Stats->Damage += 0.5f;
-		else if (SkillId == TEXT("rapid"))
-			Player->Stats->FireRate *= 0.8f;
-		else if (SkillId == TEXT("iron"))
-		{
-			Player->Stats->MaxHp += 2;
-			Player->Stats->CurrentHp += 2;
-		}
-		else if (SkillId == TEXT("step"))
-			Player->Stats->MoveSpeed *= 1.2f;
-		else if (SkillId == TEXT("pierce"))
-			; // handled in bullet logic
-		else if (SkillId == TEXT("spread"))
-			Player->Stats->bSpreadShotActive = true;
-		else if (SkillId == TEXT("shield"))
-			Player->Stats->bShieldActive = true;
-		else if (SkillId == TEXT("arch"))
-			Player->Stats->Damage *= 1.3f;
-	}
+	FocusFirstBuyable(); // the button just used is now switched off
+	return true;
 }

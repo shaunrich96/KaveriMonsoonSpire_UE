@@ -117,7 +117,7 @@ Create Blueprint classes based on these C++ classes:
 - `BP_Boss_Yaksha`, `BP_Boss_Archivist`, etc. → based on `ABossBase`
 - `BP_LevelGenerator` → based on `ALevelGenerator`
 - `BP_UIManager` → based on `UUIManager` (UMG Widget Blueprint)
-- `BP_SkillTreeUI` → based on `USkillTreeUI` (UMG Widget Blueprint)
+- `BP_SkillTreeUI` (optional) → based on `USkillTreeUI` (UMG Widget Blueprint). Without it, the skill tree uses a plain built-in layout
 - `BP_PowerUp` → based on `APowerUp`
 - `BP_AudioManager` → based on `AAudioManager`
 
@@ -135,7 +135,7 @@ Import `.wav` or `.ogg` files into `Content/Audio/` and assign them to `AAudioMa
 - Music: HubMusic, BossMusic, FinalMusic
 
 ### 7. Save System
-The save system uses `UKaveriSaveGame` with slot name `"KaveriSave"`. Skill tree progress, weapon unlocks, raindrops, and max level persist between sessions.
+The save system uses `UKaveriSaveGame` with slot name `"KaveriSave"`. `AKaveriGameMode` loads it when a map starts and creates it on the first run. It saves after each skill purchase, when a level is won, and when the map closes or the game quits. Owned skills, raindrops, and max level persist between sessions. To start over, delete `Saved/SaveGames/KaveriSave.sav`.
 
 ### 8. Level Flow
 In the game map:
@@ -159,7 +159,7 @@ Modify `ALevelGenerator` to add more level definitions, or add new level scenes 
 ### Add New Weapons
 1. Add a new entry to the `EWeaponType` enum.
 2. Add a new `FWeaponData` in `UWeaponSystem::BeginPlay()`.
-3. Add a skill node to unlock it in `USkillTreeUI::SetupDefaultSkills()`.
+3. Add a skill node to unlock it at the end of the list in `USkillTreeUI::GetDefaultSkills()`, and check that skill in `UWeaponSystem::CanUnlockWeapon()`.
 4. Handle firing in `UWeaponSystem::TryShoot()`.
 
 ### Add New Enemy Types
