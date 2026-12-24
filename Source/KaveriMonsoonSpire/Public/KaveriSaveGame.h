@@ -69,4 +69,7 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float MoveSpeedMult = 1.0f;
+
+	bool IsSkillOwned(const FString& SkillId) const;
+	void SetSkillOwned(const FString& SkillId, bool bOwned);
 };

@@ -157,6 +157,12 @@ void UUIManager::StartNewRun()
 		GM->SetGameState(EGameState::Playing);
 	}
 
+	if (AKaveriCharacter* Player = Cast<AKaveriCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0)))
+	{
+		if (Player->Stats)
+			Player->Stats->RestoreStartingShield();
+	}
+
 	if (ALevelLoader* Loader = Cast<ALevelLoader>(UGameplayStatics::GetActorOfClass(GetWorld(), ALevelLoader::StaticClass())))
 		Loader->LoadLevel(0);
 }

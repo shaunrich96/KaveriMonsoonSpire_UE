@@ -1,5 +1,6 @@
 #include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
+#include "SkillTreeUI.h"
 #include "WeaponSystem.h"
 #include "EnhancedInputSubsystems.h"
 #include "Camera/CameraComponent.h"
@@ -85,6 +86,14 @@ void AKaveriCharacter::BeginPlay()
 
 	if (Stats)
 	{
+		if (const AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
+		{
+			for (const FSkillNodeEntry& Skill : USkillTreeUI::GetDefaultSkills())
+			{
+				if (GM->IsSkillOwned(Skill.Id))
+					Stats->ApplySkill(Skill.Id);
+			}
+		}
 		Stats->CurrentHp = Stats->MaxHp;
 	}
 
@@ -573,6 +582,13 @@ void AKaveriCharacter::TakeKaveriDamage(int32 Amount)
 	if (Stats && Stats->bShieldActive && GetWorld()->GetTimeSeconds() < Stats->ShieldEndTime)
 	{
 		Stats->bShieldActive = false;
+		InvulnTimer = 1.0f;
+		return;
+	}
+
+	if (Stats && Stats->bStartingShieldReady)
+	{
+		Stats->bStartingShieldReady = false;
 		InvulnTimer = 1.0f;
 		return;
 	}

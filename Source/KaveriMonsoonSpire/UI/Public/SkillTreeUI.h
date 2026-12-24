@@ -2,13 +2,12 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
-#include "Components/ScrollBox.h"
-#include "KaveriSaveGame.h"
+#include "Components/Button.h"
 #include "SkillTreeUI.generated.h"
 
-class UButton;
+class UScrollBox;
+class USkillTreeUI;
 class UTextBlock;
-class UImage;
 
 USTRUCT(BlueprintType)
 struct FSkillNodeEntry
@@ -31,30 +30,69 @@ struct FSkillNodeEntry
 	TArray<int32> Prerequisites;
 };
 
+// One row of the skill tree. A plain button can't say which skill it was clicked for
+UCLASS()
+class KAVERIMONSOONSPIRE_API USkillBuyButton : public UButton
+{
+	GENERATED_BODY()
+
+public:
+	void Setup(USkillTreeUI* InTree, int32 InSkillIndex);
+
+private:
+	UPROPERTY()
+	USkillTreeUI* Tree = nullptr;
+
+	int32 SkillIndex = INDEX_NONE;
+
+	UFUNCTION()
+	void HandleClicked();
+};
+
+// Works on its own or as the parent of a Widget Blueprint. With no Blueprint layout it builds a plain one
 UCLASS()
 class KAVERIMONSOONSPIRE_API USkillTreeUI : public UUserWidget
 {
 	GENERATED_BODY()
 
 public:
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Skills")
+	UPROPERTY(BlueprintReadOnly, Category = "Skills")
 	TArray<FSkillNodeEntry> Skills;
 
-	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional))
 	UTextBlock* RaindropsText;
 
-	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional))
 	UScrollBox* NodeContainer;
+
+	static const TArray<FSkillNodeEntry>& GetDefaultSkills();
 
 	UFUNCTION(BlueprintCallable, Category = "UI")
 	void Refresh();
 
+	UFUNCTION(BlueprintPure, Category = "Skills")
+	bool IsOwned(int32 Index) const;
+
+	UFUNCTION(BlueprintPure, Category = "Skills")
+	bool CanBuy(int32 Index) const;
+
+	// Returns true if the skill was bought and saved
+	UFUNCTION(BlueprintCallable, Category = "Skills")
+	bool BuySkill(int32 Index);
+
 protected:
+	virtual void NativeOnInitialized() override;
 	virtual void NativeConstruct() override;
 
 private:
-	void SetupDefaultSkills();
+	UPROPERTY()
+	TArray<USkillBuyButton*> BuyButtons;
+
+	UPROPERTY()
+	TArray<UTextBlock*> BuyLabels;
+
+	void BuildDefaultLayout();
+	void BuildSkillRows();
 	bool PrerequisitesMet(const TArray<int32>& Reqs) const;
-	void BuySkill(int32 Index);
-	void ApplySkillEffect(const FString& SkillId);
+	FString DescribeSkill(int32 Index) const;
 };
