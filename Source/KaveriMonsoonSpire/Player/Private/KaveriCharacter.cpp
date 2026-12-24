@@ -131,6 +131,16 @@ void AKaveriCharacter::Tick(float DeltaSeconds)
 		DashCooldownTimer -= DeltaSeconds;
 	}
 
+	if (HasWonLevel())
+	{
+		// Stop at the exit instead of running off the end of the level
+		if (bIsDashing)
+		{
+			EndDash();
+		}
+		GetCharacterMovement()->Velocity.X = 0.0f;
+	}
+
 	UpdateDash(DeltaSeconds);
 	UpdateFluidMovement(DeltaSeconds);
 	UpdateShot(DeltaSeconds);
@@ -494,7 +504,7 @@ void AKaveriCharacter::PlayAnim(EKaveriAnim NewAnim)
 
 void AKaveriCharacter::MoveRight(float Value)
 {
-	if (Value != 0.0f && !bIsDead)
+	if (Value != 0.0f && !bIsDead && !HasWonLevel())
 	{
 		bFacingRight = Value > 0.0f;
 		AddMovementInput(FVector(1.0f, 0.0f, 0.0f), Value);
@@ -520,6 +530,16 @@ void AKaveriCharacter::OnJumpPressed()
 		if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
 		{
 			GM->RetryLevel();
+		}
+		return;
+	}
+
+	if (HasWonLevel())
+	{
+		// On the level clear screen, jump means carry on
+		if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
+		{
+			GM->ContinueAfterWin();
 		}
 		return;
 	}
@@ -623,8 +643,7 @@ void AKaveriCharacter::TakeKaveriDamage(int32 Amount)
 		return;
 
 	// A stray shot must not undo a win
-	const AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode());
-	if (GM && (GM->CurrentGameState == EGameState::LevelEnd || GM->CurrentGameState == EGameState::Victory))
+	if (HasWonLevel())
 		return;
 
 	if (Stats && Stats->bShieldActive && GetWorld()->GetTimeSeconds() < Stats->ShieldEndTime)
@@ -680,8 +699,24 @@ void AKaveriCharacter::Die()
 void AKaveriCharacter::FellOutOfWorld(const UDamageType& DamageType)
 {
 	// Unreal would delete her here, and the game over screen still needs her
-	Die();
+	if (!HasWonLevel())
+	{
+		Die();
+	}
 	GetCharacterMovement()->DisableMovement();
+}
+
+bool AKaveriCharacter::HasWonLevel() const
+{
+	const AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode());
+	return GM && GM->HasWon();
+}
+
+void AKaveriCharacter::StartLevelAt(const FVector& Location)
+{
+	SetActorLocation(Location);
+	GetCharacterMovement()->StopMovementImmediately();
+	GetCharacterMovement()->SetMovementMode(MOVE_Falling); // a fall after a win switches movement off
 }
 
 void AKaveriCharacter::UpdateDeath(float DeltaSeconds)
@@ -713,7 +748,7 @@ void AKaveriCharacter::Heal(int32 Amount)
 void AKaveriCharacter::Dash()
 {
 	// Check if already dashing or on cooldown
-	if (bIsDead || bIsDashing || DashCooldownTimer > 0.0f)
+	if (bIsDead || HasWonLevel() || bIsDashing || DashCooldownTimer > 0.0f)
 		return;
 
 	// Check air dash availability

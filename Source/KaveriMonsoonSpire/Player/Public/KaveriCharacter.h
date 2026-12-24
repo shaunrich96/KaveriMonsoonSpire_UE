@@ -139,7 +139,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Combat")
 	bool IsDead() const { return bIsDead; }
 
-	// Falling out of the level counts as dying
+	// Puts her at the start of a level, standing still
+	void StartLevelAt(const FVector& Location);
+
+	// Falling out of the level counts as dying, unless she has already won it
 	virtual void FellOutOfWorld(const class UDamageType& DamageType) override;
 
 	UFUNCTION(BlueprintCallable, Category = "Movement")
@@ -304,6 +307,7 @@ private:
 
 	float DashCooldownTimer = 0.0f;
 
+	bool HasWonLevel() const;
 	void EndDash();
 	void UpdateDash(float DeltaSeconds);
 	void MoveRight(float Value);

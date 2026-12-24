@@ -141,6 +141,20 @@ Import `.wav` or `.ogg` files into `Content/Audio/` and assign them to `AAudioMa
 ### 7. Save System
 The save system uses `UKaveriSaveGame` with slot name `"KaveriSave"`. Skill tree progress, weapon unlocks, raindrops, and max level persist between sessions.
 
+### 8. Level Flow
+In the game map:
+1. Place one level generator (`BP_LevelGenerator`) and one `LevelLoader`. Set the map's GameMode Override to `KaveriGameMode` or leave it empty.
+2. On the generator, set **Tile Floor Prefab** to a Blueprint with a solid 100 x 100 unit tile, centred on its pivot. Set the breakable wall, pot and chest prefabs the same way.
+3. Set **Exit Door Prefab** to a Blueprint with no blocking collision. It is only the picture of a door: the generator detects the player itself.
+4. Add up to four bosses to **Boss Classes**, for levels 3, 6, 9 and 10. Give each `AKaveriBoss` Blueprint an idle flipbook, or it is invisible. While the list is empty, the door ends boss levels too.
+5. Start a run by calling `LoadLevel(0)` on the level loader, for example from the map's Level Blueprint one tick after BeginPlay.
+
+To check it:
+- Raise **Pit Chance** to 1 on the generator. Levels 1 and 2 should have two pits each, two tiles wide. Falling in should show GAME OVER.
+- Walk into the door. LEVEL CLEAR should appear, and jump should load the next level after a second.
+- On level 3 with a boss set, there should be no pits and the door should do nothing until the boss is dead.
+- Win level 10. VICTORY should appear, and jump should start again from level 1 with full health.
+
 ## Extending the Game
 
 ### Add More Levels
