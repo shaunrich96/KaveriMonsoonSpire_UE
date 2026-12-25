@@ -14,7 +14,8 @@ enum class EMoveEffect : uint8
 	Vajra,       // a lightning arrow
 	Rain,        // drops fall ahead of her
 	Toll,        // three round waves that wipe out enemy shots and stun
-	LotusWheel   // lotuses circle her
+	LotusWheel,  // lotuses circle her
+	LotusRing    // lotuses fly out in all directions
 };
 
 // One attack animation and its timing. Times are seconds into the flipbook; the frames are listed in Art/Weapons/README.md
@@ -36,6 +37,9 @@ struct FWeaponMove
 
 	// Combo counts the attacks in an unbroken row, from 0
 	static const FWeaponMove& Pick(EWeaponType Weapon, int32 Combo, bool bInAir, bool bHeldAttack);
+
+	// The lotus attack in the middle of a somersault. It has no picture of its own: she spins on
+	static const FWeaponMove& LotusSpin();
 
 	// The landing half of the bell's plunge, played from the moment it touches the floor
 	static const FWeaponMove& PlungeLanding();
