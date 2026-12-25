@@ -72,30 +72,6 @@
     "y": 1
    }
   },
-  "Mine_Mote": {
-   "frame": {
-    "x": 3132,
-    "y": 2050,
-    "w": 12,
-    "h": 12
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 12,
-    "h": 12
-   },
-   "sourceSize": {
-    "w": 12,
-    "h": 12
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
   "Mine_Flame1": {
    "frame": {
     "x": 4410,
@@ -190,6 +166,30 @@
    "pivot": {
     "x": 0.5,
     "y": 1
+   }
+  },
+  "Mine_Mote": {
+   "frame": {
+    "x": 3132,
+    "y": 2050,
+    "w": 12,
+    "h": 12
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 12,
+    "h": 12
+   },
+   "sourceSize": {
+    "w": 12,
+    "h": 12
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
    }
   },
   "Mine_Floor1": {
@@ -674,7 +674,7 @@
   }
  },
  "meta": {
-  "app": "build_regions.py",
+  "app": "build_level.py",
   "image": "Mine_Sheet.png",
   "format": "RGBA8888",
   "size": {

@@ -68,6 +68,7 @@ def update_sprites(sheet, folder):
     library = unreal.EditorAssetLibrary
     frames, whole = sheet['frames'], sheet['meta']['size']
     known = [n for n in frames if library.does_asset_exist(folder + '/' + n)]
+    texture = library.load_asset('%s/Textures/%s' % (os.path.dirname(folder), os.path.splitext(sheet['meta']['image'])[0]))
     for name, frame in frames.items():
         path = folder + '/' + name
         if name not in known:
@@ -75,6 +76,7 @@ def update_sprites(sheet, folder):
         sprite = library.load_asset(path)
         at, trim, size, pivot = frame['frame'], frame['spriteSourceSize'], frame['sourceSize'], frame['pivot']
         for key, value in (
+                ('source_texture', texture),        # it may have been on another sheet
                 ('source_texture_dimension', unreal.Vector2D(whole['w'], whole['h'])),
                 ('source_uv', unreal.Vector2D(at['x'], at['y'])),
                 ('source_dimension', unreal.Vector2D(at['w'], at['h'])),

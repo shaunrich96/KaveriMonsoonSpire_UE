@@ -55,7 +55,7 @@ def corona(at, r):
     return paint
 PLACES['Temple'] = dict(sky=[(0, (78, 164, 206)), (.35, (142, 204, 218)), (.65, (226, 236, 206)), (1, (190, 200, 160))], clouds=((250, 250, 236), .62, .62), leafy=9, far=((206, 218, 196), .08, .024, .66, (1, .98, .88)), ground=(70, 96, 84), mid=((128, 142, 122), .20, (.94, .92, .84)), near=((40, 38, 40), .07, (.94, .90, .80)))
 PLACES['Spire'] = dict(sky=[(0, (26, 22, 72)), (.3, (58, 50, 130)), (.55, (120, 98, 178)), (.75, (190, 160, 206)), (1, (214, 196, 224))], paint=stars(disc((850, 150), 74, (18, 14, 46), (120, 110, 60), 210), 170, (236, 240, 255), 330), far=((150, 132, 196), .16, .05, .74, (.92, .94, 1.06)), ground=(170, 160, 210), leafy=9, mid=((150, 136, 200), .28, (.92, .94, 1.04)), near=((44, 40, 92), .10, (.92, .94, 1.02)))
-PLACES['Core'] = dict(sky=[(0, (34, 10, 20)), (.35, (96, 20, 24)), (.6, (190, 52, 24)), (.75, (246, 120, 36)), (1, (200, 60, 24))], paint=corona((620, 190), 92), far=((166, 44, 26), .10, .055, .74, (1, .92, .9)), ground=(120, 30, 20), mid=((120, 34, 28), .20, (.98, .92, .92)), near=((40, 12, 18), .06, (.98, .94, .94)))
+PLACES['Core'] = dict(dull=.34, sky=[(0, (34, 10, 20)), (.35, (96, 20, 24)), (.6, (190, 52, 24)), (.75, (246, 120, 36)), (1, (200, 60, 24))], paint=corona((620, 190), 92), far=((166, 44, 26), .10, .055, .74, (1, .92, .9)), ground=(120, 30, 20), mid=((120, 34, 28), .20, (.98, .92, .92)), near=((40, 12, 18), .06, (.98, .94, .94)))
 
 def layers(place, get):
     from scipy.cluster.vq import kmeans2
@@ -64,7 +64,7 @@ def layers(place, get):
     if 'paint' in P: c = P['paint'](c, x, y)
     c = np.clip(c, 0, 255); few, _ = kmeans2(c[::9, ::9].reshape(-1, 3), 26, minit='++', seed=2); far = pixel(np.dstack([c, np.full((h, w), 255.)]), np.zeros((h, w)), few, dither=P.get('dither', 26)); far[..., 3] = 255
     if 'clouds' in P: a, z = get('clouds'); air, m0, m1 = P['clouds']; a = fade(a, air, np.linspace(m0, m1, a.shape[0])[:, None] * np.ones(a.shape[1])); over(far, pixel(a, z, palette([a], 12), 99, dither=14, rim=1), 0, h - a.shape[0] - 60)
-    air, m0, step, most, t = P['far']; a, z = get('far'); foot = (1040 - FAR_BASE) // 2; a = fade(dull(a, .2) * [*t, 1], air, np.clip(m0 + (z - 3.5) * step, m0 - .04, most)); far[foot - 60:, :, :3] = P['ground']; over(far, pixel(a, z, palette([a], 48), P.get('leafy', .25)), 0, foot - a.shape[0] + 60)
+    air, m0, step, most, t = P['far']; a, z = get('far'); foot = (1040 - FAR_BASE) // 2; a = fade(dull(a, P.get('dull', .2)) * [*t, 1], air, np.clip(m0 + (z - 3.5) * step, m0 - .04, most)); far[foot - 60:, :, :3] = P['ground']; over(far, pixel(a, z, palette([a], 48), P.get('leafy', .25)), 0, foot - a.shape[0] + 60)
     far[foot - 2:, :, :3] = P['ground']; out = [far]
     for row, line, n in (('mid', .12, 48), ('near', .10, 88)): air, much, t = P[row]; a, z = get(row); a = fade(dull(a, .13) * [*t, 1], air, much); out.append(pixel(a, z, palette([a], n), line))
     return out

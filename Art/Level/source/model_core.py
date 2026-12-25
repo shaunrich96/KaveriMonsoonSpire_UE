@@ -3,7 +3,8 @@ from model_parts import *
 
 ASH = mat('ash', (122, 88, 86), (58, 38, 44), 3, bump=.9); ASH2 = mat('ash2', (92, 64, 68), (42, 28, 36), 3, bump=.9); BASALT = molten('basalt', (108, 78, 78), (48, 32, 40), 1.1, .022, 3.4); BASALT2 = molten('basalt2', (92, 66, 70), (40, 28, 36), 1.6, .02, 3.); RIM = mat('rimstone', (150, 108, 98), (78, 50, 52), 4, bump=.8)
 LAVA = mat('lava', (255, 92, 16), (196, 26, 10), 1.6, rough=.8, glow=.75, bump=.4); HOT = mat('hot', (255, 186, 60), (255, 112, 24), 3, glow=.9); SHARD = mat('shard', (255, 120, 40), (176, 30, 26), 1.4, rough=.12, glow=.22, bump=.1); OBSID = mat('obsid', (92, 62, 92), (36, 22, 40), 2, rough=.1, bump=.1); BLACKGOLD = mat('blackgold', (230, 150, 66), (120, 60, 34), 5, rough=.35, metal=.6)
-STYLE = dict(body='stone', stone=ASH, stone2=ASH2, trim=RIM, edge='rough', bead=SHARD, glow=LAVA, ledge='rock', spikes='crystal', metal=SHARD, ring=BLACKGOLD, crusher='block', raft='slab', crumble='slab', gem=HOT, wood2=ASH2)
+# Down where she runs, only the spikes and blades are of burning crystal, so that what hurts stands out
+STYLE = dict(body='stone', stone=ASH, stone2=ASH2, trim=RIM, edge='rough', bead=OBSID, glow=LAVA, ledge='rock', spikes='crystal', metal=SHARD, ring=BLACKGOLD, crusher='block', raft='slab', crumble='slab', gem=HOT, wood2=ASH2)
 RANGES_HERE = {'mid': (0, 33, -.5, 14)}
 
 def shards(x, y, z, s, m, seed): crystal(x, y, z, s, m, seed, 9, .9)
@@ -36,7 +37,7 @@ def near():
         around(W, x, 3.5, crag, s)
         if s % 2: lavafall(x, 3.6, h-.1, .0, .8, s)
     for x, z, w, s in ((11.0, 7.6, 1.5, 3), (22.6, 8.4, 1.9, 5), (32.2, 7.4, 1.3, 7)): around(W, x, 3, lambda X: island(X, 3, z, w, s), s)
-    for x, k, m, s in ((6.9, 1, SHARD, 1.2), (11.4, 2, OBSID, 1.9), (15.0, 3, SHARD, 1.0), (19.6, 4, OBSID, 1.5), (23.3, 5, SHARD, 1.4), (28.6, 6, OBSID, 1.7), (32.4, 7, SHARD, .9)): around(W, x, 2.2, lambda X: shards(X, 1.7, 0, s, m, k), k)
+    for x, k, m, s in ((6.9, 1, OBSID, 1.2), (11.4, 2, OBSID, 1.9), (15.0, 3, OBSID, 1.0), (19.6, 4, OBSID, 1.5), (23.3, 5, OBSID, 1.4), (28.6, 6, OBSID, 1.7), (32.4, 7, OBSID, .9)): around(W, x, 2.2, lambda X: shards(X, 1.7, 0, s, m, k), k)
     y = -.4
     while y < 3.0:
         x = -1.
