@@ -196,6 +196,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Stats")
 	void StartTimedPowerUp(EPowerUpType Type, float Duration);
 
+	// How much of a power-up's time is left: 1 when just picked up, 0 when it isn't in effect
+	UFUNCTION(BlueprintPure, Category = "Stats")
+	float GetPowerUpShare(EPowerUpType Type) const;
+
 	UFUNCTION(BlueprintCallable, Category = "Stats")
 	int32 GetCurrentHp() const { return Stats ? Stats->CurrentHp : 0; }
 

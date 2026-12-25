@@ -30,7 +30,26 @@ struct FSkillNodeEntry
 	TArray<int32> Prerequisites;
 };
 
-// One row of the skill tree. A plain button can't say which skill it was clicked for
+// The texts of one row of the skill tree
+USTRUCT()
+struct FSkillRow
+{
+	GENERATED_BODY()
+
+	UPROPERTY()
+	UTextBlock* Name = nullptr;
+
+	UPROPERTY()
+	UTextBlock* Price = nullptr;
+
+	UPROPERTY()
+	UTextBlock* Effect = nullptr;
+
+	UPROPERTY()
+	UTextBlock* Needs = nullptr;
+};
+
+// The button of one row. A plain button can't say which skill it was clicked for
 UCLASS()
 class KAVERIMONSOONSPIRE_API USkillBuyButton : public UButton
 {
@@ -89,11 +108,11 @@ private:
 	TArray<USkillBuyButton*> BuyButtons;
 
 	UPROPERTY()
-	TArray<UTextBlock*> BuyLabels;
+	TArray<FSkillRow> Rows;
 
 	void BuildDefaultLayout();
 	void BuildSkillRows();
 	void FocusFirstBuyable();
 	bool PrerequisitesMet(const TArray<int32>& Reqs) const;
-	FString DescribeSkill(int32 Index) const;
+	FString DescribeNeeds(int32 Index) const; // the skills to buy first
 };

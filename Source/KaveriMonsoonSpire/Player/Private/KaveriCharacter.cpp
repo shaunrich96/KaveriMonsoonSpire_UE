@@ -710,6 +710,19 @@ void AKaveriCharacter::StartTimedPowerUp(EPowerUpType Type, float Duration)
 	GetWorldTimerManager().SetTimer(Timer, FTimerDelegate::CreateUObject(this, &AKaveriCharacter::EndTimedPowerUp, Type), Duration, false);
 }
 
+float AKaveriCharacter::GetPowerUpShare(EPowerUpType Type) const
+{
+	if (Type == EPowerUpType::Shield)
+	{
+		const float Left = Stats && Stats->bShieldActive ? Stats->ShieldEndTime - GetWorld()->GetTimeSeconds() : 0.0f;
+		return FMath::Clamp(Left / GetDefault<APowerUp>()->Duration, 0.0f, 1.0f);
+	}
+
+	const FTimerHandle* Timer = PowerUpTimers.Find(Type);
+	const FTimerManager& Timers = GetWorldTimerManager();
+	return Timer && Timers.IsTimerActive(*Timer) ? FMath::Clamp(Timers.GetTimerRemaining(*Timer) / Timers.GetTimerRate(*Timer), 0.0f, 1.0f) : 0.0f;
+}
+
 void AKaveriCharacter::EndTimedPowerUp(EPowerUpType Type)
 {
 	if (!Stats)
