@@ -136,5 +136,54 @@
     "loop": false
    }
   }
+ },
+ "Shot": {
+  "animations": {
+   "Ember": {
+    "frames": 8,
+    "fps": 16,
+    "loop": true
+   },
+   "Boulder": {
+    "frames": 12,
+    "fps": 14,
+    "loop": true
+   },
+   "Wheel": {
+    "frames": 4,
+    "fps": 36,
+    "loop": true
+   },
+   "Wisp": {
+    "frames": 8,
+    "fps": 14,
+    "loop": true
+   },
+   "Eclipse": {
+    "frames": 6,
+    "fps": 16,
+    "loop": true
+   },
+   "EmberBreak": {
+    "frames": 8,
+    "fps": 24,
+    "loop": false
+   },
+   "StoneBreak": {
+    "frames": 8,
+    "fps": 22,
+    "loop": false
+   },
+   "WispBreak": {
+    "frames": 7,
+    "fps": 24,
+    "loop": false
+   },
+   "EclipseBreak": {
+    "frames": 8,
+    "fps": 24,
+    "loop": false
+   }
+  }
  }
 }

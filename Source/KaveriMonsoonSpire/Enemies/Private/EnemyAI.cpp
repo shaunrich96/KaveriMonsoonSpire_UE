@@ -1,5 +1,6 @@
 #include "EnemyAI.h"
 #include "Bullet.h"
+#include "EnemyShot.h"
 #include "KaveriCharacter.h"
 #include "Kismet/GameplayStatics.h"
 #include "Components/SceneComponent.h"
@@ -67,6 +68,7 @@ void AEnemyAI::BeginPlay()
 	LoadFlipbooks(); // first, because the plain shape hides if there is a picture
 	Super::BeginPlay();
 	StartPosition = GetActorLocation();
+	ShotArt = FEnemyShot::LoadArt();
 	GetCharacterMovement()->MaxWalkSpeed = MoveSpeed;
 	if (EnemyType == EEnemyType::Spirit)
 	{
@@ -264,7 +266,7 @@ void AEnemyAI::ImpBehavior()
 
 	if (ShootTimer >= ShootInterval && Player)
 	{
-		ShootAtPlayer();
+		ThrowEmber();
 		ShootTimer = 0.0f;
 	}
 }
@@ -275,7 +277,7 @@ void AEnemyAI::GuardBehavior()
 
 	if (ShootTimer >= ShootInterval && Player)
 	{
-		ShootAtPlayer();
+		SlamMace();
 		ShootTimer = 0.0f;
 	}
 }
@@ -289,7 +291,10 @@ void AEnemyAI::SpiritBehavior()
 
 	if (ShootTimer >= ShootInterval)
 	{
-		ShootRadial(8);
+		if (++AttackCount % 2 == 1)
+			ShootRadial(8);
+		else
+			ShootHoming(3);
 		ShootTimer = 0.0f;
 	}
 }
@@ -303,67 +308,96 @@ void AEnemyAI::CultistBehavior()
 	}
 }
 
-void AEnemyAI::ShootAtPlayer()
+void AEnemyAI::ThrowEmber()
 {
-	if (!EnemyBulletClass || !FirePoint || !Player)
-		return;
+	SpawnBullet(EEnemyShot::Ember, FEnemyShot::GetLobVelocity(GetWorld(), GetMuzzle(), Player->GetActorLocation(), BulletSpeed));
+}
 
-	FVector Dir = (Player->GetActorLocation() - FirePoint->GetComponentLocation()).GetSafeNormal();
-	SpawnBullet(Dir);
+void AEnemyAI::SlamMace()
+{
+	// The blow sends a wheel rolling at her. If she is on another floor, it knocks a rock loose instead
+	const FVector ToHer = Player->GetActorLocation() - GetActorLocation();
+	if (FMath::Abs(ToHer.Z) < 150.0f)
+		SpawnBullet(EEnemyShot::Wheel, FVector(ToHer.X < 0.0f ? -1.0f : 1.0f, 0.0f, 0.0f) * BulletSpeed * 0.85f);
+	else
+		SpawnBullet(EEnemyShot::Boulder, FEnemyShot::GetLobVelocity(GetWorld(), GetMuzzle(), Player->GetActorLocation(), BulletSpeed));
 }
 
 void AEnemyAI::ShootRadial(int32 Count)
 {
-	if (!EnemyBulletClass || !FirePoint)
-		return;
-
 	for (int32 i = 0; i < Count; ++i)
 	{
 		// Pitch, not yaw: shots must stay in the side-on play plane
-		float Angle = (360.0f / Count) * i;
-		FRotator Rot(Angle, 0.0f, 0.0f);
-		FVector Dir = Rot.RotateVector(FVector(1.0f, 0.0f, 0.0f));
-		SpawnBullet(Dir);
+		SpawnBullet(EEnemyShot::Wisp, FRotator(360.0f / Count * i, 0.0f, 0.0f).RotateVector(FVector::ForwardVector) * BulletSpeed);
+	}
+}
+
+void AEnemyAI::ShootHoming(int32 Count)
+{
+	// They rise from it in a fan before they turn after her
+	for (int32 i = 0; i < Count; ++i)
+	{
+		const float Angle = 90.0f + (i - (Count - 1) / 2.0f) * 45.0f;
+		if (ABullet* Wisp = SpawnBullet(EEnemyShot::Wisp, FRotator(Angle, 0.0f, 0.0f).RotateVector(FVector::ForwardVector) * BulletSpeed * 0.7f))
+		{
+			Wisp->SetMotion(EBulletMotion::Home, 3.5f, 12.0f);
+		}
 	}
 }
 
 void AEnemyAI::ShootBurst(int32 Count)
 {
-	if (!EnemyBulletClass || !FirePoint || !Player)
-		return;
-
-	FVector BaseDir = (Player->GetActorLocation() - FirePoint->GetComponentLocation()).GetSafeNormal();
-	float BaseAngle = FMath::Atan2(BaseDir.Z, BaseDir.X) * 180.0f / PI;
+	const FVector ToHer = Player->GetActorLocation() - GetMuzzle();
+	const float BaseAngle = FMath::RadiansToDegrees(FMath::Atan2(ToHer.Z, ToHer.X));
 
 	for (int32 i = 0; i < Count; ++i)
 	{
-		float Angle = BaseAngle + (i - 1) * 12.0f;
-		FRotator Rot(Angle, 0.0f, 0.0f);
-		FVector Dir = Rot.RotateVector(FVector(1.0f, 0.0f, 0.0f));
-		SpawnBullet(Dir);
+		const float Angle = BaseAngle + (i - (Count - 1) / 2.0f) * 12.0f;
+		SpawnBullet(EEnemyShot::Eclipse, FRotator(Angle, 0.0f, 0.0f).RotateVector(FVector::ForwardVector) * BulletSpeed);
 	}
 }
 
-void AEnemyAI::SpawnBullet(FVector Dir)
+FVector AEnemyAI::GetMuzzle() const
+{
+	if (FirePoint && FirePoint != GetRootComponent())
+		return FirePoint->GetComponentLocation(); // set in a Blueprint
+
+	// Where the attack picture has the hand, the mace, the heart and the lamp staff: ahead of its middle, and above it
+	FVector2D Offset = FVector2D::ZeroVector;
+	switch (EnemyType)
+	{
+	case EEnemyType::Imp: Offset = FVector2D(64.0f, -27.0f); break;
+	case EEnemyType::Guard: Offset = FVector2D(95.0f, -46.0f); break;
+	case EEnemyType::Spirit: Offset = FVector2D(11.0f, 61.0f); break;
+	case EEnemyType::Cultist: Offset = FVector2D(-28.0f, 88.0f); break;
+	default: break;
+	}
+
+	// Never past her, or she could stand inside its reach unharmed
+	const float ToHer = Player ? Player->GetActorLocation().X - GetActorLocation().X : 0.0f;
+	return GetActorLocation() + FVector(FMath::Min(Offset.X, FMath::Abs(ToHer)) * (ToHer > 0.0f ? 1.0f : -1.0f), 0.0f, Offset.Y);
+}
+
+ABullet* AEnemyAI::SpawnBullet(EEnemyShot Kind, const FVector& Velocity)
 {
 	if (!EnemyBulletClass || !GetWorld())
-		return;
-
-	FVector SpawnLoc = FirePoint ? FirePoint->GetComponentLocation() : GetActorLocation();
+		return nullptr;
 
 	FActorSpawnParameters SpawnParams;
 	SpawnParams.Owner = this;
 	SpawnParams.Instigator = GetInstigator();
 
-	ABullet* Bullet = GetWorld()->SpawnActor<ABullet>(EnemyBulletClass, SpawnLoc, Dir.Rotation(), SpawnParams);
+	const FVector Dir = Velocity.GetSafeNormal();
+	ABullet* Bullet = GetWorld()->SpawnActor<ABullet>(EnemyBulletClass, GetMuzzle(), Dir.Rotation(), SpawnParams);
 	if (Bullet)
 	{
-		Bullet->Initialize(Dir, BulletSpeed, BulletDamage, false, FLinearColor::Red, TEXT("Enemy"));
-		if (EnemyBulletClass == ABullet::StaticClass())
+		Bullet->Initialize(Dir, Velocity.Size(), BulletDamage, false, FLinearColor::Red, TEXT("Enemy"));
+		if (EnemyBulletClass == ABullet::StaticClass() && !FEnemyShot::Dress(Bullet, Kind))
 		{
 			Bullet->AddOrb(DefaultBulletMesh, 0.3f);
 		}
 	}
+	return Bullet;
 }
 
 void AEnemyAI::FlipSprite()

@@ -18,7 +18,10 @@ enum class EBulletMotion : uint8
 	Straight,
 	Arc,    // falls, and splashes on whatever it lands on
 	Return, // comes back to the one who threw it
-	Orbit   // circles the one who threw it
+	Orbit,  // circles the one who threw it
+	Roll,   // along the floor, down steps and into pits
+	Weave,  // up and down across its path
+	Home    // turns after Kaveri for a while
 };
 
 UCLASS()
@@ -82,7 +85,26 @@ public:
 	UPaperFlipbook* HitEffect = nullptr;
 
 	UPROPERTY()
+	float HitEffectScale = 0.6f;
+
+	UPROPERTY()
 	EBulletMotion Motion = EBulletMotion::Straight;
+
+	// Arcs always do, with their splash. Rolling shots do too
+	UPROPERTY()
+	bool bStopsAtWalls = false;
+
+	// Kaveri's shots destroy the enemies' shots they touch, except these
+	UPROPERTY()
+	bool bUnbreakable = false;
+
+	static constexpr float ArcGravityScale = 1.6f;
+
+	// Without a front, its picture stays upright and is only mirrored when it flies left. Call after Initialize
+	void SetPointsAhead(bool bPointsAhead);
+
+	// Ends it with its hit effect
+	void Break();
 
 protected:
 	virtual void BeginPlay() override;
@@ -108,6 +130,12 @@ private:
 
 	void UpdateReturn(float DeltaSeconds);
 	void UpdateOrbit(float DeltaSeconds);
+	void UpdateRoll(float DeltaSeconds);
+	void UpdateHome(float DeltaSeconds);
+
+	// Where it was a frame ago, so that fast shots can't jump past each other
+	FVector LastLocation = FVector::ZeroVector;
+	void DestroyEnemyShots();
 	bool HasLanded(const FVector& From) const;
 	void PlayHitEffect(const FVector& Location);
 
