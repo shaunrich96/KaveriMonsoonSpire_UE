@@ -183,6 +183,16 @@
     "frames": 8,
     "fps": 24,
     "loop": false
+   },
+   "Leaf": {
+    "frames": 8,
+    "fps": 14,
+    "loop": true
+   },
+   "LeafBreak": {
+    "frames": 8,
+    "fps": 22,
+    "loop": false
    }
   }
  }

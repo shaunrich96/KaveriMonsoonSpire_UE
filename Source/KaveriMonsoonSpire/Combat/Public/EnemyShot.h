@@ -14,7 +14,8 @@ enum class EEnemyShot : uint8
 	Boulder, // carved granite, falls in an arc
 	Wheel,   // a stone chariot wheel that rolls along the floor
 	Wisp,    // spirit light, passes through walls
-	Eclipse  // a black sun that weaves up and down
+	Eclipse, // a black sun that weaves up and down
+	Leaf     // a page of the Archivist's palm-leaf book, flies straight
 };
 
 struct FEnemyShot
