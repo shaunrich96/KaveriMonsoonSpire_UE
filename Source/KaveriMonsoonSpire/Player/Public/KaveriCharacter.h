@@ -28,7 +28,10 @@ enum class EKaveriAnim : uint8
 	Dash,
 	Hurt,
 	Turn,
-	Impaled
+	Impaled,
+	Crouch,
+	CrouchWalk,
+	CrouchAttack
 };
 
 USTRUCT(BlueprintType)
@@ -166,6 +169,9 @@ public:
 
 	virtual void CalcCamera(float DeltaTime, struct FMinimalViewInfo& OutResult) override;
 
+	virtual void OnStartCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust) override;
+	virtual void OnEndCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust) override;
+
 	// How far the camera looks above her, so the ground doesn't fill half the screen
 	static constexpr float CameraRise = 130.0f;
 
@@ -190,6 +196,13 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	void OnDashReleased();
 
+	// She ducks for as long as it is held, on the ground
+	UFUNCTION(BlueprintCallable, Category = "Input")
+	void OnCrouchPressed();
+
+	UFUNCTION(BlueprintCallable, Category = "Input")
+	void OnCrouchReleased();
+
 	// Holding dash makes her run on, faster, when the dash is over
 	UFUNCTION(BlueprintPure, Category = "Movement")
 	bool IsSprinting() const { return bSprinting; }
@@ -207,6 +220,9 @@ public:
 	// 0 when attack isn't held, 1 when letting go will release the special attack
 	UFUNCTION(BlueprintPure, Category = "Combat")
 	float GetCharge() const;
+
+	// In the middle of a somersault
+	bool IsSpinning() const;
 
 	// The attack she is in the middle of, or null
 	const FWeaponMove* GetCurrentMove() const { return Move; }
@@ -248,22 +264,30 @@ protected:
 
 	// Fluid movement parameters
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fluid Movement")
-	float GroundAcceleration = 2800.0f;
+	float GroundAcceleration = 4200.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fluid Movement")
-	float GroundDeceleration = 3200.0f;
+	float GroundDeceleration = 4800.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fluid Movement")
-	float AirAcceleration = 1200.0f;
+	float AirAcceleration = 1800.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fluid Movement")
-	float AirDeceleration = 800.0f;
+	float AirDeceleration = 1800.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fluid Movement")
 	float TurnAroundThreshold = 0.3f; // Input direction change threshold for turn animation
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fluid Movement")
 	float MaxTurnSpeed = 1800.0f; // Degrees per second for instant turn
+
+	// How fast the ground passes under her feet when the run is played as drawn. Faster or slower,
+	// the run is played faster or slower too, so that her feet don't slide
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fluid Movement")
+	float DrawnRunSpeed = 330.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fluid Movement")
+	float CrouchSpeed = 130.0f;
 
 	// Jump buffering & coyote time
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Jumping")
@@ -281,19 +305,19 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Jumping")
 	float MaxJumpVelocity = 1300.0f; // rises about 370; the lowest platforms are 300 above the floor
 
-	// Summersault jump parameters
+	// A second jump in the air, from wherever she is. It rises further than the first, and she somersaults
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Jumping")
-	float SummersaultSpeedThreshold = 400.0f; // Min speed to trigger summersault
+	float DoubleJumpVelocity = 1400.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Jumping")
-	float DoubleTapJumpWindow = 0.25f; // Time window for double-tap jump
+	float SummersaultTime = 0.6f;
 
 	// Landing recovery
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Landing")
 	float LandingLagTime = 0.1f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Landing")
-	float HardLandingVelocityThreshold = 1600.0f; // above the speed she lands at after a plain jump
+	float HardLandingVelocityThreshold = 2000.0f; // above the speed she lands at after a double jump
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Landing")
 	float HardLandingLagTime = 0.25f;
@@ -313,8 +337,10 @@ protected:
 	float CameraFollowSpeed = 8.0f;
 
 	// Dash parameters
+	// Every dash covers this much in this time, either way, on the ground and in the air.
+	// Only faster movement (the Speed Up pickup and the Monsoon Step skill) makes it longer
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
-	float DashSpeed = 1200.0f;
+	float DashDistance = 400.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
 	float DashDuration = 0.25f;
@@ -322,11 +348,13 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
 	float DashCooldownDuration = 0.5f;
 
+	// After a dash she has to touch the ground before the next one
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
 	bool bAllowAirDash = true;
 
+	// How far ahead of her a dash breaks walls and pots
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
-	int32 MaxAirDashes = 1;
+	float DashBreakReach = 60.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
 	bool bDashCancelIntoAttack = true;
@@ -340,9 +368,9 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
 	float DashTrailSpawnRate = 0.02f;
 
-	// Times her normal speed. Her dash is nearly four times as fast
+	// Times her normal speed. Her dash is over three times as fast
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
-	float SprintSpeed = 2.0f;
+	float SprintSpeed = 1.5f;
 
 private:
 	// Flipbooks kept loaded while she is in play
@@ -374,7 +402,6 @@ private:
 	FVector2D AimInput = FVector2D::ZeroVector;
 	float BaseWalkSpeed = 0.0f; // walk speed before power-ups and skills
 
-	FTimerHandle DashTimerHandle;
 	FTimerHandle JumpTimerHandle;
 	bool bWasInAir = false;
 
@@ -413,26 +440,38 @@ private:
 	bool bSnapCamera = true;
 	bool bIsInLandingLag = false;
 
-	// Summersault jump state
-	bool bIsSummersaulting = false;
+	// Double jump state
+	bool bLeftGroundByJump = false;
+	bool bDoubleJumpUsed = false;
+	bool bIsSummersaulting = false; // for as long as she spins
 	bool bSummersaultForward = false;
-	float LastJumpTime = 0.0f;
-	bool bQueuedSummersault = false;
+	float SummersaultSeconds = 0.0f;
+
+	bool bCrouchHeld = false;
 
 	// Dash state
-	int32 AirDashesUsed = 0;
-	float DashTimer = 0.0f;
+	bool bDashReady = true; // she has touched the ground since the last one
+	uint16 DashMotion = 0; // the movement that carries her, in the movement component
+	float DashSeconds = 0.0f;
 	bool bDashHeld = false;
+	bool bDashAsked = false;
 	bool bSprinting = false;
 	float MoveInput = 0.0f; // left and right keys or stick, this frame
-	FVector DashDirection;
+	float DashWay = 1.0f; // 1 to the right, -1 to the left
+	bool bPassesEnemies = false;
 
 	float DashCooldownTimer = 0.0f;
 
 	bool HasWonLevel() const;
 	void EndDash();
 	void UpdateDash(float DeltaSeconds);
+	void BreakAhead();
+	void SetPassesEnemies(bool bPasses);
 	void UpdateSprint();
+	void UpdateCrouch();
+	void DoubleJump();
+	float GetRunRate() const;
+	void PutSpriteAtFeet();
 	void ShowAfterImages(bool bShow);
 	void MoveRight(float Value);
 	void AimX(float Value);

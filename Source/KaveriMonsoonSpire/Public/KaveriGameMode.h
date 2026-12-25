@@ -105,7 +105,7 @@ public:
 	// Seconds since the game over screen came up
 	float GetGameOverSeconds() const { return GetWorld()->GetTimeSeconds() - GameOverTime; }
 
-	// Reloads the map and puts her back at the start of the level she died in
+	// Reloads the map for a new climb from level 1, with the skills she has bought
 	UFUNCTION(BlueprintCallable, Category = "Game")
 	void RetryLevel();
 

@@ -17,7 +17,7 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 | **Weapon arsenal (5)** | Veena Blade, Thunder Bow, Monsoon Gourd, Temple Bell, Lotus Shuriken. Each has its own ground, air and held attack, see [Art/Weapons](Art/Weapons/README.md). Skills unlock all but the first. |
 | **Switch strike** | The first attack within a second of switching weapons is faster and does 1 more damage. Switching also cuts the old attack short. |
 | **Power-ups** | From chests and sometimes from beaten enemies: heal, rapid fire, spread shot, damage, shield, speed. Pots drop raindrops. |
-| **Persistent skill tree** | 12 skills, bought with raindrops and kept between runs. |
+| **Persistent skill tree** | 12 skills, bought with raindrops and kept for good. Dying sends her back to level 1 without the raindrops she hasn't spent. |
 | **Controller support** | Xbox and PlayStation controllers. |
 
 Not made yet: sounds and music (the code is there, the files aren't), a title menu, the hub and the hidden Monsoon Sanctum levels.
@@ -28,18 +28,19 @@ Not made yet: sounds and music (the code is there, the files aren't), a title me
 | Key | Action |
 |-----|--------|
 | A/D or Left/Right | Move |
-| Space / W | Jump |
-| Z | Attack; hold and let go for the weapon's special |
-| X | Dash. Hold to sprint |
+| Space / W | Jump. Again in the air for a higher second jump |
+| S / Left Ctrl | Crouch |
+| Left click (or Z) | Attack; hold and let go for the weapon's special |
+| Left Shift (or X) | Dash, once until she touches the ground again. It breaks walls and pots. Hold to sprint |
 | 1–5 | Pick a weapon |
 | Q / E | Previous / next weapon |
-| S | Open skill tree |
+| T | Open skill tree |
 | Esc | Pause |
 
 ### Xbox / PlayStation Controller
 | Controller Button | Action |
 |-------------------|--------|
-| Left Stick | Move |
+| Left Stick | Move. Down to crouch |
 | A (Xbox) / Cross (PS) | Jump |
 | B (Xbox) / Circle (PS) | Dash. Hold to sprint |
 | X (Xbox) / Square (PS) | Attack; hold and let go for the special |

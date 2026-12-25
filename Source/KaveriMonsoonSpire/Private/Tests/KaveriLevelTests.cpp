@@ -83,6 +83,8 @@ namespace
 				++Falls;
 				Stop();
 				Kaveri->StartLevelAt(Safe);
+				LandingX = 0.0; // of the jump that failed
+				bNeedsDash = false;
 				return;
 			}
 			if (FPlay::OnGround() && Kaveri->GetMovementBase() && !Cast<AMovingPlatform>(Kaveri->GetMovementBase()->GetOwner())
@@ -256,7 +258,7 @@ namespace
 				const double Height = Hit.ImpactPoint.Z - Feet;
 				const double Gravity = 980.0 * 2.2;
 				const double Seconds = (1300.0 + FMath::Sqrt(FMath::Max(0.0, 1300.0 * 1300.0 - 2.0 * Gravity * Height))) / Gravity;
-				const double Reach = 320.0 * Seconds - 25.0;
+				const double Reach = 480.0 * Seconds - 25.0;
 				if (Height > 360.0 || Away > Reach + 220.0)
 				{
 					return false;
@@ -994,6 +996,43 @@ bool FKaveriSimpleBossTest::RunTest(const FString& Parameters)
 		TestEqual(TEXT("At half health, damage from her weapons brings on phase 2"), Boss->CurrentPhase, 2);
 		Boss->TakeDamage(1000, FDamageEvent(), nullptr, nullptr);
 		TestTrue(TEXT("Beating it wins the level"), FPlay::Game()->CurrentGameState == EGameState::LevelEnd);
+	});
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriLevelResetTest, "Kaveri.Play.DeathStartsTheClimbAgain", KaveriPlayTests::Flags)
+bool FKaveriLevelResetTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	TSharedRef<FIntVector> Before = MakeShared<FIntVector>();
+	const auto Contents = []() { return FIntVector(Count<AEnemyBase>(), Count<APot>(), Count<AChest>()); };
+	OpenGame(P);
+	P->Do([this, Before, Contents]()
+	{
+		*Before = Contents();
+		TestTrue(TEXT("Level 1 has enemies, pots and a chest"), Before->X > 0 && Before->Y > 0 && Before->Z > 0);
+		for (TActorIterator<AEnemyBase> It(FPlay::World()); It; ++It)
+		{
+			It->Destroy();
+		}
+		for (TActorIterator<ALevelProp> It(FPlay::World()); It; ++It)
+		{
+			It->Destroy();
+		}
+	});
+	LoadLevel(P, 3);
+	P->Do([]() { FPlay::Kaveri()->InvulnTimer = 0.0f; FPlay::Kaveri()->TakeKaveriDamage(100); });
+	P->Wait(1.2f);
+	P->ExpectNewMap();
+	P->Tap(EKeys::SpaceBar);
+	P->UntilNewMap();
+	P->Do([this, Before, Contents]()
+	{
+		TestEqual(TEXT("Dying on level 4 leads back to level 1"), FPlay::Game()->CurrentLevelIndex, 0);
+		TestTrue(TEXT("Everything in it is back"), Contents() == *Before);
+		TestEqual(TEXT("The level is built once"), Count<AExitDoor>(), 1);
+		TestTrue(TEXT("She is at its start"), FPlay::Kaveri()->GetActorLocation().X < 400.0f);
 	});
 	P->Finish();
 	return true;

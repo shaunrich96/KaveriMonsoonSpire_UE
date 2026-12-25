@@ -189,7 +189,7 @@ void AKaveriHUD::DrawHUD()
 	{
 	case EGameState::GameOver:
 		// Darkens slowly, so her defeat animation (3 seconds) can be seen
-		DrawScreen(TEXT("GAME OVER"), TEXT("Press jump to try again"), GM->CanRetry(), FMath::Clamp(GM->GetGameOverSeconds() / 3.0f, 0.0f, 1.0f));
+		DrawScreen(TEXT("GAME OVER"), TEXT("Press jump to climb again from level 1"), GM->CanRetry(), FMath::Clamp(GM->GetGameOverSeconds() / 3.0f, 0.0f, 1.0f));
 		break;
 	case EGameState::LevelEnd:
 		DrawScreen(TEXT("LEVEL CLEAR"), TEXT("Press jump to continue"), GM->CanContinue());
@@ -209,7 +209,7 @@ void AKaveriHUD::DrawHUD()
 		DrawFrame(TEXT("Panel"), Middle - 480.0f, 84.0f, 960.0f, 572.0f, 20.0f);
 		DrawLetters(TEXT("SKILL TREE"), KaveriUIArt::Gold, Middle, 14.0f, 5.0f, 0.5f);
 		DrawPiece(TEXT("Divider"), Middle - 160.0f, 52.0f, 320.0f, 44.0f);
-		DrawLetters(TEXT("Press S or Y / Triangle to close"), KaveriUIArt::Cream, Middle, 674.0f, 2.0f, 0.5f);
+		DrawLetters(TEXT("Press T or Y / Triangle to close"), KaveriUIArt::Cream, Middle, 674.0f, 2.0f, 0.5f);
 		break;
 	}
 	default:
@@ -425,14 +425,15 @@ void AKaveriHUD::DrawControls()
 {
 	static const TCHAR* const Controls[][3] = {
 		{TEXT("Move"), TEXT("A D / Arrows"), TEXT("Left stick")},
-		{TEXT("Jump"), TEXT("Space / W"), TEXT("A / Cross")},
-		{TEXT("Attack, hold to charge"), TEXT("Z"), TEXT("X / Square")},
-		{TEXT("Dash, hold to sprint"), TEXT("X"), TEXT("B / Circle")},
+		{TEXT("Jump, again in the air"), TEXT("Space / W"), TEXT("A / Cross")},
+		{TEXT("Crouch"), TEXT("S / Left Ctrl"), TEXT("Stick down")},
+		{TEXT("Attack, hold to charge"), TEXT("Left click"), TEXT("X / Square")},
+		{TEXT("Dash, hold to sprint"), TEXT("Left Shift"), TEXT("B / Circle")},
 		{TEXT("Weapons"), TEXT("1-5 / Q E"), TEXT("LB RB")},
-		{TEXT("Skill tree"), TEXT("S"), TEXT("Y / Triangle")}};
+		{TEXT("Skill tree"), TEXT("T"), TEXT("Y / Triangle")}};
 
 	const float Left = GetScreenWidth() * 0.5f - 400.0f;
-	DrawFrame(TEXT("Panel"), Left, 316.0f, 800.0f, 274.0f, 20.0f);
+	DrawFrame(TEXT("Panel"), Left, 316.0f, 800.0f, 307.0f, 20.0f);
 	DrawLetters(TEXT("Keyboard"), KaveriUIArt::Gold, Left + 370.0f, 338.0f, 2.0f);
 	DrawLetters(TEXT("Controller"), KaveriUIArt::Gold, Left + 600.0f, 338.0f, 2.0f);
 	float Y = 372.0f;
