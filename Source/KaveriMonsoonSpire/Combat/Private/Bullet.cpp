@@ -12,6 +12,7 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "PaperFlipbook.h"
 #include "PaperFlipbookComponent.h"
 #include "PaperSpriteComponent.h"
@@ -56,6 +57,7 @@ ABullet::ABullet()
 void ABullet::BeginPlay()
 {
 	Super::BeginPlay();
+	LastLocation = CollisionComponent->GetComponentLocation();
 
 	if (MovementComponent)
 	{
@@ -74,8 +76,9 @@ void ABullet::Tick(float DeltaSeconds)
 		return;
 	}
 
-	if (Look && LookLift > 0.0f)
+	if (Look)
 	{
+		// Every frame, because the picture turns with the shot
 		LookLift = FMath::Max(0.0f, LookLift - 160.0f * DeltaSeconds);
 		Look->SetWorldLocation(CollisionComponent->GetComponentLocation() + FVector(0.0f, 4.0f, LookLift));
 	}
@@ -93,10 +96,124 @@ void ABullet::Tick(float DeltaSeconds)
 		const FVector Here = CollisionComponent->GetComponentLocation();
 		if (HasLanded(Here - MovementComponent->Velocity * DeltaSeconds))
 		{
-			PlayHitEffect(Here);
-			ReturnToPool();
+			Break();
+			return;
 		}
 	}
+	else if (Motion == EBulletMotion::Roll)
+	{
+		UpdateRoll(DeltaSeconds);
+	}
+	else if (Motion == EBulletMotion::Weave)
+	{
+		constexpr float Width = 24.0f;
+		constexpr float Pace = 8.0f;
+		const FVector Across(-Direction.Z, 0.0f, Direction.X);
+		MovementComponent->Velocity = Direction * Speed + Across * (Width * Pace * FMath::Cos(Pace * Timer));
+	}
+	else if (Motion == EBulletMotion::Home)
+	{
+		UpdateHome(DeltaSeconds);
+	}
+
+	if (IsActorBeingDestroyed())
+		return;
+
+	if (bStopsAtWalls && HasLanded(LastLocation))
+	{
+		Break();
+		return;
+	}
+
+	if (BulletOwner == TEXT("Player"))
+	{
+		DestroyEnemyShots();
+	}
+	LastLocation = CollisionComponent->GetComponentLocation();
+}
+
+void ABullet::DestroyEnemyShots()
+{
+	// Forgiving, because two small shots rarely meet head on
+	constexpr float Margin = 16.0f;
+	const FVector Here = CollisionComponent->GetComponentLocation();
+
+	for (TActorIterator<ABullet> It(GetWorld()); It; ++It)
+	{
+		ABullet* Shot = *It;
+		if (Shot->BulletOwner != TEXT("Enemy") || Shot->bUnbreakable)
+			continue;
+
+		// How close they came during this frame, seen from the enemy's shot
+		const FVector Before = LastLocation - Shot->LastLocation;
+		const FVector Now = Here - Shot->CollisionComponent->GetComponentLocation();
+		const float Reach = CollisionComponent->GetScaledSphereRadius() + Shot->CollisionComponent->GetScaledSphereRadius() + Margin;
+		if (FMath::PointDistToSegment(FVector::ZeroVector, Before, Now) < Reach)
+		{
+			Shot->Break(); // hers flies on
+		}
+	}
+}
+
+void ABullet::UpdateRoll(float DeltaSeconds)
+{
+	const float Radius = CollisionComponent->GetScaledSphereRadius();
+	const float Way = Direction.X < 0.0f ? -1.0f : 1.0f;
+	const FVector Here = CollisionComponent->GetComponentLocation();
+
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(BulletRolling), false, this);
+	Params.AddIgnoredActor(GetOwner());
+	FHitResult Hit;
+	if (GetWorld()->LineTraceSingleByChannel(Hit, Here, Here + FVector(Way * Radius, 0.0f, 0.0f), ECC_Visibility, Params) && !Cast<ALevelProp>(Hit.GetActor()))
+	{
+		Break();
+		return;
+	}
+
+	FVector Velocity(Way * Speed, 0.0f, MovementComponent->Velocity.Z);
+	const float Drop = FMath::Max(12.0f, -Velocity.Z * DeltaSeconds);
+	if (Velocity.Z <= 0.0f && GetWorld()->LineTraceSingleByChannel(Hit, Here, Here - FVector(0.0f, 0.0f, Radius + Drop), ECC_Visibility, Params) && !Cast<ALevelProp>(Hit.GetActor()))
+	{
+		CollisionComponent->SetWorldLocation(FVector(Here.X, Here.Y, Hit.ImpactPoint.Z + Radius));
+		Velocity.Z = 0.0f;
+	}
+	else
+	{
+		Velocity.Z += GetWorld()->GetGravityZ() * ArcGravityScale * DeltaSeconds;
+	}
+	MovementComponent->Velocity = Velocity;
+}
+
+void ABullet::UpdateHome(float DeltaSeconds)
+{
+	constexpr float HomingTime = 2.0f;
+	constexpr float DegreesPerSecond = 100.0f; // slow enough to be led past her
+	const AKaveriCharacter* Kaveri = Cast<AKaveriCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0));
+	if (Timer > HomingTime || !Kaveri || Kaveri->IsDead())
+		return;
+
+	const FVector ToHer = Kaveri->GetActorLocation() - CollisionComponent->GetComponentLocation();
+	const FVector& Velocity = MovementComponent->Velocity;
+	const float Heading = FMath::RadiansToDegrees(FMath::Atan2(Velocity.Z, Velocity.X));
+	const float Wanted = FMath::RadiansToDegrees(FMath::Atan2(ToHer.Z, ToHer.X));
+	const float Turn = FMath::Clamp(FMath::FindDeltaAngleDegrees(Heading, Wanted), -DegreesPerSecond * DeltaSeconds, DegreesPerSecond * DeltaSeconds);
+	const float Radians = FMath::DegreesToRadians(Heading + Turn);
+	MovementComponent->Velocity = Speed * FVector(FMath::Cos(Radians), 0.0f, FMath::Sin(Radians));
+}
+
+void ABullet::SetPointsAhead(bool bPointsAhead)
+{
+	MovementComponent->bRotationFollowsVelocity = bPointsAhead;
+	if (!bPointsAhead)
+	{
+		CollisionComponent->SetWorldRotation(FRotator(0.0f, Direction.X < 0.0f ? 180.0f : 0.0f, 0.0f));
+	}
+}
+
+void ABullet::Break()
+{
+	PlayHitEffect(CollisionComponent->GetComponentLocation());
+	ReturnToPool();
 }
 
 void ABullet::SetLook(UPaperFlipbook* Flipbook, float Scale, float Lift)
@@ -124,7 +241,7 @@ void ABullet::SetMotion(EBulletMotion InMotion, float InLifetime, float Size)
 
 	if (Motion == EBulletMotion::Arc)
 	{
-		MovementComponent->ProjectileGravityScale = 1.6f;
+		MovementComponent->ProjectileGravityScale = ArcGravityScale;
 	}
 	else if (Motion == EBulletMotion::Orbit)
 	{
@@ -181,7 +298,7 @@ bool ABullet::HasLanded(const FVector& From) const
 
 void ABullet::PlayHitEffect(const FVector& Location)
 {
-	AWeaponEffect::Play(GetWorld(), HitEffect, Location, 0.6f);
+	AWeaponEffect::Play(GetWorld(), HitEffect, Location, HitEffectScale);
 }
 
 void ABullet::Initialize(FVector InDir, float InSpeed, float InDmg, bool bInPierces, FLinearColor InColor, FString InOwner)
@@ -261,7 +378,7 @@ void ABullet::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherA
 		if (AKaveriCharacter* Player = Cast<AKaveriCharacter>(OtherActor))
 		{
 			Player->TakeKaveriDamage(1);
-			ReturnToPool();
+			Break();
 		}
 	}
 }
