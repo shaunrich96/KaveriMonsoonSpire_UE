@@ -12,16 +12,24 @@ EAL = unreal.EditorAssetLibrary
 TOOLS = unreal.AssetToolsHelpers.get_asset_tools()
 
 
-def import_sheet(sheet, root):
-    """Imports one sheet, and returns its sprites by name."""
-    path = os.path.join(HERE, sheet)
+def import_file(path, folder):
     task = unreal.AssetImportTask()
     task.set_editor_property('filename', path)
-    task.set_editor_property('destination_path', root)
+    task.set_editor_property('destination_path', folder)
     task.set_editor_property('automated', True)
     task.set_editor_property('replace_existing', True)
     task.set_editor_property('save', True)
     TOOLS.import_asset_tasks([task])
+
+
+def import_sheet(sheet, root):
+    """Imports one sheet, and returns its sprites by name."""
+    path = os.path.join(HERE, sheet)
+    picture = os.path.splitext(path)[0] + '.png'
+    had_picture = EAL.does_asset_exist(root + '/Textures/' + os.path.basename(picture)[:-4])
+    import_file(path, root)
+    if had_picture:     # the sheet importer keeps the old picture
+        import_file(picture, root + '/Textures')
 
     wanted = json.load(open(path))['frames']
     found = {}
