@@ -273,6 +273,10 @@ void AKaveriGameMode::HandlePlayerDeath()
 {
 	GameOverTime = GetWorld()->GetTimeSeconds();
 	SetGameState(EGameState::GameOver);
+
+	// Death ends the climb and costs the raindrops she hasn't spent. Skills are kept. Saved now, so quitting doesn't get them back
+	Raindrops = 0;
+	SaveProgress();
 }
 
 bool AKaveriGameMode::CanRetry() const
@@ -285,7 +289,7 @@ void AKaveriGameMode::RetryLevel()
 	if (!CanRetry())
 		return;
 
-	ReloadMap(CurrentLevelIndex);
+	ReloadMap(0);
 }
 
 void AKaveriGameMode::ReloadMap(int32 LevelIndex)
