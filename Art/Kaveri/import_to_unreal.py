@@ -12,14 +12,21 @@ BOOKS = ROOT + '/Flipbooks'
 EAL = unreal.EditorAssetLibrary
 
 
-def import_sheet():
+def import_file(name, folder):
     task = unreal.AssetImportTask()
-    task.set_editor_property('filename', os.path.join(HERE, 'Kaveri_Sheet.paper2dsprites'))
-    task.set_editor_property('destination_path', ROOT)
+    task.set_editor_property('filename', os.path.join(HERE, name))
+    task.set_editor_property('destination_path', folder)
     task.set_editor_property('automated', True)
     task.set_editor_property('replace_existing', True)
     task.set_editor_property('save', True)
     unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+
+
+def import_sheet():
+    had_picture = EAL.does_asset_exist(ROOT + '/Textures/Kaveri_Sheet')
+    import_file('Kaveri_Sheet.paper2dsprites', ROOT)
+    if had_picture:     # the sheet importer keeps the old picture
+        import_file('Kaveri_Sheet.png', ROOT + '/Textures')
 
 
 def assets_of(cls):

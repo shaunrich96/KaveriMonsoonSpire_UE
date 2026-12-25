@@ -5,7 +5,11 @@
 #include "Components/SceneComponent.h"
 #include "Engine/StaticMesh.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "PaperFlipbook.h"
+#include "PaperFlipbookComponent.h"
 #include "PaperSpriteComponent.h"
+#include "PlaceholderShape.h"
+#include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -18,6 +22,27 @@ AEnemyAI::AEnemyAI()
 	DefaultBulletMesh = SphereMesh.Object;
 
 	GetCharacterMovement()->bCanWalkOffLedges = false;
+
+	// A little behind Kaveri, so she is never hidden
+	Sprite = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Sprite"));
+	Sprite->SetupAttachment(GetRootComponent());
+	Sprite->SetRelativeLocation(FVector(0.0f, -3.0f, -GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight()));
+	Sprite->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Sprite->SetGenerateOverlapEvents(false);
+
+	auto AddFlipbooks = [this](const TCHAR* Enemy, std::initializer_list<const TCHAR*> Anims)
+	{
+		for (const TCHAR* Anim : Anims)
+		{
+			const FString Name = FString::Printf(TEXT("%s_%s"), Enemy, Anim);
+			const FString Path = FString::Printf(TEXT("/Game/Enemies/Flipbooks/FB_%s.FB_%s"), *Name, *Name);
+			Flipbooks.Add(FName(*Name), TSoftObjectPtr<UPaperFlipbook>(FSoftObjectPath(Path)));
+		}
+	};
+	AddFlipbooks(TEXT("Imp"), { TEXT("Idle"), TEXT("Move"), TEXT("Attack"), TEXT("Hit"), TEXT("Defeat") });
+	AddFlipbooks(TEXT("Guard"), { TEXT("Idle"), TEXT("Move"), TEXT("Attack"), TEXT("Hit"), TEXT("Defeat") });
+	AddFlipbooks(TEXT("Spirit"), { TEXT("Idle"), TEXT("Attack"), TEXT("Hit"), TEXT("Defeat") });
+	AddFlipbooks(TEXT("Cultist"), { TEXT("Idle"), TEXT("Attack"), TEXT("Hit"), TEXT("Defeat") });
 }
 
 FLinearColor AEnemyAI::GetPlaceholderColor() const
@@ -39,6 +64,7 @@ FLinearColor AEnemyAI::GetPlaceholderColor() const
 
 void AEnemyAI::BeginPlay()
 {
+	LoadFlipbooks(); // first, because the plain shape hides if there is a picture
 	Super::BeginPlay();
 	StartPosition = GetActorLocation();
 	GetCharacterMovement()->MaxWalkSpeed = MoveSpeed;
@@ -72,6 +98,102 @@ void AEnemyAI::Tick(float DeltaSeconds)
 
 	// The base class Tick already runs UpdateAI
 	ShootTimer += DeltaSeconds;
+	UpdateAnim(DeltaSeconds);
+}
+
+void AEnemyAI::LoadFlipbooks()
+{
+	if (PlaceholderShape::HasArt(this, Placeholder))
+		return;
+
+	const FString Enemy = StaticEnum<EEnemyType>()->GetNameStringByValue(static_cast<int64>(EnemyType));
+	for (const EEnemyAnim Anim : { EEnemyAnim::Idle, EEnemyAnim::Move, EEnemyAnim::Attack, EEnemyAnim::Hit, EEnemyAnim::Defeat })
+	{
+		const FName Name(*(Enemy + TEXT("_") + StaticEnum<EEnemyAnim>()->GetNameStringByValue(static_cast<int64>(Anim))));
+		const TSoftObjectPtr<UPaperFlipbook>* Path = Flipbooks.Find(Name);
+		if (UPaperFlipbook* Flipbook = Path ? Path->LoadSynchronous() : nullptr)
+		{
+			LoadedFlipbooks.Add(Anim, Flipbook);
+		}
+	}
+
+	Sprite->SetRelativeScale3D(FVector(SpritePixelScale));
+	if (EnemyType == EEnemyType::Spirit)
+	{
+		PlaceholderShape::MakeSeeThrough(Sprite); // thin smoke and hair
+	}
+	PlayAnim(EEnemyAnim::Idle);
+}
+
+void AEnemyAI::PlayAnim(EEnemyAnim Anim)
+{
+	CurrentAnim = Anim;
+
+	UPaperFlipbook* const* Found = LoadedFlipbooks.Find(Anim);
+	if (!Found && Anim == EEnemyAnim::Move)
+	{
+		Found = LoadedFlipbooks.Find(EEnemyAnim::Idle);
+	}
+	if (!Found)
+		return;
+
+	const bool bLoops = Anim == EEnemyAnim::Idle || Anim == EEnemyAnim::Move;
+	if (Sprite->GetFlipbook() != *Found || !bLoops)
+	{
+		Sprite->SetFlipbook(*Found);
+		Sprite->SetLooping(bLoops);
+		Sprite->PlayFromStart();
+	}
+}
+
+void AEnemyAI::UpdateAnim(float DeltaSeconds)
+{
+	const bool bWasAttacking = IsAttacking();
+	AttackTimeLeft = FMath::Max(0.0f, AttackTimeLeft - DeltaSeconds);
+	const bool bShotIsNear = ShootTimer >= ShootInterval - AttackLeadTime && ShootTimer < ShootInterval;
+	if (!bWasAttacking && bShotIsNear && Player)
+	{
+		AttackTimeLeft = AttackTime;
+		PlayAnim(EEnemyAnim::Attack);
+	}
+
+	const float Speed = GetVelocity().X;
+	const bool bWalking = EnemyType != EEnemyType::Spirit && FMath::Abs(Speed) > 10.0f;
+	const bool bBusy = IsAttacking() || (CurrentAnim == EEnemyAnim::Hit && Sprite->IsPlaying());
+	if (!bBusy)
+	{
+		PlayAnim(bWalking ? EEnemyAnim::Move : EEnemyAnim::Idle);
+	}
+
+	// Drawn facing left. It looks where it walks, and at her when it stands or attacks
+	float Facing = 0.0f;
+	if (bWalking && !IsAttacking())
+		Facing = Speed;
+	else if (Player)
+		Facing = Player->GetActorLocation().X - GetActorLocation().X;
+	if (FMath::Abs(Facing) > 5.0f)
+	{
+		Sprite->SetRelativeRotation(FRotator(0.0f, Facing > 0.0f ? 180.0f : 0.0f, 0.0f));
+	}
+}
+
+float AEnemyAI::TakeDamage(float Amount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser)
+{
+	const bool bWasDead = bIsDead;
+	const float Taken = Super::TakeDamage(Amount, DamageEvent, EventInstigator, DamageCauser);
+	if (bWasDead)
+		return Taken;
+
+	if (!bIsDead)
+	{
+		PlayAnim(EEnemyAnim::Hit);
+	}
+	else if (LoadedFlipbooks.Contains(EEnemyAnim::Defeat))
+	{
+		PlayAnim(EEnemyAnim::Defeat);
+		SetLifeSpan(Sprite->GetFlipbookLength());
+	}
+	return Taken;
 }
 
 void AEnemyAI::UpdateAI()
@@ -97,6 +219,13 @@ void AEnemyAI::UpdateAI()
 
 void AEnemyAI::Patrol(float DeltaSeconds)
 {
+	// It stands still to attack
+	if (IsAttacking())
+	{
+		BlockedTime = 0.0f;
+		return;
+	}
+
 	// Set from the side it is on, not flipped, so one long frame can't leave it turning back and forth outside its range
 	const float Offset = GetActorLocation().X - StartPosition.X;
 	int32 NewDirection = Direction;
@@ -231,8 +360,8 @@ void AEnemyAI::SpawnBullet(FVector Dir)
 
 void AEnemyAI::FlipSprite()
 {
-	if (UPaperSpriteComponent* Sprite = FindComponentByClass<UPaperSpriteComponent>())
+	if (UPaperSpriteComponent* OwnPicture = FindComponentByClass<UPaperSpriteComponent>())
 	{
-		Sprite->SetRelativeScale3D(Direction < 0 ? FVector(-1.0f, 1.0f, 1.0f) : FVector(1.0f, 1.0f, 1.0f));
+		OwnPicture->SetRelativeScale3D(Direction < 0 ? FVector(-1.0f, 1.0f, 1.0f) : FVector(1.0f, 1.0f, 1.0f));
 	}
 }

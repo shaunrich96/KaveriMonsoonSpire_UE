@@ -4,10 +4,13 @@
 #include "GameFramework/Actor.h"
 #include "LevelTiles.generated.h"
 
+class UPaperSprite;
+class UPaperSpriteComponent;
 class UPrimitiveComponent;
 class UStaticMeshComponent;
 
-// The plain blocks ALevelGenerator builds with until there is tile art. Blueprints set on the generator replace them
+// The blocks ALevelGenerator builds with. They show the temple art once it is imported, and plain shapes until then.
+// Blueprints set on the generator replace them
 
 // A solid 100 x 100 unit block, used for floors, platforms and end walls
 UCLASS()
@@ -24,8 +27,37 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tile")
 	FLinearColor Color = FLinearColor(0.16f, 0.12f, 0.22f, 1.0f);
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tile")
+	UPaperSpriteComponent* Picture;
+
+	// One is picked by where the block stands, so neighbours differ. The plain shape stays if none is imported
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tile")
+	TArray<TSoftObjectPtr<UPaperSprite>> Pictures;
+
+	// Shown under the level's floor, down to the bottom of the screen
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tile")
+	TArray<TSoftObjectPtr<UPaperSprite>> GroundPictures;
+
+	void ShowGround();
+
 protected:
 	virtual void BeginPlay() override;
+
+	// Holds the picture at the block's foot, this far behind her
+	void PlacePictureAtFoot(float Behind);
+
+private:
+	UPaperSprite* PickPicture(const TArray<TSoftObjectPtr<UPaperSprite>>& From) const;
+};
+
+// The end walls: like a block, without the floor's gold border
+UCLASS()
+class KAVERIMONSOONSPIRE_API ALevelWall : public ALevelTile
+{
+	GENERATED_BODY()
+
+public:
+	ALevelWall();
 };
 
 UENUM(BlueprintType)

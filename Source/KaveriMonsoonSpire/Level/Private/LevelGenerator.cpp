@@ -4,6 +4,7 @@
 #include "EnemyAI.h"
 #include "ItemSpawner.h"
 #include "KaveriBoss.h"
+#include "LevelBackdrop.h"
 #include "LevelTiles.h"
 #include "Components/BoxComponent.h"
 #include "Kismet/GameplayStatics.h"
@@ -19,11 +20,12 @@ ALevelGenerator::ALevelGenerator()
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 
 	TileFloorPrefab = ALevelTile::StaticClass();
-	TileWallPrefab = ALevelTile::StaticClass();
+	TileWallPrefab = ALevelWall::StaticClass();
 	BreakableWallPrefab = ABreakableWall::StaticClass();
 	ExitDoorPrefab = AExitDoor::StaticClass();
 	PotPrefab = APot::StaticClass();
 	ChestPrefab = AChest::StaticClass();
+	BackdropClass = ALevelBackdrop::StaticClass();
 	BossClasses = { AKaveriBoss::StaticClass() };
 
 	// Tiles are placed in world space, so the exit is too. It stays off until a level is built
@@ -66,7 +68,10 @@ void ALevelGenerator::GenerateLevel()
 		if (PitTiles.Contains(x))
 			continue;
 
-		SpawnTile(TileFloorPrefab, FVector(x * TileSize, 0.0f, 0.0f), FName("Floor"));
+		if (ALevelTile* Tile = Cast<ALevelTile>(SpawnTile(TileFloorPrefab, FVector(x * TileSize, 0.0f, 0.0f), FName("Floor"))))
+		{
+			Tile->ShowGround();
+		}
 	}
 
 	// Walls at both ends, so she can't walk off the level
@@ -74,6 +79,11 @@ void ALevelGenerator::GenerateLevel()
 	{
 		SpawnTile(TileWallPrefab, FVector(-TileSize, 0.0f, z * TileSize), FName("Wall"));
 		SpawnTile(TileWallPrefab, FVector(TotalWidth * TileSize, 0.0f, z * TileSize), FName("Wall"));
+	}
+
+	if (ALevelBackdrop* Backdrop = Cast<ALevelBackdrop>(SpawnTile(BackdropClass, FVector::ZeroVector, FName("Backdrop"))))
+	{
+		Backdrop->Build(TotalWidth * TileSize, TileSize);
 	}
 
 	// Floor tiles with something standing on them, so nothing is placed inside something else
@@ -158,7 +168,9 @@ void ALevelGenerator::GenerateLevel()
 		// Enemies
 		if (c > 0 && !IsBossLevel())
 		{
-			for (int32 i = 0; i < EnemiesPerChunk; ++i)
+			// Some places are taken, so it tries more often than it needs to
+			int32 Wanted = EnemiesPerChunk;
+			for (int32 Try = 0; Try < EnemiesPerChunk * 10 && Wanted > 0; ++Try)
 			{
 				const int32 Ex = ChunkStart + FMath::RandRange(2, ChunkWidth - 4);
 				const bool bInWall = UsedTiles.Contains(Ex - 1) || UsedTiles.Contains(Ex) || UsedTiles.Contains(Ex + 1);
@@ -167,6 +179,7 @@ void ALevelGenerator::GenerateLevel()
 					// Just above the floor, which it settles on
 					SpawnEnemy(FVector(Ex * TileSize, 0.0f, TileSize + 45.0f));
 					UsedTiles.Add(Ex);
+					--Wanted;
 				}
 			}
 		}
@@ -305,10 +318,10 @@ void ALevelGenerator::ClearLevel()
 	}
 }
 
-void ALevelGenerator::SpawnTile(TSubclassOf<AActor> Prefab, FVector Position, FName Tag)
+AActor* ALevelGenerator::SpawnTile(TSubclassOf<AActor> Prefab, FVector Position, FName Tag)
 {
 	if (!Prefab || !GetWorld())
-		return;
+		return nullptr;
 
 	FActorSpawnParameters SpawnParams;
 	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
@@ -320,6 +333,7 @@ void ALevelGenerator::SpawnTile(TSubclassOf<AActor> Prefab, FVector Position, FN
 #endif
 		SpawnedTiles.Add(Tile);
 	}
+	return Tile;
 }
 
 FVector ALevelGenerator::GetPlayerStartPosition() const

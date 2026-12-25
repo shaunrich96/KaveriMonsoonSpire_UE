@@ -65,6 +65,9 @@ AKaveriCharacter::AKaveriCharacter()
 	SideCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 	SideCamera->ProjectionMode = ECameraProjectionMode::Orthographic;
 	SideCamera->OrthoWidth = 1600.0f;
+	// Unreal's default takes the width above as the height, which shows nearly twice as much
+	SideCamera->bOverrideAspectRatioAxisConstraint = true;
+	SideCamera->SetAspectRatioAxisConstraint(AspectRatio_MaintainXFOV);
 
 	auto AddFlipbook = [this](EKaveriAnim Anim, const TCHAR* Name)
 	{

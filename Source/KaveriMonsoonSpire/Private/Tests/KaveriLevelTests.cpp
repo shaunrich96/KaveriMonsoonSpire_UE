@@ -4,6 +4,10 @@
 
 #include "BossBase.h"
 #include "EnemyAI.h"
+#include "Components/StaticMeshComponent.h"
+#include "PaperFlipbook.h"
+#include "PaperFlipbookComponent.h"
+#include "PaperSpriteComponent.h"
 #include "ItemSpawner.h"
 #include "KaveriBoss.h"
 #include "LevelGenerator.h"
@@ -359,6 +363,59 @@ bool FKaveriLevelEnemyTest::RunTest(const FString& Parameters)
 	P->Tap(EKeys::Z);
 	P->Until(TEXT("the blade beats it"), 2.0f, [Enemy]() { return !Enemy->IsValid() || (*Enemy)->bIsDead; });
 	P->Do([this, Before]() { TestEqual(TEXT("It gives a raindrop"), FPlay::Game()->Raindrops - *Before, 1); });
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriEnemyArtTest, "Kaveri.Play.EnemyMovesAndLevelArt", KaveriPlayTests::Flags)
+bool FKaveriEnemyArtTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	TSharedRef<TWeakObjectPtr<AEnemyAI>> Enemy = MakeShared<TWeakObjectPtr<AEnemyAI>>();
+	P->Start();
+
+	auto Shows = [Enemy](const FString& Name)
+	{
+		const UPaperFlipbook* Flipbook = Enemy->IsValid() ? (*Enemy)->Sprite->GetFlipbook() : nullptr;
+		return Flipbook && Flipbook->GetName() == TEXT("FB_") + Name;
+	};
+
+	for (EEnemyType Type : { EEnemyType::Imp, EEnemyType::Guard, EEnemyType::Spirit, EEnemyType::Cultist })
+	{
+		const FString Name = StaticEnum<EEnemyType>()->GetNameStringByValue(static_cast<int64>(Type));
+		const bool bWalks = Type == EEnemyType::Imp || Type == EEnemyType::Guard;
+		P->Do([Enemy, Type]()
+		{
+			const FTransform Place(FPlay::Kaveri()->GetActorLocation() + FVector(500.0f, 0.0f, 5.0f));
+			AEnemyAI* Spawned = FPlay::World()->SpawnActorDeferred<AEnemyAI>(AEnemyAI::StaticClass(), Place);
+			Spawned->EnemyType = Type;
+			Spawned->MaxHp = 2;
+			Spawned->ItemDropChance = 0.0f;
+			Spawned->FinishSpawning(Place);
+			Spawned->SpawnDefaultController();
+			*Enemy = Spawned;
+			FPlay::Kaveri()->InvulnTimer = 1000.0f;
+		});
+		P->Until(*(Name + (bWalks ? TEXT(" walks") : TEXT(" stands"))), 1.0f, [Shows, Name, bWalks]() { return Shows(Name + (bWalks ? TEXT("_Move") : TEXT("_Idle"))); });
+		P->Do([this, Enemy, Name]() { TestFalse(Name + TEXT("'s plain shape is hidden"), (*Enemy)->Placeholder->IsVisible()); });
+		P->Until(*(Name + TEXT(" attacks")), 2.0f, [Shows, Name]() { return Shows(Name + TEXT("_Attack")); });
+		P->Wait(0.1f);
+		P->Do([this, Enemy, Name]()
+		{
+			TestTrue(Name + TEXT(" stands still to attack"), FMath::Abs((*Enemy)->GetVelocity().X) < 60.0f);
+			(*Enemy)->TakeDamage(1.0f, FDamageEvent(), nullptr, nullptr);
+		});
+		P->Do([this, Shows, Name]() { TestTrue(Name + TEXT(" flinches"), Shows(Name + TEXT("_Hit"))); });
+		P->Do([Enemy]() { (*Enemy)->TakeDamage(1.0f, FDamageEvent(), nullptr, nullptr); });
+		P->Do([this, Shows, Name]() { TestTrue(Name + TEXT(" falls apart"), Shows(Name + TEXT("_Defeat"))); });
+		P->Until(*(Name + TEXT(" is gone")), 1.5f, [Enemy]() { return !Enemy->IsValid(); });
+	}
+
+	P->Do([this]()
+	{
+		ALevelTile* Tile = FPlay::World()->SpawnActor<ALevelTile>(FVector(2000.0f, 0.0f, 2000.0f), FRotator::ZeroRotator);
+		TestTrue(TEXT("A block shows its picture"), Tile && Tile->Picture->GetSprite() && !Tile->Shape->IsVisible());
+	});
 	P->Finish();
 	return true;
 }
