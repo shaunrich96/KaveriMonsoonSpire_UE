@@ -79,6 +79,25 @@ AKaveriCharacter::AKaveriCharacter()
 	SideCamera->bOverrideAspectRatioAxisConstraint = true;
 	SideCamera->SetAspectRatioAxisConstraint(AspectRatio_MaintainXFOV);
 
+	// Unreal's film look turns bright colours pale. Without it the art shows in the colours it is drawn in
+	FPostProcessSettings& Picture = SideCamera->PostProcessSettings;
+	Picture.bOverride_ToneCurveAmount = true;
+	Picture.ToneCurveAmount = 0.0f;
+	Picture.bOverride_BlueCorrection = true;
+	Picture.BlueCorrection = 0.0f;
+	Picture.bOverride_ExpandGamut = true;
+	Picture.ExpandGamut = 0.0f;
+	Picture.bOverride_BloomIntensity = true;
+	Picture.BloomIntensity = 0.0f;
+	Picture.bOverride_VignetteIntensity = true;
+	Picture.VignetteIntensity = 0.0f;
+
+	// Then a little richer than drawn, so that it stands out on an OLED screen. 1 leaves the colours alone
+	Picture.bOverride_ColorSaturation = true;
+	Picture.ColorSaturation = FVector4(1.0f, 1.0f, 1.0f, 1.15f);
+	Picture.bOverride_ColorContrast = true;
+	Picture.ColorContrast = FVector4(1.0f, 1.0f, 1.0f, 1.06f);
+
 	auto AddFlipbook = [this](EKaveriAnim Anim, const TCHAR* Name)
 	{
 		const FString Path = FString::Printf(TEXT("/Game/Kaveri/Flipbooks/%s.%s"), Name, Name);

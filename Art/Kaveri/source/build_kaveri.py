@@ -601,7 +601,7 @@ def flip(i, side):
     pose['wave'] = (2.2, i*.6*-lag); c = canvas(); at = np.array([PX+4., GROUND-96.]); figure(c, at, **pose); curl = pose['legN'][0]/116; mid = at+[4+12*max(curl, 0), -16]
     deg = side*float(np.interp(i, [5, 7, 10, 16, 19, 21.5], [4, 24, 96, 268, 338, 360])); return whirl(c, mid, [PX+8, GROUND-120], deg)
 
-HUES = [[(255,214,208), (246,132,168), (226,74,130), (164,38,92), (96,22,60)],      # her hair
+HUES = [[(255,176,212), (250,90,168), (222,42,130), (170,20,98), (84,6,54)],      # her hair
         [(168,226,250), (72,158,226), (40,108,184), (24,66,124), (16,36,74)],       # her silks
         [(255,244,176), (255,206,74), (232,146,36), (160,84,24), (92,46,20)]]       # her gold
 def swirl(f, i, side):
@@ -629,6 +629,12 @@ JUMP_PARTS = {'JumpStart': [0,5], 'JumpRise': [6,13], 'JumpApex': [14,19], 'Jump
 COLS = 20
 LIGHT = {'Attack', 'CrouchAttack', 'Combo', 'Dash'}
 
+# How bright a hair pixel is in the drawings, and its colour in the game: wine shadows, magenta locks, hot pink shine
+HAIR = np.array([(0, 20,2,14), (60, 54,3,38), (105, 106,8,66), (150, 170,20,98), (190, 222,42,130), (225, 250,90,168), (255, 255,176,212)], float)
+def vivid(im):
+    """Deep, saturated magenta for her hair. The drawings have it in a dusty rose."""
+    hue, sat, v = rgb2hsv(im[..., :3]); m = ((hue > 312) | (hue < 5)) & (sat > .3) & (im[..., 3] > 0); im[m, :3] = np.stack([np.interp(v[m]*255, HAIR[:, 0], HAIR[:, j]) for j in (1, 2, 3)], -1)
+
 def prepare():
     global D, BOWART, Q
     with ProcessPoolExecutor() as p: art = p.submit(bow_piece); D = dict(zip(NAMES, p.map(make, NAMES))); BOWART = art.result()
@@ -637,6 +643,7 @@ def prepare():
     Q = pieces(); BACK_ARM.update({k: (KNEEL_ARM+D[k].J['n'], D[k].J['n']+[-20, 8], -50, -24, False) for k in KNEELERS})
     for k in BACK_ARM: rearm(k)
     give_hand(D[S].im, D[S].o, OPEN)
+    for x in [*D.values(), *Q.values()]: vivid(x.im)
 def draw(job):
     name, i = job; f = MOVES[name][0](i)
     if name in LIGHT:                                                  # the outline goes round her and the bow, not round the light
