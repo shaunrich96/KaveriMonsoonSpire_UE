@@ -78,6 +78,17 @@ bool FKaveriBossBarTest::RunTest(const FString& Parameters)
 		Boss->ApplyHit(Boss->CurrentHealth, FVector::ForwardVector, 0.0f);
 	});
 	P->Until(TEXT("the bar goes away after the boss is beaten"), 6.0f, [Shown]() { return Shown() == nullptr; });
+
+	// What counts is the screen, not where in its arena the boss is
+	P->SpawnEnemy(AKaveriBoss::StaticClass(), 3000.0f, false);
+	P->Wait(0.5f);
+	P->Do([this, P, Shown]()
+	{
+		TestNull(TEXT("There is no bar for a boss out of sight"), Shown());
+		P->Enemy->SetActorTickEnabled(true);
+		P->Enemy->SetActorLocation(FPlay::Kaveri()->GetActorLocation() + FVector(780.0f, 0.0f, 100.0f));
+	});
+	P->Until(TEXT("the bar shows as soon as the boss is in frame"), 0.2f, [P, Shown]() { return Shown() && Shown() == P->Enemy.Get(); });
 	P->Finish();
 	return true;
 }

@@ -142,7 +142,7 @@ protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 
-	void MoveTowardsTarget(float DeltaSeconds);
+	virtual void MoveTowardsTarget(float DeltaSeconds);
 	float GetDistanceToTarget() const;
 	void SetBodyColor(const FLinearColor& Color);
 
