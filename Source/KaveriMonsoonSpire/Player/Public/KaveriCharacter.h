@@ -90,6 +90,10 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	UPaperFlipbookComponent* Sprite;
 
+	// Trail behind her while she sprints
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
+	TArray<UPaperFlipbookComponent*> AfterImages;
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	USpringArmComponent* CameraBoom;
 
@@ -152,6 +156,15 @@ public:
 	// Puts her at the start of a level, standing still
 	void StartLevelAt(const FVector& Location);
 
+	// The camera shows nothing left or right of these, and stays above the floor when she falls into a pit.
+	// Without them it follows her everywhere
+	void SetCameraBounds(float Left, float Right, float FloorTop);
+
+	virtual void CalcCamera(float DeltaTime, struct FMinimalViewInfo& OutResult) override;
+
+	// How far the camera looks above her, so the ground doesn't fill half the screen
+	static constexpr float CameraRise = 130.0f;
+
 	// Falling out of the level counts as dying, unless she has already won it
 	virtual void FellOutOfWorld(const class UDamageType& DamageType) override;
 
@@ -166,6 +179,16 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	void OnJumpReleased();
+
+	UFUNCTION(BlueprintCallable, Category = "Input")
+	void OnDashPressed();
+
+	UFUNCTION(BlueprintCallable, Category = "Input")
+	void OnDashReleased();
+
+	// Holding dash makes her run on, faster, when the dash is over
+	UFUNCTION(BlueprintPure, Category = "Movement")
+	bool IsSprinting() const { return bSprinting; }
 
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	void OnAttackPressed();
@@ -271,6 +294,20 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Landing")
 	float HardLandingLagTime = 0.25f;
 
+	// A bump under the lowest platforms takes 0.18, a plain jump over 1
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Landing")
+	float ShortestAirTimeForLag = 0.25f;
+
+	// How far she can jump above the camera's resting height before it follows
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera")
+	float CameraRoomAbove = 150.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera")
+	float CameraRoomBelow = 60.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera")
+	float CameraFollowSpeed = 8.0f;
+
 	// Dash parameters
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
 	float DashSpeed = 1200.0f;
@@ -298,6 +335,10 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
 	float DashTrailSpawnRate = 0.02f;
+
+	// Times her normal speed. Her dash is nearly four times as fast
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dash")
+	float SprintSpeed = 2.0f;
 
 private:
 	// Flipbooks kept loaded while she is in play
@@ -357,6 +398,14 @@ private:
 	float TurnDuration = 0.15f;
 	float LastInputDirection = 0.0f;
 	float LandingLagTimer = 0.0f;
+	float AirTime = 0.0f;
+
+	float CameraLeft = 0.0f;
+	float CameraRight = 0.0f;
+	float CameraLowest = -UE_BIG_NUMBER;
+	float CameraHeight = 0.0f; // follows her smoothly
+	float CameraRestHeight = 0.0f; // hers when she last stood on something
+	bool bSnapCamera = true;
 	bool bIsInLandingLag = false;
 
 	// Summersault jump state
@@ -368,7 +417,9 @@ private:
 	// Dash state
 	int32 AirDashesUsed = 0;
 	float DashTimer = 0.0f;
-	bool bDashInputPressed = false;
+	bool bDashHeld = false;
+	bool bSprinting = false;
+	float MoveInput = 0.0f; // left and right keys or stick, this frame
 	FVector DashDirection;
 
 	float DashCooldownTimer = 0.0f;
@@ -376,6 +427,8 @@ private:
 	bool HasWonLevel() const;
 	void EndDash();
 	void UpdateDash(float DeltaSeconds);
+	void UpdateSprint();
+	void ShowAfterImages(bool bShow);
 	void MoveRight(float Value);
 	void AimX(float Value);
 	void AimY(float Value);

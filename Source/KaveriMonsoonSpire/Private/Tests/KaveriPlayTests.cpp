@@ -2,6 +2,7 @@
 
 #if WITH_DEV_AUTOMATION_TESTS
 
+#include "PaperFlipbookComponent.h"
 #include "Bullet.h"
 #include "KaveriBosses.h"
 #include "Components/CapsuleComponent.h"
@@ -93,6 +94,49 @@ bool FKaveriDashTest::RunTest(const FString& Parameters)
 	P->Wait(0.5f);
 	P->Tap(EKeys::X);
 	P->Do([this]() { TestTrue(TEXT("She can dash again after the cooldown"), FPlay::Kaveri()->bIsDashing); });
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriSprintTest, "Kaveri.Play.HoldDashToSprint", KaveriPlayTests::Flags)
+bool FKaveriSprintTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	P->Start();
+
+	const auto Sprints = [this, P](const TCHAR* What, float Speed)
+	{
+		P->Do([this, What = FString(What), Speed]()
+		{
+			TestNearlyEqual(What + TEXT(": her speed"), FPlay::Kaveri()->GetVelocity().X, static_cast<double>(Speed), 15.0);
+			TestTrue(What + TEXT(": the trail shows only while she sprints"), FPlay::Kaveri()->AfterImages[0]->IsVisible() == (FMath::Abs(Speed) > 400.0f));
+		});
+	};
+	P->Press(EKeys::X);
+	P->Wait(0.8f);
+	P->Do([this]() { TestFalse(TEXT("The dash itself is over"), FPlay::Kaveri()->bIsDashing); });
+	Sprints(TEXT("Holding only dash"), 640.0f);
+	P->Press(EKeys::A);
+	P->Wait(0.8f);
+	Sprints(TEXT("Turning round"), -640.0f);
+
+	P->Tap(EKeys::SpaceBar);
+	P->Wait(0.3f);
+	P->Do([this]()
+	{
+		TestFalse(TEXT("She can jump out of it"), FPlay::OnGround());
+		TestTrue(TEXT("A sprinting jump keeps its speed"), FPlay::Kaveri()->GetVelocity().X < -600.0f);
+	});
+	P->Until(TEXT("she lands"), 3.0f, []() { return FPlay::OnGround(); });
+	P->Wait(0.05f);
+	Sprints(TEXT("Straight after landing"), -640.0f);
+
+	P->Release(EKeys::X);
+	P->Wait(0.5f);
+	Sprints(TEXT("Letting go of dash"), -320.0f);
+	P->Release(EKeys::A);
+	P->Wait(0.5f);
+	Sprints(TEXT("Letting go of everything"), 0.0f);
 	P->Finish();
 	return true;
 }

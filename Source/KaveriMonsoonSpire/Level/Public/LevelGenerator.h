@@ -86,6 +86,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Level")
 	int32 GetLevelWidth() const { return Chunks * ChunkWidth; }
 
+	// The outer sides of the walls at both ends. Tiles are placed by their middle
+	float GetLeftEdge() const { return -1.5f * TileSize; }
+	float GetRightEdge() const { return (GetLevelWidth() + 0.5f) * TileSize; }
+
 	UFUNCTION(BlueprintCallable, Category = "Level")
 	int32 GetLevelHeight() const { return ChunkHeight; }
 

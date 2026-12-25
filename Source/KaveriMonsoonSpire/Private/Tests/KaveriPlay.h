@@ -11,6 +11,7 @@
 #include "KaveriCharacter.h"
 #include "KaveriEnemy.h"
 #include "KaveriGameMode.h"
+#include "Camera/PlayerCameraManager.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/StaticMesh.h"
@@ -23,6 +24,7 @@
 #include "InputKeyEventArgs.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/App.h"
+#include "SceneView.h"
 
 namespace KaveriPlayTests
 {
@@ -112,6 +114,20 @@ namespace KaveriPlayTests
 		static AKaveriCharacter* Kaveri() { return Controller() ? Cast<AKaveriCharacter>(Controller()->GetPawn()) : nullptr; }
 		static AKaveriGameMode* Game() { return World() ? World()->GetAuthGameMode<AKaveriGameMode>() : nullptr; }
 		static bool OnGround() { return Kaveri()->GetCharacterMovement()->IsMovingOnGround(); }
+
+		// The middle of the picture in a 16:9 window. Not the camera manager's location: Unreal can still move the view after that.
+		// Worked out as ULocalPlayer::GetProjectionData does, which needs a real window
+		static FVector View()
+		{
+			FMinimalViewInfo Info = Controller()->PlayerCameraManager->GetCameraCacheView();
+			const FIntRect Window(0, 0, 1280, 720);
+			FSceneViewProjectionData Projection;
+			Projection.ViewOrigin = Info.Location;
+			Projection.SetViewRectangle(Window);
+			Projection.ViewRotationMatrix = FInverseRotationMatrix(Info.Rotation) * FMatrix(FPlane(0, 0, 1, 0), FPlane(1, 0, 0, 0), FPlane(0, 1, 0, 0), FPlane(0, 0, 0, 1));
+			FMinimalViewInfo::CalculateProjectionMatrixGivenViewRectangle(Info, AspectRatio_MaintainXFOV, Window, Projection);
+			return Projection.ViewOrigin;
+		}
 
 		static void SendKey(const FKey& Key, EInputEvent Event)
 		{
