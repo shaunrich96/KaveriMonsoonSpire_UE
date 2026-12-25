@@ -77,8 +77,14 @@ void ALevelGenerator::GenerateLevel()
 	// Walls at both ends, so she can't walk off the level
 	for (int32 z = 0; z < ChunkHeight; ++z)
 	{
-		SpawnTile(TileWallPrefab, FVector(-TileSize, 0.0f, z * TileSize), FName("Wall"));
-		SpawnTile(TileWallPrefab, FVector(TotalWidth * TileSize, 0.0f, z * TileSize), FName("Wall"));
+		for (const float X : { -TileSize, TotalWidth * TileSize })
+		{
+			ALevelTile* Wall = Cast<ALevelTile>(SpawnTile(TileWallPrefab, FVector(X, 0.0f, z * TileSize), FName("Wall")));
+			if (Wall && z == 0)
+			{
+				Wall->ShowGround(); // the ground goes on under the wall
+			}
+		}
 	}
 
 	if (ALevelBackdrop* Backdrop = Cast<ALevelBackdrop>(SpawnTile(BackdropClass, FVector::ZeroVector, FName("Backdrop"))))
