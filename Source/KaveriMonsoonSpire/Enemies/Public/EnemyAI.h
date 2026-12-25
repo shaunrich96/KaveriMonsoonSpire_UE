@@ -5,6 +5,7 @@
 #include "EnemyAI.generated.h"
 
 class ABullet;
+enum class EEnemyShot : uint8;
 class UPaperFlipbook;
 class UPaperFlipbookComponent;
 
@@ -106,9 +107,18 @@ private:
 	void GuardBehavior();
 	void SpiritBehavior();
 	void CultistBehavior();
-	void ShootAtPlayer();
+	void ThrowEmber();
+	void SlamMace();
 	void ShootRadial(int32 Count);
+	void ShootHoming(int32 Count);
 	void ShootBurst(int32 Count);
-	void SpawnBullet(FVector Direction);
+	ABullet* SpawnBullet(EEnemyShot Kind, const FVector& Velocity);
+	FVector GetMuzzle() const;
+
+	// So that an enemy with two attacks can take turns
+	int32 AttackCount = 0;
+
+	UPROPERTY(Transient)
+	TArray<UPaperFlipbook*> ShotArt;
 	void FlipSprite();
 };

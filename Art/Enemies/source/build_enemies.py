@@ -375,6 +375,6 @@ def main():
         e = ALL[name](); order, ims = e.build(); info[name] = pack(e, order, ims); print(name, len(ims), 'frames of', ims[0].size)
         # read again: the enemies can be built side by side
         now = json.load(open(path)) if os.path.exists(path) else {}; now[name] = info[name]
-        json.dump({k: now[k] for k in ALL if k in now}, open(path, 'w'), indent=1)
+        json.dump({k: now[k] for k in list(ALL) + ['Shot'] if k in now}, open(path, 'w'), indent=1)
 
 if __name__ == '__main__': main()
