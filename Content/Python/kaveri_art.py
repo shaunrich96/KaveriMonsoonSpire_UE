@@ -61,3 +61,28 @@ def mark_imported(script):
     for stamp in _stamps(script):
         with open(stamp, 'w') as f:
             f.write(version)
+
+
+def update_sprites(sheet, folder):
+    """Moves the sprites to their new places on the sheet, and adds the ones that are new. `sheet` is what its .paper2dsprites file says."""
+    library = unreal.EditorAssetLibrary
+    frames, whole = sheet['frames'], sheet['meta']['size']
+    known = [n for n in frames if library.does_asset_exist(folder + '/' + n)]
+    for name, frame in frames.items():
+        path = folder + '/' + name
+        if name not in known:
+            library.duplicate_asset(folder + '/' + known[0], path)
+        sprite = library.load_asset(path)
+        at, trim, size, pivot = frame['frame'], frame['spriteSourceSize'], frame['sourceSize'], frame['pivot']
+        for key, value in (
+                ('source_texture_dimension', unreal.Vector2D(whole['w'], whole['h'])),
+                ('source_uv', unreal.Vector2D(at['x'], at['y'])),
+                ('source_dimension', unreal.Vector2D(at['w'], at['h'])),
+                ('trimmed_in_source_image', frame['trimmed']),
+                ('origin_in_source_image_before_trimming', unreal.Vector2D(trim['x'], trim['y'])),
+                ('source_image_dimension_before_trimming', unreal.Vector2D(size['w'], size['h'])),
+                ('pivot_mode', unreal.SpritePivotMode.CUSTOM)):
+            sprite.set_editor_property(key, value, unreal.PropertyAccessChangeNotifyMode.NEVER)
+        # the last one makes Unreal rebuild the sprite
+        sprite.set_editor_property('custom_pivot_point', unreal.Vector2D(
+            at['x'] - trim['x'] + size['w'] * pivot['x'], at['y'] - trim['y'] + size['h'] * pivot['y']))

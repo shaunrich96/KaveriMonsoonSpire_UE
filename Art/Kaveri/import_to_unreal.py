@@ -25,10 +25,13 @@ def import_file(name, folder):
 
 
 def import_sheet():
-    had_picture = EAL.does_asset_exist(ROOT + '/Textures/Kaveri_Sheet')
-    import_file('Kaveri_Sheet.paper2dsprites', ROOT)
-    if had_picture:     # the sheet importer keeps the old picture
+    sheet = 'Kaveri_Sheet.paper2dsprites'
+    if EAL.does_asset_exist(ROOT + '/Textures/Kaveri_Sheet'):
+        # Unreal's sheet importer refuses a sheet it has seen before, so the picture and its sprites are updated here
         import_file('Kaveri_Sheet.png', ROOT + '/Textures')
+        kaveri_art.update_sprites(json.load(open(os.path.join(HERE, sheet))), ROOT + '/Frames')
+    else:
+        import_file(sheet, ROOT)
 
 
 def assets_of(cls):

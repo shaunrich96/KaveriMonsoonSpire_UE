@@ -13,6 +13,10 @@ namespace
 	// Behind the blocks' pictures, which are 10 behind her, so that spikes can hide in them
 	constexpr float SpikesY = -12.0f;
 	constexpr float ShaftY = -14.0f;
+	constexpr float FrontSpikesY = 12.0f; // in front of her
+
+	// Of a pit, seen from the middle of the block that is missing there
+	constexpr float FloorHeight = -150.0f;
 
 	AKaveriCharacter* FindKaveri(const UObject* Context)
 	{
@@ -120,18 +124,18 @@ ASpikePit::ASpikePit()
 void ASpikePit::BeginPlay()
 {
 	Super::BeginPlay();
-	AddPicture(TEXT("Spikes"), FVector(0.0f, SpikesY, -150.0f));
+	AddPicture(TEXT("Spikes"), FVector(0.0f, SpikesY, FloorHeight));
+	if (UPaperSpriteComponent* Front = AddPicture(TEXT("Spikes"), FVector(0.0f, FrontSpikesY, FloorHeight)))
+	{
+		// Turned round, so that the two rows don't look the same
+		Front->SetRelativeRotation(FRotator(0.0f, 180.0f, 0.0f));
+		Front->SetRelativeScale3D(FVector(1.0f, 1.0f, 0.75f));
+	}
 }
 
 void ASpikePit::Touch(AKaveriCharacter* Kaveri)
 {
-	Super::Touch(Kaveri);
-
-	// Also when a shield or a dash saved her: there is no way out of the pit
-	if (!Kaveri->IsDead())
-	{
-		Kaveri->StartLevelAt(WayBack);
-	}
+	Kaveri->Impale(GetActorLocation().Z + FloorHeight);
 }
 
 // --- Blade ---
@@ -234,10 +238,14 @@ void AFireJet::Tick(float DeltaSeconds)
 
 AFallingWeight::AFallingWeight()
 {
-	PlaceholderShape::Setup(Shape, TEXT("Cube"), FVector(1.4f, 0.4f, 1.2f));
+	// It carries her, so it moves before she does
+	PrimaryActorTick.TickGroup = TG_PrePhysics;
+
+	PlaceholderShape::Setup(Shape, TEXT("Cube"), FVector(1.4f, 1.0f, 1.2f));
+	Shape->SetCollisionProfileName(TEXT("BlockAllDynamic"));
 	Pictures = { PlaceholderShape::LevelPicture(TEXT("Crusher")) };
 	Picture->SetRelativeLocation(FVector(0.0f, -7.0f, 0.0f));
-	SetHurtBox(FVector::ZeroVector, 55.0f, 50.0f);
+	SetHurtBox(FVector::ZeroVector, 60.0f, 50.0f);
 }
 
 void AFallingWeight::Enter(EPhase NewPhase)
@@ -293,10 +301,20 @@ void AFallingWeight::Tick(float DeltaSeconds)
 	}
 
 	Picture->SetRelativeLocation(FVector(Shake, -7.0f, -Fallen));
-	Shape->SetRelativeLocation(FVector(Shake, 0.0f, -Fallen));
+	LetGo();
+	Shape->SetRelativeLocation(FVector(0.0f, 0.0f, -Fallen));
 	HurtBox->SetRelativeLocation(FVector(0.0f, 0.0f, -Fallen));
 
 	Super::Tick(DeltaSeconds);
+}
+
+void AFallingWeight::LetGo()
+{
+	// Whoever it comes down on is hurt but not crushed or thrown aside: it turns solid again once they are out of it.
+	// Those who stand on top are not in it
+	const FVector Middle = GetActorLocation() - FVector(0.0f, 0.0f, Fallen + 10.0f);
+	const bool bSomeoneInside = GetWorld()->OverlapAnyTestByObjectType(Middle, FQuat::Identity, FCollisionObjectQueryParams(ECC_Pawn), FCollisionShape::MakeBox(FVector(66.0f, 40.0f, 46.0f)));
+	Shape->SetCollisionResponseToChannel(ECC_Pawn, bSomeoneInside ? ECR_Ignore : ECR_Block);
 }
 
 // --- Platforms ---
