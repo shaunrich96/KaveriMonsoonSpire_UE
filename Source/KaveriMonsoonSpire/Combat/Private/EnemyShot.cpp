@@ -21,7 +21,7 @@ namespace
 		{ TEXT("Ember"), TEXT("EmberBreak"), EBulletMotion::Arc, 3.0f, 12.0f, true, false },
 		{ TEXT("Boulder"), TEXT("StoneBreak"), EBulletMotion::Arc, 3.0f, 17.0f, false, false },
 		{ TEXT("Wheel"), TEXT("StoneBreak"), EBulletMotion::Roll, 4.0f, 41.0f, false, false },
-		{ TEXT("Wisp"), TEXT("WispBreak"), EBulletMotion::Straight, 2.2f, 9.0f, true, true },
+		{ TEXT("Wisp"), TEXT("WispBreak"), EBulletMotion::Straight, 2.2f, 12.0f, true, true },
 		{ TEXT("Eclipse"), TEXT("EclipseBreak"), EBulletMotion::Weave, 2.4f, 14.0f, false, false },
 	};
 

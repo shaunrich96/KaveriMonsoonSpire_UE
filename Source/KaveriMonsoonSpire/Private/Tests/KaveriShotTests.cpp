@@ -165,7 +165,7 @@ bool FKaveriEnemyAttacksTest::RunTest(const FString& Parameters)
 	// The spirit takes turns between a ring and wisps that follow her
 	TSharedRef<TWeakObjectPtr<AEnemyAI>> Spirit = SpawnLevelEnemy(*P, EEnemyType::Spirit, 600.0f);
 	P->Until(TEXT("the spirit sends out a ring of eight"), 2.5f, []() { return Count(TEXT("Enemy")) == 8; });
-	P->Until(TEXT("then wisps that follow her"), 2.5f, [OneFlies]() { return OneFlies(EBulletMotion::Home, 9.0f); });
+	P->Until(TEXT("then wisps that follow her"), 2.5f, [OneFlies]() { return OneFlies(EBulletMotion::Home, 12.0f); });
 	P->Do([Spirit]() { (*Spirit)->Destroy(); });
 
 	// The guard rolls a wheel at her on its own floor, and throws a rock at her on another

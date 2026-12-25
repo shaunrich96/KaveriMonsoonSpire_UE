@@ -80,7 +80,7 @@ def wheel(i, n):
 
 def wisp(i, n):
     """A small lamp flame of the Spirit's light that trails its dust."""
-    c = Cell(52, 28); t = TAU * i / n; x, y = c.x - 13, c.y; back = np.clip(-x / 32, 0, 1); sway = back * 3.6 * np.sin(x / 5 + t)
+    c = Cell(74, 40); t = TAU * i / n; x, y = c.x / 1.45 - 13, c.y / 1.45; back = np.clip(-x / 32, 0, 1); sway = back * 3.6 * np.sin(x / 5 + t)
     c.put((x < 0) & (np.abs(y - sway * 1.3) < 6.5 * (1 - back) ** .7 * (.75 + .35 * np.sin(x / 3 + 2 * t))), DUST, .9 - .8 * back)
     for width, ramp in ((8.6, WISP[:3]), (6.2, WISP[2:5]), (3.6, WISP[4:])): c.put(np.where(x < 0, np.abs(y - sway) < width * (1 - np.clip(-x / (width * 2.6), 0, 1)) ** .8, np.hypot(x * 1.0, y) < width), ramp, .9 - .5 * np.abs(y) / width)
     return c.done()
@@ -88,8 +88,8 @@ def wisp(i, n):
 def eclipse(i, n):
     """The Cultist's mask of the sun: a black disc, a violet ring and brass rays. Twelve rays, so n frames turn it by a twelfth."""
     c = Cell(60, 60); a = TAU / 12 * i / n; u, v = turned(c, a); r, ang = np.hypot(u, v), np.arctan2(v, u); k = np.abs(((ang / TAU * 12 + .5) % 1) - .5); long = np.floor(ang / TAU * 12 + .5) % 2 == 0
-    glow = 20.5 + 1.2 * math.sin(TAU * i / n); c.put(r < glow, VIOLET, 1.25 - r / glow)
-    tip = np.where(long, 27, 23); c.put((r > 13) & (r < tip) & (k * TAU / 12 * r < (tip - r) * .27), GOLD, .75 - .025 * (c.x + c.y))
+    glow = 24 + 1.2 * math.sin(TAU * i / n); c.put(r < glow, VIOLET, 1.25 - r / glow)
+    tip = np.where(long, 28.5, 24); c.put((r > 13) & (r < tip) & (k * TAU / 12 * r < (tip - r) * .27), GOLD, .66 - .012 * (c.x + c.y))
     c.put((r < 14.6), GOLD, .62 - .035 * (c.x + c.y)); c.put(r < 12, [(12, 6, 20), (30, 12, 48)], .3 + .25 * (r > 10.4)); d = np.hypot(c.x + 4.6, c.y + 5); c.put((r < 11) & (np.abs(d - 5) < .7) & (c.x + c.y < -9), VIOLET, .7); return c.done()
 
 # ---------------------------------------------------------------- how they break

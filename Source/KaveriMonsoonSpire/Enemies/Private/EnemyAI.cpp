@@ -340,7 +340,7 @@ void AEnemyAI::ShootHoming(int32 Count)
 		const float Angle = 90.0f + (i - (Count - 1) / 2.0f) * 45.0f;
 		if (ABullet* Wisp = SpawnBullet(EEnemyShot::Wisp, FRotator(Angle, 0.0f, 0.0f).RotateVector(FVector::ForwardVector) * BulletSpeed * 0.7f))
 		{
-			Wisp->SetMotion(EBulletMotion::Home, 3.5f, 9.0f);
+			Wisp->SetMotion(EBulletMotion::Home, 3.5f, 12.0f);
 		}
 	}
 }
