@@ -247,11 +247,8 @@ void ABullet::SetMotion(EBulletMotion InMotion, float InLifetime, float Size)
 	SetLifeSpan(InLifetime + 0.5f);
 	CollisionComponent->SetSphereRadius(Size);
 
-	if (Motion == EBulletMotion::Arc)
-	{
-		MovementComponent->ProjectileGravityScale = ArcGravityScale;
-	}
-	else if (Motion == EBulletMotion::Orbit)
+	MovementComponent->ProjectileGravityScale = Motion == EBulletMotion::Arc ? ArcGravityScale : 0.0f;
+	if (Motion == EBulletMotion::Orbit)
 	{
 		MovementComponent->StopMovementImmediately();
 		MovementComponent->Deactivate();

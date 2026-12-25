@@ -43,6 +43,7 @@ AYakshaGatekeeper::AYakshaGatekeeper()
 	SetBody(this, 70.0f, 160.0f);
 	HoverHeight = 45.0f;
 	MaxHealth = CurrentHealth = 120;
+	ShotKinds = { EEnemyShot::Ember, EEnemyShot::Eclipse };
 	ShotColors = { FLinearColor(1.0f, 0.5f, 0.05f), FLinearColor(0.55f, 0.15f, 1.0f), FLinearColor(1.0f, 0.08f, 0.05f) };
 
 	Phase1Attacks = { Shots(TEXT("Wheel"), 4.0f, 10, 300.0f, 2, 0.45f, 18.0f), Hit(TEXT("MeleeCombo"), 3.0f, 260.0f), Hit(TEXT("GroundSlam"), 5.0f, 380.0f) };
@@ -62,6 +63,7 @@ AArchivist::AArchivist()
 	MaxHealth = CurrentHealth = 140;
 	TeleportCooldown = 6.0f;
 	MoveSpeed = 120.0f;
+	ShotKinds = { EEnemyShot::Leaf };
 	ShotColors = { FLinearColor(1.0f, 0.75f, 0.3f), FLinearColor(0.1f, 0.6f, 1.0f) };
 
 	Phase1Attacks = { Shots(TEXT("Lanes"), 5.0f, 2, 520.0f, 4, 0.7f), Shots(TEXT("MeteorRain"), 4.5f, 7, 420.0f), Hit(TEXT("MeleeCombo"), 3.0f, 300.0f) };
@@ -80,6 +82,7 @@ AEclipseWarden::AEclipseWarden()
 	MaxHealth = CurrentHealth = 160;
 	bCanTeleport = false;
 	MoveSpeed = 190.0f;
+	ShotKinds = { EEnemyShot::Eclipse, EEnemyShot::Boulder };
 	ShotColors = { FLinearColor(0.6f, 0.2f, 1.0f), FLinearColor(1.0f, 0.7f, 0.15f) };
 
 	Phase1Attacks = { Hit(TEXT("MeleeCombo"), 2.5f, 340.0f), Shots(TEXT("GroundWave"), 4.0f, 1, 480.0f, 2, 0.9f), Shots(TEXT("Shockwave"), 4.0f, 3, 560.0f) };
@@ -98,6 +101,7 @@ ADroughtAsura::ADroughtAsura()
 	HoverHeight = 25.0f;
 	MaxHealth = CurrentHealth = 200;
 	TeleportCooldown = 7.0f;
+	ShotKinds = { EEnemyShot::Ember, EEnemyShot::Ember, EEnemyShot::Eclipse };
 	ShotColors = { FLinearColor(1.0f, 0.35f, 0.03f), FLinearColor(1.0f, 0.08f, 0.02f), FLinearColor(1.0f, 0.75f, 0.2f) };
 
 	Phase1Attacks = { Shots(TEXT("Wheel"), 4.0f, 12, 300.0f, 3, 0.4f, 12.0f), Hit(TEXT("MeleeCombo"), 3.0f, 320.0f), Shots(TEXT("GroundWave"), 4.0f, 1, 500.0f, 3, 0.8f) };

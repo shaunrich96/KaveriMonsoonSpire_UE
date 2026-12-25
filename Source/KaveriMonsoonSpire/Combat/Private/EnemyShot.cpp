@@ -23,6 +23,7 @@ namespace
 		{ TEXT("Wheel"), TEXT("StoneBreak"), EBulletMotion::Roll, 4.0f, 41.0f, false, false },
 		{ TEXT("Wisp"), TEXT("WispBreak"), EBulletMotion::Straight, 2.2f, 12.0f, true, true },
 		{ TEXT("Eclipse"), TEXT("EclipseBreak"), EBulletMotion::Weave, 2.4f, 14.0f, false, false },
+		{ TEXT("Leaf"), TEXT("LeafBreak"), EBulletMotion::Straight, 2.4f, 11.0f, true, false },
 	};
 
 	// The pictures are drawn at twice their size, with the enemies' pixels

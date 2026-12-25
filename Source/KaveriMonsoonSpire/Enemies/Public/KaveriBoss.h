@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "EnemyShot.h"
 #include "KaveriEnemy.h"
 #include "KaveriBoss.generated.h"
 
@@ -145,7 +146,11 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
 	UStaticMesh* DefaultProjectileMesh = nullptr;
 
-	// The colors of the plain shots, taken in turn
+	// What it throws, taken in turn. Shots that run along the floor are always wheels
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
+	TArray<EEnemyShot> ShotKinds = { EEnemyShot::Ember };
+
+	// The colors of the plain shots that stand in for missing art, taken in turn
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
 	TArray<FLinearColor> ShotColors = { FLinearColor::Red };
 
@@ -250,6 +255,9 @@ private:
 
 	UPROPERTY(Transient)
 	TMap<EBossAnim, UPaperFlipbook*> LoadedFlipbooks;
+
+	UPROPERTY(Transient)
+	TArray<UPaperFlipbook*> ShotArt;
 
 	void StandOnFloor();
 	void LoadFlipbooks();

@@ -20,8 +20,9 @@ Attack is 0.7 seconds long and the shot leaves halfway, at 0.35 seconds. `Attack
 | Boulder, a broken temple carving | Guard, when she is higher or lower | in an arc |
 | Wisp, a flame of spirit light | Spirit | takes turns: a ring of eight, then three that follow her for two seconds. Passes through walls |
 | Eclipse, a black sun with brass rays | Cultist | three in a fan, weaving up and down |
+| Leaf, a page of a palm-leaf book | The Archivist | straight |
 
-Any shot of Kaveri's that touches one destroys it and flies on. All but the wisp also break on walls. Sizes and movements are in `Combat/Private/EnemyShot.cpp`; anything else that throws them, such as a boss, calls `FEnemyShot::Dress` on its `ABullet`.
+Any shot of Kaveri's that touches one destroys it and flies on. All but the wisp also break on walls. Sizes and movements are in `Combat/Private/EnemyShot.cpp`; anything else that throws them calls `FEnemyShot::Dress` on its `ABullet`. The bosses do, and make them fly straight; `ShotKinds` in `KaveriBosses.cpp` says who throws which.
 
 - `<Enemy>_Sheet.png` + `.paper2dsprites`: all frames, for Unreal's Paper2D importer
 - `Enemy_Animations.json`: frames, speed and looping of each move, read by `../import_to_unreal.py`

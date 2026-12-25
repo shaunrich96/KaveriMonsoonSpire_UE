@@ -1,7 +1,7 @@
 """Draws the enemies' shots and how each one breaks, and packs them as Shot_Sheet.
 
-The shots belong to whoever throws them: the Imp's burning clay, the Guard's carved granite, the Spirit's wisps and the
-Cultist's eclipse. All fly to the right; the game turns them. Needs numpy, scipy and Pillow. Run: python3 draw_shots.py
+The shots belong to whoever throws them: the Imp's burning clay, the Guard's carved granite, the Spirit's wisps, the
+Cultist's eclipse and the Archivist's palm leaves. Bosses throw the others too. All fly to the right; the game turns them. Needs numpy, scipy and Pillow. Run: python3 draw_shots.py
 """
 import json
 import math
@@ -23,6 +23,8 @@ STONE = [(48, 34, 30), (82, 58, 44), (118, 86, 60), (152, 116, 80), (186, 148, 1
 GOLD = [(74, 36, 14), (132, 74, 20), (190, 120, 30), (232, 170, 52), (252, 214, 104), (255, 246, 190)]
 WISP = [(38, 92, 104), (66, 138, 146), (108, 186, 186), (164, 226, 218), (216, 250, 242), (255, 255, 255)]
 DUST = [(96, 66, 52), (138, 100, 76), (178, 138, 104), (212, 178, 140)]
+LEAF = [(96, 58, 28), (146, 98, 46), (196, 148, 78), (230, 192, 116), (250, 226, 164), (255, 246, 214)]
+THREAD = [(96, 14, 30), (160, 26, 40), (216, 60, 52)]
 VIOLET = [(56, 18, 108), (96, 34, 170), (142, 62, 224), (190, 112, 250), (232, 184, 255)]
 
 class Cell:
@@ -92,6 +94,16 @@ def eclipse(i, n):
     tip = np.where(long, 28.5, 24); c.put((r > 13) & (r < tip) & (k * TAU / 12 * r < (tip - r) * .27), GOLD, .66 - .012 * (c.x + c.y))
     c.put((r < 14.6), GOLD, .62 - .035 * (c.x + c.y)); c.put(r < 12, [(12, 6, 20), (30, 12, 48)], .3 + .25 * (r > 10.4)); d = np.hypot(c.x + 4.6, c.y + 5); c.put((r < 11) & (np.abs(d - 5) < .7) & (c.x + c.y < -9), VIOLET, .7); return c.done()
 
+def leaf(i, n):
+    """A page of the Archivist's palm-leaf book, written on, that trails the thread it was bound with."""
+    c = Cell(84, 34); t = TAU * i / n; x, y = c.x - 9, c.y; back = np.clip((-x - 24) / 24, 0, 1)
+    for k in (-1, 1): c.put((x < -22) & (np.abs(y - back * (5 * np.sin(x / 5 + t) + 3 * k)) < 1.5), THREAD, .9 - .5 * back)
+    bend = 2.2 * np.sin(x / 13 + t); v = y - bend; half = 5.8; m = (x > -29) & (x < 32) & (np.abs(v) < half) & (np.abs(v) + np.abs(x - 1.5) < 34.5)
+    c.put(m, LEAF, .60 - .035 * v + .2 * np.cos(x / 13 + t)); c.put(m & (np.abs(v) > half - 1.4), LEAF, .12)
+    for row in (-2.6, .2, 3.): c.put(m & (np.abs(v - row) < .6) & (np.abs(x) < 26) & (np.sin(x * 1.9 + row * 5) + np.sin(x * .83 + row) > -.35) & (np.abs(np.abs(x) - 13) > 3), LEAF, .02)   # writing
+    for hole in (-13, 13): c.blob(hole, float(2.2 * math.sin(hole / 13 + t)), 1.6, [(48, 22, 14)], .5)
+    return c.done()
+
 # ---------------------------------------------------------------- how they break
 
 def scatter(c, i, n, seed, count, reach, size, ramps, fall=0.):
@@ -115,9 +127,17 @@ def eclipse_break(i, n):
     for k in range(12): q = k * TAU / 12 + .2; d = 34 * (1 - (1 - t) ** 2); u, v = c.x * math.cos(q) + c.y * math.sin(q), -c.x * math.sin(q) + c.y * math.cos(q); w = u - d; c.put((w > -5 * (1 - t) - 1) & (w < 5 * (1 - t) + 1) & (np.abs(v) < 1.8 * (1 - t) + .3), GOLD, .85 - .3 * t)
     scatter(c, i, n, 41, 8, 24, 5, [VIOLET[:3]]); flash(c, i, VIOLET[2:], 22); return c.done()
 
+def leaf_break(i, n):
+    c = Cell(84, 84); t = (i + 1) / n
+    for k in range(12):                                                                        # torn strips that flutter down
+        a, s = noise(51, 12)[k] * TAU, noise(52, 12)[k]; d = 34 * (.35 + .65 * s) * (1 - (1 - t) ** 2); u, v = c.x - d * math.cos(a), c.y - d * math.sin(a) - 10 * t * t; q = a + 4 * t; z = 1 - t ** 3
+        c.put((np.abs(u * math.cos(q) + v * math.sin(q)) < (4 + 4 * s) * z) & (np.abs(v * math.cos(q) - u * math.sin(q)) < 2.4 * z), THREAD if k % 6 == 0 else LEAF, .85 - .35 * t)
+    flash(c, i, LEAF[3:], 20); return c.done()
+
 # name: (drawing, frames, frames per second, loops)
 SHOTS = {'Ember': (ember, 8, 16, True), 'Boulder': (boulder, 12, 14, True), 'Wheel': (wheel, 4, 36, True), 'Wisp': (wisp, 8, 14, True), 'Eclipse': (eclipse, 6, 16, True),
-         'EmberBreak': (ember_break, 8, 24, False), 'StoneBreak': (stone_break, 8, 22, False), 'WispBreak': (wisp_break, 7, 24, False), 'EclipseBreak': (eclipse_break, 8, 24, False)}
+         'EmberBreak': (ember_break, 8, 24, False), 'StoneBreak': (stone_break, 8, 22, False), 'WispBreak': (wisp_break, 7, 24, False), 'EclipseBreak': (eclipse_break, 8, 24, False),
+         'Leaf': (leaf, 8, 14, True), 'LeafBreak': (leaf_break, 8, 22, False)}
 
 def main():
     wide, x, y, row, frames, cells = 1024, 0, 0, 0, {}, []

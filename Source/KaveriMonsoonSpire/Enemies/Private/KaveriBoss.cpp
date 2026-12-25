@@ -12,6 +12,7 @@
 #include "Particles/ParticleSystemComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "TimerManager.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Particles/ParticleSystem.h"
@@ -87,6 +88,7 @@ void AKaveriBoss::BeginPlay()
 	StandOnFloor();
 	LoadFlipbooks(); // first, because the plain shape hides if there is a picture
 	Super::BeginPlay();
+	ShotArt = FEnemyShot::LoadArt();
 
 	// Set up arena boundary
 	if (ArenaBoundary)
@@ -532,7 +534,7 @@ void AKaveriBoss::SpawnProjectiles(const FBossAttackPattern& Attack, int32 Volle
 		// Runs along the floor to both sides. Jump over it
 		for (const float Way : { -1.0f, 1.0f })
 		{
-			SpawnShot(Attack, FVector(Center.X, Center.Y, FloorZ + 35.0f), FVector(Way, 0.0f, 0.0f), Volley);
+			SpawnShot(Attack, FVector(Center.X, Center.Y, FloorZ + 45.0f), FVector(Way, 0.0f, 0.0f), Volley);
 		}
 		return;
 	}
@@ -592,7 +594,19 @@ void AKaveriBoss::SpawnShot(const FBossAttackPattern& Attack, const FVector& Loc
 
 		if (bUseDefault)
 		{
-			Bullet->AddOrb(DefaultProjectileMesh, 0.3f);
+			const bool bRolls = Attack.AttackName.Contains(TEXT("GroundWave"));
+			const EEnemyShot Kind = bRolls || ShotKinds.Num() == 0 ? EEnemyShot::Wheel : ShotKinds[ColorIndex % ShotKinds.Num()];
+			const float Lifetime = Bullet->Lifetime;
+			const bool bHasPicture = FEnemyShot::Dress(Bullet, Kind);
+			if (!bRolls)
+			{
+				// The attack sets the path, so the shot must not fall or weave off it
+				Bullet->SetMotion(EBulletMotion::Straight, Lifetime, Bullet->CollisionComponent->GetUnscaledSphereRadius());
+			}
+			if (!bHasPicture)
+			{
+				Bullet->AddOrb(DefaultProjectileMesh, 0.3f);
+			}
 		}
 	}
 	else if (Projectile)
@@ -720,6 +734,15 @@ void AKaveriBoss::Die()
 	CurrentPhase = EBossPhase::Defeated;
 	Super::Die();
 	PlayAnim(EBossAnim::Defeat);
+
+	// Nothing it threw can hurt her any more
+	for (TActorIterator<ABullet> It(GetWorld()); It; ++It)
+	{
+		if (It->GetOwner() == this)
+		{
+			It->Break();
+		}
+	}
 
 	// Boss death logic
 	if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(UGameplayStatics::GetGameMode(GetWorld())))
