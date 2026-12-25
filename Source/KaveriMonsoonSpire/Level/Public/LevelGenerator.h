@@ -7,6 +7,7 @@
 class ACharacter;
 class AEnemyBase;
 class UBoxComponent;
+struct FLevelRoom;
 
 UCLASS()
 class KAVERIMONSOONSPIRE_API ALevelGenerator : public AActor
@@ -20,7 +21,7 @@ public:
 	int32 LevelIndex = 0;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Grid")
-	int32 ChunkWidth = 20;
+	int32 ChunkWidth = 20; // as long as a room's drawing
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Grid")
 	int32 ChunkHeight = 11;
@@ -29,17 +30,13 @@ public:
 	float TileSize = 100.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Grid")
-	int32 Chunks = 4;
+	int32 Chunks = 5; // set by GenerateLevel: the rooms of the level's region, and two of flat ground for a boss
 
-	// Chance of a pit in each chunk, 0 to 1. The first and last chunks never have one, and neither do boss levels
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pits")
-	float PitChance = 0.25f;
+	// The rooms after the first come in a new order each time. Their drawings are in LevelRegions.cpp
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Grid")
+	bool bShuffleRooms = true;
 
-	// In tiles. Two is a comfortable running jump; four or more needs a dash
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pits")
-	int32 PitWidth = 2;
-
-	// How far below the floor a fall counts as a death
+	// How far below the floor a fall counts as a death. Pits have a floor of their own, so this is only for falling out of the level
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pits")
 	float KillDepth = 600.0f;
 
@@ -49,6 +46,10 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Prefabs")
 	TSubclassOf<AActor> TileWallPrefab;
+
+	// Blocks with nothing under them
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Prefabs")
+	TSubclassOf<AActor> LedgePrefab;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Prefabs")
 	TSubclassOf<AActor> BreakableWallPrefab;
@@ -69,13 +70,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Prefabs")
 	TArray<TSubclassOf<ACharacter>> BossClasses;
 
-	// Picked at random. With none set, plain Imps, Guards, Spirits and Cultists are used
+	// Picked at random. With none set, each region has its own mix of Imps, Guards, Spirits and Cultists
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemies")
 	TArray<TSubclassOf<AEnemyBase>> EnemyClasses;
-
-	// The chunk she starts in and boss levels have none
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemies")
-	int32 EnemiesPerChunk = 1;
 
 	UFUNCTION(BlueprintCallable, Category = "Level")
 	void GenerateLevel();
@@ -102,6 +99,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Level")
 	bool IsBossLevel() const;
 
+	// The name of the place this level is in, such as Sacred Steps
+	UFUNCTION(BlueprintPure, Category = "Level")
+	FString GetRegionTitle() const;
+
 private:
 	// Reaching this ends the level, so the door Blueprint only has to look like a door
 	UPROPERTY(VisibleAnywhere, Category = "Level")
@@ -111,7 +112,10 @@ private:
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<AActor>> SpawnedTiles;
 
-	TSet<int32> PickPitTiles() const;
+	void BuildRoom(const FLevelRoom& Room, int32 StartX);
+
+	template <typename T>
+	void SpawnPart(const FVector& Position, TFunctionRef<void(T&)> SetUp);
 	AActor* SpawnTile(TSubclassOf<AActor> Prefab, FVector Position, FName Tag);
 	void SpawnBoss();
 	void SpawnEnemy(const FVector& Position);

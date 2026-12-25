@@ -1,4 +1,5 @@
 #include "LevelBackdrop.h"
+#include "LevelRegions.h"
 #include "Camera/PlayerCameraManager.h"
 #include "KaveriCharacter.h"
 #include "Kismet/GameplayStatics.h"
@@ -16,6 +17,9 @@ static constexpr float StoneY = -20.0f;
 static constexpr float RestingCameraZ = 138.0f + AKaveriCharacter::CameraRise;
 static constexpr float RestingFarZ = 340.0f;
 
+// The space the motes drift in, a little more than the view
+static const FVector2D MoteArea(1900.0, 1200.0);
+
 ALevelBackdrop::ALevelBackdrop()
 {
 	PrimaryActorTick.bCanEverTick = true;
@@ -29,18 +33,19 @@ ALevelBackdrop::ALevelBackdrop()
 	FarPicture = PlaceholderShape::LevelPicture(TEXT("Far"));
 	NearPicture = PlaceholderShape::LevelPicture(TEXT("Near"));
 	StonePicture = PlaceholderShape::LevelPicture(TEXT("Mass"));
+	MotePicture = PlaceholderShape::LevelPicture(TEXT("Mote"));
 }
 
-void ALevelBackdrop::Build(float LevelLength, float TileSize)
+void ALevelBackdrop::Build(const FLevelRegion& Region, float LevelLength, float TileSize)
 {
 	Length = LevelLength;
 
-	if (UPaperSprite* Picture = FarPicture.LoadSynchronous())
+	if (UPaperSprite* Picture = PlaceholderShape::InRegion(FarPicture, Region.Name))
 	{
 		Far = AddPicture(Picture, RootComponent, FVector(0.0f, FarY, RestingFarZ), false);
 	}
 
-	if (UPaperSprite* Picture = NearPicture.LoadSynchronous())
+	if (UPaperSprite* Picture = PlaceholderShape::InRegion(NearPicture, Region.Name))
 	{
 		const float Width = Picture->GetSourceSize().X;
 		// Past both ends, and further at the start by as much as the camera will drag them along
@@ -50,7 +55,7 @@ void ALevelBackdrop::Build(float LevelLength, float TileSize)
 		}
 	}
 
-	if (UPaperSprite* Picture = StonePicture.LoadSynchronous())
+	if (UPaperSprite* Picture = PlaceholderShape::InRegion(StonePicture, Region.Name))
 	{
 		// It starts behind the end walls, so it also fills the space under them
 		const FVector2D Size = Picture->GetSourceSize();
@@ -62,6 +67,17 @@ void ALevelBackdrop::Build(float LevelLength, float TileSize)
 			{
 				AddPicture(Picture, RootComponent, FVector(X, StoneY, -4.5f * TileSize + (i + 0.5f) * Size.Y), false);
 			}
+		}
+	}
+
+	if (UPaperSprite* Picture = PlaceholderShape::InRegion(MotePicture, Region.Name))
+	{
+		MoteSpeed = Region.MoteSpeed;
+		for (int32 i = 0; i < Region.Motes; ++i)
+		{
+			// One in three passes in front of her
+			const FVector Place(FMath::FRand() * MoteArea.X, i % 3 ? NearY + 50.0f : 60.0f, FMath::FRand() * MoteArea.Y);
+			Motes.Add(AddPicture(Picture, RootComponent, Place, true));
 		}
 	}
 
@@ -88,6 +104,26 @@ void ALevelBackdrop::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	FollowCamera();
+	DriftMotes(DeltaSeconds);
+}
+
+void ALevelBackdrop::DriftMotes(float DeltaSeconds)
+{
+	const APlayerCameraManager* Camera = UGameplayStatics::GetPlayerCameraManager(this, 0);
+	if (!Camera)
+		return;
+
+	// What leaves the view on one side comes back on the other
+	const FVector Corner = Camera->GetCameraLocation() - FVector(MoteArea.X, 0.0f, MoteArea.Y) / 2.0f;
+	const auto Wrap = [](double Value, double Size) { return Value - Size * FMath::FloorToDouble(Value / Size); };
+	for (int32 i = 0; i < Motes.Num(); ++i)
+	{
+		FVector Place = Motes[i]->GetRelativeLocation();
+		const double Pace = 0.75 + 0.1 * (i % 6);
+		Place.X = Corner.X + Wrap(Place.X + MoteSpeed.X * Pace * DeltaSeconds - Corner.X, MoteArea.X);
+		Place.Z = Corner.Z + Wrap(Place.Z + MoteSpeed.Y * Pace * DeltaSeconds - Corner.Z, MoteArea.Y);
+		Motes[i]->SetRelativeLocation(Place);
+	}
 }
 
 void ALevelBackdrop::FollowCamera()

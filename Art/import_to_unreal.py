@@ -96,7 +96,13 @@ def flipbook(folder, name, sprites, fps):
 
 
 def main():
+    # The temple is the base; the other regions have a folder of their own in it
     sprites = len(import_sheet('Level/Temple_Sheet.paper2dsprites', '/Game/Level'))
+    sprites += len(import_sheet('Level/TempleTraps_Sheet.paper2dsprites', '/Game/Level'))
+    for name in sorted(os.listdir(os.path.join(HERE, 'Level'))):
+        region = name.split('_Sheet.')[0]
+        if name.endswith('_Sheet.paper2dsprites') and not region.startswith('Temple'):
+            sprites += len(import_sheet('Level/' + name, '/Game/Level/' + region))
     books = 0
     for folder, animations in (('Enemies', 'Enemy_Animations.json'), ('Bosses', 'Boss_Animations.json')):
         characters = json.load(open(os.path.join(HERE, folder, animations)))

@@ -40,6 +40,10 @@ public:
 
 	void ShowGround();
 
+	// The part of the game it stands in, which decides how it looks. Set before it begins play
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tile")
+	FName Region = TEXT("Temple");
+
 protected:
 	virtual void BeginPlay() override;
 
@@ -50,7 +54,7 @@ private:
 	UPaperSprite* PickPicture(const TArray<TSoftObjectPtr<UPaperSprite>>& From) const;
 };
 
-// The end walls: like a block, without the floor's gold border
+// The end walls and the inside of anything tall: like a block, without the floor's border
 UCLASS()
 class KAVERIMONSOONSPIRE_API ALevelWall : public ALevelTile
 {
@@ -58,6 +62,16 @@ class KAVERIMONSOONSPIRE_API ALevelWall : public ALevelTile
 
 public:
 	ALevelWall();
+};
+
+// A block with nothing under it, such as a branch, a shelf or an awning
+UCLASS()
+class KAVERIMONSOONSPIRE_API ALevelLedge : public ALevelTile
+{
+	GENERATED_BODY()
+
+public:
+	ALevelLedge();
 };
 
 UENUM(BlueprintType)

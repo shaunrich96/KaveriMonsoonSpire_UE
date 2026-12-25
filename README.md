@@ -10,7 +10,8 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 
 | Feature | Description |
 |---------|-------------|
-| **10 levels** | Built at random each time: floor, pits, platforms, enemies, breakable walls with chests behind them, pots and an exit door. |
+| **10 levels** | Ten places with their own look, enemies and layout: temple, spice market, banyan jungle, flooded ruins, coconut grove, palm-leaf library, spice mine, palace, spire and eclipse core. Each is made of three to five drawn rooms, put in a new order each time. |
+| **Pits and traps** | Spiked pits, spikes that come and go, swinging blades, fire jets, falling weights, rafts, lifts and crumbling ledges. A pit costs one health and puts her back in front of it. |
 | **Bosses** | On levels 3, 6, 9 and 10. The door stays shut until the boss is beaten. Yaksha Gatekeeper, The Archivist, Eclipse Warden and Drought Asura each have their own attacks in four phases. |
 | **Enemies** | Imps and Guards patrol and stop to shoot, Spirits float and shoot in all directions, Cultists stand still and shoot in bursts. Touching one hurts. |
 | **Weapon arsenal (5)** | Veena Blade, Thunder Bow, Monsoon Gourd, Temple Bell, Lotus Shuriken. Each has its own ground, air and held attack, see [Art/Weapons](Art/Weapons/README.md). Skills unlock all but the first. |
@@ -19,7 +20,7 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 | **Persistent skill tree** | 12 skills, bought with raindrops and kept between runs. |
 | **Controller support** | Xbox and PlayStation controllers. |
 
-Not made yet: art for pickups and enemy shots (plain coloured shapes stand in for them), a look of its own for each region (all levels use the same temple), sounds and music (the code is there, the files aren't), a title menu, the hub and the hidden Monsoon Sanctum levels.
+Not made yet: art for pickups (plain coloured shapes stand in for them), sounds and music (the code is there, the files aren't), a title menu, the hub and the hidden Monsoon Sanctum levels.
 
 ## Controls
 
@@ -91,6 +92,7 @@ Make a Blueprint from the C++ class, give it a sprite, flipbook or mesh, and set
 | `AEnemyAI` (pick its Enemy Type) | **Enemy Classes** on the level generator |
 | `AKaveriBoss`, or a boss in `KaveriBosses.h` | **Boss Classes** on the level generator, one for each of levels 3, 6, 9 and 10 |
 | `ALevelTile`, or any actor with a solid 100 x 100 unit tile centred on its pivot | **Tile Floor Prefab** and **Tile Wall Prefab** on the level generator |
+| `ALevelLedge`, or any tile as above | **Ledge Prefab** on the level generator, for platforms in the air |
 | `ABreakableWall`, `APot`, `AChest`, `AExitDoor` | the prefab of the same name on the level generator |
 | `APowerUp` (pick its Power Up Type) | the prefabs on an `ItemSpawner` |
 | `ABullet` | **Bullet Class** of a weapon, or **Enemy Bullet Class** of an enemy |
@@ -116,12 +118,16 @@ To make a map of your own instead of using the empty one:
 4. Set the map as **Game Default Map** in Project Settings > Maps & Modes.
 
 To check it:
-- Raise **Pit Chance** to 1 on the generator. Levels 1 and 2 should have two pits each, two tiles wide. Falling in should show GAME OVER.
+- Fall into a pit. The spikes should cost one health and put her back in front of it. With one health left, GAME OVER should appear.
+- Turn **Shuffle Rooms** off on the generator to get the rooms in the order they are drawn in.
 - Walk into the door. LEVEL CLEAR should appear, and jump should load the next level after a second.
-- On level 3 there should be no pits and the door should do nothing until the boss is dead.
+- On level 3 the last stretch should be flat, without pits or traps, and the door should do nothing until the boss is dead.
 - Win level 10. VICTORY should appear, and jump should start again from level 1 with full health.
 
 ## Extending the Game
+
+### Change a Level's Layout
+The rooms are drawn in text in `Source/KaveriMonsoonSpire/Level/Private/LevelRegions.cpp`, and `LevelRegions.h` lists the marks. The test `Kaveri.Play.EveryLevelCanBeCrossed` plays every level with the real keys, without sprinting, and fails if one can't be crossed.
 
 ### Add More Levels
 Raise **Total Levels** on `AKaveriGameMode`. Every 3rd level and the last one are boss levels, see `ALevelGenerator::IsBossLevel()`.

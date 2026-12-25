@@ -32,13 +32,19 @@ void ALevelLoader::LoadLevel(int32 Index)
 		}
 
 		// Move her first: every level's exit is in the same place, and she may still be standing in it
-		if (AKaveriCharacter* Player = Cast<AKaveriCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0)))
+		AKaveriCharacter* Player = Cast<AKaveriCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0));
+		if (Player)
 		{
 			Player->StartLevelAt(Generator->GetPlayerStartPosition());
-			Player->SetCameraBounds(Generator->GetLeftEdge(), Generator->GetRightEdge(), 0.5f * Generator->TileSize);
 		}
 
 		Generator->GenerateLevel();
+
+		// Levels differ in length, so this is known only now
+		if (Player)
+		{
+			Player->SetCameraBounds(Generator->GetLeftEdge(), Generator->GetRightEdge(), 0.5f * Generator->TileSize);
+		}
 
 		GM->SetGameState(EGameState::Playing);
 	}

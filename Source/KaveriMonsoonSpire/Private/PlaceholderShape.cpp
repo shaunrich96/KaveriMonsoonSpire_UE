@@ -5,6 +5,7 @@
 #include "GameFramework/Actor.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
+#include "Misc/PackageName.h"
 #include "PaperFlipbookComponent.h"
 #include "PaperSprite.h"
 #include "PaperSpriteComponent.h"
@@ -71,6 +72,21 @@ void PlaceholderShape::SetColor(UStaticMeshComponent* Shape, const FLinearColor&
 TSoftObjectPtr<UPaperSprite> PlaceholderShape::LevelPicture(const TCHAR* Name)
 {
 	return TSoftObjectPtr<UPaperSprite>(FSoftObjectPath(FString::Printf(TEXT("/Game/Level/Frames/Temple_%s.Temple_%s"), Name, Name)));
+}
+
+UPaperSprite* PlaceholderShape::InRegion(const TSoftObjectPtr<UPaperSprite>& TemplePicture, FName Region)
+{
+	const FString TemplePath = TemplePicture.ToSoftObjectPath().ToString();
+	const FString Name = Region.ToString();
+	const FString Path = TemplePath
+		.Replace(TEXT("/Game/Level/Frames/Temple_"), *FString::Printf(TEXT("/Game/Level/%s/Frames/%s_"), *Name, *Name))
+		.Replace(TEXT(".Temple_"), *FString::Printf(TEXT(".%s_"), *Name));
+	if (Region != TEXT("Temple") && Path != TemplePath && FPackageName::DoesPackageExist(FPackageName::ObjectPathToPackageName(Path)))
+	{
+		if (UPaperSprite* Picture = LoadObject<UPaperSprite>(nullptr, *Path))
+			return Picture;
+	}
+	return TemplePicture.LoadSynchronous();
 }
 
 void PlaceholderShape::MakeSeeThrough(UMeshComponent* Sprite)

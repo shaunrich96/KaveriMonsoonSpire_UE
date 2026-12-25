@@ -48,7 +48,7 @@ UPaperSprite* ALevelTile::PickPicture(const TArray<TSoftObjectPtr<UPaperSprite>>
 		return nullptr;
 
 	const FIntVector Place(GetActorLocation() / 100.0f);
-	return From[GetTypeHash(Place) % From.Num()].LoadSynchronous();
+	return PlaceholderShape::InRegion(From[GetTypeHash(Place) % From.Num()], Region);
 }
 
 void ALevelTile::PlacePictureAtFoot(float Behind)
@@ -74,6 +74,11 @@ void ALevelTile::ShowGround()
 ALevelWall::ALevelWall()
 {
 	Pictures = { PlaceholderShape::LevelPicture(TEXT("Wall1")), PlaceholderShape::LevelPicture(TEXT("Wall2")), PlaceholderShape::LevelPicture(TEXT("Wall3")) };
+}
+
+ALevelLedge::ALevelLedge()
+{
+	Pictures = { PlaceholderShape::LevelPicture(TEXT("Ledge1")), PlaceholderShape::LevelPicture(TEXT("Ledge2")) };
 }
 
 void ALevelProp::BeginPlay()

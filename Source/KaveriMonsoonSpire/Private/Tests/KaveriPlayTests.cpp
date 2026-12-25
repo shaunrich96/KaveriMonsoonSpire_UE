@@ -2,9 +2,9 @@
 
 #if WITH_DEV_AUTOMATION_TESTS
 
-#include "PaperFlipbookComponent.h"
 #include "Bullet.h"
 #include "KaveriBosses.h"
+#include "PaperFlipbookComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "EngineUtils.h"
 #include "PowerUp.h"
