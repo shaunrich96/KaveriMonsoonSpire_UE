@@ -586,6 +586,13 @@ def hurt(i):
     return between(('fall', k), ('fall', k+1), f, (amp, i*.42))
 def hit(i):
     a, b, t, A, B = track([(-1, S, D[S].J), (2, ('fall', 1), D['fall', 1].J), (5, ('fall', 1), turned(D['fall', 1].J, 2, only=TORSO)), (10, S, D[S].J)], i); return between(a, b, t, (3, i*.5), A=A, B=B)
+def impaled(i):
+    """Falls on her back onto spikes, jolts, goes limp and hangs there. The game draws points in front of her. The last frame is held."""
+    drop = dict(lean=-20, head=-20, legN=(60,20,50), legF=(80,40,70), armN=(-190,-200), armF=(-215,-225), hair=(-30,-50), scarf=(-20,-60), tab=-60); limp = dict(lean=-34, head=-30, legN=(14,-58,-20), legF=(34,-40,0), armN=(-88,-66), armF=(-100,-74), hair=(-48,-18), scarf=(-12,-50), tab=40)
+    up = {**drop, 'lean': -34, 'legN': (72,36,60), 'legF': (92,54,80), 'head': 0, 'armN': (-206,-222), 'armF': (-232,-246), 'hair': (-40,-60)}; low = {**limp, 'lean': -40, 'head': -36, 'legN': (4,-66,-30), 'legF': (26,-50,-12), 'armN': (-78,-54), 'armF': (-90,-60), 'hair': (-54,-8)}; F = [(0, drop, 62), (4, drop, 152), (6, up, 156), (11, low, 147), (15, {**limp, 'armN': (-94,-76), 'armF': (-106,-86)}, 150), (20, limp, 151), (25, limp, 151)]
+    for (f, A, y), (g, B, z) in zip(F, F[1:]):
+        if i <= g: t = (i-f)/(g-f); pose = blend(A, B, ease(t)); y += (z-y)*(t*t if f == 0 else ease(t)); break
+    pose['wave'] = (2.4*(1-i/25), i*.6); c = canvas(); at = np.array([PX+4., 134.]); figure(c, at, **pose); return whirl(c, at, [PX, y], -60)
 TUCK = dict(lean=36, head=10, legN=(112,-24,16), legF=(104,-32,8), armN=(30,66), armF=(34,50), scarf=(-20,-30), tab=60)
 def flip(i, side):
     """Half crouch, push off, curl up, one turn in the air, open out. side: 1 forward, -1 back."""
@@ -624,7 +631,8 @@ def swirl(f, i, side):
 
 MOVES = {'Idle': (idle, 36, 18, True), 'Sprint': (sprint, 24, 30, True), 'Jump': (jump, 36, 36, False), 'Attack': (shoot, 26, 30, False), 'Dash': (dash, 8, 30, False), 'Hurt': (hurt, 73, 24, False),
          'JumpSummersaultForward': (lambda i: flip(i, 1), 26, 30, False), 'JumpSummersaultBackward': (lambda i: flip(i, -1), 26, 30, False),
-         'Walk': (walk, 24, 24, True), 'Crouch': (crouch, 24, 12, True), 'CrouchWalk': (crouch_walk, 20, 18, True), 'CrouchAttack': (crouch_shot, 26, 30, False), 'Combo': (lambda i: shoot(i, 3), 44, 30, False), 'Hit': (hit, 10, 24, False)}      # Walk onward: art only, the game has no such moves yet
+         'Walk': (walk, 24, 24, True), 'Crouch': (crouch, 24, 12, True), 'CrouchWalk': (crouch_walk, 20, 18, True), 'CrouchAttack': (crouch_shot, 26, 30, False), 'Combo': (lambda i: shoot(i, 3), 44, 30, False), 'Hit': (hit, 10, 24, False),      # Walk to Hit: art only, the game has no such moves yet
+         'Impaled': (impaled, 26, 24, False)}
 JUMP_PARTS = {'JumpStart': [0,5], 'JumpRise': [6,13], 'JumpApex': [14,19], 'JumpFall': [20,25], 'JumpLand': [26,35]}   # first, last
 COLS = 20
 LIGHT = {'Attack', 'CrouchAttack', 'Combo', 'Dash'}
@@ -658,7 +666,7 @@ def main(only=()):
     with ProcessPoolExecutor() as pool:
         frames = iter(pool.map(draw, jobs, chunksize=4)); out = {k: [next(frames) for _ in range(MOVES[k][1])] for k in names}
         # one shared palette, so colours never flicker between frames
-        px = np.concatenate([f[f[..., 3] > 0][::23, :3] for v in out.values() for f in v])
+        px = np.concatenate([f[f[..., 3] > 0][::23, :3] for k, v in out.items() if only or k != 'Impaled' for f in v])      # the later move borrows the palette, so the older frames keep their colours
         pal = Image.fromarray(px.reshape(1, -1, 3)).quantize(240, method=Image.Quantize.MEDIANCUT, dither=0).getpalette()[:720]
         pal = np.vstack([np.array(pal, np.uint8).reshape(-1, 3), CYAN, [(250,246,238)]]).astype(np.float32)
         size = (W*COLS, H*math.ceil(len(jobs)/COLS)); sheet = Image.new('RGBA', size); n = 0
