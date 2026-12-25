@@ -3,8 +3,11 @@
 #include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
 #include "KaveriMusicManager.h"
+#include "PaperFlipbook.h"
 #include "PaperFlipbookComponent.h"
+#include "Components/CapsuleComponent.h"
 #include "Components/SphereComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Particles/ParticleSystemComponent.h"
 #include "Kismet/GameplayStatics.h"
@@ -81,6 +84,8 @@ AKaveriBoss::AKaveriBoss()
 
 void AKaveriBoss::BeginPlay()
 {
+	StandOnFloor();
+	LoadFlipbooks(); // first, because the plain shape hides if there is a picture
 	Super::BeginPlay();
 
 	// Set up arena boundary
@@ -107,13 +112,117 @@ void AKaveriBoss::BeginPlay()
 	}
 }
 
+void AKaveriBoss::StandOnFloor()
+{
+	// Levels place every boss at the same height, whatever its size
+	const FVector Location = GetActorLocation();
+	const float HalfHeight = GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+	FHitResult Floor;
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(BossFloor), false, this);
+	if (GetWorld()->LineTraceSingleByObjectType(Floor, Location, Location - FVector(0.0f, 0.0f, 400.0f), FCollisionObjectQueryParams(ECC_WorldStatic), Params)
+		&& Floor.Distance < HalfHeight)
+	{
+		SetActorLocation(Floor.ImpactPoint + FVector(0.0f, 0.0f, HalfHeight + 2.0f));
+	}
+}
+
+void AKaveriBoss::LoadFlipbooks()
+{
+	// Leave a Blueprint's own picture alone
+	if (ArtName.IsEmpty() || Sprite->GetFlipbook())
+		return;
+
+	for (const EBossAnim Anim : { EBossAnim::Idle, EBossAnim::Strike, EBossAnim::Slam, EBossAnim::Cast, EBossAnim::Rage, EBossAnim::Defeat })
+	{
+		const FString Name = FString::Printf(TEXT("FB_%s_%s"), *ArtName, *StaticEnum<EBossAnim>()->GetNameStringByValue(static_cast<int64>(Anim)));
+		const TSoftObjectPtr<UPaperFlipbook> Path(FSoftObjectPath(FString::Printf(TEXT("/Game/Bosses/Flipbooks/%s.%s"), *Name, *Name)));
+		if (UPaperFlipbook* Flipbook = Path.LoadSynchronous())
+		{
+			LoadedFlipbooks.Add(Anim, Flipbook);
+		}
+	}
+	if (LoadedFlipbooks.Num() == 0)
+		return;
+
+	// Her sprite and the shots stay in front of something this large
+	Sprite->SetRelativeLocation(FVector(0.0f, -6.0f, HoverHeight - GetCapsuleComponent()->GetScaledCapsuleHalfHeight()));
+	Sprite->SetRelativeScale3D(FVector(SpritePixelScale));
+	PlayAnim(EBossAnim::Idle);
+}
+
+void AKaveriBoss::PlayAnim(EBossAnim Anim)
+{
+	CurrentAnim = Anim;
+
+	UPaperFlipbook* const* Found = LoadedFlipbooks.Find(Anim);
+	if (!Found)
+		return;
+
+	const bool bLoops = Anim == EBossAnim::Idle || Anim == EBossAnim::Rage;
+	if (Sprite->GetFlipbook() != *Found || !bLoops)
+	{
+		Sprite->SetFlipbook(*Found);
+		Sprite->SetLooping(bLoops);
+		Sprite->PlayFromStart();
+	}
+}
+
+void AKaveriBoss::UpdateAnim()
+{
+	if (LoadedFlipbooks.Num() == 0)
+		return;
+
+	if (CurrentHealth <= 0)
+	{
+		// Its last pieces are gone before the actor is
+		if (CurrentAnim == EBossAnim::Defeat && !Sprite->IsPlaying())
+		{
+			Sprite->SetVisibility(false);
+		}
+		return;
+	}
+
+	if (bIsTransitioning)
+	{
+		PlayAnim(EBossAnim::Rage);
+	}
+	else if (CurrentAnim == EBossAnim::Rage || !Sprite->IsPlaying())
+	{
+		PlayAnim(EBossAnim::Idle);
+	}
+
+	if (TargetPlayer)
+	{
+		const float ToPlayer = TargetPlayer->GetActorLocation().X - GetActorLocation().X;
+		if (FMath::Abs(ToPlayer) > 5.0f)
+		{
+			Sprite->SetRelativeRotation(FRotator(0.0f, ToPlayer > 0.0f ? 180.0f : 0.0f, 0.0f));
+		}
+	}
+}
+
+EBossAnim AKaveriBoss::GetAttackAnim(const FString& AttackName)
+{
+	if (AttackName.Contains(TEXT("Melee")) || AttackName.Contains(TEXT("TeleportStrike")))
+		return EBossAnim::Strike;
+	if (AttackName.Contains(TEXT("GroundSlam")) || AttackName.Contains(TEXT("GroundWave")) || AttackName.Contains(TEXT("MeteorRain")))
+		return EBossAnim::Slam;
+	return EBossAnim::Cast;
+}
+
 void AKaveriBoss::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	UpdateAnim();
 
 	if (CurrentHealth <= 0)
 	{
 		return;
+	}
+
+	if (TargetPlayer && FVector::Dist(TargetPlayer->GetActorLocation(), ArenaCenter) <= ArenaBoundary->GetScaledSphereRadius())
+	{
+		bFightStarted = true;
 	}
 
 	if (bIsTransitioning)
@@ -140,8 +249,11 @@ void AKaveriBoss::UpdateBoss(float DeltaSeconds)
 	if (!TargetPlayer)
 	{
 		CancelWindup();
+		VolleysLeft = 0;
 		return;
 	}
+
+	UpdateVolleys(DeltaSeconds);
 
 	TeleportTimer += DeltaSeconds;
 
@@ -244,6 +356,7 @@ void AKaveriBoss::StartPhaseTransition(EBossPhase NextPhase)
 		return;
 
 	CancelWindup();
+	VolleysLeft = 0;
 	bIsTransitioning = true;
 	bIsStunned = true;
 	CurrentPhase = NextPhase;
@@ -330,6 +443,7 @@ void AKaveriBoss::SelectNextAttack()
 		PendingAttack = Attack;
 		bWindingUp = true;
 		WindupTimer = AttackWindupTime;
+		PlayAnim(GetAttackAnim(Attack.AttackName));
 		return;
 	}
 }
@@ -370,64 +484,122 @@ void AKaveriBoss::PerformAttack(const FBossAttackPattern& Attack)
 	{
 		HitTarget(Attack, true);
 	}
-	else if (Attack.AttackName.Contains(TEXT("Shockwave")) || Attack.AttackName.Contains(TEXT("MeteorRain")))
+	else if (IsShotAttack(Attack.AttackName))
 	{
 		SpawnProjectiles(Attack);
+		VolleyAttack = Attack;
+		VolleysLeft = Attack.Volleys - 1;
+		VolleyTimer = Attack.VolleyDelay;
 	}
 }
 
-void AKaveriBoss::SpawnProjectiles(const FBossAttackPattern& Attack)
+bool AKaveriBoss::IsShotAttack(const FString& AttackName)
+{
+	for (const TCHAR* Kind : { TEXT("Shockwave"), TEXT("MeteorRain"), TEXT("Wheel"), TEXT("GroundWave"), TEXT("Lanes") })
+	{
+		if (AttackName.Contains(Kind))
+			return true;
+	}
+	return false;
+}
+
+void AKaveriBoss::UpdateVolleys(float DeltaSeconds)
+{
+	if (VolleysLeft <= 0)
+		return;
+
+	VolleyTimer -= DeltaSeconds;
+	if (VolleyTimer <= 0.0f)
+	{
+		SpawnProjectiles(VolleyAttack, VolleyAttack.Volleys - VolleysLeft);
+		--VolleysLeft;
+		VolleyTimer += VolleyAttack.VolleyDelay;
+	}
+}
+
+void AKaveriBoss::SpawnProjectiles(const FBossAttackPattern& Attack, int32 Volley)
 {
 	if (!GetWorld() || !TargetPlayer)
 		return;
 
-	const bool bFromAbove = Attack.AttackName.Contains(TEXT("MeteorRain"));
-	const bool bUseDefault = !Attack.ProjectileClass;
-	const TSubclassOf<AActor> ShotClass = bUseDefault ? TSubclassOf<AActor>(ABullet::StaticClass()) : Attack.ProjectileClass;
 	const FVector TargetLocation = TargetPlayer->GetActorLocation();
+	const FVector Center = GetActorLocation() + Attack.ProjectileOffset;
+	const float FloorZ = GetActorLocation().Z - GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+	const float Side = TargetLocation.X < Center.X ? -1.0f : 1.0f;
+
+	if (Attack.AttackName.Contains(TEXT("GroundWave")))
+	{
+		// Runs along the floor to both sides. Jump over it
+		for (const float Way : { -1.0f, 1.0f })
+		{
+			SpawnShot(Attack, FVector(Center.X, Center.Y, FloorZ + 35.0f), FVector(Way, 0.0f, 0.0f), Volley);
+		}
+		return;
+	}
+
+	if (Attack.AttackName.Contains(TEXT("Lanes")))
+	{
+		// Flat rows in turn: a low one to jump over, then high ones that only hit her if she jumps
+		const bool bLow = Volley % 2 == 0;
+		for (int32 i = 0; i < (bLow ? 1 : Attack.ProjectileCount); ++i)
+		{
+			const float Height = bLow ? 40.0f : 250.0f + i * 80.0f;
+			SpawnShot(Attack, FVector(Center.X, Center.Y, FloorZ + Height), FVector(Side, 0.0f, 0.0f), Volley + i);
+		}
+		return;
+	}
 
 	for (int32 i = 0; i < Attack.ProjectileCount; ++i)
 	{
 		const float FromMiddle = i - (Attack.ProjectileCount - 1) / 2.0f;
-		FVector SpawnLocation;
-		FVector Direction;
-
-		if (bFromAbove)
+		if (Attack.AttackName.Contains(TEXT("MeteorRain")))
 		{
 			// Falls around where she stood, at uneven heights so there are gaps to run through
-			SpawnLocation = TargetLocation + FVector(FromMiddle * 150.0f, 0.0f, 400.0f + Attack.ProjectileOffset.Z + FMath::FRandRange(0.0f, 300.0f));
-			Direction = FVector(0.0f, 0.0f, -1.0f);
+			const FVector Above(FromMiddle * 150.0f, 0.0f, 400.0f + Attack.ProjectileOffset.Z + FMath::FRandRange(0.0f, 300.0f));
+			SpawnShot(Attack, TargetLocation + Above, FVector(0.0f, 0.0f, -1.0f), i);
+		}
+		else if (Attack.AttackName.Contains(TEXT("Wheel")))
+		{
+			// Evenly in all directions, like the spokes of a wheel. Turning each round makes the spokes curl
+			const float Angle = 360.0f * i / Attack.ProjectileCount + Attack.VolleyTurn * Volley;
+			SpawnShot(Attack, Center, FVector(Side, 0.0f, 0.0f).RotateAngleAxis(Angle, FVector(0.0f, 1.0f, 0.0f)), i);
 		}
 		else
 		{
 			// Fans out up and down, because the game is played side-on
-			SpawnLocation = GetActorLocation() + Attack.ProjectileOffset;
-			Direction = (TargetLocation - SpawnLocation).GetSafeNormal();
-			Direction = Direction.RotateAngleAxis(FromMiddle * Attack.ProjectileSpread, FVector(0.0f, 1.0f, 0.0f));
+			const FVector Aim = (TargetLocation - Center).GetSafeNormal();
+			SpawnShot(Attack, Center, Aim.RotateAngleAxis(FromMiddle * Attack.ProjectileSpread, FVector(0.0f, 1.0f, 0.0f)), i);
 		}
+	}
+}
 
-		FActorSpawnParameters SpawnParams;
-		SpawnParams.Owner = this;
-		SpawnParams.Instigator = GetInstigator();
-		SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+void AKaveriBoss::SpawnShot(const FBossAttackPattern& Attack, const FVector& Location, const FVector& Direction, int32 ColorIndex)
+{
+	const bool bUseDefault = !Attack.ProjectileClass;
+	const TSubclassOf<AActor> ShotClass = bUseDefault ? TSubclassOf<AActor>(ABullet::StaticClass()) : Attack.ProjectileClass;
 
-		AActor* Projectile = GetWorld()->SpawnActor<AActor>(ShotClass, SpawnLocation, Direction.Rotation(), SpawnParams);
+	FActorSpawnParameters SpawnParams;
+	SpawnParams.Owner = this;
+	SpawnParams.Instigator = GetInstigator();
+	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 
-		if (ABullet* Bullet = Cast<ABullet>(Projectile))
+	AActor* Projectile = GetWorld()->SpawnActor<AActor>(ShotClass, Location, Direction.Rotation(), SpawnParams);
+
+	if (ABullet* Bullet = Cast<ABullet>(Projectile))
+	{
+		const FLinearColor Color = ShotColors.Num() > 0 ? ShotColors[ColorIndex % ShotColors.Num()] : FLinearColor::Red;
+		Bullet->Initialize(Direction, Attack.ProjectileSpeed, Attack.Damage, false, Color, TEXT("Enemy"));
+
+		if (bUseDefault)
 		{
-			Bullet->Initialize(Direction, Attack.ProjectileSpeed, Attack.Damage, false, FLinearColor::Red, TEXT("Enemy"));
-
-			if (bUseDefault)
-			{
-				Bullet->AddOrb(DefaultProjectileMesh, 0.3f);
-			}
+			Bullet->AddOrb(DefaultProjectileMesh, 0.3f);
 		}
-		else if (Projectile)
+	}
+	else if (Projectile)
+	{
+		if (UPrimitiveComponent* RootComp = Cast<UPrimitiveComponent>(Projectile->GetRootComponent()))
 		{
-			if (UPrimitiveComponent* RootComp = Cast<UPrimitiveComponent>(Projectile->GetRootComponent()))
-			{
-				RootComp->SetPhysicsLinearVelocity(Direction * Attack.ProjectileSpeed);
-			}
+			RootComp->SetPhysicsLinearVelocity(Direction * Attack.ProjectileSpeed);
 		}
 	}
 }
@@ -457,7 +629,8 @@ void AKaveriBoss::TeleportToRandomPosition()
 
 void AKaveriBoss::TeleportBesideTarget(float Distance)
 {
-	const FVector TargetLocation = TargetPlayer->GetActorLocation();
+	// At its own height, because it is taller than she is and she may be in the air
+	const FVector TargetLocation(TargetPlayer->GetActorLocation().X, GetActorLocation().Y, GetActorLocation().Z);
 	const float Side = GetActorLocation().X < TargetLocation.X ? 1.0f : -1.0f;
 
 	// Lands behind her, or in front of her if there is no room
@@ -495,6 +668,7 @@ void AKaveriBoss::EnterEnragedState()
 		return;
 
 	CancelWindup();
+	VolleysLeft = 0;
 	CurrentPhase = EBossPhase::Enraged;
 	bIsTransitioning = true;
 	bIsStunned = true;
@@ -542,8 +716,10 @@ void AKaveriBoss::ApplyHit(int32 Damage, FVector KnockbackDirection, float Knock
 void AKaveriBoss::Die()
 {
 	CancelWindup();
+	VolleysLeft = 0;
 	CurrentPhase = EBossPhase::Defeated;
 	Super::Die();
+	PlayAnim(EBossAnim::Defeat);
 
 	// Boss death logic
 	if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(UGameplayStatics::GetGameMode(GetWorld())))

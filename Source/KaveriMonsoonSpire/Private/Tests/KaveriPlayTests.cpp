@@ -2,7 +2,10 @@
 
 #if WITH_DEV_AUTOMATION_TESTS
 
-#include "KaveriBoss.h"
+#include "Bullet.h"
+#include "KaveriBosses.h"
+#include "Components/CapsuleComponent.h"
+#include "EngineUtils.h"
 #include "PowerUp.h"
 #include "WeaponSystem.h"
 
@@ -317,6 +320,68 @@ bool FKaveriBossFightTest::RunTest(const FString& Parameters)
 		TestFalse(TEXT("The level is unlocked again"), FPlay::Game()->bIsBossAlive);
 		TestTrue(TEXT("Beating the boss wins the level"), FPlay::Game()->CurrentGameState == EGameState::LevelEnd);
 	});
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriBossesTest, "Kaveri.Play.EachBoss", KaveriPlayTests::Flags)
+bool FKaveriBossesTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	for (const TSubclassOf<AKaveriBoss>& BossClass : { TSubclassOf<AKaveriBoss>(AYakshaGatekeeper::StaticClass()), TSubclassOf<AKaveriBoss>(AArchivist::StaticClass()),
+		TSubclassOf<AKaveriBoss>(AEclipseWarden::StaticClass()), TSubclassOf<AKaveriBoss>(ADroughtAsura::StaticClass()) })
+	{
+		const FString Name = BossClass->GetName() + TEXT(": ");
+		P->Start();
+		P->SpawnEnemy(BossClass, 700.0f, true);
+
+		TSharedRef<TSet<EBossAnim>> Seen = MakeShared<TSet<EBossAnim>>();
+		TSharedRef<int32> MostShots = MakeShared<int32>(0);
+		P->Wait(0.5f);
+		P->Do([this, P, Name]()
+		{
+			AKaveriBoss* Boss = Cast<AKaveriBoss>(P->Enemy.Get());
+			for (const EBossAnim Anim : { EBossAnim::Idle, EBossAnim::Strike, EBossAnim::Slam, EBossAnim::Cast, EBossAnim::Rage, EBossAnim::Defeat })
+			{
+				TestTrue(Name + TEXT("move ") + StaticEnum<EBossAnim>()->GetNameStringByValue(static_cast<int64>(Anim)) + TEXT(" is drawn"), Boss->HasAnim(Anim));
+			}
+			TestFalse(Name + TEXT("the plain shape is hidden"), Boss->Placeholder->IsVisible());
+			TestTrue(Name + TEXT("it stands on the floor"), Boss->GetCharacterMovement()->IsMovingOnGround());
+			TestTrue(Name + TEXT("the fight is on"), Boss->IsFightActive());
+			FPlay::Kaveri()->InvulnTimer = 1000.0f;
+		});
+		P->Until(TEXT("the first phase shows every kind of attack"), 40.0f, [P, Seen]()
+		{
+			Seen->Add(Cast<AKaveriBoss>(P->Enemy.Get())->GetAnim());
+			return Seen->Contains(EBossAnim::Strike) && Seen->Contains(EBossAnim::Slam) && Seen->Contains(EBossAnim::Cast);
+		});
+		P->Until(TEXT("the boss can be worn down"), 90.0f, [P, Seen, MostShots]()
+		{
+			AKaveriBoss* Boss = Cast<AKaveriBoss>(P->Enemy.Get());
+			if (!Boss)
+				return false;
+			Seen->Add(Boss->GetAnim());
+			int32 Shots = 0;
+			for (TActorIterator<ABullet> It(FPlay::World()); It; ++It)
+			{
+				++Shots;
+			}
+			*MostShots = FMath::Max(*MostShots, Shots);
+			if (GFrameCounter % 12 == 0)
+			{
+				Boss->ApplyHit(1, FVector::ZeroVector, 0.0f);
+			}
+			return Boss->IsDead();
+		});
+		P->Do([this, P, Name, Seen, MostShots]()
+		{
+			AKaveriBoss* Boss = Cast<AKaveriBoss>(P->Enemy.Get());
+			TestTrue(Name + TEXT("it shows its rage between phases"), Seen->Contains(EBossAnim::Rage));
+			TestTrue(Name + TEXT("it threw many shots at once"), *MostShots >= 5);
+			TestTrue(Name + TEXT("it falls apart"), Boss->GetAnim() == EBossAnim::Defeat);
+			TestFalse(Name + TEXT("the fight is over"), Boss->IsFightActive());
+		});
+	}
 	P->Finish();
 	return true;
 }

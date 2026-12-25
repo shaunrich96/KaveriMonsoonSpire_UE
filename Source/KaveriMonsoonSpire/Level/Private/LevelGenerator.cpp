@@ -3,7 +3,7 @@
 #include "KaveriGameMode.h"
 #include "EnemyAI.h"
 #include "ItemSpawner.h"
-#include "KaveriBoss.h"
+#include "KaveriBosses.h"
 #include "LevelBackdrop.h"
 #include "LevelTiles.h"
 #include "Components/BoxComponent.h"
@@ -26,7 +26,7 @@ ALevelGenerator::ALevelGenerator()
 	PotPrefab = APot::StaticClass();
 	ChestPrefab = AChest::StaticClass();
 	BackdropClass = ALevelBackdrop::StaticClass();
-	BossClasses = { AKaveriBoss::StaticClass() };
+	BossClasses = { AYakshaGatekeeper::StaticClass(), AArchivist::StaticClass(), AEclipseWarden::StaticClass(), ADroughtAsura::StaticClass() };
 
 	// Tiles are placed in world space, so the exit is too. It stays off until a level is built
 	ExitTrigger = CreateDefaultSubobject<UBoxComponent>(TEXT("ExitTrigger"));

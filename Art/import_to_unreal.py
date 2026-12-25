@@ -1,4 +1,4 @@
-"""Imports the enemies, the temple and Kaveri's weapons into Unreal and builds their flipbooks.
+"""Imports the enemies, the bosses, the temple and Kaveri's weapons into Unreal and builds their flipbooks.
 
 Runs by itself when the project opens and the art is new, see Content/Python/init_unreal.py.
 By hand: Tools > Execute Python Script, then pick this file.
@@ -71,14 +71,15 @@ def flipbook(folder, name, sprites, fps):
 def main():
     sprites = len(import_sheet('Level/Temple_Sheet.paper2dsprites', '/Game/Level'))
     books = 0
-    enemies = json.load(open(os.path.join(HERE, 'Enemies', 'Enemy_Animations.json')))
-    for enemy, info in enemies.items():
-        found = import_sheet('Enemies/%s_Sheet.paper2dsprites' % enemy, '/Game/Enemies/' + enemy)
-        sprites += len(found)
-        for anim, a in info['animations'].items():
-            frames = [found['%s_%s_%02d' % (enemy, anim, i)] for i in range(a['frames'])]
-            flipbook('/Game/Enemies/Flipbooks', 'FB_%s_%s' % (enemy, anim), frames, a['fps'])
-            books += 1
+    for folder, animations in (('Enemies', 'Enemy_Animations.json'), ('Bosses', 'Boss_Animations.json')):
+        characters = json.load(open(os.path.join(HERE, folder, animations)))
+        for name, info in characters.items():
+            found = import_sheet('%s/%s_Sheet.paper2dsprites' % (folder, name), '/Game/%s/%s' % (folder, name))
+            sprites += len(found)
+            for anim, a in info['animations'].items():
+                frames = [found['%s_%s_%02d' % (name, anim, i)] for i in range(a['frames'])]
+                flipbook('/Game/%s/Flipbooks' % folder, 'FB_%s_%s' % (name, anim), frames, a['fps'])
+                books += 1
 
     weapons = json.load(open(os.path.join(HERE, 'Weapons', 'Arsenal_Animations.json')))
     for weapon, animations in weapons.items():
