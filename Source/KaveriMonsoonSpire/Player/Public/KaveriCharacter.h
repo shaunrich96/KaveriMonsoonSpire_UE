@@ -93,6 +93,10 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	USpringArmComponent* CameraBoom;
 
+	// Her running legs, shown under the upper half of an attack on the run
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
+	UPaperFlipbookComponent* Legs;
+
 	// Light that gathers round her while attack is held
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	UPaperFlipbookComponent* ChargeGlow;
@@ -302,6 +306,8 @@ private:
 	float MoveRate = 1.0f; // faster while Rapid Fire lasts
 	float MoveBonus = 0.0f; // extra damage of a switch strike
 	bool bMoveLanded = false;
+	float StridePosition = 0.0f; // seconds into the running legs' flipbook
+	float StrideLift = 0.0f; // how far her hips are above their middle height
 	bool bPlunging = false; // riding the bell down
 
 	bool bAttackQueued = false; // attack was pressed before the last one was over
@@ -380,6 +386,8 @@ private:
 	void UpdateMove(float DeltaSeconds);
 	void UpdateCharge(float DeltaSeconds);
 	void ShowMove();
+	bool IsAttackingOnTheRun() const;
+	void ShowRunningLegs(UPaperFlipbook* LegsArt);
 	bool CanStartMove() const;
 	UPaperFlipbook* GetMoveFlipbook(const FWeaponMove& InMove) const;
 	float GetChargeTime() const;

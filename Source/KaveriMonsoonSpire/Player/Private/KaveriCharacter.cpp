@@ -21,6 +21,8 @@ namespace
 {
 	constexpr float ComboWindow = 0.45f; // seconds after an attack in which the next one carries on the row
 	constexpr float PlungeSpeed = 1900.0f;
+	constexpr float StrideTime = 24.0f / 30.0f; // two steps, in the sprint and in the running legs alike
+	constexpr float StrideAhead = 10.0f / 30.0f; // the running legs are this much further on than the same frame of the sprint
 	constexpr float PowerUpDamage = 1.0f;
 	constexpr float PowerUpMoveSpeed = 0.4f; // a quarter of the normal 1.6
 }
@@ -53,6 +55,14 @@ AKaveriCharacter::AKaveriCharacter()
 	Sprite->SetRelativeScale3D(FVector(SpritePixelScale));
 	Sprite->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Sprite->SetGenerateOverlapEvents(false);
+
+	Legs = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Legs"));
+	Legs->SetupAttachment(GetCapsuleComponent());
+	Legs->SetRelativeLocation(FVector(0.0f, -1.0f, -GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight())); // just behind the rest of her
+	Legs->SetRelativeScale3D(FVector(SpritePixelScale));
+	Legs->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Legs->SetGenerateOverlapEvents(false);
+	Legs->SetVisibility(false);
 
 	ChargeGlow = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("ChargeGlow"));
 	ChargeGlow->SetupAttachment(GetCapsuleComponent());
@@ -120,6 +130,7 @@ void AKaveriCharacter::BeginPlay()
 	BaseWalkSpeed = GetCharacterMovement()->MaxWalkSpeed;
 
 	Sprite->SetRelativeScale3D(FVector(SpritePixelScale));
+	Legs->SetRelativeScale3D(FVector(SpritePixelScale));
 	for (const TPair<EKaveriAnim, TSoftObjectPtr<UPaperFlipbook>>& Pair : Flipbooks)
 	{
 		if (UPaperFlipbook* Flipbook = Pair.Value.LoadSynchronous())
@@ -178,6 +189,10 @@ void AKaveriCharacter::Tick(float DeltaSeconds)
 	UpdateMove(DeltaSeconds);
 	UpdateAnimation();
 	UpdateIdleJiggle(DeltaSeconds);
+	if (CurrentAnim != EKaveriAnim::Idle)
+	{
+		Sprite->SetRelativeLocation(FVector(0.0f, 0.0f, StrideLift - GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight()));
+	}
 }
 
 void AKaveriCharacter::UpdateFluidMovement(float DeltaSeconds)
@@ -353,6 +368,9 @@ void AKaveriCharacter::UpdateAnimation()
 	const bool bInAir = GetCharacterMovement()->IsFalling();
 	const bool bMoving = Speed > 10.0f;
 	float PlayRate = 1.0f;
+	const bool bWasOnTheRun = Legs->IsVisible();
+	Legs->SetVisibility(false);
+	StrideLift = 0.0f;
 
 	if (Move && !bIsDashing)
 	{
@@ -426,6 +444,10 @@ void AKaveriCharacter::UpdateAnimation()
 	else if (bMoving)
 	{
 		PlayAnim(EKaveriAnim::Sprint);
+		if (bWasOnTheRun)
+		{
+			Sprite->SetPlaybackPosition(FMath::Fmod(StridePosition + StrideTime - StrideAhead, StrideTime), false); // carry on in step
+		}
 		PlayRate = FMath::Clamp(FMath::Abs(GetVelocity().X) / GetCharacterMovement()->MaxWalkSpeed, 0.5f, 1.5f);
 	}
 	else if (CurrentAnim != EKaveriAnim::Idle)
@@ -882,6 +904,16 @@ void AKaveriCharacter::OnWeaponChanged()
 void AKaveriCharacter::ShowMove()
 {
 	UPaperFlipbook* Flipbook = GetMoveFlipbook(*Move);
+	if (IsAttackingOnTheRun())
+	{
+		UPaperFlipbook* UpperHalf = WeaponSystem->FindArt(Move->RunArt);
+		UPaperFlipbook* LegsArt = WeaponSystem->FindArt(TEXT("RunLegs"));
+		if (UpperHalf && LegsArt)
+		{
+			ShowRunningLegs(LegsArt); // looks at the picture she had until now, so it comes first
+			Flipbook = UpperHalf;
+		}
+	}
 	if (Sprite->GetFlipbook() != Flipbook)
 	{
 		Sprite->SetFlipbook(Flipbook);
@@ -889,6 +921,35 @@ void AKaveriCharacter::ShowMove()
 	CurrentAnim = EKaveriAnim::Attack;
 	Sprite->Stop(); // the move keeps its own time
 	Sprite->SetPlaybackPosition(FMath::Min(MovePosition, Flipbook->GetTotalDuration() - 0.001f), false);
+}
+
+bool AKaveriCharacter::IsAttackingOnTheRun() const
+{
+	return Move && *Move->RunArt && GetCharacterMovement()->IsMovingOnGround() && FMath::Abs(GetVelocity().X) > 60.0f;
+}
+
+void AKaveriCharacter::ShowRunningLegs(UPaperFlipbook* LegsArt)
+{
+	UPaperFlipbook* const* Sprint = LoadedFlipbooks.Find(EKaveriAnim::Sprint);
+	if (Sprint && Sprite->GetFlipbook() == *Sprint)
+	{
+		StridePosition = Sprite->GetPlaybackPosition() + StrideAhead; // she was running already: keep the step she is in
+	}
+
+	// As fast as in the sprint, and backwards while she aims behind her
+	const float Speed = GetVelocity().X;
+	const float Rate = FMath::Clamp(FMath::Abs(Speed) / GetCharacterMovement()->MaxWalkSpeed, 0.5f, 1.5f) * ((Speed > 0.0f) == bFacingRight ? 1.0f : -1.0f);
+	StridePosition = FMath::Fmod(StridePosition + Rate * GetWorld()->GetDeltaSeconds() + StrideTime, StrideTime);
+
+	Legs->SetFlipbook(LegsArt);
+	Legs->Stop();
+	Legs->SetPlaybackPosition(FMath::Min(StridePosition, LegsArt->GetTotalDuration() - 0.001f), false);
+	Legs->SetRelativeRotation(FRotator(0.0f, bFacingRight ? 0.0f : 180.0f, 0.0f));
+	Legs->SetVisibility(true);
+
+	// The rest of her rises and falls with her hips, twice in each stride: rise() in build_weapons.py
+	const float Step = FMath::FloorToFloat(StridePosition * 30.0f) / 24.0f;
+	StrideLift = -5.25f * SpritePixelScale * FMath::Cos(2.0f * UE_TWO_PI * (Step - 0.13f));
 }
 
 void AKaveriCharacter::UpdateMove(float DeltaSeconds)
@@ -1015,6 +1076,8 @@ void AKaveriCharacter::Die()
 	DeathTimer = 0.0f;
 	bIsDashing = false;
 	EndMove();
+	Legs->SetVisibility(false);
+	StrideLift = 0.0f;
 	bAttackHeld = bAttackQueued = bSpecialQueued = false;
 	ChargeGlow->SetVisibility(false);
 	GetWorldTimerManager().ClearTimer(DashTimerHandle);
