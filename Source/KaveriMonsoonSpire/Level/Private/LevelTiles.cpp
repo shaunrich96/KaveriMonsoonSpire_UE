@@ -48,7 +48,7 @@ UPaperSprite* ALevelTile::PickPicture(const TArray<TSoftObjectPtr<UPaperSprite>>
 		return nullptr;
 
 	const FIntVector Place(GetActorLocation() / 100.0f);
-	return From[FMath::Abs(Place.X * 7 + Place.Z * 5) % From.Num()].LoadSynchronous();
+	return From[GetTypeHash(Place) % From.Num()].LoadSynchronous();
 }
 
 void ALevelTile::PlacePictureAtFoot(float Behind)

@@ -1,6 +1,6 @@
 # Temple level art
 
-One pixel is one Unreal unit, and a block is 100 x 100. `source/build_level.py` draws it all and rebuilds the sheet (needs numpy, scipy, pillow).
+One pixel is one Unreal unit, and a block is 100 x 100. `source/build_level.py` rebuilds the sheet (needs numpy, scipy, pillow). The pillars, gopuram, lamps, vines, parapets, floor edge and door are cut from `source/reference.png`, the scene chosen for the look; the rest is drawn in the same colours.
 
 | Sprite | Use |
 |---|---|
@@ -9,7 +9,7 @@ One pixel is one Unreal unit, and a block is 100 x 100. `source/build_level.py` 
 | Wall1-3, BreakableWall | End walls, and walls to break |
 | Pot, Chest, Door | Held at the foot |
 | Mass | Dark stone beyond both ends |
-| Far | Sky, eclipse and temple towers. Moves with the camera, a little slower |
-| Near | Pillars and lamps. Repeats along the level |
+| Far | Sky, gopurams, palms and a pillared hall across the temple tank. Moves with the camera, a little slower |
+| Near | Pillars with a carved roof, brass lamps and vines, and the water that pits open into. Repeats along the level |
 
 `Temple_Sheet.png` + `.paper2dsprites` are imported by `../import_to_unreal.py`.

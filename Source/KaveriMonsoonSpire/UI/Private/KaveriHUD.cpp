@@ -97,6 +97,8 @@ void AKaveriHUD::DrawStatus(const AKaveriGameMode& GM)
 	const FString Weapon = Kaveri->WeaponSystem ? Kaveri->WeaponSystem->GetCurrentWeaponName() : FString();
 	const FString Status = FString::Printf(TEXT("HP %d/%d     LV %d/%d     Raindrops %d     %s"),
 		Kaveri->GetCurrentHp(), Kaveri->GetMaxHp(), GM.CurrentLevelIndex + 1, GM.TotalLevels, GM.Raindrops, *Weapon);
+	// A dark copy underneath keeps it readable against the sky
+	DrawText(Status, FLinearColor::Black, 26.0f * UiScale, 22.0f * UiScale, nullptr, 1.5f * UiScale);
 	DrawText(Status, FLinearColor::White, 24.0f * UiScale, 20.0f * UiScale, nullptr, 1.5f * UiScale);
 }
 
@@ -119,5 +121,6 @@ void AKaveriHUD::DrawCentered(const FString& Text, const FLinearColor& Color, fl
 	float Width = 0.0f;
 	float Height = 0.0f;
 	GetTextSize(Text, Width, Height, nullptr, Scale);
+	DrawText(Text, FLinearColor(0.0f, 0.0f, 0.0f, Color.A), (Canvas->SizeX - Width) * 0.5f + 1.4f * Scale, Y + 1.4f * Scale, nullptr, Scale);
 	DrawText(Text, Color, (Canvas->SizeX - Width) * 0.5f, Y, nullptr, Scale);
 }

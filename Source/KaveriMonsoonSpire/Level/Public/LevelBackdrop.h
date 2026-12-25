@@ -7,7 +7,7 @@
 class UPaperSprite;
 class UPaperSpriteComponent;
 
-// What is seen behind a level: the sky and far towers, a row of temple pillars, and solid stone beyond both ends.
+// What is seen behind a level: the sky and far towers, a row of temple pillars above the tank that pits open into, and solid stone beyond both ends.
 // Only pictures, nothing to touch. Shows nothing until the level art has been imported
 UCLASS()
 class KAVERIMONSOONSPIRE_API ALevelBackdrop : public AActor
