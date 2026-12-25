@@ -4,6 +4,7 @@
 
 #include "Bullet.h"
 #include "KaveriBosses.h"
+#include "LevelTiles.h"
 #include "PaperFlipbookComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "EngineUtils.h"
@@ -23,7 +24,7 @@ bool FKaveriWalkTest::RunTest(const FString& Parameters)
 	P->Do([this]()
 	{
 		TestTrue(TEXT("D moves her right"), FPlay::Kaveri()->GetActorLocation().X > 100.0f);
-		TestNearlyEqual(TEXT("She reaches her walk speed"), FPlay::Kaveri()->GetVelocity().X, 320.0, 10.0);
+		TestNearlyEqual(TEXT("She reaches her walk speed"), FPlay::Kaveri()->GetVelocity().X, 480.0, 10.0);
 		TestTrue(TEXT("She faces right"), FPlay::Kaveri()->bFacingRight);
 		TestTrue(TEXT("The run animation plays"), FPlay::Kaveri()->CurrentAnim == EKaveriAnim::Sprint);
 	});
@@ -38,7 +39,7 @@ bool FKaveriWalkTest::RunTest(const FString& Parameters)
 	P->Wait(0.6f);
 	P->Do([this]()
 	{
-		TestNearlyEqual(TEXT("A walks her left"), FPlay::Kaveri()->GetVelocity().X, -320.0, 10.0);
+		TestNearlyEqual(TEXT("A walks her left"), FPlay::Kaveri()->GetVelocity().X, -480.0, 10.0);
 		TestFalse(TEXT("She faces left"), FPlay::Kaveri()->bFacingRight);
 	});
 	P->Release(EKeys::A);
@@ -71,29 +72,226 @@ bool FKaveriJumpTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriDoubleJumpTest, "Kaveri.Play.DoubleJump", KaveriPlayTests::Flags)
+bool FKaveriDoubleJumpTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	P->Start();
+	const auto Rise = [P]()
+	{
+		P->PeakZ = FMath::Max(P->PeakZ, static_cast<float>(FPlay::Kaveri()->GetActorLocation().Z) - P->StartZ);
+		return FPlay::Kaveri()->GetVelocity().Z <= 0.0f;
+	};
+	TSharedRef<float> First = MakeShared<float>(0.0f);
+	P->Do([P]() { P->StartZ = FPlay::Kaveri()->GetActorLocation().Z; });
+	P->Tap(EKeys::SpaceBar);
+	P->Until(TEXT("the first jump reaches its top"), 2.0f, Rise);
+	P->Do([P, First]() { *First = P->PeakZ; });
+	P->Tap(EKeys::W);
+	P->Do([this]()
+	{
+		TestTrue(TEXT("A second press in the air jumps again"), FPlay::Kaveri()->GetVelocity().Z > 900.0f);
+		TestTrue(TEXT("She somersaults"), FPlay::Kaveri()->CurrentAnim == EKaveriAnim::JumpSummersaultForward);
+	});
+	P->Until(TEXT("the second jump reaches its top"), 2.0f, Rise);
+	P->Do([this, P, First]()
+	{
+		TestTrue(FString::Printf(TEXT("The second jump rises further (%.0f) than the first (%.0f)"), P->PeakZ - *First, *First), P->PeakZ > 2.0f * *First);
+	});
+	P->Tap(EKeys::SpaceBar);
+	P->Do([this]()
+	{
+		TestTrue(TEXT("There is no third jump"), FPlay::Kaveri()->GetVelocity().Z < 0.0f);
+		TestTrue(TEXT("The somersault ends in the air"), FPlay::Kaveri()->CurrentAnim != EKaveriAnim::JumpSummersaultForward);
+	});
+	P->Until(TEXT("she lands"), 3.0f, []() { return FPlay::OnGround(); });
+	P->Wait(0.5f);
+	P->Tap(EKeys::SpaceBar);
+	P->Wait(0.2f);
+	P->Tap(EKeys::SpaceBar);
+	P->Do([this]() { TestTrue(TEXT("Landing gives it back"), FPlay::Kaveri()->GetVelocity().Z > 1000.0f); });
+	P->Finish();
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriDashTest, "Kaveri.Play.Dash", KaveriPlayTests::Flags)
 bool FKaveriDashTest::RunTest(const FString& Parameters)
 {
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	P->Start();
 
-	P->Do([P]() { P->StartX = FPlay::Kaveri()->GetActorLocation().X; });
-	P->Tap(EKeys::X);
+	// However she moves before and during it, each dash goes equally far, equally fast and level
+	const auto Measure = [this, P](const TCHAR* What, double Distance)
+	{
+		TSharedRef<int32> Frames = MakeShared<int32>(0);
+		P->Do([P, Frames]()
+		{
+			P->StartX = FPlay::Kaveri()->GetActorLocation().X;
+			P->StartZ = FPlay::Kaveri()->GetActorLocation().Z;
+			*Frames = 0;
+			FPlay::SendKey(EKeys::LeftShift, IE_Pressed);
+			FPlay::SendKey(EKeys::LeftShift, IE_Released);
+		});
+		P->Until(TEXT("the dash starts"), 0.1f, []() { return FPlay::Kaveri()->bIsDashing; });
+		P->Until(TEXT("the dash ends by itself"), 0.5f, [Frames]() { ++*Frames; return !FPlay::Kaveri()->bIsDashing; });
+		P->Do([this, P, Frames, What = FString(What), Distance]()
+		{
+			// Up to three frames of her own movement show at the ends
+			const FVector Now = FPlay::Kaveri()->GetActorLocation();
+			TestNearlyEqual(What + TEXT(": distance"), Now.X - P->StartX, Distance, 25.0);
+			TestNearlyEqual(What + TEXT(": height"), Now.Z, static_cast<double>(P->StartZ), 45.0);
+			TestNearlyEqual(What + TEXT(": frames"), static_cast<double>(*Frames), 15.0, 2.0);
+		});
+		P->Until(TEXT("she lands"), 3.0f, []() { return FPlay::OnGround(); });
+		P->Wait(0.6f);
+	};
+	const auto Back = [P]() { P->Do([]() { FPlay::Kaveri()->StartLevelAt(FVector(0.0f, 0.0f, KaveriPlayTests::FloorZ + 90.0f)); }); P->Wait(0.3f); };
+
+	Measure(TEXT("Standing"), 400.0);
+	P->Do([this]() { TestNearlyEqual(TEXT("She stops where it ends"), FPlay::Kaveri()->GetVelocity().X, 0.0, 1.0); });
+	P->Press(EKeys::A);
+	P->Wait(0.1f);
+	P->Release(EKeys::A);
+	P->Wait(0.3f);
+	Measure(TEXT("Standing, to the left"), -400.0);
+	P->Press(EKeys::D);
+	P->Wait(0.5f);
+	Measure(TEXT("Running right"), 400.0);
+	P->Release(EKeys::D);
+	P->Press(EKeys::A);
+	P->Wait(0.8f);
+	Measure(TEXT("Running left"), -400.0);
+	P->Release(EKeys::A);
+	Back();
+
+	// Turning round in the same moment
+	P->Press(EKeys::D);
+	P->Wait(0.5f);
+	P->Release(EKeys::D);
+	P->Press(EKeys::A);
+	Measure(TEXT("Turning left"), -400.0);
+	P->Release(EKeys::A);
+	Back();
+
+	P->Tap(EKeys::SpaceBar);
+	Measure(TEXT("Rising"), -400.0);
+	Back();
+	P->Tap(EKeys::SpaceBar);
+	P->Wait(0.8f);
+	Measure(TEXT("Falling"), -400.0);
+	Back();
+
+	P->Do([]() { FPlay::Kaveri()->StartTimedPowerUp(EPowerUpType::SpeedUp, 30.0f); });
+	Measure(TEXT("With Speed Up"), -500.0);
+
+	P->Do([]() { FPlay::Kaveri()->StartLevelAt(FVector(0.0f, 0.0f, KaveriPlayTests::FloorZ + 90.0f)); });
+	P->Wait(0.3f);
+	P->Tap(EKeys::LeftShift);
+	P->Until(TEXT("the dash is over"), 0.5f, []() { return !FPlay::Kaveri()->bIsDashing; });
+	P->Tap(EKeys::LeftShift);
+	P->Do([this]() { TestFalse(TEXT("She can't dash again straight away"), FPlay::Kaveri()->bIsDashing); });
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriDashThroughTest, "Kaveri.Play.DashBreaksAndPasses", KaveriPlayTests::Flags)
+bool FKaveriDashThroughTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	P->Start();
+	TSharedRef<TArray<TWeakObjectPtr<AActor>>> Props = MakeShared<TArray<TWeakObjectPtr<AActor>>>();
+	P->Do([Props]()
+	{
+		// A wall two blocks high with a pot behind it, all within one dash, and a wall further off
+		for (const FVector& Place : { FVector(200.0, 0.0, 50.0), FVector(200.0, 0.0, 150.0), FVector(900.0, 0.0, 50.0) })
+		{
+			Props->Add(FPlay::World()->SpawnActor<ABreakableWall>(Place + FVector(0.0, 0.0, KaveriPlayTests::FloorZ), FRotator::ZeroRotator));
+		}
+		Props->Add(FPlay::World()->SpawnActor<APot>(FVector(320.0, 0.0, KaveriPlayTests::FloorZ + 50.0), FRotator::ZeroRotator));
+	});
+	P->Tap(EKeys::LeftShift);
+	P->Until(TEXT("the dash ends"), 0.5f, []() { return !FPlay::Kaveri()->bIsDashing; });
+	P->Do([this, Props]()
+	{
+		TestFalse(TEXT("The dash breaks the wall"), (*Props)[0].IsValid() || (*Props)[1].IsValid());
+		TestFalse(TEXT("The dash breaks the pot"), (*Props)[3].IsValid());
+		TestTrue(TEXT("A wall out of reach stays"), (*Props)[2].IsValid());
+		TestNearlyEqual(TEXT("They don't slow her down"), FPlay::Kaveri()->GetActorLocation().X, 400.0, 25.0);
+	});
+	P->Wait(0.5f);
+
+	P->Do([]() { FPlay::Kaveri()->StartLevelAt(FVector(-1500.0f, 0.0f, KaveriPlayTests::FloorZ + 90.0f)); });
+	P->SpawnEnemy(AKaveriEnemy::StaticClass(), -1300.0f, false);
+	P->Wait(0.3f);
+	P->Tap(EKeys::LeftShift);
+	P->Until(TEXT("the second dash ends"), 0.5f, []() { return !FPlay::Kaveri()->bIsDashing; });
 	P->Do([this]()
 	{
-		TestTrue(TEXT("X starts a dash"), FPlay::Kaveri()->bIsDashing);
-		TestTrue(TEXT("The dash is much faster than walking"), FPlay::Kaveri()->GetVelocity().X > 1000.0f);
+		TestNearlyEqual(TEXT("Enemies don't stop her"), FPlay::Kaveri()->GetActorLocation().X, -1100.0, 25.0);
+		TestEqual(TEXT("They don't hurt her on the way"), FPlay::Kaveri()->GetCurrentHp(), 4);
 	});
-	P->Until(TEXT("the dash ends by itself"), 0.3f, []() { return !FPlay::Kaveri()->bIsDashing; });
-	P->Do([this, P]()
+	P->Press(EKeys::A);
+	P->Wait(0.8f);
+	P->Do([this, P]() { TestTrue(TEXT("Afterwards an enemy is solid again"), FPlay::Kaveri()->GetActorLocation().X > P->Enemy->GetActorLocation().X); });
+	P->Release(EKeys::A);
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriCrouchTest, "Kaveri.Play.Crouch", KaveriPlayTests::Flags)
+bool FKaveriCrouchTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	P->Start();
+	const auto Height = []() { return 2.0f * FPlay::Kaveri()->GetCapsuleComponent()->GetScaledCapsuleHalfHeight(); };
+	for (const FKey& Key : { EKeys::S, EKeys::LeftControl })
 	{
-		TestTrue(TEXT("The dash covers ground"), FPlay::Kaveri()->GetActorLocation().X - P->StartX > 200.0f);
-	});
-	P->Tap(EKeys::X);
-	P->Do([this]() { TestFalse(TEXT("She can't dash again straight away"), FPlay::Kaveri()->bIsDashing); });
+		const FString Name = Key.ToString();
+		TSharedRef<double> View = MakeShared<double>(0.0);
+		P->Do([View]() { *View = FPlay::View().Z; });
+		P->Press(Key);
+		P->Wait(0.3f);
+		P->Do([this, Name, View, Height]()
+		{
+			TestTrue(Name + TEXT(" makes her crouch"), FPlay::Kaveri()->CurrentAnim == EKaveriAnim::Crouch);
+			TestNearlyEqual(Name + TEXT(": shots pass over her"), Height(), 116.0f, 1.0f);
+			TestNearlyEqual(Name + TEXT(": the view stays level"), FPlay::View().Z, *View, 2.0);
+			const double Feet = FPlay::Kaveri()->Sprite->GetComponentLocation().Z - KaveriPlayTests::FloorZ;
+			TestNearlyEqual(Name + TEXT(": her feet stay on the floor"), Feet, 0.0, 4.0);
+		});
+		P->Release(Key);
+		P->Wait(0.3f);
+		P->Do([this, Name, Height]() { TestNearlyEqual(Name + TEXT(": she stands up again"), Height(), 176.0f, 1.0f); });
+	}
+
+	P->Press(EKeys::S);
+	P->Press(EKeys::D);
 	P->Wait(0.5f);
-	P->Tap(EKeys::X);
-	P->Do([this]() { TestTrue(TEXT("She can dash again after the cooldown"), FPlay::Kaveri()->bIsDashing); });
+	P->Do([this]()
+	{
+		TestNearlyEqual(TEXT("She creeps forward"), FPlay::Kaveri()->GetVelocity().X, 130.0, 5.0);
+		TestTrue(TEXT("The crouched walk plays"), FPlay::Kaveri()->CurrentAnim == EKaveriAnim::CrouchWalk);
+	});
+	P->Release(EKeys::D);
+	P->Tap(EKeys::SpaceBar);
+	P->Do([this]() { TestTrue(TEXT("She can jump out of a crouch"), FPlay::Kaveri()->GetVelocity().Z > 900.0f); });
+	P->Until(TEXT("she lands in a crouch"), 3.0f, []() { return FPlay::Kaveri()->IsCrouched(); });
+	P->Tap(EKeys::LeftShift);
+	P->Do([this]() { TestTrue(TEXT("She can dash out of a crouch"), FPlay::Kaveri()->bIsDashing && !FPlay::Kaveri()->IsCrouched()); });
+	P->Wait(0.6f);
+
+	// The blade is swung standing, the bow is shot from one knee
+	P->Tap(EKeys::LeftMouseButton);
+	P->Do([this]() { TestFalse(TEXT("She stands up for the blade"), FPlay::Kaveri()->IsCrouched()); });
+	P->Until(TEXT("she ducks again after it"), 1.5f, []() { return FPlay::Kaveri()->IsCrouched(); });
+	P->OwnSkill(TEXT("wbow"));
+	P->Tap(EKeys::Two);
+	P->Do([P]() { P->StartX = FPlay::Kaveri()->GetActorLocation().X; });
+	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 900.0f, false);
+	P->Tap(EKeys::LeftMouseButton);
+	P->Do([this]() { TestTrue(TEXT("She stays down for the bow"), FPlay::Kaveri()->IsCrouched()); });
+	P->Until(TEXT("an arrow from the crouch hits"), 2.0f, [P]() { return P->Enemy->CurrentHealth < 5; });
+	P->Release(EKeys::S);
 	P->Finish();
 	return true;
 }
@@ -108,32 +306,32 @@ bool FKaveriSprintTest::RunTest(const FString& Parameters)
 	{
 		P->Do([this, What = FString(What), Speed]()
 		{
-			TestNearlyEqual(What + TEXT(": her speed"), FPlay::Kaveri()->GetVelocity().X, static_cast<double>(Speed), 15.0);
-			TestTrue(What + TEXT(": the trail shows only while she sprints"), FPlay::Kaveri()->AfterImages[0]->IsVisible() == (FMath::Abs(Speed) > 400.0f));
+			TestNearlyEqual(What + TEXT(": her speed"), FPlay::Kaveri()->GetVelocity().X, static_cast<double>(Speed), 20.0);
+			TestTrue(What + TEXT(": the trail shows only while she sprints"), FPlay::Kaveri()->AfterImages[0]->IsVisible() == (FMath::Abs(Speed) > 600.0f));
 		});
 	};
-	P->Press(EKeys::X);
+	P->Press(EKeys::LeftShift);
 	P->Wait(0.8f);
 	P->Do([this]() { TestFalse(TEXT("The dash itself is over"), FPlay::Kaveri()->bIsDashing); });
-	Sprints(TEXT("Holding only dash"), 640.0f);
+	Sprints(TEXT("Holding only dash"), 720.0f);
 	P->Press(EKeys::A);
 	P->Wait(0.8f);
-	Sprints(TEXT("Turning round"), -640.0f);
+	Sprints(TEXT("Turning round"), -720.0f);
 
 	P->Tap(EKeys::SpaceBar);
 	P->Wait(0.3f);
 	P->Do([this]()
 	{
 		TestFalse(TEXT("She can jump out of it"), FPlay::OnGround());
-		TestTrue(TEXT("A sprinting jump keeps its speed"), FPlay::Kaveri()->GetVelocity().X < -600.0f);
+		TestTrue(TEXT("A sprinting jump keeps its speed"), FPlay::Kaveri()->GetVelocity().X < -680.0f);
 	});
 	P->Until(TEXT("she lands"), 3.0f, []() { return FPlay::OnGround(); });
 	P->Wait(0.05f);
-	Sprints(TEXT("Straight after landing"), -640.0f);
+	Sprints(TEXT("Straight after landing"), -720.0f);
 
-	P->Release(EKeys::X);
+	P->Release(EKeys::LeftShift);
 	P->Wait(0.5f);
-	Sprints(TEXT("Letting go of dash"), -320.0f);
+	Sprints(TEXT("Letting go of dash"), -480.0f);
 	P->Release(EKeys::A);
 	P->Wait(0.5f);
 	Sprints(TEXT("Letting go of everything"), 0.0f);
@@ -155,10 +353,10 @@ bool FKaveriAirDashTest::RunTest(const FString& Parameters)
 	};
 
 	DropHer();
-	P->Tap(EKeys::X);
+	P->Tap(EKeys::LeftShift);
 	P->Do([this]() { TestTrue(TEXT("She can dash in the air"), FPlay::Kaveri()->bIsDashing); });
 	P->Wait(0.6f);
-	P->Tap(EKeys::X);
+	P->Tap(EKeys::LeftShift);
 	P->Do([this]()
 	{
 		TestFalse(TEXT("She is still in the air for the second try"), FPlay::OnGround());
@@ -168,8 +366,24 @@ bool FKaveriAirDashTest::RunTest(const FString& Parameters)
 	P->Wait(0.6f);
 
 	DropHer();
-	P->Tap(EKeys::X);
+	P->Tap(EKeys::LeftShift);
 	P->Do([this]() { TestTrue(TEXT("Landing gives the air dash back"), FPlay::Kaveri()->bIsDashing); });
+	P->Until(TEXT("she lands from that"), 3.0f, []() { return FPlay::OnGround(); });
+	P->Wait(0.6f);
+
+	// Off the end of a ledge: the ground dash is the one dash she has
+	P->Do([]()
+	{
+		FPlay::World()->SpawnActor<ALevelTile>(FVector(2000.0f, 0.0f, KaveriPlayTests::FloorZ + 2000.0f), FRotator::ZeroRotator);
+		FPlay::Kaveri()->StartLevelAt(FVector(2000.0f, 0.0f, KaveriPlayTests::FloorZ + 2145.0f));
+	});
+	P->Until(TEXT("she stands on the ledge"), 1.0f, []() { return FPlay::OnGround(); });
+	P->Wait(0.3f);
+	P->Tap(EKeys::LeftShift);
+	P->Wait(0.6f);
+	P->Do([this]() { TestFalse(TEXT("The dash took her off the ledge"), FPlay::OnGround()); });
+	P->Tap(EKeys::LeftShift);
+	P->Do([this]() { TestFalse(TEXT("She has to land before she dashes again"), FPlay::Kaveri()->bIsDashing); });
 	P->Finish();
 	return true;
 }
@@ -251,7 +465,7 @@ bool FKaveriPauseTest::RunTest(const FString& Parameters)
 
 	const TArray<TPair<FKey, EGameState>> Keys = {
 		{EKeys::Escape, EGameState::Paused},
-		{EKeys::S, EGameState::SkillTree},
+		{EKeys::T, EGameState::SkillTree},
 	};
 	for (const TPair<FKey, EGameState>& Pair : Keys)
 	{
@@ -467,6 +681,7 @@ bool FKaveriRetryTest::RunTest(const FString& Parameters)
 	P->Do([this]()
 	{
 		FPlay::Game()->CurrentLevelIndex = 1;
+		TestTrue(TEXT("She has bought a skill"), FPlay::Game()->PurchaseSkill(TEXT("blade"), 0));
 		FPlay::Game()->Raindrops = 7;
 		FPlay::Kaveri()->TakeKaveriDamage(4);
 		TestTrue(TEXT("Losing every heart defeats her"), FPlay::Kaveri()->IsDead());
@@ -485,8 +700,9 @@ bool FKaveriRetryTest::RunTest(const FString& Parameters)
 		TestFalse(TEXT("She is alive again"), FPlay::Kaveri()->IsDead());
 		TestEqual(TEXT("She has all her hearts back"), FPlay::Kaveri()->GetCurrentHp(), 4);
 		TestTrue(TEXT("The game is running"), FPlay::Game()->CurrentGameState == EGameState::Playing);
-		TestEqual(TEXT("She is still on the level she died in"), FPlay::Game()->CurrentLevelIndex, 1);
-		TestEqual(TEXT("She keeps her raindrops"), FPlay::Game()->Raindrops, 7);
+		TestEqual(TEXT("She starts again from level 1"), FPlay::Game()->CurrentLevelIndex, 0);
+		TestEqual(TEXT("Her raindrops are gone"), FPlay::Game()->Raindrops, 0);
+		TestTrue(TEXT("She keeps her skills"), FPlay::Game()->IsSkillOwned(TEXT("blade")));
 	});
 	P->Press(EKeys::D);
 	P->Wait(0.5f);
