@@ -58,7 +58,7 @@ ABullet::ABullet()
 void ABullet::BeginPlay()
 {
 	Super::BeginPlay();
-	LastLocation = CollisionComponent->GetComponentLocation();
+	Start = LastLocation = CollisionComponent->GetComponentLocation();
 
 	if (MovementComponent)
 	{
@@ -69,6 +69,15 @@ void ABullet::BeginPlay()
 void ABullet::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+
+	for (const TWeakObjectPtr<UPrimitiveComponent>& Touched : TouchedAtStart)
+	{
+		if (Touched.IsValid() && !IsActorBeingDestroyed())
+			Touch(Touched->GetOwner(), Touched.Get());
+	}
+	TouchedAtStart.Empty();
+	if (IsActorBeingDestroyed())
+		return;
 
 	Timer += DeltaSeconds;
 	if (Timer >= Lifetime)
@@ -83,6 +92,10 @@ void ABullet::Tick(float DeltaSeconds)
 		ReturnToPool();
 		return;
 	}
+
+	UpdateRange();
+	if (IsActorBeingDestroyed())
+		return;
 
 	if (Look)
 	{
@@ -237,6 +250,7 @@ void ABullet::SetLook(UPaperFlipbook* Flipbook, float Scale, float Lift)
 	Look->SetRelativeScale3D(FVector(Scale));
 	Look->RegisterComponent();
 	LookLift = Lift;
+	LookScale = Scale;
 	Look->SetWorldLocation(CollisionComponent->GetComponentLocation() + FVector(0.0f, 4.0f, Lift)); // in front of the characters
 }
 
@@ -279,7 +293,7 @@ void ABullet::UpdateOrbit(float DeltaSeconds)
 void ABullet::UpdateReturn(float DeltaSeconds)
 {
 	constexpr float OutwardTime = 0.32f;
-	bComingBack |= Timer >= OutwardTime;
+	bComingBack |= Timer >= OutwardTime || (Range > 0.0f && GetDistanceFlown() >= Range);
 	if (!bComingBack || !GetOwner())
 		return;
 
@@ -290,6 +304,29 @@ void ABullet::UpdateReturn(float DeltaSeconds)
 		return;
 	}
 	MovementComponent->Velocity = FMath::VInterpConstantTo(MovementComponent->Velocity, ToOwner.GetSafeNormal() * Speed, DeltaSeconds, Speed * 9.0f);
+}
+
+float ABullet::GetDistanceFlown() const
+{
+	const FVector Way = CollisionComponent->GetComponentLocation() - Start;
+	return Motion == EBulletMotion::Arc ? FMath::Abs(Way.X) : Way.Size(); // what is poured from high up still reaches the floor
+}
+
+void ABullet::UpdateRange()
+{
+	if (Range <= 0.0f || Motion == EBulletMotion::Return || Motion == EBulletMotion::Orbit)
+		return;
+
+	constexpr float FadeOver = 90.0f;
+	const float Left = Range - GetDistanceFlown();
+	if (Left <= 0.0f)
+	{
+		ReturnToPool();
+	}
+	else if (Look)
+	{
+		Look->SetRelativeScale3D(FVector(LookScale * FMath::Clamp(Left / FadeOver, 0.2f, 1.0f)));
+	}
 }
 
 bool ABullet::HasLeftScreen() const
@@ -361,6 +398,17 @@ void ABullet::AddOrb(UStaticMesh* Mesh, float Scale)
 }
 
 void ABullet::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	if (BulletOwner.IsEmpty())
+	{
+		// Close to her target a shot appears inside it, before Initialize. It counts on the first tick
+		TouchedAtStart.Add(OtherComp);
+		return;
+	}
+	Touch(OtherActor, OtherComp);
+}
+
+void ABullet::Touch(AActor* OtherActor, UPrimitiveComponent* OtherComp)
 {
 	if (!OtherActor || OtherActor == GetOwner())
 		return;

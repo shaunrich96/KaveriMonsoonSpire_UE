@@ -96,6 +96,7 @@ void UWeaponSystem::BeginPlay()
 			TEXT("Lotus Shuriken"), EWeaponType::LotusShuriken, nullptr,
 			1.5f, 0.08f, 1400.0f, 2, 10.0f, false, false, 0.0f, FLinearColor(0.7f, 0.1f, 0.7f)
 		};
+		Weapons[4].Range = 330.0f; // it takes a little further to turn round
 	}
 }
 
@@ -126,6 +127,10 @@ void UWeaponSystem::Strike(const FWeaponMove& Move, float Bonus)
 	FWeaponData Weapon = GetWeaponData(CurrentWeapon);
 	const bool bBlow = Weapon.bIsMelee;
 	Weapon.Damage = Weapon.Damage * Move.DamageScale + Bonus;
+	if (Move.Effect == EMoveEffect::LotusRing)
+	{
+		Weapon.FireRate = 0.3f; // two or three rings in one spin
+	}
 
 	NextFireTime = GetWorld()->GetTimeSeconds() + Weapon.FireRate * (PlayerCharacter ? PlayerCharacter->Stats->GetFireRateMultiplier() : 1.0f);
 	AAudioManager::Play(this, bBlow ? &AAudioManager::PlayShoot2 : &AAudioManager::PlayShoot);
@@ -162,6 +167,7 @@ void UWeaponSystem::Strike(const FWeaponMove& Move, float Bonus)
 	{
 		const bool bWave = Move.Effect == EMoveEffect::SoundWave;
 		Weapon.BulletSpeed = bWave ? 950.0f : 2300.0f;
+		Weapon.Range = bWave ? 420.0f : 560.0f;
 		Weapon.bPierces = true;
 		if (ABullet* Bullet = FireBullet(Weapon, 0.0f, Aim, Move.Muzzle))
 		{
@@ -182,6 +188,10 @@ void UWeaponSystem::Strike(const FWeaponMove& Move, float Bonus)
 
 	case EMoveEffect::LotusWheel:
 		OpenLotusWheel(Damage);
+		break;
+
+	case EMoveEffect::LotusRing:
+		ThrowLotusRing(Weapon);
 		break;
 	}
 }
@@ -285,6 +295,20 @@ void UWeaponSystem::OpenLotusWheel(int32 Damage)
 			Bullet->SetMotion(EBulletMotion::Orbit, 3.0f, 18.0f);
 			SetPicture(Bullet, TEXT("Petal"), 0.7f, 0.0f);
 			Bullet->SetOrbit(115.0f, 360.0f * i / Count);
+		}
+	}
+}
+
+void UWeaponSystem::ThrowLotusRing(const FWeaponData& Weapon)
+{
+	constexpr int32 Count = 8;
+	for (int32 i = 0; i < Count; ++i)
+	{
+		if (ABullet* Bullet = FireBullet(Weapon, 360.0f * i / Count, FVector2D(1.0f, 0.0f), FVector2D::ZeroVector))
+		{
+			Bullet->CollisionComponent->AddWorldOffset(Bullet->Direction * 50.0f); // around her, not in one heap on top of her
+			SetPicture(Bullet, TEXT("Petal"), 0.7f, 0.0f);
+			Bullet->SetMotion(EBulletMotion::Return, 2.0f, 16.0f);
 		}
 	}
 }
@@ -481,6 +505,7 @@ ABullet* UWeaponSystem::FireBullet(const FWeaponData& Weapon, float AngleOffset,
 		const bool bPierces = Weapon.bPierces || (PlayerCharacter && PlayerCharacter->Stats->bPiercingShots);
 		Bullet->Initialize(Dir, Weapon.BulletSpeed, BulletDmg, bPierces, Weapon.BulletColor, TEXT("Player"));
 
+		Bullet->Range = Weapon.Range;
 		Bullet->HitEffect = FindArt(TEXT("Hit") + GetArtName(Weapon.Type));
 	}
 	return Bullet;
