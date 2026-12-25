@@ -145,6 +145,7 @@ AKaveriCharacter::AKaveriCharacter()
 	AddFlipbook(EKaveriAnim::Attack, TEXT("FB_Kaveri_Attack"));
 	AddFlipbook(EKaveriAnim::Dash, TEXT("FB_Kaveri_Dash"));
 	AddFlipbook(EKaveriAnim::Hurt, TEXT("FB_Kaveri_Hurt"));
+	AddFlipbook(EKaveriAnim::Impaled, TEXT("FB_Kaveri_Impaled"));
 	// Turn has no art yet, so she keeps the animation she was in
 
 	bFacingRight = true;
@@ -1171,13 +1172,32 @@ void AKaveriCharacter::Die()
 	}
 
 	AAudioManager::Play(this, &AAudioManager::PlayDie);
-	PlayAnim(EKaveriAnim::Hurt);
+	PlayAnim(Defeat);
 	Sprite->SetPlayRate(1.0f);
 
 	if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
 	{
 		GM->HandlePlayerDeath();
 	}
+}
+
+void AKaveriCharacter::Impale(float FloorHeight)
+{
+	// A win can't be undone
+	if (bIsDead || HasWonLevel())
+		return;
+
+	FVector Place = GetActorLocation();
+	Place.Z = FloorHeight + GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+	SetActorLocation(Place);
+	GetCharacterMovement()->StopMovementImmediately();
+	GetCharacterMovement()->DisableMovement();
+
+	if (LoadedFlipbooks.Contains(EKaveriAnim::Impaled))
+	{
+		Defeat = EKaveriAnim::Impaled;
+	}
+	Die();
 }
 
 void AKaveriCharacter::FellOutOfWorld(const UDamageType& DamageType)
@@ -1239,7 +1259,7 @@ void AKaveriCharacter::CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult)
 void AKaveriCharacter::UpdateDeath(float DeltaSeconds)
 {
 	DeathTimer += DeltaSeconds;
-	if (LoadedFlipbooks.Contains(EKaveriAnim::Hurt))
+	if (LoadedFlipbooks.Contains(Defeat))
 	{
 		// Her defeat animation takes her to the floor, so the sprite itself stays upright
 		Sprite->SetRelativeRotation(FRotator(0.0f, bFacingRight ? 0.0f : 180.0f, 0.0f));

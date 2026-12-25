@@ -16,6 +16,7 @@
 #include "LevelTiles.h"
 #include "LevelTraps.h"
 #include "PowerUp.h"
+#include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Engine/DamageEvents.h"
 #include "EngineUtils.h"
@@ -75,8 +76,20 @@ namespace
 			AKaveriCharacter* Kaveri = FPlay::Kaveri();
 			const FVector At = Kaveri->GetActorLocation();
 			const double Feet = At.Z - Kaveri->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
-			Falls += LastX - At.X > 120.0 ? 1 : 0;
-			LastX = At.X;
+
+			// The spikes are switched off for this, so after a fall she goes on from where she last stood well
+			if (Feet < -80.0)
+			{
+				++Falls;
+				Stop();
+				Kaveri->StartLevelAt(Safe);
+				return;
+			}
+			if (FPlay::OnGround() && Kaveri->GetMovementBase() && !Cast<AMovingPlatform>(Kaveri->GetMovementBase()->GetOwner())
+				&& IsLevel(At.X - 60.0, Feet) && IsLevel(At.X + 60.0, Feet))
+			{
+				Safe = At;
+			}
 
 			if (EnemyAhead(At))
 			{
@@ -160,7 +173,7 @@ namespace
 		int32 FramesHeld = 0; // since jump was pressed
 		int32 FramesDown = 0; // since she landed
 		double LandingX = 0.0;
-		double LastX = 0.0;
+		FVector Safe = FVector::ZeroVector;
 
 		static void Hold(const FKey& Key, bool& bHeld, bool bWanted)
 		{
@@ -205,6 +218,12 @@ namespace
 		{
 			FHitResult Hit;
 			return Plumb(X, Feet + 100.0, Feet - 900.0, Hit);
+		}
+
+		static bool IsLevel(double X, double Feet)
+		{
+			FHitResult Hit;
+			return Plumb(X, Feet + 20.0, Feet - 20.0, Hit) && !Hit.bStartPenetrating && !Cast<ACrumblingLedge>(Hit.GetActor());
 		}
 
 		static bool IsBlocked(double X, double Feet)
@@ -340,17 +359,6 @@ bool FKaveriLevelShapeTest::RunTest(const FString& Parameters)
 			Generator->LevelIndex = Index;
 			Generator->GenerateLevel();
 			const FString Level = FString::Printf(TEXT("Level %d: "), Index + 1);
-			for (TActorIterator<ASpikePit> It(FPlay::World()); It; ++It)
-			{
-				FHitResult Hit;
-				const bool bFloor = FPlay::World()->LineTraceSingleByChannel(Hit, It->WayBack, It->WayBack - FVector(0.0f, 0.0f, 150.0f), ECC_WorldStatic);
-				TestTrue(Level + TEXT("the way back from a pit is on solid ground"), bFloor && !Hit.bStartPenetrating && Cast<ALevelTile>(Hit.GetActor()) && It->WayBack.X < It->GetActorLocation().X);
-				for (TActorIterator<ALevelTrap> Trap(FPlay::World()); Trap; ++Trap)
-				{
-					const bool bStandsStill = Trap->IsA<ASpikes>() || Trap->IsA<AFireJet>();
-					TestFalse(Level + TEXT("the way back from a pit is not into another trap"), bStandsStill && FMath::Abs(Trap->GetActorLocation().X - It->WayBack.X) < 60.0);
-				}
-			}
 			for (TActorIterator<AEnemyBase> It(FPlay::World()); It; ++It)
 			{
 				const double AboveBlock = FMath::Fmod(It->GetActorLocation().Z, 100.0);
@@ -383,7 +391,15 @@ bool FKaveriCrossingTest::RunTest(const FString& Parameters)
 	{
 		TSharedRef<FRunner> Runner = MakeShared<FRunner>();
 		LoadLevel(P, Index);
-		P->Do([]() { FPlay::Kaveri()->InvulnTimer = 100000.0f; }); // this is about the way, not about dying
+		P->Do([]()
+		{
+			// This is about the way, not about dying
+			FPlay::Kaveri()->InvulnTimer = 100000.0f;
+			for (TActorIterator<ASpikePit> It(FPlay::World()); It; ++It)
+			{
+				It->HurtBox->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			}
+		});
 		P->Until(*FString::Printf(TEXT("she gets through level %d"), Index + 1), 240.0f, [Runner]()
 		{
 			Runner->Step();
@@ -426,24 +442,6 @@ bool FKaveriTrapsTest::RunTest(const FString& Parameters)
 	const auto Hurt = []() { return FPlay::Kaveri()->GetCurrentHp() < FPlay::Kaveri()->GetMaxHp(); };
 	constexpr float OnFloor = -38.0f;
 
-	// The pit's own floor lies at the height of this one
-	P->Do([Part]()
-	{
-		ASpikePit* Pit = FPlay::World()->SpawnActor<ASpikePit>(FVector(300.0f, 0.0f, KaveriPlayTests::FloorZ + 150.0f), FRotator::ZeroRotator);
-		Pit->WayBack = FVector(-200.0f, 0.0f, KaveriPlayTests::FloorZ + 100.0f);
-		*Part = Pit;
-	});
-	P->Press(EKeys::D);
-	P->Until(TEXT("the spikes of a pit cost her health"), 3.0f, Hurt);
-	P->Release(EKeys::D);
-	P->Do([this]()
-	{
-		TestEqual(TEXT("One hit"), FPlay::Kaveri()->GetMaxHp() - FPlay::Kaveri()->GetCurrentHp(), 1);
-		TestTrue(TEXT("She is put back in front of the pit"), FPlay::Kaveri()->GetActorLocation().X < -150.0f);
-	});
-	P->Wait(0.7f);
-	P->Do([this]() { TestTrue(TEXT("She stays there"), FMath::Abs(FPlay::Kaveri()->GetActorLocation().X + 200.0f) < 60.0f && !FPlay::Kaveri()->IsDead()); });
-
 	Reset();
 	P->Do([Part]()
 	{
@@ -472,6 +470,40 @@ bool FKaveriTrapsTest::RunTest(const FString& Parameters)
 	P->Do([this, Part]() { TestTrue(TEXT("The weight hangs while she is away"), Cast<ALevelTile>(Part->Get())->Picture->GetRelativeLocation().Z == 0.0f); });
 	P->Do([]() { FPlay::Kaveri()->StartLevelAt(FVector(600.0f, 0.0f, KaveriPlayTests::FloorZ + 90.0f)); });
 	P->Until(TEXT("it falls on her"), 2.0f, Hurt);
+	P->Until(TEXT("she gets out from under it"), 2.0f, [Part]() { return FPlay::OnGround() && FMath::Abs(FPlay::Kaveri()->GetActorLocation().Z - KaveriPlayTests::FloorZ - 90.0f) < 5.0f; });
+
+	// It is solid when it doesn't fall, and lifts her when she stands on it
+	Reset();
+	P->Do([Part]()
+	{
+		AFallingWeight* Weight = SpawnBeside<AFallingWeight>(200.0f, OnFloor + 200.0f);
+		Weight->Drop = 185.0f;
+		Weight->Reach = 0.0f; // stays up
+		*Part = Weight;
+		FPlay::Kaveri()->StartLevelAt(Weight->GetActorLocation() + FVector(0.0f, 0.0f, 170.0f));
+	});
+	P->Wait(0.6f);
+	P->Do([this, Part]() { TestTrue(TEXT("She stands on a weight that hangs"), FPlay::OnGround() && FPlay::Kaveri()->GetActorLocation().Z > (*Part)->GetActorLocation().Z + 130.0f); });
+	Reset();
+	P->Do([Part]()
+	{
+		AFallingWeight* Weight = SpawnBeside<AFallingWeight>(140.0f, OnFloor + 500.0f);
+		Weight->Drop = 485.0f;
+		*Part = Weight;
+	});
+	const auto WeightAt = [Part]() { return (*Part)->GetActorLocation().Z + Cast<ALevelTile>(Part->Get())->Shape->GetRelativeLocation().Z; };
+	P->Until(TEXT("it falls beside her"), 3.0f, [WeightAt]() { return WeightAt() < KaveriPlayTests::FloorZ + 70.0f; });
+	P->Press(EKeys::D);
+	P->Wait(0.4f);
+	P->Do([this, Part, Hurt]()
+	{
+		TestFalse(TEXT("It only hurts where it comes down"), Hurt());
+		TestTrue(TEXT("It is in her way while it lies there"), FPlay::Kaveri()->GetActorLocation().X < (*Part)->GetActorLocation().X - 90.0f);
+	});
+	P->Release(EKeys::D);
+	P->Do([WeightAt, Part]() { FPlay::Kaveri()->StartLevelAt(FVector((*Part)->GetActorLocation().X, 0.0f, WeightAt() + 155.0f)); });
+	P->Until(TEXT("it carries her up"), 4.0f, []() { return FPlay::OnGround() && FPlay::Kaveri()->GetActorLocation().Z > KaveriPlayTests::FloorZ + 600.0f; });
+	P->Do([this, Hurt]() { TestFalse(TEXT("Riding it is safe"), Hurt()); });
 
 	Reset();
 	P->Do([Part]()
@@ -505,6 +537,26 @@ bool FKaveriTrapsTest::RunTest(const FString& Parameters)
 	P->Wait(0.3f);
 	P->Do([this]() { TestTrue(TEXT("A crumbling ledge holds her at first"), FPlay::OnGround() && FPlay::Kaveri()->GetActorLocation().Z > KaveriPlayTests::FloorZ + 300.0f); });
 	P->Until(TEXT("then it lets her fall"), 2.0f, []() { return FPlay::OnGround() && FPlay::Kaveri()->GetActorLocation().Z < KaveriPlayTests::FloorZ + 150.0f; });
+
+	// The pit's own floor lies at the height of this one. Last, because nothing saves her there
+	Reset();
+	P->Do([Part]()
+	{
+		*Part = FPlay::World()->SpawnActor<ASpikePit>(FVector(300.0f, 0.0f, KaveriPlayTests::FloorZ + 150.0f), FRotator::ZeroRotator);
+		FPlay::Kaveri()->InvulnTimer = 100.0f;
+	});
+	P->Press(EKeys::D);
+	P->Until(TEXT("the spikes of a pit kill her, whatever protects her"), 3.0f, []() { return FPlay::Kaveri()->IsDead(); });
+	P->Release(EKeys::D);
+	P->Wait(1.5f);
+	P->Do([this]()
+	{
+		const AKaveriCharacter* Kaveri = FPlay::Kaveri();
+		TestEqual(TEXT("No health is left"), Kaveri->GetCurrentHp(), 0);
+		TestTrue(TEXT("The game is over"), FPlay::Game()->CurrentGameState == EGameState::GameOver);
+		TestTrue(TEXT("She hangs on the spikes"), Kaveri->GetVelocity().IsNearlyZero() && FMath::Abs(Kaveri->GetActorLocation().Z - KaveriPlayTests::FloorZ - Kaveri->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()) < 2.0f);
+		TestTrue(TEXT("Her impale animation plays"), Kaveri->Sprite->GetFlipbook() && Kaveri->Sprite->GetFlipbook()->GetName().Contains(TEXT("Impaled")));
+	});
 	P->Finish();
 	return true;
 }

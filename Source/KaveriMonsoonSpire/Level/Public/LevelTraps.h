@@ -9,7 +9,7 @@ class UBoxComponent;
 
 // The dangers and moving parts of a level. ALevelGenerator places them where a room's drawing says so, see LevelRegions.h
 
-// Hurts her while she touches it. Not solid, and weapons and shots pass through
+// Hurts her while she touches it. Most are not solid, and weapons and shots pass through them
 UCLASS(Abstract)
 class KAVERIMONSOONSPIRE_API ALevelTrap : public ALevelTile
 {
@@ -71,7 +71,7 @@ private:
 	float Out = 0.0f; // when they come and go: 0 inside the block, 1 all the way out
 };
 
-// One block of a pit: the shaft, its floor and the spikes on it. They cost her health and put her back where the pit begins
+// One block of a pit: the shaft, its floor and the spikes on it. They kill her outright
 UCLASS()
 class KAVERIMONSOONSPIRE_API ASpikePit : public ALevelTrap
 {
@@ -79,10 +79,6 @@ class KAVERIMONSOONSPIRE_API ASpikePit : public ALevelTrap
 
 public:
 	ASpikePit();
-
-	// Solid ground in front of the pit
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Trap")
-	FVector WayBack = FVector::ZeroVector;
 
 protected:
 	virtual void BeginPlay() override;
@@ -150,7 +146,8 @@ private:
 	TArray<TObjectPtr<UPaperSpriteComponent>> Flames;
 };
 
-// Hangs still until she comes near, shakes, falls, and is pulled up again
+// Hangs still until she comes near, shakes, falls, and is pulled up again.
+// Hurts only while it falls, but is always solid: she can stand on it and ride it up
 UCLASS()
 class KAVERIMONSOONSPIRE_API AFallingWeight : public ALevelTrap
 {
@@ -181,6 +178,7 @@ private:
 	float Fallen = 0.0f;
 
 	void Enter(EPhase NewPhase);
+	void LetGo();
 };
 
 // A raft, cart or slab two blocks wide that carries her there and back

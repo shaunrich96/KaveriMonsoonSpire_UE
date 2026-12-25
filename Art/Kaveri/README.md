@@ -12,6 +12,7 @@
 | Hurt (played on defeat) | 73 | 24 | no, holds the last frame |
 | JumpSummersaultForward, JumpSummersaultBackward | 26 | 30 | no, holds the last frame |
 | Walk, Crouch, CrouchWalk, CrouchAttack, Combo, Hit | 24, 24, 20, 26, 44, 10 | 24, 12, 18, 30, 30, 24 | art only: the game has no such moves yet |
+| Impaled (played when she falls into a pit) | 26 | 24 | no, holds the last frame |
 
 She wears one outfit in every move: magenta hair, sleeveless blue and gold top, harem trousers with a gold belt, bangles, scarf, bare feet. No quiver: the bow is magic.
 Attack frames: 0-2 step in and reach out, 3-6 the bow forms in her hand in cyan light, 7-15 draw and shoot (the arrow leaves on 12), 16-25 the bow dissolves. The game fires on frame 12 too, and quick repeat shots go back to frame 7.
@@ -32,7 +33,7 @@ The jump is drawn in place; the character's movement supplies the height (the pr
 ## Getting her into Unreal
 
 1. Build and open the project.
-2. Unreal runs `Art/Kaveri/import_to_unreal.py` by itself when the project opens. It imports the sheet and makes 17 flipbooks in `Content/Kaveri/Flipbooks`, which `AKaveriCharacter` loads by name.
+2. Unreal runs `Art/Kaveri/import_to_unreal.py` by itself when the project opens. It imports the sheet and makes 18 flipbooks in `Content/Kaveri/Flipbooks`, which `AKaveriCharacter` loads by name.
 3. Press Play. The game builds its first level by itself.
 
 When the art changes, it is imported again the next time the project opens. To do it right away, use **Tools > Execute Python Script**. If you import by hand instead, set the texture's filter to Bilinear and compression to UserInterface2D so she stays sharp.

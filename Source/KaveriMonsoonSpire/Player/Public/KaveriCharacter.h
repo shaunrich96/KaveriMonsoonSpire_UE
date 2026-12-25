@@ -27,7 +27,8 @@ enum class EKaveriAnim : uint8
 	Attack,
 	Dash,
 	Hurt,
-	Turn
+	Turn,
+	Impaled
 };
 
 USTRUCT(BlueprintType)
@@ -149,6 +150,9 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Combat")
 	void Die();
+
+	// She falls onto the spikes of a pit, whose floor is at this height, and dies whatever protects her
+	void Impale(float FloorHeight);
 
 	UFUNCTION(BlueprintPure, Category = "Combat")
 	bool IsDead() const { return bIsDead; }
@@ -363,6 +367,7 @@ private:
 	float ComboEnds = 0.0f;
 
 	bool bIsDead = false;
+	EKaveriAnim Defeat = EKaveriAnim::Hurt; // how she dies
 	float DeathTimer = 0.0f; // seconds since she died
 
 	TMap<EPowerUpType, FTimerHandle> PowerUpTimers; // one for each timed power-up in effect

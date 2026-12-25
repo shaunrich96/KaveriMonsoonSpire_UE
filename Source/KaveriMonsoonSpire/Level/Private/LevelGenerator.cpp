@@ -144,23 +144,7 @@ void ALevelGenerator::BuildRoom(const FLevelRoom& Room, int32 StartX)
 
 		if (!IsSolid(X, 0))
 		{
-			int32 Edge = X;
-			while (Edge > 0 && !IsSolid(Edge, 0))
-			{
-				--Edge;
-			}
-			int32 Top = 0;
-			while (IsSolid(Edge, Top + 1))
-			{
-				++Top;
-			}
-			// With room for a run-up, if the ground is level there and nothing stands on it
-			if (Edge > 0 && IsSolid(Edge - 1, Top) && Room.At(Edge - 1, Top + 1) == TEXT('.'))
-			{
-				--Edge;
-			}
-			const FVector WayBack((StartX + Edge) * TileSize, 0.0f, (Top + 1) * TileSize + 50.0f);
-			SpawnPart<ASpikePit>(FVector((StartX + X) * TileSize, 0.0f, 0.0f), [&WayBack](ASpikePit& Pit) { Pit.WayBack = WayBack; });
+			SpawnPart<ASpikePit>(FVector((StartX + X) * TileSize, 0.0f, 0.0f), [](ASpikePit&) {});
 		}
 
 		for (int32 Z = 0; Z < Room.Rows.Num(); ++Z)

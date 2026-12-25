@@ -11,7 +11,7 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 | Feature | Description |
 |---------|-------------|
 | **10 levels** | Ten places with their own look, enemies and layout: temple, spice market, banyan jungle, flooded ruins, coconut grove, palm-leaf library, spice mine, palace, spire and eclipse core. Each is made of three to five drawn rooms, put in a new order each time. |
-| **Pits and traps** | Spiked pits, spikes that come and go, swinging blades, fire jets, falling weights, rafts, lifts and crumbling ledges. A pit costs one health and puts her back in front of it. |
+| **Pits and traps** | Spiked pits, spikes that come and go, swinging blades, fire jets, falling weights she can stand on, rafts, lifts and crumbling ledges. A pit kills her outright. |
 | **Bosses** | On levels 3, 6, 9 and 10. The door stays shut until the boss is beaten. Yaksha Gatekeeper, The Archivist, Eclipse Warden and Drought Asura each have their own attacks in four phases. |
 | **Enemies** | Imps and Guards patrol and stop to shoot, Spirits float and shoot in all directions, Cultists stand still and shoot in bursts. Touching one hurts. |
 | **Weapon arsenal (5)** | Veena Blade, Thunder Bow, Monsoon Gourd, Temple Bell, Lotus Shuriken. Each has its own ground, air and held attack, see [Art/Weapons](Art/Weapons/README.md). Skills unlock all but the first. |
@@ -118,7 +118,8 @@ To make a map of your own instead of using the empty one:
 4. Set the map as **Game Default Map** in Project Settings > Maps & Modes.
 
 To check it:
-- Fall into a pit. The spikes should cost one health and put her back in front of it. With one health left, GAME OVER should appear.
+- Fall into a pit. She should be impaled on the spikes and GAME OVER should appear, however much health she had.
+- Let a falling weight drop, then jump on it. It should be solid and lift her as it goes back up.
 - Turn **Shuffle Rooms** off on the generator to get the rooms in the order they are drawn in.
 - Walk into the door. LEVEL CLEAR should appear, and jump should load the next level after a second.
 - On level 3 the last stretch should be flat, without pits or traps, and the door should do nothing until the boss is dead.

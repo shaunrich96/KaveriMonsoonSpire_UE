@@ -77,6 +77,11 @@
    "frames": 10,
    "fps": 24,
    "loop": false
+  },
+  "Impaled": {
+   "frames": 26,
+   "fps": 24,
+   "loop": false
   }
  },
  "jump_parts_first_last": {
