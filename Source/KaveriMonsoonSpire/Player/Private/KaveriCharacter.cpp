@@ -105,6 +105,28 @@ AKaveriCharacter::AKaveriCharacter()
 	SideCamera->SetOrthoNearClipPlane(0.0f);
 	SideCamera->SetOrthoFarClipPlane(10000.0f);
 
+	// By default Unreal doubles the brightness and adds a film look, which turns bright colours pale.
+	// Without them the art shows in the colours it is drawn in
+	FPostProcessSettings& Picture = SideCamera->PostProcessSettings;
+	Picture.bOverride_ToneCurveAmount = true;
+	Picture.ToneCurveAmount = 0.0f;
+	Picture.bOverride_BlueCorrection = true;
+	Picture.BlueCorrection = 0.0f;
+	Picture.bOverride_ExpandGamut = true;
+	Picture.ExpandGamut = 0.0f;
+	Picture.bOverride_BloomIntensity = true;
+	Picture.BloomIntensity = 0.0f;
+	Picture.bOverride_VignetteIntensity = true;
+	Picture.VignetteIntensity = 0.0f;
+
+	// Then a little brighter and richer than drawn, to stand out on an OLED screen. 0, 1 and 1 leave the colours alone
+	Picture.bOverride_AutoExposureBias = true;
+	Picture.AutoExposureBias = 0.35f;
+	Picture.bOverride_ColorSaturation = true;
+	Picture.ColorSaturation = FVector4(1.0f, 1.0f, 1.0f, 1.25f);
+	Picture.bOverride_ColorContrast = true;
+	Picture.ColorContrast = FVector4(1.0f, 1.0f, 1.0f, 1.1f);
+
 	auto AddFlipbook = [this](EKaveriAnim Anim, const TCHAR* Name)
 	{
 		const FString Path = FString::Printf(TEXT("/Game/Kaveri/Flipbooks/%s.%s"), Name, Name);
