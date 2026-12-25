@@ -214,6 +214,7 @@ namespace KaveriPlayTests
 				Floor->GetStaticMeshComponent()->SetMobility(EComponentMobility::Movable);
 				Floor->GetStaticMeshComponent()->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube")));
 				Floor->SetActorScale3D(FVector(FloorHalfLength / 50.0f, 4.0f, 1.0f));
+				Kaveri()->SetCameraBounds(0.0f, 0.0f, FloorZ); // the level's own would keep the camera away from this floor
 				Kaveri()->StartLevelAt(FVector(0.0f, 0.0f, FloorZ + 120.0f));
 			});
 			Until(TEXT("Kaveri stands on the floor"), 3.0f, []() { return OnGround(); });

@@ -1,9 +1,12 @@
 #include "Bullet.h"
 #include "EnemyBase.h"
+#include "EnemyShot.h"
 #include "LevelTiles.h"
+#include "LevelTraps.h"
 #include "WeaponEffect.h"
 #include "KaveriEnemy.h"
 #include "KaveriCharacter.h"
+#include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SphereComponent.h"
 #include "Components/SceneComponent.h"
@@ -79,6 +82,13 @@ void ABullet::Tick(float DeltaSeconds)
 
 	// What circles her stays, also where she stands close to the edge of the screen at the end of a level
 	if (BulletOwner == TEXT("Player") && Motion != EBulletMotion::Orbit && HasLeftScreen())
+	{
+		ReturnToPool();
+		return;
+	}
+
+	// The enemies' shots end out of sight too. The margin is wider than the largest of them
+	if (BulletOwner == TEXT("Enemy") && FEnemyShot::GetDistanceOffScreen(this, CollisionComponent->GetComponentLocation().X) > 60.0f)
 	{
 		ReturnToPool();
 		return;
@@ -177,6 +187,11 @@ void ABullet::UpdateRoll(float DeltaSeconds)
 		Break();
 		return;
 	}
+	if (IsOnSpikes())
+	{
+		Break();
+		return;
+	}
 
 	FVector Velocity(Way * Speed, 0.0f, MovementComponent->Velocity.Z);
 	const float Drop = FMath::Max(12.0f, -Velocity.Z * DeltaSeconds);
@@ -190,6 +205,27 @@ void ABullet::UpdateRoll(float DeltaSeconds)
 		Velocity.Z += GetWorld()->GetGravityZ() * ArcGravityScale * DeltaSeconds;
 	}
 	MovementComponent->Velocity = Velocity;
+}
+
+bool ABullet::IsOnSpikes() const
+{
+	const FVector Here = CollisionComponent->GetComponentLocation();
+	const float Radius = CollisionComponent->GetScaledSphereRadius();
+
+	// The spikes of a pit stand about this high on its floor
+	constexpr float PitSpikes = 60.0f;
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(BulletSpikes), false, this);
+	Params.AddIgnoredActor(GetOwner());
+	FHitResult Hit;
+	if (GetWorld()->LineTraceSingleByChannel(Hit, Here, Here - FVector(0.0f, 0.0f, Radius + PitSpikes), ECC_Visibility, Params) && Cast<ASpikePit>(Hit.GetActor()))
+		return true;
+
+	for (TActorIterator<ASpikes> It(GetWorld()); It; ++It)
+	{
+		if (It->IsDangerous() && FMath::PointBoxIntersection(Here, It->HurtBox->Bounds.GetBox().ExpandBy(FVector(Radius * 0.7f, 100.0f, Radius * 0.7f))))
+			return true;
+	}
+	return false;
 }
 
 void ABullet::UpdateHome(float DeltaSeconds)

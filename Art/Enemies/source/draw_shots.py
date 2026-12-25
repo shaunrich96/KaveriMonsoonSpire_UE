@@ -120,6 +120,20 @@ def stone_break(i, n):
         a, s = noise(25, 13)[k] * TAU, noise(26, 13)[k]; d = 46 * (.4 + .6 * s) * (1 - (1 - t) ** 2); u, v = c.x - d * math.cos(a), c.y - d * math.sin(a) + 4 - 20 * t * t; q = a + 5 * t; z = (3 + 4 * s) * (1 - t ** 3)
         c.put((np.abs(u * math.cos(q) + v * math.sin(q)) < z) & (np.abs(v * math.cos(q) - u * math.sin(q)) < z * .7), GOLD if k % 5 == 0 else STONE, .72 - .05 * v)
     flash(c, i, STONE[4:], 24); return c.done()
+def wheel_break(i, n):
+    """The wheel itself comes apart: eight pieces of rim, eight spokes and the hub fly up, turn and fall."""
+    c = Cell(224, 200); whole = np.array(wheel(0, 4))[::ENLARGE, ::ENLARGE]; whole[(whole[..., :3] == INK).all(2)] = 0; h, w = whole.shape[:2]; t = (i + 1) / n; y0 = 10
+    y, x = np.mgrid[0:h, 0:w]; u, v = x - w / 2 + .5, y - h / 2 + .5; r, ang = np.hypot(u, v), np.arctan2(v, u); rim = r > 31
+    part = np.where(r < 12.5, 16, np.where(rim, np.floor(ang / TAU * 8 + 8.0).astype(int) % 8, 8 + np.floor(ang / TAU * 8 + 8.5).astype(int) % 8))
+    for k in range(9): a = noise(51, 9)[k] * TAU; d = 52 * (1 - (1 - t) ** 2) * (.4 + .6 * noise(52, 9)[k]); c.blob(d * math.cos(a), y0 + 14 + d * .5 * math.sin(a), 15 * (1 - t) ** .8 + .3, DUST)      # dust behind the pieces
+    rnd = np.random.default_rng(53); push = rnd.uniform(.75, 1.25, 17); spin = rnd.uniform(-5, 5, 17); order = list(range(16, -1, -1))
+    for k in order:
+        m = part == k; cu, cv = u[m & (whole[..., 3] > 0)].mean(), v[m & (whole[..., 3] > 0)].mean(); a = math.atan2(cv, cu); far = 62 * push[k] * (1.1 if k < 8 else .7)
+        dx, dy = (cu + far * t * math.cos(a), cv + far * t * math.sin(a) * .8 - 62 * push[k] * t + 100 * t * t) if k < 16 else (6 * t, -55 * t + 90 * t * t)
+        q, s = spin[k] * t, 1 if t < .7 else max(.05, 1 - (t - .7) / .32); px, py = c.x - dx, c.y - y0 - dy                                        # they shrink away at the end
+        iu = np.round((px * math.cos(q) + py * math.sin(q)) / s + cu + w / 2 - .5).astype(int); iv = np.round((-px * math.sin(q) + py * math.cos(q)) / s + cv + h / 2 - .5).astype(int)
+        ok = (iu >= 0) & (iu < w) & (iv >= 0) & (iv < h); iu[~ok] = 0; iv[~ok] = 0; ok &= (part[iv, iu] == k) & (whole[iv, iu, 3] > 0); c.im[ok] = whole[iv, iu][ok]
+    c.y = c.y - y0; flash(c, i, STONE[4:], 34); return c.done()
 def wisp_break(i, n):
     c = Cell(68, 68); t = (i + 1) / n; r = np.hypot(c.x, c.y); c.put(np.abs(r - 28 * t ** .6) < 3 * (1 - t) + .3, WISP[1:5], .9 - .6 * t); scatter(c, i, n, 31, 10, 28, 3.6, [WISP[2:], DUST]); flash(c, i, WISP[3:], 18); return c.done()
 def eclipse_break(i, n):
@@ -136,7 +150,7 @@ def leaf_break(i, n):
 
 # name: (drawing, frames, frames per second, loops)
 SHOTS = {'Ember': (ember, 8, 16, True), 'Boulder': (boulder, 12, 14, True), 'Wheel': (wheel, 4, 36, True), 'Wisp': (wisp, 8, 14, True), 'Eclipse': (eclipse, 6, 16, True),
-         'EmberBreak': (ember_break, 8, 24, False), 'StoneBreak': (stone_break, 8, 22, False), 'WispBreak': (wisp_break, 7, 24, False), 'EclipseBreak': (eclipse_break, 8, 24, False),
+         'EmberBreak': (ember_break, 8, 24, False), 'StoneBreak': (stone_break, 8, 22, False), 'WheelBreak': (wheel_break, 16, 24, False), 'WispBreak': (wisp_break, 7, 24, False), 'EclipseBreak': (eclipse_break, 8, 24, False),
          'Leaf': (leaf, 8, 14, True), 'LeafBreak': (leaf_break, 8, 22, False)}
 
 def main():

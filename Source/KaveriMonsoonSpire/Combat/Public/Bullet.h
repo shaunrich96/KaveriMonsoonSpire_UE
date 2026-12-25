@@ -131,6 +131,7 @@ private:
 	void UpdateReturn(float DeltaSeconds);
 	void UpdateOrbit(float DeltaSeconds);
 	void UpdateRoll(float DeltaSeconds);
+	bool IsOnSpikes() const;
 	void UpdateHome(float DeltaSeconds);
 
 	// Where it was a frame ago, so that fast shots can't jump past each other
