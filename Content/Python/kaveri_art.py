@@ -17,8 +17,8 @@ IMPORTS = {
         ['Kaveri/Kaveri_Sheet.png', 'Kaveri/Kaveri_Sheet.paper2dsprites', 'Kaveri/Kaveri_Animations.json'],
         ['Kaveri']),
     'import_to_unreal.py': (
-        ['Level', 'Enemies', 'Weapons'],
-        ['Level', 'Enemies', 'Weapons']),
+        ['Level', 'Enemies', 'Bosses', 'Weapons'],
+        ['Level', 'Enemies', 'Bosses', 'Weapons']),
 }
 
 
