@@ -29,7 +29,7 @@ Not made yet: art for the bosses, pickups and enemy shots (plain coloured shapes
 | A/D or Left/Right | Move |
 | Space / W | Jump |
 | Z | Attack; hold and let go for the weapon's special |
-| X | Dash |
+| X | Dash. Hold to sprint |
 | 1–5 | Pick a weapon |
 | Q / E | Previous / next weapon |
 | S | Open skill tree |
@@ -40,7 +40,7 @@ Not made yet: art for the bosses, pickups and enemy shots (plain coloured shapes
 |-------------------|--------|
 | Left Stick | Move |
 | A (Xbox) / Cross (PS) | Jump |
-| B (Xbox) / Circle (PS) | Dash |
+| B (Xbox) / Circle (PS) | Dash. Hold to sprint |
 | X (Xbox) / Square (PS) | Attack; hold and let go for the special |
 | Right Trigger | Attack (alt) |
 | Right Stick | Aim direction |

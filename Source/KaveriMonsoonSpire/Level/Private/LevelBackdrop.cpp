@@ -1,5 +1,6 @@
 #include "LevelBackdrop.h"
 #include "Camera/PlayerCameraManager.h"
+#include "KaveriCharacter.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInterface.h"
 #include "PaperSprite.h"
@@ -12,7 +13,7 @@ static constexpr float NearY = -300.0f;
 static constexpr float StoneY = -20.0f;
 
 // Heights of the camera while she stands on the floor, and of the far picture's middle at that moment
-static constexpr float RestingCameraZ = 138.0f;
+static constexpr float RestingCameraZ = 138.0f + AKaveriCharacter::CameraRise;
 static constexpr float RestingFarZ = 340.0f;
 
 ALevelBackdrop::ALevelBackdrop()

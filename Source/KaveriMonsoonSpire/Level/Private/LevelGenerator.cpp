@@ -195,8 +195,6 @@ void ALevelGenerator::GenerateLevel()
 	{
 		SpawnBoss();
 	}
-
-	// Camera bounds would be set via Blueprint or CameraActor
 }
 
 TSet<int32> ALevelGenerator::PickPitTiles() const

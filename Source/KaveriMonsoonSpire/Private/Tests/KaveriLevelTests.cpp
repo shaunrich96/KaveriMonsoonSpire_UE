@@ -188,6 +188,112 @@ bool FKaveriPlatformTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriLowPlatformTest, "Kaveri.Play.JumpsUnderALowPlatform", KaveriPlayTests::Flags)
+bool FKaveriLowPlatformTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	P->Start();
+	P->Do([]()
+	{
+		// As low as the generator puts them, and long enough to run under for the whole test
+		for (float X = 200.0f; X <= 4000.0f; X += 100.0f)
+		{
+			FPlay::World()->SpawnActor<ALevelTile>(FVector(X, 0.0f, KaveriPlayTests::FloorZ + 250.0f), FRotator::ZeroRotator);
+		}
+	});
+	P->Press(EKeys::D);
+	P->Until(TEXT("she runs in under it"), 3.0f, []() { return FPlay::Kaveri()->GetActorLocation().X > 400.0f; });
+
+	// Counts how often she leaves the floor in a second and a half, letting go of jump after HoldFor seconds
+	const auto Hops = [this, P](const TCHAR* What, float HoldFor)
+	{
+		struct FSeen
+		{
+			int32 Hops = 0;
+			bool bWasOnGround = true;
+			float LowestView = 0.0f;
+			float HighestView = 0.0f;
+		};
+		TSharedRef<FSeen> Seen = MakeShared<FSeen>();
+		P->Do([P, Seen]()
+		{
+			P->StartX = FPlay::Kaveri()->GetActorLocation().X;
+			Seen->LowestView = Seen->HighestView = FPlay::View().Z;
+			FPlay::SendKey(EKeys::SpaceBar, IE_Pressed);
+		});
+		for (int32 Frame = 0; Frame < 90; ++Frame)
+		{
+			const bool bLetGo = Frame == FMath::RoundToInt(HoldFor / KaveriPlayTests::FrameTime);
+			P->Do([Seen, bLetGo]()
+			{
+				if (bLetGo)
+				{
+					FPlay::SendKey(EKeys::SpaceBar, IE_Released);
+				}
+			});
+			P->Wait(KaveriPlayTests::FrameTime);
+			P->Do([Seen]()
+			{
+				Seen->Hops += Seen->bWasOnGround && !FPlay::OnGround();
+				Seen->bWasOnGround = FPlay::OnGround();
+				const float View = FPlay::View().Z;
+				Seen->LowestView = FMath::Min(Seen->LowestView, View);
+				Seen->HighestView = FMath::Max(Seen->HighestView, View);
+			});
+		}
+		P->Release(EKeys::SpaceBar);
+		P->Do([this, P, Seen, What]()
+		{
+			TestEqual(FString::Printf(TEXT("%s: one press gives one jump"), What), Seen->Hops, 1);
+			const float Ran = FPlay::Kaveri()->GetActorLocation().X - P->StartX;
+			TestTrue(FString::Printf(TEXT("%s: she keeps running (went %.0f)"), What, Ran), Ran > 420.0f);
+			const float Shake = Seen->HighestView - Seen->LowestView;
+			TestTrue(FString::Printf(TEXT("%s: the view stays level (moved %.1f)"), What, Shake), Shake < 2.0f);
+		});
+		P->Wait(0.3f);
+	};
+	Hops(TEXT("A short tap"), 0.05f);
+	Hops(TEXT("Held down"), 1.4f);
+	P->Release(EKeys::D);
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriCameraTest, "Kaveri.Play.CameraStaysInTheLevel", KaveriPlayTests::Flags)
+bool FKaveriCameraTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	OpenGame(P);
+	LoadLevel(P, 2);
+	P->Wait(0.5f);
+
+	constexpr float HalfWidth = 800.0f;
+	constexpr float HalfHeight = 450.0f; // of a 16:9 window
+	P->Do([this]()
+	{
+		const float LeftOfWall = First<ALevelGenerator>()->GetLeftEdge();
+		TestTrue(TEXT("At the start, nothing beyond the wall shows"), FPlay::View().X - HalfWidth >= LeftOfWall - 1.0f);
+
+		constexpr float FloorTop = 50.0f;
+		const auto DownTheScreen = [](float Z) { return (FPlay::View().Z + HalfHeight - Z) / (2.0f * HalfHeight); };
+		TestTrue(TEXT("The ground fills less than 30% of the screen"), DownTheScreen(FloorTop) > 0.7f);
+		// The prompt ends at about 0.61. Lying down she is under 60 tall
+		TestTrue(TEXT("The game over prompt is above her when she lies on the floor"), DownTheScreen(FloorTop + 60.0f) > 0.62f);
+
+		const ALevelGenerator* Generator = First<ALevelGenerator>();
+		FPlay::Kaveri()->SetActorLocation(FVector((Generator->GetLevelWidth() - 4) * Generator->TileSize, 0.0f, 145.0f));
+	});
+	P->Wait(0.5f);
+	P->Do([this]()
+	{
+		const ALevelGenerator* Generator = First<ALevelGenerator>();
+		const float RightOfWall = Generator->GetRightEdge();
+		TestTrue(TEXT("At the end, nothing beyond the wall shows"), FPlay::View().X + HalfWidth <= RightOfWall + 1.0f);
+	});
+	P->Finish();
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriPlayLevelTest, "Kaveri.Play.LevelOneFromStartToDoor", KaveriPlayTests::Flags)
 bool FKaveriPlayLevelTest::RunTest(const FString& Parameters)
 {
