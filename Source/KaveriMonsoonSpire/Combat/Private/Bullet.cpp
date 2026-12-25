@@ -16,6 +16,7 @@
 #include "PaperFlipbook.h"
 #include "PaperFlipbookComponent.h"
 #include "PaperSpriteComponent.h"
+#include "Camera/PlayerCameraManager.h"
 #include "Engine/DamageEvents.h"
 #include "GameFramework/ProjectileMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
@@ -71,6 +72,12 @@ void ABullet::Tick(float DeltaSeconds)
 
 	Timer += DeltaSeconds;
 	if (Timer >= Lifetime)
+	{
+		ReturnToPool();
+		return;
+	}
+
+	if (BulletOwner == TEXT("Player") && HasLeftScreen())
 	{
 		ReturnToPool();
 		return;
@@ -285,6 +292,18 @@ void ABullet::UpdateReturn(float DeltaSeconds)
 		return;
 	}
 	MovementComponent->Velocity = FMath::VInterpConstantTo(MovementComponent->Velocity, ToOwner.GetSafeNormal() * Speed, DeltaSeconds, Speed * 9.0f);
+}
+
+bool ABullet::HasLeftScreen() const
+{
+	const APlayerCameraManager* Camera = UGameplayStatics::GetPlayerCameraManager(this, 0);
+	if (!Camera)
+		return false;
+
+	const FMinimalViewInfo& View = Camera->GetCameraCacheView();
+	constexpr float Margin = 40.0f; // about half an enemy: enough of it must be in view
+	return View.ProjectionMode == ECameraProjectionMode::Orthographic
+		&& FMath::Abs(CollisionComponent->GetComponentLocation().X - View.Location.X) > View.OrthoWidth * 0.5f - Margin;
 }
 
 bool ABullet::HasLanded(const FVector& From) const

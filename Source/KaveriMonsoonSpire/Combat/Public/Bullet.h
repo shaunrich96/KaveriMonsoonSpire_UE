@@ -140,4 +140,7 @@ private:
 	void PlayHitEffect(const FVector& Location);
 
 	void ReturnToPool();
+
+	// Her shots end at the edge of the screen, so nothing is hit out of sight
+	bool HasLeftScreen() const;
 };

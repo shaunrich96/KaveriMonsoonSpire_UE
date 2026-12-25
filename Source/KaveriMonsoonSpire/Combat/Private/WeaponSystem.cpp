@@ -37,6 +37,7 @@ UWeaponSystem::UWeaponSystem()
 	};
 	for (const TCHAR* Name : {
 		TEXT("BladeA"), TEXT("BladeB"), TEXT("BladeC"), TEXT("BladeAir"), TEXT("BladeHeld"), TEXT("BowAir"), TEXT("BowHeld"),
+		TEXT("RunLegs"), TEXT("BowRun"), TEXT("GourdRun"), TEXT("LotusRunA"), TEXT("LotusRunB"),
 		TEXT("GourdA"), TEXT("GourdAir"), TEXT("GourdHeld"), TEXT("BellA"), TEXT("BellAir"), TEXT("BellHeld"),
 		TEXT("LotusA"), TEXT("LotusB"), TEXT("LotusAir"), TEXT("LotusHeld"),
 		TEXT("Arrow"), TEXT("Vajra"), TEXT("Wave"), TEXT("Drop"), TEXT("Petal"), TEXT("Splash"), TEXT("Toll"), TEXT("Quake") })
@@ -80,7 +81,7 @@ void UWeaponSystem::BeginPlay()
 		};
 		Weapons[1] = FWeaponData{
 			TEXT("Thunder Bow"), EWeaponType::ThunderBow, nullptr,
-			2.0f, 0.35f, 1600.0f, 1, 0.0f, false, false, 0.0f, FLinearColor(0.6f, 0.8f, 1.0f)
+			2.0f, 0.35f, 1600.0f, 3, 6.0f, false, false, 0.0f, FLinearColor(0.6f, 0.8f, 1.0f)
 		};
 		Weapons[1].bPierces = true;
 		Weapons[2] = FWeaponData{
@@ -187,7 +188,9 @@ void UWeaponSystem::Strike(const FWeaponMove& Move, float Bonus)
 
 void UWeaponSystem::FireShots(const FWeaponData& Weapon, const FWeaponMove& Move)
 {
-	int32 Count = Weapon.ProjectileCount + (PlayerCharacter ? PlayerCharacter->Stats->ExtraProjectiles : 0);
+	// The bow always shoots three, with or without the Spread Shot skill
+	const bool bSkillAdds = PlayerCharacter && Weapon.Type != EWeaponType::ThunderBow;
+	int32 Count = Weapon.ProjectileCount + (bSkillAdds ? PlayerCharacter->Stats->ExtraProjectiles : 0);
 	if (PlayerCharacter && PlayerCharacter->Stats->bSpreadShotActive)
 		Count += SpreadShotBonus;
 
