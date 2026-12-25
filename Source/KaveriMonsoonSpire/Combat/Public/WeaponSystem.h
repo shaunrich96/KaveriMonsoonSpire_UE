@@ -4,6 +4,9 @@
 #include "Components/ActorComponent.h"
 #include "WeaponSystem.generated.h"
 
+class UPaperFlipbook;
+struct FWeaponMove;
+
 UENUM(BlueprintType)
 enum class EWeaponType : uint8
 {
@@ -13,6 +16,7 @@ enum class EWeaponType : uint8
 	TempleBell,
 	LotusShuriken
 };
+ENUM_RANGE_BY_FIRST_AND_LAST(EWeaponType, EWeaponType::VeenaBlade, EWeaponType::LotusShuriken)
 
 USTRUCT(BlueprintType)
 struct FWeaponData
@@ -88,8 +92,42 @@ public:
 	UPROPERTY()
 	class AKaveriCharacter* PlayerCharacter;
 
+	// Moves, shots and effects, by the name they have in Art/Weapons/Arsenal_Animations.json
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animation")
+	TMap<FName, TSoftObjectPtr<UPaperFlipbook>> Art;
+
+	// The first attack this soon after changing weapons is a switch strike: quicker, and worth SwitchStrikeDamage more
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapons")
+	float SwitchStrikeWindow = 1.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapons")
+	float SwitchStrikeDamage = 1.0f;
+
+	// Seconds between two switch strikes
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapons")
+	float SwitchStrikeCooldown = 2.0f;
+
+	UFUNCTION(BlueprintPure, Category = "Weapons")
+	bool IsSwitchStrikeReady() const;
+
+	// Takes the switch strike, if there is one, for the attack that is starting
+	bool UseSwitchStrike();
+
+	// A plain attack at once, without an animation
 	UFUNCTION(BlueprintCallable, Category = "Combat")
 	void TryShoot();
+
+	// The moment an attack lands. Bonus is added to its damage
+	void Strike(const FWeaponMove& Move, float Bonus);
+
+	// Null until Art/import_to_unreal.py has been run
+	UPaperFlipbook* FindArt(const FString& Name) const;
+
+	// "Blade", "Bow", "Gourd", "Bell" or "Lotus", as in the names of the art
+	static FString GetArtName(EWeaponType Type);
+
+	// Shows an effect beside her. The offset is ahead of her and up
+	void PlayEffect(const FString& Name, const FVector2D& Offset, float Scale, bool bFollow) const;
 
 	UFUNCTION(BlueprintCallable, Category = "Combat")
 	FWeaponData GetWeaponData(EWeaponType Type) const;
@@ -118,9 +156,21 @@ protected:
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
 private:
+	UPROPERTY(Transient)
+	TMap<FName, UPaperFlipbook*> LoadedArt;
+
 	float NextFireTime = 0.0f;
+	float SwitchStrikeEnds = 0.0f;
+	float NextSwitchStrike = 0.0f;
 	float NextWeaponSwitchTime = 0.0f;
 
-	void FireBullet(const FWeaponData& Weapon, float AngleOffset, const FVector2D& OverrideAimDir);
-	void PerformMeleeAttack(const FWeaponData& Weapon, const FVector2D& OverrideAimDir);
+	void ChangeWeapon(EWeaponType Type);
+	FVector2D GetAim() const;
+	void FireShots(const FWeaponData& Weapon, const FWeaponMove& Move);
+	class ABullet* FireBullet(const FWeaponData& Weapon, float AngleOffset, const FVector2D& OverrideAimDir, const FVector2D& Muzzle);
+	void SetPicture(class ABullet* Bullet, const TCHAR* Name, float Scale, float Lift) const;
+	void HitAround(const FVector& Center, float Radius, int32 Damage, const FVector& Push, float Knockback, float Stun, const FString& Effect);
+	void Rain(FVector From, float Way, int32 Damage, int32 Drops);
+	void Toll(FVector2D Muzzle, int32 Damage, float Knockback, int32 Strokes);
+	void OpenLotusWheel(int32 Damage);
 };

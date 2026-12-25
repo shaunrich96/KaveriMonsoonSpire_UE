@@ -62,6 +62,13 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Combat")
 	void ApplyKnockback(FVector Force);
 
+	// It stands dazed for a while, without moving or attacking
+	UFUNCTION(BlueprintCallable, Category = "Combat")
+	void Stun(float Seconds) { StunTimeLeft = FMath::Max(StunTimeLeft, Seconds); }
+
+	UFUNCTION(BlueprintCallable, Category = "Combat")
+	bool IsStunned() const { return StunTimeLeft > 0.0f; }
+
 	UFUNCTION(BlueprintCallable, Category = "Combat")
 	int32 GetCurrentHp() const { return CurrentHp; }
 
@@ -77,4 +84,5 @@ protected:
 
 protected:
 	FTimerHandle AI_TimerHandle;
+	float StunTimeLeft = 0.0f;
 };

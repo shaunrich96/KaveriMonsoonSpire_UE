@@ -1,6 +1,7 @@
 #include "Bullet.h"
 #include "EnemyBase.h"
 #include "LevelTiles.h"
+#include "WeaponEffect.h"
 #include "KaveriEnemy.h"
 #include "KaveriCharacter.h"
 #include "Components/CapsuleComponent.h"
@@ -10,6 +11,9 @@
 #include "Engine/StaticMesh.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
+#include "Engine/World.h"
+#include "PaperFlipbook.h"
+#include "PaperFlipbookComponent.h"
 #include "PaperSpriteComponent.h"
 #include "Engine/DamageEvents.h"
 #include "GameFramework/ProjectileMovementComponent.h"
@@ -67,7 +71,117 @@ void ABullet::Tick(float DeltaSeconds)
 	if (Timer >= Lifetime)
 	{
 		ReturnToPool();
+		return;
 	}
+
+	if (Look && LookLift > 0.0f)
+	{
+		LookLift = FMath::Max(0.0f, LookLift - 160.0f * DeltaSeconds);
+		Look->SetWorldLocation(CollisionComponent->GetComponentLocation() + FVector(0.0f, 4.0f, LookLift));
+	}
+
+	if (Motion == EBulletMotion::Return)
+	{
+		UpdateReturn(DeltaSeconds);
+	}
+	else if (Motion == EBulletMotion::Orbit)
+	{
+		UpdateOrbit(DeltaSeconds);
+	}
+	else if (Motion == EBulletMotion::Arc)
+	{
+		const FVector Here = CollisionComponent->GetComponentLocation();
+		if (HasLanded(Here - MovementComponent->Velocity * DeltaSeconds))
+		{
+			PlayHitEffect(Here);
+			ReturnToPool();
+		}
+	}
+}
+
+void ABullet::SetLook(UPaperFlipbook* Flipbook, float Scale, float Lift)
+{
+	if (!Flipbook)
+		return;
+
+	Look = NewObject<UPaperFlipbookComponent>(this);
+	Look->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Look->SetGenerateOverlapEvents(false);
+	Look->SetupAttachment(CollisionComponent);
+	Look->SetFlipbook(Flipbook);
+	Look->SetRelativeScale3D(FVector(Scale));
+	Look->RegisterComponent();
+	LookLift = Lift;
+	Look->SetWorldLocation(CollisionComponent->GetComponentLocation() + FVector(0.0f, 4.0f, Lift)); // in front of the characters
+}
+
+void ABullet::SetMotion(EBulletMotion InMotion, float InLifetime, float Size)
+{
+	Motion = InMotion;
+	Lifetime = InLifetime;
+	SetLifeSpan(InLifetime + 0.5f);
+	CollisionComponent->SetSphereRadius(Size);
+
+	if (Motion == EBulletMotion::Arc)
+	{
+		MovementComponent->ProjectileGravityScale = 1.6f;
+	}
+	else if (Motion == EBulletMotion::Orbit)
+	{
+		MovementComponent->StopMovementImmediately();
+		MovementComponent->Deactivate();
+	}
+}
+
+void ABullet::SetOrbit(float Radius, float StartAngle)
+{
+	OrbitRadius = Radius;
+	OrbitAngle = StartAngle;
+	UpdateOrbit(0.0f);
+}
+
+void ABullet::UpdateOrbit(float DeltaSeconds)
+{
+	if (!GetOwner())
+	{
+		ReturnToPool();
+		return;
+	}
+
+	// A little above her middle, so that the lowest one clears the floor
+	OrbitAngle += 300.0f * DeltaSeconds;
+	const float Radians = FMath::DegreesToRadians(OrbitAngle);
+	CollisionComponent->SetWorldLocation(GetOwner()->GetActorLocation() + FVector(0.0f, 0.0f, 28.0f) + OrbitRadius * FVector(FMath::Cos(Radians), 0.0f, -FMath::Sin(Radians)));
+}
+
+void ABullet::UpdateReturn(float DeltaSeconds)
+{
+	constexpr float OutwardTime = 0.32f;
+	bComingBack |= Timer >= OutwardTime;
+	if (!bComingBack || !GetOwner())
+		return;
+
+	const FVector ToOwner = GetOwner()->GetActorLocation() - CollisionComponent->GetComponentLocation();
+	if (ToOwner.Size() < 50.0f)
+	{
+		ReturnToPool(); // caught
+		return;
+	}
+	MovementComponent->Velocity = FMath::VInterpConstantTo(MovementComponent->Velocity, ToOwner.GetSafeNormal() * Speed, DeltaSeconds, Speed * 9.0f);
+}
+
+bool ABullet::HasLanded(const FVector& From) const
+{
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(BulletLanding), false, this);
+	Params.AddIgnoredActor(GetOwner());
+	FHitResult Hit;
+	return GetWorld()->LineTraceSingleByChannel(Hit, From, CollisionComponent->GetComponentLocation(), ECC_Visibility, Params)
+		&& !Cast<ALevelProp>(Hit.GetActor()); // a pot takes the hit itself
+}
+
+void ABullet::PlayHitEffect(const FVector& Location)
+{
+	AWeaponEffect::Play(GetWorld(), HitEffect, Location, 0.6f);
 }
 
 void ABullet::Initialize(FVector InDir, float InSpeed, float InDmg, bool bInPierces, FLinearColor InColor, FString InOwner)
@@ -126,9 +240,19 @@ void ABullet::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherA
 		if (bHitBody || OtherActor->IsA<AEnemyBase>() || OtherActor->IsA<ALevelProp>())
 		{
 			OtherActor->TakeDamage(FMath::FloorToInt(Damage), FDamageEvent(), nullptr, this);
+			PlayHitEffect(CollisionComponent->GetComponentLocation());
 			if (!bPierces)
 			{
-				ReturnToPool();
+				if (Motion == EBulletMotion::Return)
+				{
+					// Spent, but it still flies back to her hand
+					CollisionComponent->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+					bComingBack = true;
+				}
+				else
+				{
+					ReturnToPool();
+				}
 			}
 		}
 	}

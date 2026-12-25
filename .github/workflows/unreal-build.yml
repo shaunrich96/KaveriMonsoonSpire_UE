@@ -127,35 +127,37 @@ jobs:
           path: Content/Kaveri
           key: ${{ steps.sprites.outputs.cache-primary-key }}
 
-      - name: Look for the enemies and the temple from an earlier run
+      - name: Look for the enemies, the temple and the weapons from an earlier run
         id: temple
         uses: actions/cache/restore@v4
         with:
           path: |
             Content/Enemies
             Content/Level
-          key: temple-5.9-${{ hashFiles('Art/Enemies/*', 'Art/Level/*', 'Art/import_to_unreal.py') }}
+            Content/Weapons
+          key: temple-5.9-${{ hashFiles('Art/Enemies/*', 'Art/Level/*', 'Art/Weapons/*', 'Art/import_to_unreal.py') }}
 
-      - name: Import the enemies and the temple
+      - name: Import the enemies, the temple and the weapons
         if: steps.temple.outputs.cache-hit != 'true'
         run: |
           timeout 1200 docker run --rm -v "$PWD:/project" "$IMAGE" \
             "$ENGINE/Binaries/Linux/UnrealEditor" /project/KaveriMonsoonSpire.uproject \
             -ExecutePythonScript=/project/Art/import_to_unreal.py \
             -unattended -nullrhi -RenderOffscreen -nosplash -stdout -FullStdOutLogOutput | tee import.log
-          BUILT=$(sed -nE 's/.*Enemies and level: imported [0-9]+ sprites and built ([0-9]+) flipbooks.*/\1/p' import.log | tail -1)
-          FOUND=$(find Content/Enemies/Flipbooks -name 'FB_*.uasset' | wc -l)
+          BUILT=$(sed -nE 's/.*Enemies, level and weapons: imported [0-9]+ sprites and built ([0-9]+) flipbooks.*/\1/p' import.log | tail -1)
+          FOUND=$(find Content/Enemies/Flipbooks Content/Weapons/Flipbooks -name 'FB_*.uasset' | wc -l)
           echo "Built: ${BUILT:-none}, on disk: $FOUND"
           test "${BUILT:-0}" -gt 0
           test "$FOUND" -eq "$BUILT"
 
-      - name: Keep the enemies and the temple for the next run
+      - name: Keep the enemies, the temple and the weapons for the next run
         if: steps.temple.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: |
             Content/Enemies
             Content/Level
+            Content/Weapons
           key: ${{ steps.temple.outputs.cache-primary-key }}
 
       - name: Play the game

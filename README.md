@@ -13,12 +13,13 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 | **10 levels** | Built at random each time: floor, pits, platforms, enemies, breakable walls with chests behind them, pots and an exit door. |
 | **Bosses** | On levels 3, 6, 9 and 10. The door stays shut until the boss is beaten. Each boss has four phases with their own attacks. |
 | **Enemies** | Imps and Guards patrol and stop to shoot, Spirits float and shoot in all directions, Cultists stand still and shoot in bursts. Touching one hurts. |
-| **Weapon arsenal (5)** | Veena Blade (melee), Thunder Bow (piercing), Monsoon Gourd (spread), Temple Bell (heavy melee), Lotus Shuriken (dual throws). Skills unlock all but the first. |
+| **Weapon arsenal (5)** | Veena Blade, Thunder Bow, Monsoon Gourd, Temple Bell, Lotus Shuriken. Each has its own ground, air and held attack, see [Art/Weapons](Art/Weapons/README.md). Skills unlock all but the first. |
+| **Switch strike** | The first attack within a second of switching weapons is faster and does 1 more damage. Switching also cuts the old attack short. |
 | **Power-ups** | From chests and sometimes from beaten enemies: heal, rapid fire, spread shot, damage, shield, speed. Pots drop raindrops. |
 | **Persistent skill tree** | 12 skills, bought with raindrops and kept between runs. |
 | **Controller support** | Xbox and PlayStation controllers. |
 
-Not made yet: art for the bosses, pickups and shots (plain coloured shapes stand in for them), a look of its own for each region (all levels use the same temple), sounds and music (the code is there, the files aren't), a title menu, the hub and the hidden Monsoon Sanctum levels.
+Not made yet: art for the bosses, pickups and enemy shots (plain coloured shapes stand in for them), a look of its own for each region (all levels use the same temple), sounds and music (the code is there, the files aren't), a title menu, the hub and the hidden Monsoon Sanctum levels.
 
 ## Controls
 
@@ -27,9 +28,10 @@ Not made yet: art for the bosses, pickups and shots (plain coloured shapes stand
 |-----|--------|
 | A/D or Left/Right | Move |
 | Space / W | Jump |
-| Z | Shoot |
+| Z | Attack; hold and let go for the weapon's special |
 | X | Dash |
-| 1–5 | Switch weapon |
+| 1–5 | Pick a weapon |
+| Q / E | Previous / next weapon |
 | S | Open skill tree |
 | Esc | Pause |
 
@@ -39,12 +41,12 @@ Not made yet: art for the bosses, pickups and shots (plain coloured shapes stand
 | Left Stick | Move |
 | A (Xbox) / Cross (PS) | Jump |
 | B (Xbox) / Circle (PS) | Dash |
-| X (Xbox) / Square (PS) | Shoot |
-| Right Trigger | Shoot (alt) |
+| X (Xbox) / Square (PS) | Attack; hold and let go for the special |
+| Right Trigger | Attack (alt) |
 | Right Stick | Aim direction |
 | Y (Xbox) / Triangle (PS) | Skill tree |
 | Start / Options | Pause |
-| D-pad Left/Right | Switch weapon |
+| LB / RB (Xbox), L1 / R1 (PS), or D-pad Left/Right | Previous / next weapon |
 
 ## Project Structure
 
@@ -61,7 +63,7 @@ KaveriMonsoonSpire_UE/
 │   ├── UI/                        # On-screen health and messages, skill tree
 │   └── Audio/                     # Sound effects and layered music
 ├── Config/                        # Start map, key bindings, project settings
-├── Art/                           # Sprites of Kaveri, the enemies and the temple, and the scripts that import them
+├── Art/                           # Sprites of Kaveri, her weapons, the enemies and the temple, and the scripts that import them
 └── .github/workflows/             # Online Unreal build and play tests
 ```
 
@@ -70,7 +72,7 @@ KaveriMonsoonSpire_UE/
 ### 1. Open and play
 1. Install **Unreal Engine 5.9** from the Epic Games Launcher, and Xcode (Mac) or Visual Studio 2022 (Windows).
 2. Open `KaveriMonsoonSpire.uproject` and let Unreal build the missing modules.
-3. **Tools > Execute Python Script**, pick `Art/Kaveri/import_to_unreal.py`. It imports Kaveri's sprites, which takes several minutes and is needed once. Without them she is invisible. Then run `Art/import_to_unreal.py` the same way for the enemies and the temple, which are plain shapes without it.
+3. **Tools > Execute Python Script**, pick `Art/Kaveri/import_to_unreal.py`. It imports Kaveri's sprites, which takes several minutes and is needed once. Without them she is invisible. Then run `Art/import_to_unreal.py` the same way for the enemies, the temple and the weapons. Without it enemies, temple and shots are plain shapes, and every weapon shows the bow.
 4. Press Play. The project opens Unreal's empty `Entry` map, and `AKaveriGameMode` builds level 1 in it. No maps or Blueprints are needed.
 
 ### 2. Automatic build and tests
@@ -127,7 +129,8 @@ Raise **Total Levels** on `AKaveriGameMode`. Every 3rd level and the last one ar
 1. Add a new entry to the `EWeaponType` enum.
 2. Add a new `FWeaponData` in `UWeaponSystem::BeginPlay()`.
 3. Add a skill node to unlock it at the end of the list in `USkillTreeUI::GetDefaultSkills()`, and check that skill in `UWeaponSystem::CanUnlockWeapon()`.
-4. Handle firing in `UWeaponSystem::TryShoot()`.
+4. Give it moves in `FWeaponMove::Pick()`. A new kind of attack is a new `EMoveEffect`, handled in `UWeaponSystem::Strike()`.
+5. Draw it in `Art/Weapons/source` and add its name to `UWeaponSystem::GetArtName()`.
 
 ### Add New Enemy Types
 1. Add to `EEnemyType` enum.
