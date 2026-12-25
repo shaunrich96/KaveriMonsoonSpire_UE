@@ -10,6 +10,7 @@
 
 // The camera looks along -Y, so -Y is further away
 static constexpr float FarY = -600.0f;
+static constexpr float MidY = -450.0f;
 static constexpr float NearY = -300.0f;
 static constexpr float StoneY = -20.0f;
 
@@ -30,8 +31,12 @@ ALevelBackdrop::ALevelBackdrop()
 	Pillars = CreateDefaultSubobject<USceneComponent>(TEXT("Pillars"));
 	Pillars->SetupAttachment(RootComponent);
 
+	Middle = CreateDefaultSubobject<USceneComponent>(TEXT("Middle"));
+	Middle->SetupAttachment(RootComponent);
+
 	FarPicture = PlaceholderShape::LevelPicture(TEXT("Far"));
 	NearPicture = PlaceholderShape::LevelPicture(TEXT("Near"));
+	MidPicture = PlaceholderShape::LevelPicture(TEXT("Mid"));
 	StonePicture = PlaceholderShape::LevelPicture(TEXT("Mass"));
 	MotePicture = PlaceholderShape::LevelPicture(TEXT("Mote"));
 }
@@ -45,15 +50,8 @@ void ALevelBackdrop::Build(const FLevelRegion& Region, float LevelLength, float 
 		Far = AddPicture(Picture, RootComponent, FVector(0.0f, FarY, RestingFarZ), false);
 	}
 
-	if (UPaperSprite* Picture = PlaceholderShape::InRegion(NearPicture, Region.Name))
-	{
-		const float Width = Picture->GetSourceSize().X;
-		// Past both ends, and further at the start by as much as the camera will drag them along
-		for (float X = -1000.0f - NearParallax * Length; X < Length + 1000.0f + Width; X += Width)
-		{
-			AddPicture(Picture, Pillars, FVector(X, NearY, 0.0f), true);
-		}
-	}
+	AddRow(MidPicture, Region.Name, Middle, MidY, MidParallax, -2);
+	AddRow(NearPicture, Region.Name, Pillars, NearY, NearParallax, -1);
 
 	if (UPaperSprite* Picture = PlaceholderShape::InRegion(StonePicture, Region.Name))
 	{
@@ -82,6 +80,20 @@ void ALevelBackdrop::Build(const FLevelRegion& Region, float LevelLength, float 
 	}
 
 	FollowCamera();
+}
+
+void ALevelBackdrop::AddRow(const TSoftObjectPtr<UPaperSprite>& Picture, FName Region, USceneComponent* Parent, float Y, float Parallax, int32 Order)
+{
+	if (UPaperSprite* Art = PlaceholderShape::InRegion(Picture, Region))
+	{
+		const float Width = Art->GetSourceSize().X;
+		// Past both ends, and further at the start by as much as the camera will drag them along
+		for (float X = -1000.0f - Parallax * Length; X < Length + 1000.0f + Width; X += Width)
+		{
+			// Unreal can't tell from their middles which of two wide see-through pictures is in front
+			AddPicture(Art, Parent, FVector(X, Y, 0.0f), true)->SetTranslucentSortPriority(Order);
+		}
+	}
 }
 
 UPaperSpriteComponent* ALevelBackdrop::AddPicture(UPaperSprite* Picture, USceneComponent* Parent, const FVector& Location, bool bSeeThrough)
@@ -134,6 +146,7 @@ void ALevelBackdrop::FollowCamera()
 
 	const FVector View = Camera->GetCameraLocation();
 	Pillars->SetRelativeLocation(FVector(View.X * NearParallax, 0.0f, 0.0f));
+	Middle->SetRelativeLocation(FVector(View.X * MidParallax, 0.0f, 0.0f));
 
 	if (Far)
 	{
