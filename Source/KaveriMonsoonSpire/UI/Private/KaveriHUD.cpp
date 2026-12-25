@@ -129,8 +129,7 @@ void AKaveriHUD::WatchBoss(float DeltaSeconds)
 	{
 		for (TActorIterator<AKaveriBoss> It(GetWorld()); It; ++It)
 		{
-			// It has a target from the moment she enters its arena
-			if (It->TargetPlayer && It->CurrentHealth > 0)
+			if (It->IsFightActive())
 			{
 				Boss = *It;
 				BossTrail = 1.0f;
@@ -167,10 +166,6 @@ void AKaveriHUD::WatchBoss(float DeltaSeconds)
 		{
 			Boss.Reset();
 		}
-	}
-	else if (!Boss->TargetPlayer)
-	{
-		Boss.Reset(); // she left the arena
 	}
 }
 

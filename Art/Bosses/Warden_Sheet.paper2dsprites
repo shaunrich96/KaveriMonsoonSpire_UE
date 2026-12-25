@@ -1,0 +1,1791 @@
+{
+ "frames": {
+  "Warden_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Idle_01": {
+   "frame": {
+    "x": 569,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Idle_02": {
+   "frame": {
+    "x": 1138,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Idle_03": {
+   "frame": {
+    "x": 1707,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Idle_04": {
+   "frame": {
+    "x": 2276,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Idle_05": {
+   "frame": {
+    "x": 2845,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Idle_06": {
+   "frame": {
+    "x": 3414,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Idle_07": {
+   "frame": {
+    "x": 3983,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Idle_08": {
+   "frame": {
+    "x": 4552,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Idle_09": {
+   "frame": {
+    "x": 5121,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Idle_10": {
+   "frame": {
+    "x": 0,
+    "y": 573,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Idle_11": {
+   "frame": {
+    "x": 569,
+    "y": 573,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Strike_00": {
+   "frame": {
+    "x": 1138,
+    "y": 573,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Strike_01": {
+   "frame": {
+    "x": 1707,
+    "y": 573,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Strike_02": {
+   "frame": {
+    "x": 2276,
+    "y": 573,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Strike_03": {
+   "frame": {
+    "x": 2845,
+    "y": 573,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Strike_04": {
+   "frame": {
+    "x": 3414,
+    "y": 573,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Strike_05": {
+   "frame": {
+    "x": 3983,
+    "y": 573,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Strike_06": {
+   "frame": {
+    "x": 4552,
+    "y": 573,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Strike_07": {
+   "frame": {
+    "x": 5121,
+    "y": 573,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Strike_08": {
+   "frame": {
+    "x": 0,
+    "y": 1146,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Strike_09": {
+   "frame": {
+    "x": 569,
+    "y": 1146,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Strike_10": {
+   "frame": {
+    "x": 1138,
+    "y": 1146,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Strike_11": {
+   "frame": {
+    "x": 1707,
+    "y": 1146,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Strike_12": {
+   "frame": {
+    "x": 2276,
+    "y": 1146,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Strike_13": {
+   "frame": {
+    "x": 2845,
+    "y": 1146,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Slam_00": {
+   "frame": {
+    "x": 3414,
+    "y": 1146,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Slam_01": {
+   "frame": {
+    "x": 3983,
+    "y": 1146,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Slam_02": {
+   "frame": {
+    "x": 4552,
+    "y": 1146,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Slam_03": {
+   "frame": {
+    "x": 5121,
+    "y": 1146,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Slam_04": {
+   "frame": {
+    "x": 0,
+    "y": 1719,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Slam_05": {
+   "frame": {
+    "x": 569,
+    "y": 1719,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Slam_06": {
+   "frame": {
+    "x": 1138,
+    "y": 1719,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Slam_07": {
+   "frame": {
+    "x": 1707,
+    "y": 1719,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Slam_08": {
+   "frame": {
+    "x": 2276,
+    "y": 1719,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Slam_09": {
+   "frame": {
+    "x": 2845,
+    "y": 1719,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Slam_10": {
+   "frame": {
+    "x": 3414,
+    "y": 1719,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Slam_11": {
+   "frame": {
+    "x": 3983,
+    "y": 1719,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Slam_12": {
+   "frame": {
+    "x": 4552,
+    "y": 1719,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Slam_13": {
+   "frame": {
+    "x": 5121,
+    "y": 1719,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Cast_00": {
+   "frame": {
+    "x": 0,
+    "y": 2292,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Cast_01": {
+   "frame": {
+    "x": 569,
+    "y": 2292,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Cast_02": {
+   "frame": {
+    "x": 1138,
+    "y": 2292,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Cast_03": {
+   "frame": {
+    "x": 1707,
+    "y": 2292,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Cast_04": {
+   "frame": {
+    "x": 2276,
+    "y": 2292,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Cast_05": {
+   "frame": {
+    "x": 2845,
+    "y": 2292,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Cast_06": {
+   "frame": {
+    "x": 3414,
+    "y": 2292,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Cast_07": {
+   "frame": {
+    "x": 3983,
+    "y": 2292,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Cast_08": {
+   "frame": {
+    "x": 4552,
+    "y": 2292,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Cast_09": {
+   "frame": {
+    "x": 5121,
+    "y": 2292,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Cast_10": {
+   "frame": {
+    "x": 0,
+    "y": 2865,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Cast_11": {
+   "frame": {
+    "x": 569,
+    "y": 2865,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Cast_12": {
+   "frame": {
+    "x": 1138,
+    "y": 2865,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Cast_13": {
+   "frame": {
+    "x": 1707,
+    "y": 2865,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Rage_00": {
+   "frame": {
+    "x": 2276,
+    "y": 2865,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Rage_01": {
+   "frame": {
+    "x": 2845,
+    "y": 2865,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Rage_02": {
+   "frame": {
+    "x": 3414,
+    "y": 2865,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Rage_03": {
+   "frame": {
+    "x": 3983,
+    "y": 2865,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Rage_04": {
+   "frame": {
+    "x": 4552,
+    "y": 2865,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Rage_05": {
+   "frame": {
+    "x": 5121,
+    "y": 2865,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Rage_06": {
+   "frame": {
+    "x": 0,
+    "y": 3438,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Rage_07": {
+   "frame": {
+    "x": 569,
+    "y": 3438,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Defeat_00": {
+   "frame": {
+    "x": 1138,
+    "y": 3438,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Defeat_01": {
+   "frame": {
+    "x": 1707,
+    "y": 3438,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Defeat_02": {
+   "frame": {
+    "x": 2276,
+    "y": 3438,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Defeat_03": {
+   "frame": {
+    "x": 2845,
+    "y": 3438,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Defeat_04": {
+   "frame": {
+    "x": 3414,
+    "y": 3438,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Defeat_05": {
+   "frame": {
+    "x": 3983,
+    "y": 3438,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Defeat_06": {
+   "frame": {
+    "x": 4552,
+    "y": 3438,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Defeat_07": {
+   "frame": {
+    "x": 5121,
+    "y": 3438,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Defeat_08": {
+   "frame": {
+    "x": 0,
+    "y": 4011,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Defeat_09": {
+   "frame": {
+    "x": 569,
+    "y": 4011,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Defeat_10": {
+   "frame": {
+    "x": 1138,
+    "y": 4011,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  },
+  "Warden_Defeat_11": {
+   "frame": {
+    "x": 1707,
+    "y": 4011,
+    "w": 569,
+    "h": 573
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 569,
+    "h": 573
+   },
+   "sourceSize": {
+    "w": 569,
+    "h": 573
+   },
+   "pivot": {
+    "x": 0.5500878734622144,
+    "y": 0.9458987783595113
+   }
+  }
+ },
+ "meta": {
+  "app": "build_bosses.py",
+  "image": "Warden_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 5690,
+   "h": 4584
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}

@@ -133,10 +133,11 @@ jobs:
         with:
           path: |
             Content/Enemies
+            Content/Bosses
             Content/Level
             Content/Weapons
             Content/UI
-          key: temple-5.9-${{ hashFiles('Art/Enemies/*', 'Art/Level/*', 'Art/Weapons/*', 'Art/UI/*', 'Art/import_to_unreal.py') }}
+          key: temple-5.9-${{ hashFiles('Art/Enemies/*', 'Art/Bosses/*', 'Art/Level/*', 'Art/Weapons/*', 'Art/UI/*', 'Art/import_to_unreal.py') }}
 
       - name: Import the enemies, the temple and the weapons
         if: steps.temple.outputs.cache-hit != 'true'
@@ -148,7 +149,7 @@ jobs:
             -ExecutePythonScript=/project/Art/import_to_unreal.py \
             -unattended -nullrhi -RenderOffscreen -nosplash -stdout -FullStdOutLogOutput | tee import.log
           BUILT=$(sed -nE 's/.*Enemies, level, weapons and display: imported [0-9]+ sprites and built ([0-9]+) flipbooks.*/\1/p' import.log | tail -1)
-          FOUND=$(find Content/Enemies/Flipbooks Content/Weapons/Flipbooks Content/UI/Flipbooks -name 'FB_*.uasset' | wc -l)
+          FOUND=$(find Content/Enemies/Flipbooks Content/Bosses/Flipbooks Content/Weapons/Flipbooks Content/UI/Flipbooks -name 'FB_*.uasset' | wc -l)
           echo "Built: ${BUILT:-none}, on disk: $FOUND"
           test "${BUILT:-0}" -gt 0
           test "$FOUND" -eq "$BUILT"
@@ -159,6 +160,7 @@ jobs:
         with:
           path: |
             Content/Enemies
+            Content/Bosses
             Content/Level
             Content/Weapons
             Content/UI

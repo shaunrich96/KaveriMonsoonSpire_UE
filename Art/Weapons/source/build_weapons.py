@@ -42,6 +42,29 @@ def body(c, q, air=0, **more):
     p = {a: b for a, b in q.items() if a not in ('w', 'size', 'there')}
     return k.figure(c, at=(k.PX+4., FLOOR-104.-air) if air else None, floor=FLOOR-1, **p, **more)
 
+# ---------- attacks on the run: her legs are a picture of their own under the rest of her ----------
+class Hidden:
+    def __init__(s, piece): s.J = piece.J
+    def paint(s, c, *a): return c
+def with_only(legs, draw):
+    """Draws with nothing but her legs, or with everything but her legs."""
+    keep = k.Q; k.Q = {n: p if n.startswith('leg') == legs else Hidden(p) for n, p in keep.items()}
+    try: return draw()
+    finally: k.Q = keep
+STRIDE = [(0,34,2,10), (.10,16,-10,0), (.22,-10,-24,0), (.34,-32,-46,-28), (.44,-38,-74,-62), (.56,-18,-98,-84), (.70,22,-78,-62), (.82,56,-34,-24), (.92,54,-2,4)]      # one leg: when, thigh, shin, foot from flat
+RUN_N, HIP, BOB, BOB_AT = 24, 105., 3.5, .13                            # frames in two steps; her hips' height, and how they rise and fall. UpdateRunningLegs() in KaveriCharacter.cpp moves the rest of her by the same
+def rise(t): return -BOB*math.cos(2*TAU*(t-BOB_AT))
+def run_legs(i):
+    t = i/RUN_N; K = [(a+n, *v) for n in (-1, 0, 1) for a, *v in STRIDE]; f = PchipInterpolator([a for a, *_ in K], [v for _, *v in K])
+    leg = lambda t, flat: (lambda a, b, d: (a, b, flat+d))(*f(t % 1)); c = k.canvas()
+    with_only(True, lambda: k.figure(c, at=(k.PX+4., FLOOR-HIP-rise(t)), legN=leg(t+.5, 25), legF=leg(t, 45), hips=dict(legN=(-6,1), legF=(5,4.5)))); return k.outline(c)
+def running(draw):
+    """The same attack without her legs, her hips where run_legs() has them on average."""
+    global body
+    keep = body; body = lambda c, q, air=0, **more: k.figure(c, at=(k.PX+4., FLOOR-HIP), **{a: b for a, b in q.items() if a not in ('w', 'size', 'there')}, **more)
+    try: return with_only(False, draw)
+    finally: body = keep
+
 # ---------- light ----------
 class Glow:
     """A layer of light in one weapon's colours."""
@@ -226,7 +249,7 @@ def wheel(i):
 
 # ---------- Thunder Bow ----------
 def lowered(f): o = k.canvas(); d = round(UP*k.K); o[d:] = f[:-d]; return o
-def bow_air(i):
+def bow_air(i, hip=104.):
     """The bow shot of build_kaveri.py with her knees drawn up: same frames, same moment of release."""
     e = 16; c = k.canvas(); solid = k.forming(i, e); far = {**AIR, 'legN': (30,-52,-14), 'legF': (74,-30,18), 'scarf': (-18,-24), 'hair': (-8,-14)}
     low = {**far, 'lean': 6, 'armN': (-10,10), 'armF': (30,50)}; up = {**far, 'lean': 0, 'armN': (-34,-10), 'armF': (99,102)}; pull = {**up, 'armN': (-58,60)}; aim = 7 <= i < e+3; j = i if i < 7 else e+9-i; n = i-7 if i < e else 9+i-e; wave = (2.4, i*.35)
@@ -235,7 +258,7 @@ def bow_air(i):
         F = [(-1, low), (4, up), (7, pull)]
         for (f, A), (g, B) in zip(F, F[1:]):
             if j <= g: q = k.blend(A, B, k.ease(max(0, j-f)/(g-f))); break
-    P = (k.PX+4., FLOOR-104.); real = k.Piece.paint; k.Piece.paint = lambda s, c, *a: c; at = k.figure(None, P, bow=True, **q); k.Piece.paint = real; fist = at['hF']
+    P = (k.PX+4., FLOOR-hip); real = k.Piece.paint; k.Piece.paint = lambda s, c, *a: c; at = k.figure(None, P, bow=True, **q); k.Piece.paint = real; fist = at['hF']
     if solid > 0: k.draw_bow(c, fist, solid, i)
     k.figure(c, P, bow=True, near=not aim, **{**q, 'wave': wave})
     if not aim: solid > 0 and k.star(c, fist+[2, -1], 3+18*solid*(1-solid), i*.4); return bright(c)
@@ -299,6 +322,7 @@ def fx_summon(name):
 F = FLOOR*k.K
 # name: (drawing, frames, frames a second, loops)
 MOVES = {'BladeA': (blade_a, 13, 30, False), 'BladeB': (blade_b, 13, 30, False), 'BladeC': (blade_c, 17, 30, False), 'BladeAir': (blade_air, 13, 30, False), 'BladeHeld': (blade_raga, 22, 30, False),
+         'RunLegs': (run_legs, RUN_N, 30, True), 'BowRun': (lambda i: running(lambda: bow_air(i, HIP)), 26, 30, False), 'GourdRun': (lambda i: running(lambda: pour(i)), 14, 30, False), 'LotusRunA': (lambda i: running(lambda: fling(i)), 11, 30, False), 'LotusRunB': (lambda i: running(lambda: fling(i, True)), 11, 30, False),
          'BowAir': (bow_air, 26, 30, False), 'BowHeld': (vajra, 23, 30, False),
          'GourdA': (pour, 14, 30, False), 'GourdAir': (lambda i: pour(i, 1), 14, 30, False), 'GourdHeld': (cloudburst, 24, 30, False),
          'BellA': (smite, 21, 30, False), 'BellAir': (plunge, 9, 30, False), 'BellHeld': (toll, 25, 30, False),
@@ -337,7 +361,7 @@ def main(only=()):
 
 def owner(name):
     """The weapon that a move or effect belongs to, by its name."""
-    return {'Arrow': 'Bow', 'Vajra': 'Bow', 'Wave': 'Blade', 'Drop': 'Gourd', 'Splash': 'Gourd', 'Toll': 'Bell', 'Quake': 'Bell', 'Petal': 'Lotus'}.get(name) or next(w for w in LIGHT if w in name)
+    return {'RunLegs': 'Bow', 'Arrow': 'Bow', 'Vajra': 'Bow', 'Wave': 'Blade', 'Drop': 'Gourd', 'Splash': 'Gourd', 'Toll': 'Bell', 'Quake': 'Bell', 'Petal': 'Lotus'}.get(name) or next(w for w in LIGHT if w in name)
 
 def pack(weapon, cells):
     """One sheet for each weapon: Unreal's importer gets very slow on a large one."""
@@ -352,10 +376,12 @@ def pack(weapon, cells):
     sheet.save(f'{OUT}/{weapon}_Sheet.png'); json.dump({'frames': frames, 'meta': {'app': 'build_weapons.py', 'image': f'{weapon}_Sheet.png', 'format': 'RGBA8888', 'scale': '1', 'size': {'w': size[0], 'h': size[1]}}}, open(f'{OUT}/{weapon}_Sheet.paper2dsprites', 'w'), indent=1); print(weapon, size, len(cells), 'pictures')
 
 def preview(name, cells, move):
-    if name not in MOVES: return
+    if name not in MOVES or name == 'RunLegs': return
     os.makedirs(f'{OUT}/Previews', exist_ok=True); ims = []
-    for _, im, at, _ in cells:
-        bg = Image.new('RGBA', (W, H), (44,56,64,255)); bg.paste((96,84,66,255), (0, int(PIVOT[1])-2, W, H)); bg.alpha_composite(im, (int(at[0]), int(at[1]))); ims.append(bg.crop((0, 40, W, H)).convert('RGB'))
+    for i, (_, im, at, _) in enumerate(cells):
+        bg = Image.new('RGBA', (W, H), (44,56,64,255)); bg.paste((96,84,66,255), (0, int(PIVOT[1])-2, W, H)); up = 0
+        if 'Run' in name: bg.alpha_composite(Image.fromarray(draw(('RunLegs', i % RUN_N)))); up = round(rise(i/RUN_N)*k.K)      # as the game puts the two together
+        bg.alpha_composite(im, (int(at[0]), int(at[1])-up)); ims.append(bg.crop((0, 40, W, H)).convert('RGB'))
     t = [round(1000/move[2])]*len(ims); t[-1] = 400; ims[0].save(f'{OUT}/Previews/{name}.gif', save_all=True, append_images=ims[1:], duration=t, loop=0, disposal=1)
 
 if __name__ == '__main__': main(sys.argv[1:])

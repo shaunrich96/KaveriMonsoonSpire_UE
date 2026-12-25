@@ -13,11 +13,11 @@ namespace
 	const FWeaponMove BladeHeld = { TEXT("BladeHeld"), EMoveEffect::SoundWave, 10 * Frame, 0.25f, { 110, 20 }, 3.0f, 0.0f, 0.2f, 0, 0, true };
 
 	// She has the bow in hand between the two repeat times, so quick repeat shots only draw the string again
-	const FWeaponMove BowShot = { TEXT(""), EMoveEffect::Shots, 12 * Frame, 0.0f, { 75, 44 }, 1.0f, 0.0f, 1.0f, 7 * Frame, 17 * Frame };
+	const FWeaponMove BowShot = { TEXT(""), EMoveEffect::Shots, 12 * Frame, 0.0f, { 75, 44 }, 1.0f, 0.0f, 1.0f, 7 * Frame, 17 * Frame, false, TEXT("BowRun") };
 	const FWeaponMove BowAir = { TEXT("BowAir"), EMoveEffect::Shots, 12 * Frame, 0.0f, { 75, 44 }, 1.0f, 0.0f, 1.0f, 7 * Frame, 17 * Frame };
 	const FWeaponMove BowHeld = { TEXT("BowHeld"), EMoveEffect::Vajra, 8 * Frame, 0.3f, { 80, 44 }, 3.0f, 0.0f, 0.2f, 0, 0, true };
 
-	const FWeaponMove GourdPour = { TEXT("GourdA"), EMoveEffect::Shots, 5 * Frame, 0.12f, { 80, 45 } };
+	const FWeaponMove GourdPour = { TEXT("GourdA"), EMoveEffect::Shots, 5 * Frame, 0.12f, { 80, 45 }, 1.0f, 0.0f, 1.0f, 0, 0, false, TEXT("GourdRun") };
 	const FWeaponMove GourdAir = { TEXT("GourdAir"), EMoveEffect::Shots, 5 * Frame, 0.12f, { 80, 45 } };
 	const FWeaponMove GourdHeld = { TEXT("GourdHeld"), EMoveEffect::Rain, 8 * Frame, 0.4f, { 0, 120 }, 1.0f, 0.0f, 0.2f, 0, 0, true };
 
@@ -26,8 +26,8 @@ namespace
 	const FWeaponMove BellHeld = { TEXT("BellHeld"), EMoveEffect::Toll, 6 * Frame, 0.4f, { 60, 30 }, 0.67f, 500.0f, 0.2f, 0, 0, true };
 
 	const FWeaponMove LotusFling[] = {
-		{ TEXT("LotusA"), EMoveEffect::Shots, 4 * Frame, 0.08f, { 70, 35 } },
-		{ TEXT("LotusB"), EMoveEffect::Shots, 4 * Frame, 0.08f, { 80, 35 } },
+		{ TEXT("LotusA"), EMoveEffect::Shots, 4 * Frame, 0.08f, { 70, 35 }, 1.0f, 0.0f, 1.0f, 0, 0, false, TEXT("LotusRunA") },
+		{ TEXT("LotusB"), EMoveEffect::Shots, 4 * Frame, 0.08f, { 80, 35 }, 1.0f, 0.0f, 1.0f, 0, 0, false, TEXT("LotusRunB") },
 	};
 	const FWeaponMove LotusAir = { TEXT("LotusAir"), EMoveEffect::Shots, 4 * Frame, 0.08f, { 70, 35 } };
 	const FWeaponMove LotusHeld = { TEXT("LotusHeld"), EMoveEffect::LotusWheel, 8 * Frame, 0.3f, { 0, 0 }, 1.0f, 0.0f, 0.2f, 0, 0, true };

@@ -1,0 +1,1791 @@
+{
+ "frames": {
+  "Asura_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Idle_01": {
+   "frame": {
+    "x": 581,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Idle_02": {
+   "frame": {
+    "x": 1162,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Idle_03": {
+   "frame": {
+    "x": 1743,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Idle_04": {
+   "frame": {
+    "x": 2324,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Idle_05": {
+   "frame": {
+    "x": 2905,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Idle_06": {
+   "frame": {
+    "x": 3486,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Idle_07": {
+   "frame": {
+    "x": 4067,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Idle_08": {
+   "frame": {
+    "x": 4648,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Idle_09": {
+   "frame": {
+    "x": 5229,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Idle_10": {
+   "frame": {
+    "x": 0,
+    "y": 608,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Idle_11": {
+   "frame": {
+    "x": 581,
+    "y": 608,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Strike_00": {
+   "frame": {
+    "x": 1162,
+    "y": 608,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Strike_01": {
+   "frame": {
+    "x": 1743,
+    "y": 608,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Strike_02": {
+   "frame": {
+    "x": 2324,
+    "y": 608,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Strike_03": {
+   "frame": {
+    "x": 2905,
+    "y": 608,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Strike_04": {
+   "frame": {
+    "x": 3486,
+    "y": 608,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Strike_05": {
+   "frame": {
+    "x": 4067,
+    "y": 608,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Strike_06": {
+   "frame": {
+    "x": 4648,
+    "y": 608,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Strike_07": {
+   "frame": {
+    "x": 5229,
+    "y": 608,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Strike_08": {
+   "frame": {
+    "x": 0,
+    "y": 1216,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Strike_09": {
+   "frame": {
+    "x": 581,
+    "y": 1216,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Strike_10": {
+   "frame": {
+    "x": 1162,
+    "y": 1216,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Strike_11": {
+   "frame": {
+    "x": 1743,
+    "y": 1216,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Strike_12": {
+   "frame": {
+    "x": 2324,
+    "y": 1216,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Strike_13": {
+   "frame": {
+    "x": 2905,
+    "y": 1216,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Slam_00": {
+   "frame": {
+    "x": 3486,
+    "y": 1216,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Slam_01": {
+   "frame": {
+    "x": 4067,
+    "y": 1216,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Slam_02": {
+   "frame": {
+    "x": 4648,
+    "y": 1216,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Slam_03": {
+   "frame": {
+    "x": 5229,
+    "y": 1216,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Slam_04": {
+   "frame": {
+    "x": 0,
+    "y": 1824,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Slam_05": {
+   "frame": {
+    "x": 581,
+    "y": 1824,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Slam_06": {
+   "frame": {
+    "x": 1162,
+    "y": 1824,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Slam_07": {
+   "frame": {
+    "x": 1743,
+    "y": 1824,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Slam_08": {
+   "frame": {
+    "x": 2324,
+    "y": 1824,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Slam_09": {
+   "frame": {
+    "x": 2905,
+    "y": 1824,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Slam_10": {
+   "frame": {
+    "x": 3486,
+    "y": 1824,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Slam_11": {
+   "frame": {
+    "x": 4067,
+    "y": 1824,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Slam_12": {
+   "frame": {
+    "x": 4648,
+    "y": 1824,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Slam_13": {
+   "frame": {
+    "x": 5229,
+    "y": 1824,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Cast_00": {
+   "frame": {
+    "x": 0,
+    "y": 2432,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Cast_01": {
+   "frame": {
+    "x": 581,
+    "y": 2432,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Cast_02": {
+   "frame": {
+    "x": 1162,
+    "y": 2432,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Cast_03": {
+   "frame": {
+    "x": 1743,
+    "y": 2432,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Cast_04": {
+   "frame": {
+    "x": 2324,
+    "y": 2432,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Cast_05": {
+   "frame": {
+    "x": 2905,
+    "y": 2432,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Cast_06": {
+   "frame": {
+    "x": 3486,
+    "y": 2432,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Cast_07": {
+   "frame": {
+    "x": 4067,
+    "y": 2432,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Cast_08": {
+   "frame": {
+    "x": 4648,
+    "y": 2432,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Cast_09": {
+   "frame": {
+    "x": 5229,
+    "y": 2432,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Cast_10": {
+   "frame": {
+    "x": 0,
+    "y": 3040,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Cast_11": {
+   "frame": {
+    "x": 581,
+    "y": 3040,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Cast_12": {
+   "frame": {
+    "x": 1162,
+    "y": 3040,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Cast_13": {
+   "frame": {
+    "x": 1743,
+    "y": 3040,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Rage_00": {
+   "frame": {
+    "x": 2324,
+    "y": 3040,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Rage_01": {
+   "frame": {
+    "x": 2905,
+    "y": 3040,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Rage_02": {
+   "frame": {
+    "x": 3486,
+    "y": 3040,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Rage_03": {
+   "frame": {
+    "x": 4067,
+    "y": 3040,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Rage_04": {
+   "frame": {
+    "x": 4648,
+    "y": 3040,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Rage_05": {
+   "frame": {
+    "x": 5229,
+    "y": 3040,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Rage_06": {
+   "frame": {
+    "x": 0,
+    "y": 3648,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Rage_07": {
+   "frame": {
+    "x": 581,
+    "y": 3648,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Defeat_00": {
+   "frame": {
+    "x": 1162,
+    "y": 3648,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Defeat_01": {
+   "frame": {
+    "x": 1743,
+    "y": 3648,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Defeat_02": {
+   "frame": {
+    "x": 2324,
+    "y": 3648,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Defeat_03": {
+   "frame": {
+    "x": 2905,
+    "y": 3648,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Defeat_04": {
+   "frame": {
+    "x": 3486,
+    "y": 3648,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Defeat_05": {
+   "frame": {
+    "x": 4067,
+    "y": 3648,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Defeat_06": {
+   "frame": {
+    "x": 4648,
+    "y": 3648,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Defeat_07": {
+   "frame": {
+    "x": 5229,
+    "y": 3648,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Defeat_08": {
+   "frame": {
+    "x": 0,
+    "y": 4256,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Defeat_09": {
+   "frame": {
+    "x": 581,
+    "y": 4256,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Defeat_10": {
+   "frame": {
+    "x": 1162,
+    "y": 4256,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  },
+  "Asura_Defeat_11": {
+   "frame": {
+    "x": 1743,
+    "y": 4256,
+    "w": 581,
+    "h": 608
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 581,
+    "h": 608
+   },
+   "sourceSize": {
+    "w": 581,
+    "h": 608
+   },
+   "pivot": {
+    "x": 0.5111876075731497,
+    "y": 0.9588815789473685
+   }
+  }
+ },
+ "meta": {
+  "app": "build_bosses.py",
+  "image": "Asura_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 5810,
+   "h": 4864
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}

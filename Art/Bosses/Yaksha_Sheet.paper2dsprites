@@ -1,0 +1,1791 @@
+{
+ "frames": {
+  "Yaksha_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Idle_01": {
+   "frame": {
+    "x": 416,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Idle_02": {
+   "frame": {
+    "x": 832,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Idle_03": {
+   "frame": {
+    "x": 1248,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Idle_04": {
+   "frame": {
+    "x": 1664,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Idle_05": {
+   "frame": {
+    "x": 2080,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Idle_06": {
+   "frame": {
+    "x": 2496,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Idle_07": {
+   "frame": {
+    "x": 2912,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Idle_08": {
+   "frame": {
+    "x": 3328,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Idle_09": {
+   "frame": {
+    "x": 3744,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Idle_10": {
+   "frame": {
+    "x": 0,
+    "y": 422,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Idle_11": {
+   "frame": {
+    "x": 416,
+    "y": 422,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Strike_00": {
+   "frame": {
+    "x": 832,
+    "y": 422,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Strike_01": {
+   "frame": {
+    "x": 1248,
+    "y": 422,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Strike_02": {
+   "frame": {
+    "x": 1664,
+    "y": 422,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Strike_03": {
+   "frame": {
+    "x": 2080,
+    "y": 422,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Strike_04": {
+   "frame": {
+    "x": 2496,
+    "y": 422,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Strike_05": {
+   "frame": {
+    "x": 2912,
+    "y": 422,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Strike_06": {
+   "frame": {
+    "x": 3328,
+    "y": 422,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Strike_07": {
+   "frame": {
+    "x": 3744,
+    "y": 422,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Strike_08": {
+   "frame": {
+    "x": 0,
+    "y": 844,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Strike_09": {
+   "frame": {
+    "x": 416,
+    "y": 844,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Strike_10": {
+   "frame": {
+    "x": 832,
+    "y": 844,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Strike_11": {
+   "frame": {
+    "x": 1248,
+    "y": 844,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Strike_12": {
+   "frame": {
+    "x": 1664,
+    "y": 844,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Strike_13": {
+   "frame": {
+    "x": 2080,
+    "y": 844,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Slam_00": {
+   "frame": {
+    "x": 2496,
+    "y": 844,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Slam_01": {
+   "frame": {
+    "x": 2912,
+    "y": 844,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Slam_02": {
+   "frame": {
+    "x": 3328,
+    "y": 844,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Slam_03": {
+   "frame": {
+    "x": 3744,
+    "y": 844,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Slam_04": {
+   "frame": {
+    "x": 0,
+    "y": 1266,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Slam_05": {
+   "frame": {
+    "x": 416,
+    "y": 1266,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Slam_06": {
+   "frame": {
+    "x": 832,
+    "y": 1266,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Slam_07": {
+   "frame": {
+    "x": 1248,
+    "y": 1266,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Slam_08": {
+   "frame": {
+    "x": 1664,
+    "y": 1266,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Slam_09": {
+   "frame": {
+    "x": 2080,
+    "y": 1266,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Slam_10": {
+   "frame": {
+    "x": 2496,
+    "y": 1266,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Slam_11": {
+   "frame": {
+    "x": 2912,
+    "y": 1266,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Slam_12": {
+   "frame": {
+    "x": 3328,
+    "y": 1266,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Slam_13": {
+   "frame": {
+    "x": 3744,
+    "y": 1266,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Cast_00": {
+   "frame": {
+    "x": 0,
+    "y": 1688,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Cast_01": {
+   "frame": {
+    "x": 416,
+    "y": 1688,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Cast_02": {
+   "frame": {
+    "x": 832,
+    "y": 1688,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Cast_03": {
+   "frame": {
+    "x": 1248,
+    "y": 1688,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Cast_04": {
+   "frame": {
+    "x": 1664,
+    "y": 1688,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Cast_05": {
+   "frame": {
+    "x": 2080,
+    "y": 1688,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Cast_06": {
+   "frame": {
+    "x": 2496,
+    "y": 1688,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Cast_07": {
+   "frame": {
+    "x": 2912,
+    "y": 1688,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Cast_08": {
+   "frame": {
+    "x": 3328,
+    "y": 1688,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Cast_09": {
+   "frame": {
+    "x": 3744,
+    "y": 1688,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Cast_10": {
+   "frame": {
+    "x": 0,
+    "y": 2110,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Cast_11": {
+   "frame": {
+    "x": 416,
+    "y": 2110,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Cast_12": {
+   "frame": {
+    "x": 832,
+    "y": 2110,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Cast_13": {
+   "frame": {
+    "x": 1248,
+    "y": 2110,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Rage_00": {
+   "frame": {
+    "x": 1664,
+    "y": 2110,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Rage_01": {
+   "frame": {
+    "x": 2080,
+    "y": 2110,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Rage_02": {
+   "frame": {
+    "x": 2496,
+    "y": 2110,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Rage_03": {
+   "frame": {
+    "x": 2912,
+    "y": 2110,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Rage_04": {
+   "frame": {
+    "x": 3328,
+    "y": 2110,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Rage_05": {
+   "frame": {
+    "x": 3744,
+    "y": 2110,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Rage_06": {
+   "frame": {
+    "x": 0,
+    "y": 2532,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Rage_07": {
+   "frame": {
+    "x": 416,
+    "y": 2532,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Defeat_00": {
+   "frame": {
+    "x": 832,
+    "y": 2532,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Defeat_01": {
+   "frame": {
+    "x": 1248,
+    "y": 2532,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Defeat_02": {
+   "frame": {
+    "x": 1664,
+    "y": 2532,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Defeat_03": {
+   "frame": {
+    "x": 2080,
+    "y": 2532,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Defeat_04": {
+   "frame": {
+    "x": 2496,
+    "y": 2532,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Defeat_05": {
+   "frame": {
+    "x": 2912,
+    "y": 2532,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Defeat_06": {
+   "frame": {
+    "x": 3328,
+    "y": 2532,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Defeat_07": {
+   "frame": {
+    "x": 3744,
+    "y": 2532,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Defeat_08": {
+   "frame": {
+    "x": 0,
+    "y": 2954,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Defeat_09": {
+   "frame": {
+    "x": 416,
+    "y": 2954,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Defeat_10": {
+   "frame": {
+    "x": 832,
+    "y": 2954,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  },
+  "Yaksha_Defeat_11": {
+   "frame": {
+    "x": 1248,
+    "y": 2954,
+    "w": 416,
+    "h": 422
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 416,
+    "h": 422
+   },
+   "sourceSize": {
+    "w": 416,
+    "h": 422
+   },
+   "pivot": {
+    "x": 0.5216346153846154,
+    "y": 0.9478672985781991
+   }
+  }
+ },
+ "meta": {
+  "app": "build_bosses.py",
+  "image": "Yaksha_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 4160,
+   "h": 3376
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}

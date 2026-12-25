@@ -1,0 +1,178 @@
+{
+ "Yaksha": {
+  "cell": [
+   416,
+   422
+  ],
+  "pivot_px": [
+   217,
+   400
+  ],
+  "height": 340,
+  "hover": 45,
+  "animations": {
+   "Idle": {
+    "frames": 12,
+    "fps": 15,
+    "loop": true
+   },
+   "Strike": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Slam": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Cast": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Rage": {
+    "frames": 8,
+    "fps": 15,
+    "loop": true
+   },
+   "Defeat": {
+    "frames": 12,
+    "fps": 15,
+    "loop": false
+   }
+  }
+ },
+ "Archivist": {
+  "cell": [
+   378,
+   477
+  ],
+  "pivot_px": [
+   188,
+   464
+  ],
+  "height": 340,
+  "hover": 35,
+  "animations": {
+   "Idle": {
+    "frames": 12,
+    "fps": 15,
+    "loop": true
+   },
+   "Strike": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Slam": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Cast": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Rage": {
+    "frames": 8,
+    "fps": 15,
+    "loop": true
+   },
+   "Defeat": {
+    "frames": 12,
+    "fps": 15,
+    "loop": false
+   }
+  }
+ },
+ "Warden": {
+  "cell": [
+   569,
+   573
+  ],
+  "pivot_px": [
+   313,
+   542
+  ],
+  "height": 370,
+  "hover": 0,
+  "animations": {
+   "Idle": {
+    "frames": 12,
+    "fps": 15,
+    "loop": true
+   },
+   "Strike": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Slam": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Cast": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Rage": {
+    "frames": 8,
+    "fps": 15,
+    "loop": true
+   },
+   "Defeat": {
+    "frames": 12,
+    "fps": 15,
+    "loop": false
+   }
+  }
+ },
+ "Asura": {
+  "cell": [
+   581,
+   608
+  ],
+  "pivot_px": [
+   297,
+   583
+  ],
+  "height": 430,
+  "hover": 25,
+  "animations": {
+   "Idle": {
+    "frames": 12,
+    "fps": 15,
+    "loop": true
+   },
+   "Strike": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Slam": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Cast": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Rage": {
+    "frames": 8,
+    "fps": 15,
+    "loop": true
+   },
+   "Defeat": {
+    "frames": 12,
+    "fps": 15,
+    "loop": false
+   }
+  }
+ }
+}
