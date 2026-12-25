@@ -976,6 +976,14 @@ void AKaveriCharacter::StartMove(bool bSpecial)
 
 	const float Now = GetWorld()->GetTimeSeconds();
 	Combo = !bSpecial && Now < ComboEnds ? Combo + 1 : 0;
+	if (!bSpecial && IsSpinning() && WeaponSystem->GetCurrentWeapon() == EWeaponType::LotusShuriken)
+	{
+		// She spins on, and the lotuses fly off her in all directions
+		EndMove();
+		WeaponSystem->Strike(FWeaponMove::LotusSpin(), WeaponSystem->UseSwitchStrike() ? WeaponSystem->SwitchStrikeDamage : 0.0f);
+		return;
+	}
+
 	const FWeaponMove* Previous = Move;
 	const FWeaponMove& Next = FWeaponMove::Pick(WeaponSystem->GetCurrentWeapon(), Combo, GetCharacterMovement()->IsFalling(), bSpecial);
 	const bool bSwitchStrike = WeaponSystem->UseSwitchStrike();
@@ -1006,6 +1014,11 @@ void AKaveriCharacter::StartMove(bool bSpecial)
 		MoveRate *= 1.4f;
 	}
 	ShowMove();
+}
+
+bool AKaveriCharacter::IsSpinning() const
+{
+	return bIsSummersaulting && !bIsDashing && GetCharacterMovement()->IsFalling();
 }
 
 void AKaveriCharacter::EndMove()

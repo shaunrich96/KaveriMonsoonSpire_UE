@@ -409,7 +409,7 @@ bool FKaveriBowTest::RunTest(const FString& Parameters)
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	P->Start();
 	P->OwnSkill(TEXT("wbow"));
-	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 600.0f, false);
+	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 400.0f, false);
 	P->Tap(EKeys::Two);
 	P->Do([P]() { P->Enemy->CurrentHealth = 50; });
 	P->Wait(1.2f); // the first attack right after a switch is stronger

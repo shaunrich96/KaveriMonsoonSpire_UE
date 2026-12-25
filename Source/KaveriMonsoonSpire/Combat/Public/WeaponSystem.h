@@ -58,6 +58,10 @@ struct FWeaponData
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FLinearColor BulletColor = FLinearColor::White;
+
+	// How far its shots fly. The screen is 1600 wide, with her near the middle
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float Range = 420.0f;
 };
 
 UCLASS(ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
@@ -173,4 +177,5 @@ private:
 	void Rain(FVector From, float Way, int32 Damage, int32 Drops);
 	void Toll(FVector2D Muzzle, int32 Damage, float Knockback, int32 Strokes);
 	void OpenLotusWheel(int32 Damage);
+	void ThrowLotusRing(const FWeaponData& Weapon);
 };

@@ -142,6 +142,7 @@ void ALevelProp::Open()
 ABreakableWall::ABreakableWall()
 {
 	bBreakable = true;
+	Shape->SetGenerateOverlapEvents(true); // or her shots fly through it
 	Color = FLinearColor(0.45f, 0.25f, 0.12f, 1.0f);
 	Pictures = { PlaceholderShape::LevelPicture(TEXT("BreakableWall")) };
 }

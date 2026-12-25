@@ -217,6 +217,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Combat")
 	float GetCharge() const;
 
+	// In the middle of a somersault
+	bool IsSpinning() const;
+
 	// The attack she is in the middle of, or null
 	const FWeaponMove* GetCurrentMove() const { return Move; }
 

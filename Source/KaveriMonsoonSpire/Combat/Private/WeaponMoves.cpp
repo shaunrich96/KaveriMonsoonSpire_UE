@@ -30,6 +30,7 @@ namespace
 		{ TEXT("LotusB"), EMoveEffect::Shots, 4 * Frame, 0.08f, { 80, 35 }, 1.0f, 0.0f, 1.0f, 0, 0, false, TEXT("LotusRunB") },
 	};
 	const FWeaponMove LotusAir = { TEXT("LotusAir"), EMoveEffect::Shots, 4 * Frame, 0.08f, { 70, 35 } };
+	const FWeaponMove LotusSpinRing = { TEXT(""), EMoveEffect::LotusRing, 0.0f, 0.0f, { 0, 0 } };
 	const FWeaponMove LotusHeld = { TEXT("LotusHeld"), EMoveEffect::LotusWheel, 8 * Frame, 0.3f, { 0, 0 }, 1.0f, 0.0f, 0.2f, 0, 0, true };
 }
 
@@ -48,6 +49,11 @@ const FWeaponMove& FWeaponMove::Pick(EWeaponType Weapon, int32 Combo, bool bInAi
 	default:
 		return bHeldAttack ? BladeHeld : bInAir ? BladeAir : BladeCombo[Combo % UE_ARRAY_COUNT(BladeCombo)];
 	}
+}
+
+const FWeaponMove& FWeaponMove::LotusSpin()
+{
+	return LotusSpinRing;
 }
 
 const FWeaponMove& FWeaponMove::PlungeLanding()
