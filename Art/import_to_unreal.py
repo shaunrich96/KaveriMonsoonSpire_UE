@@ -24,16 +24,43 @@ def import_file(path, folder):
     TOOLS.import_asset_tasks([task])
 
 
+def update_sprites(sheet, folder):
+    """Moves the sprites to their new places on the sheet, and adds the ones that are new."""
+    frames, whole = sheet['frames'], sheet['meta']['size']
+    known = [n for n in frames if EAL.does_asset_exist(folder + '/' + n)]
+    for name, frame in frames.items():
+        path = folder + '/' + name
+        if name not in known:
+            EAL.duplicate_asset(folder + '/' + known[0], path)
+        sprite = EAL.load_asset(path)
+        at, trim, size, pivot = frame['frame'], frame['spriteSourceSize'], frame['sourceSize'], frame['pivot']
+        for key, value in (
+                ('source_texture_dimension', unreal.Vector2D(whole['w'], whole['h'])),
+                ('source_uv', unreal.Vector2D(at['x'], at['y'])),
+                ('source_dimension', unreal.Vector2D(at['w'], at['h'])),
+                ('trimmed_in_source_image', frame['trimmed']),
+                ('origin_in_source_image_before_trimming', unreal.Vector2D(trim['x'], trim['y'])),
+                ('source_image_dimension_before_trimming', unreal.Vector2D(size['w'], size['h'])),
+                ('pivot_mode', unreal.SpritePivotMode.CUSTOM)):
+            sprite.set_editor_property(key, value, unreal.PropertyAccessChangeNotifyMode.NEVER)
+        # the last one makes Unreal rebuild the sprite
+        sprite.set_editor_property('custom_pivot_point', unreal.Vector2D(
+            at['x'] - trim['x'] + size['w'] * pivot['x'], at['y'] - trim['y'] + size['h'] * pivot['y']))
+
+
 def import_sheet(sheet, root):
     """Imports one sheet, and returns its sprites by name."""
     path = os.path.join(HERE, sheet)
     picture = os.path.splitext(path)[0] + '.png'
-    had_picture = EAL.does_asset_exist(root + '/Textures/' + os.path.basename(picture)[:-4])
-    import_file(path, root)
-    if had_picture:     # the sheet importer keeps the old picture
+    info = json.load(open(path))
+    wanted = info['frames']
+    if EAL.does_asset_exist(root + '/' + os.path.basename(picture)[:-4]):
+        # Unreal's sheet importer refuses a sheet it has seen before, so the picture and its sprites are updated here
         import_file(picture, root + '/Textures')
+        update_sprites(info, root + '/Frames')
+    else:
+        import_file(path, root)
 
-    wanted = json.load(open(path))['frames']
     found = {}
     for asset_path in EAL.list_assets(root, recursive=True, include_folder=False):
         asset = EAL.load_asset(asset_path)
