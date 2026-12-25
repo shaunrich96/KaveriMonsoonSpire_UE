@@ -1,4 +1,4 @@
-"""Imports the enemies, the bosses, the temple and Kaveri's weapons into Unreal and builds their flipbooks.
+"""Imports the enemies, the bosses, the temple, Kaveri's weapons, the pickups and the on-screen display into Unreal and builds their flipbooks.
 
 Runs by itself when the project opens and the art is new, see Content/Python/init_unreal.py.
 By hand: Tools > Execute Python Script, then pick this file.
@@ -122,7 +122,15 @@ def main():
             frames = [found['Arsenal_%s_%02d' % (name, i)] for i in range(a['frames'])]
             flipbook('/Game/Weapons/Flipbooks', 'FB_Arsenal_' + name, frames, a['fps'])
             books += 1
-    unreal.log('Enemies, level and weapons: imported %d sprites and built %d flipbooks' % (sprites, books))
+
+    sprites += len(import_sheet('UI/UI_Sheet.paper2dsprites', '/Game/UI/Screen'))
+    found = import_sheet('UI/Pickup_Sheet.paper2dsprites', '/Game/UI/Pickups')
+    sprites += len(found)
+    for name, a in json.load(open(os.path.join(HERE, 'UI', 'UI_Animations.json'))).items():
+        frames = [found['Pickup_%s_%02d' % (name, i)] for i in range(a['frames'])]
+        flipbook('/Game/UI/Flipbooks', 'FB_Pickup_' + name, frames, a['fps'])
+        books += 1
+    unreal.log('Enemies, level, weapons and display: imported %d sprites and built %d flipbooks' % (sprites, books))
 
     kaveri_art.mark_imported('import_to_unreal.py')
 

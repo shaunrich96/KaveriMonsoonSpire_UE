@@ -1,0 +1,34 @@
+{
+ "Raindrop": {
+  "frames": 12,
+  "fps": 12
+ },
+ "Heal": {
+  "frames": 12,
+  "fps": 12
+ },
+ "RapidFire": {
+  "frames": 12,
+  "fps": 12
+ },
+ "SpreadShot": {
+  "frames": 12,
+  "fps": 12
+ },
+ "DamageUp": {
+  "frames": 12,
+  "fps": 12
+ },
+ "Shield": {
+  "frames": 12,
+  "fps": 12
+ },
+ "SpeedUp": {
+  "frames": 12,
+  "fps": 12
+ },
+ "Collect": {
+  "frames": 7,
+  "fps": 20
+ }
+}

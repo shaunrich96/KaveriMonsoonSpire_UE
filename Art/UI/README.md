@@ -1,0 +1,17 @@
+# On-screen display and pickups
+
+The look is South Indian temple jewellery: red kemp stones set in gold, brass finials, lotuses and carved borders. Kaveri's portrait is cut from `../Level/source/reference.png`, the scene chosen for the look; the rest is drawn in code.
+
+| Picture | Use |
+|---|---|
+| HpSocket, HpStone, HpLost, HpShield, HpLeft, HpRight | Kaveri's health: a jewelled band with one stone for each hit point. Lost stones flash white, and a shield puts blue light around the band |
+| BossMid, BossFill, BossLost, BossRest, BossMark, BossEnd | A boss's health. Marks show where its phases begin; the bar is grey while it can't be hurt |
+| Portrait, Panel, Plaque, Divider, Button... | Frames for her face, the pause and skill tree screens and the titles |
+| Raindrop | The currency: a drop of water worn as a pendant |
+| Heal | A tender coconut with a hibiscus. Gives back 2 health |
+| RapidFire, SpreadShot, DamageUp, Shield, SpeedUp | Temple coins with arrows, peacock feathers, a flame, a shield and ankle bells. The same coins count down at the upper right while they work |
+| Collect | The flash when something is picked up |
+
+Pickups are one pixel to an Unreal unit. Screen pieces are made for a window 720 pixels high and stored at twice that size.
+
+`source/build_ui.py` rebuilds both sheets (needs numpy, scipy, pillow), and `source/build_font.py` the lettering, `Content/Slate/Fonts/KaveriPixel.ttf` (needs fonttools). `../import_to_unreal.py` imports the sheets; the font is read as it is.

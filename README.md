@@ -20,7 +20,7 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 | **Persistent skill tree** | 12 skills, bought with raindrops and kept between runs. |
 | **Controller support** | Xbox and PlayStation controllers. |
 
-Not made yet: art for pickups (plain coloured shapes stand in for them), sounds and music (the code is there, the files aren't), a title menu, the hub and the hidden Monsoon Sanctum levels.
+Not made yet: sounds and music (the code is there, the files aren't), a title menu, the hub and the hidden Monsoon Sanctum levels.
 
 ## Controls
 

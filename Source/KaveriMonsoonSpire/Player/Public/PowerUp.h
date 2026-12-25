@@ -38,6 +38,16 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "PowerUp")
 	class UStaticMeshComponent* Placeholder;
 
+	// Its own picture for each kind, from Art/UI
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "PowerUp")
+	class UPaperFlipbookComponent* Sprite;
+
+	// "Raindrop", "Heal", "RapidFire" and so on, as in the names of the art
+	static FString GetArtName(EPowerUpType Type);
+
+	// Null until Art/import_to_unreal.py has been run
+	static class UPaperFlipbook* LoadArt(const FString& Name);
+
 protected:
 	virtual void BeginPlay() override;
 
