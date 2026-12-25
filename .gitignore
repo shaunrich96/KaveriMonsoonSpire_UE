@@ -43,6 +43,9 @@
 *.udep
 !*.uproject
 *.uplugin
+# Written beside imported art, see Content/Python/kaveri_art.py
+.imported
+__pycache__/
 
 # Temporary
 *.tmp

@@ -1,11 +1,13 @@
 """Imports the enemies, the temple and Kaveri's weapons into Unreal and builds their flipbooks.
 
-In the editor: Tools > Execute Python Script, then pick this file. Safe to run again after the art changes.
+Runs by itself when the project opens and the art is new, see Content/Python/init_unreal.py.
+By hand: Tools > Execute Python Script, then pick this file.
 Kaveri has her own script, Art/Kaveri/import_to_unreal.py.
 """
 import json
 import os
 import unreal
+import kaveri_art
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EAL = unreal.EditorAssetLibrary
@@ -87,6 +89,8 @@ def main():
             flipbook('/Game/Weapons/Flipbooks', 'FB_Arsenal_' + name, frames, a['fps'])
             books += 1
     unreal.log('Enemies, level and weapons: imported %d sprites and built %d flipbooks' % (sprites, books))
+
+    kaveri_art.mark_imported('import_to_unreal.py')
 
 
 main()

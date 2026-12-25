@@ -32,7 +32,7 @@ The jump is drawn in place; the character's movement supplies the height (the pr
 ## Getting her into Unreal
 
 1. Build and open the project.
-2. **Tools > Execute Python Script**, pick `Art/Kaveri/import_to_unreal.py`. It imports the sheet and makes 17 flipbooks in `Content/Kaveri/Flipbooks`, which `AKaveriCharacter` loads by name.
+2. Unreal runs `Art/Kaveri/import_to_unreal.py` by itself when the project opens. It imports the sheet and makes 17 flipbooks in `Content/Kaveri/Flipbooks`, which `AKaveriCharacter` loads by name.
 3. Press Play. The game builds its first level by itself.
 
-Run the script again whenever the art changes. If you import by hand instead, set the texture's filter to Bilinear and compression to UserInterface2D so she stays sharp.
+When the art changes, it is imported again the next time the project opens. To do it right away, use **Tools > Execute Python Script**. If you import by hand instead, set the texture's filter to Bilinear and compression to UserInterface2D so she stays sharp.

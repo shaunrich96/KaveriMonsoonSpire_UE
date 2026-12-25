@@ -1,10 +1,12 @@
 """Imports Kaveri's sprites into Unreal and builds her flipbooks.
 
-In the editor: Tools > Execute Python Script, then pick this file. Safe to run again after the art changes.
+Runs by itself when the project opens and the art is new, see Content/Python/init_unreal.py.
+By hand: Tools > Execute Python Script, then pick this file.
 """
 import json
 import os
 import unreal
+import kaveri_art
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = '/Game/Kaveri'
@@ -87,6 +89,8 @@ def main():
     for part in ('JumpRise', 'JumpApex', 'JumpFall', 'JumpLand'):
         flipbook('FB_Kaveri_' + part, frames('Jump', *parts[part]), anims['Jump']['fps'])
     unreal.log('Kaveri: imported %d sprites and built %d flipbooks in %s' % (len(wanted), len(anims) + 3, BOOKS))
+
+    kaveri_art.mark_imported('Kaveri/import_to_unreal.py')
 
 
 main()
