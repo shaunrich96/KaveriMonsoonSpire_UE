@@ -77,7 +77,8 @@ void ABullet::Tick(float DeltaSeconds)
 		return;
 	}
 
-	if (BulletOwner == TEXT("Player") && HasLeftScreen())
+	// What circles her stays, also where she stands close to the edge of the screen at the end of a level
+	if (BulletOwner == TEXT("Player") && Motion != EBulletMotion::Orbit && HasLeftScreen())
 	{
 		ReturnToPool();
 		return;

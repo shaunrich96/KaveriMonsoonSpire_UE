@@ -35,6 +35,7 @@ void ALevelLoader::LoadLevel(int32 Index)
 		if (AKaveriCharacter* Player = Cast<AKaveriCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0)))
 		{
 			Player->StartLevelAt(Generator->GetPlayerStartPosition());
+			Player->SetCameraBounds(Generator->GetLeftEdge(), Generator->GetRightEdge(), 0.5f * Generator->TileSize);
 		}
 
 		Generator->GenerateLevel();
