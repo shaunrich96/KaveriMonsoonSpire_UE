@@ -287,7 +287,7 @@ bool FKaveriCrouchTest::RunTest(const FString& Parameters)
 	P->OwnSkill(TEXT("wbow"));
 	P->Tap(EKeys::Two);
 	P->Do([P]() { P->StartX = FPlay::Kaveri()->GetActorLocation().X; });
-	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 1100.0f, false);
+	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 900.0f, false);
 	P->Tap(EKeys::LeftMouseButton);
 	P->Do([this]() { TestTrue(TEXT("She stays down for the bow"), FPlay::Kaveri()->IsCrouched()); });
 	P->Until(TEXT("an arrow from the crouch hits"), 2.0f, [P]() { return P->Enemy->CurrentHealth < 5; });
