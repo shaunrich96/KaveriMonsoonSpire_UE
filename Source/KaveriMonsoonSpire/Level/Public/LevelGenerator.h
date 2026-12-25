@@ -24,7 +24,7 @@ public:
 	int32 ChunkWidth = 20; // as long as a room's drawing
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Grid")
-	int32 ChunkHeight = 11;
+	int32 ChunkHeight = 18; // out of reach of a double jump from the highest platform
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Grid")
 	float TileSize = 100.0f;
