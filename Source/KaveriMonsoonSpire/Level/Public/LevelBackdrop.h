@@ -1,0 +1,51 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "LevelBackdrop.generated.h"
+
+class UPaperSprite;
+class UPaperSpriteComponent;
+
+// What is seen behind a level: the sky and far towers, a row of temple pillars, and solid stone beyond both ends.
+// Only pictures, nothing to touch. Shows nothing until the level art has been imported
+UCLASS()
+class KAVERIMONSOONSPIRE_API ALevelBackdrop : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	ALevelBackdrop();
+
+	// Held in its middle. It moves with the camera, a little slower, so it looks far away
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Backdrop")
+	TSoftObjectPtr<UPaperSprite> FarPicture;
+
+	// Repeats along the level. Held at the middle of the floor blocks
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Backdrop")
+	TSoftObjectPtr<UPaperSprite> NearPicture;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Backdrop")
+	TSoftObjectPtr<UPaperSprite> StonePicture;
+
+	// How much the pillars move with the camera, 0 to 1
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Backdrop")
+	float NearParallax = 0.12f;
+
+	// Covers a level whose floor starts at X = 0 and is this long
+	void Build(float LevelLength, float TileSize);
+
+	virtual void Tick(float DeltaSeconds) override;
+
+private:
+	UPROPERTY(Transient)
+	TObjectPtr<UPaperSpriteComponent> Far;
+
+	UPROPERTY(Transient)
+	TObjectPtr<USceneComponent> Pillars;
+
+	float Length = 0.0f;
+
+	UPaperSpriteComponent* AddPicture(UPaperSprite* Picture, USceneComponent* Parent, const FVector& Location, bool bSeeThrough);
+	void FollowCamera();
+};

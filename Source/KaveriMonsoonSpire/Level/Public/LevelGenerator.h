@@ -43,7 +43,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pits")
 	float KillDepth = 600.0f;
 
-	// These start as plain built-in blocks. Set Blueprints here to give the level real art
+	// These start as the built-in temple blocks. Set Blueprints here to give a level another look
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Prefabs")
 	TSubclassOf<AActor> TileFloorPrefab;
 
@@ -61,6 +61,9 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Prefabs")
 	TSubclassOf<AActor> ChestPrefab;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Prefabs")
+	TSubclassOf<class ALevelBackdrop> BackdropClass;
 
 	// One per boss level, in order. The last one repeats if there are too few. With none set, the exit door ends boss levels too
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Prefabs")
@@ -105,7 +108,7 @@ private:
 	TArray<TObjectPtr<AActor>> SpawnedTiles;
 
 	TSet<int32> PickPitTiles() const;
-	void SpawnTile(TSubclassOf<AActor> Prefab, FVector Position, FName Tag);
+	AActor* SpawnTile(TSubclassOf<AActor> Prefab, FVector Position, FName Tag);
 	void SpawnBoss();
 	void SpawnEnemy(const FVector& Position);
 

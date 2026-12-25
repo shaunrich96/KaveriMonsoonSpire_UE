@@ -1,0 +1,999 @@
+{
+ "frames": {
+  "Cultist_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Idle_01": {
+   "frame": {
+    "x": 405,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Idle_02": {
+   "frame": {
+    "x": 810,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Idle_03": {
+   "frame": {
+    "x": 1215,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Idle_04": {
+   "frame": {
+    "x": 1620,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Idle_05": {
+   "frame": {
+    "x": 2025,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Idle_06": {
+   "frame": {
+    "x": 2430,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Idle_07": {
+   "frame": {
+    "x": 2835,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Idle_08": {
+   "frame": {
+    "x": 3240,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Idle_09": {
+   "frame": {
+    "x": 3645,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Idle_10": {
+   "frame": {
+    "x": 0,
+    "y": 405,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Idle_11": {
+   "frame": {
+    "x": 405,
+    "y": 405,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Attack_00": {
+   "frame": {
+    "x": 810,
+    "y": 405,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Attack_01": {
+   "frame": {
+    "x": 1215,
+    "y": 405,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Attack_02": {
+   "frame": {
+    "x": 1620,
+    "y": 405,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Attack_03": {
+   "frame": {
+    "x": 2025,
+    "y": 405,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Attack_04": {
+   "frame": {
+    "x": 2430,
+    "y": 405,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Attack_05": {
+   "frame": {
+    "x": 2835,
+    "y": 405,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Attack_06": {
+   "frame": {
+    "x": 3240,
+    "y": 405,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Attack_07": {
+   "frame": {
+    "x": 3645,
+    "y": 405,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Attack_08": {
+   "frame": {
+    "x": 0,
+    "y": 810,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Attack_09": {
+   "frame": {
+    "x": 405,
+    "y": 810,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Attack_10": {
+   "frame": {
+    "x": 810,
+    "y": 810,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Attack_11": {
+   "frame": {
+    "x": 1215,
+    "y": 810,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Attack_12": {
+   "frame": {
+    "x": 1620,
+    "y": 810,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Attack_13": {
+   "frame": {
+    "x": 2025,
+    "y": 810,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Hit_00": {
+   "frame": {
+    "x": 2430,
+    "y": 810,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Hit_01": {
+   "frame": {
+    "x": 2835,
+    "y": 810,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Hit_02": {
+   "frame": {
+    "x": 3240,
+    "y": 810,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Hit_03": {
+   "frame": {
+    "x": 3645,
+    "y": 810,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Hit_04": {
+   "frame": {
+    "x": 0,
+    "y": 1215,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Defeat_00": {
+   "frame": {
+    "x": 405,
+    "y": 1215,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Defeat_01": {
+   "frame": {
+    "x": 810,
+    "y": 1215,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Defeat_02": {
+   "frame": {
+    "x": 1215,
+    "y": 1215,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Defeat_03": {
+   "frame": {
+    "x": 1620,
+    "y": 1215,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Defeat_04": {
+   "frame": {
+    "x": 2025,
+    "y": 1215,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Defeat_05": {
+   "frame": {
+    "x": 2430,
+    "y": 1215,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Defeat_06": {
+   "frame": {
+    "x": 2835,
+    "y": 1215,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Defeat_07": {
+   "frame": {
+    "x": 3240,
+    "y": 1215,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Defeat_08": {
+   "frame": {
+    "x": 3645,
+    "y": 1215,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  },
+  "Cultist_Defeat_09": {
+   "frame": {
+    "x": 0,
+    "y": 1620,
+    "w": 405,
+    "h": 405
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 405,
+    "h": 405
+   },
+   "sourceSize": {
+    "w": 405,
+    "h": 405
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9555555555555556
+   }
+  }
+ },
+ "meta": {
+  "app": "build_enemies.py",
+  "image": "Cultist_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 4050,
+   "h": 2025
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}

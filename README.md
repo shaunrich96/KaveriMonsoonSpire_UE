@@ -12,13 +12,13 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 |---------|-------------|
 | **10 levels** | Built at random each time: floor, pits, platforms, enemies, breakable walls with chests behind them, pots and an exit door. |
 | **Bosses** | On levels 3, 6, 9 and 10. The door stays shut until the boss is beaten. Each boss has four phases with their own attacks. |
-| **Enemies** | Imps and Guards patrol and shoot, Spirits float and shoot in all directions, Cultists stand still and shoot in bursts. Touching one hurts. |
+| **Enemies** | Imps and Guards patrol and stop to shoot, Spirits float and shoot in all directions, Cultists stand still and shoot in bursts. Touching one hurts. |
 | **Weapon arsenal (5)** | Veena Blade (melee), Thunder Bow (piercing), Monsoon Gourd (spread), Temple Bell (heavy melee), Lotus Shuriken (dual throws). Skills unlock all but the first. |
 | **Power-ups** | From chests and sometimes from beaten enemies: heal, rapid fire, spread shot, damage, shield, speed. Pots drop raindrops. |
 | **Persistent skill tree** | 12 skills, bought with raindrops and kept between runs. |
 | **Controller support** | Xbox and PlayStation controllers. |
 
-Not made yet: art for the levels, enemies, bosses and pickups (plain coloured shapes stand in for them), sounds and music (the code is there, the files aren't), a title menu, the hub and the hidden Monsoon Sanctum levels.
+Not made yet: art for the bosses, pickups and shots (plain coloured shapes stand in for them), a look of its own for each region (all levels use the same temple), sounds and music (the code is there, the files aren't), a title menu, the hub and the hidden Monsoon Sanctum levels.
 
 ## Controls
 
@@ -61,7 +61,7 @@ KaveriMonsoonSpire_UE/
 │   ├── UI/                        # On-screen health and messages, skill tree
 │   └── Audio/                     # Sound effects and layered music
 ├── Config/                        # Start map, key bindings, project settings
-├── Art/Kaveri/                    # Kaveri's sprites and the script that imports them
+├── Art/                           # Sprites of Kaveri, the enemies and the temple, and the scripts that import them
 └── .github/workflows/             # Online Unreal build and play tests
 ```
 
@@ -70,7 +70,7 @@ KaveriMonsoonSpire_UE/
 ### 1. Open and play
 1. Install **Unreal Engine 5.9** from the Epic Games Launcher, and Xcode (Mac) or Visual Studio 2022 (Windows).
 2. Open `KaveriMonsoonSpire.uproject` and let Unreal build the missing modules.
-3. **Tools > Execute Python Script**, pick `Art/Kaveri/import_to_unreal.py`. It imports Kaveri's sprites, which takes several minutes and is needed once. Without them she is invisible.
+3. **Tools > Execute Python Script**, pick `Art/Kaveri/import_to_unreal.py`. It imports Kaveri's sprites, which takes several minutes and is needed once. Without them she is invisible. Then run `Art/import_to_unreal.py` the same way for the enemies and the temple, which are plain shapes without it.
 4. Press Play. The project opens Unreal's empty `Entry` map, and `AKaveriGameMode` builds level 1 in it. No maps or Blueprints are needed.
 
 ### 2. Automatic build and tests
@@ -80,7 +80,7 @@ Each pull request is compiled, and its play tests run, by `.github/workflows/unr
 UnrealEditor KaveriMonsoonSpire.uproject /Engine/Maps/Entry -game -nullrhi -ExecCmds="Automation RunTests Kaveri.Play;Quit"
 ```
 
-### 3. Replace the plain shapes with art
+### 3. Replace the plain shapes, or the built-in art
 Make a Blueprint from the C++ class, give it a sprite, flipbook or mesh, and set it in the place named here. The plain shape of an enemy, boss or pickup disappears once the Blueprint has a picture of its own.
 
 | Blueprint based on | Set it in |
@@ -132,7 +132,7 @@ Raise **Total Levels** on `AKaveriGameMode`. Every 3rd level and the last one ar
 ### Add New Enemy Types
 1. Add to `EEnemyType` enum.
 2. Add a behavior case in `AEnemyAI::UpdateAI()`.
-3. Give it a colour in `AEnemyAI::GetPlaceholderColor()`, or make a Blueprint with art and add it to **Enemy Classes**.
+3. Give it a colour in `AEnemyAI::GetPlaceholderColor()`, or make a Blueprint with art and add it to **Enemy Classes**. For moves like the others have, name its flipbooks in the `AEnemyAI` constructor.
 
 ## License
 

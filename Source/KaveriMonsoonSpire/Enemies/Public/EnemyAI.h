@@ -5,6 +5,18 @@
 #include "EnemyAI.generated.h"
 
 class ABullet;
+class UPaperFlipbook;
+class UPaperFlipbookComponent;
+
+UENUM(BlueprintType)
+enum class EEnemyAnim : uint8
+{
+	Idle,
+	Move,
+	Attack,
+	Hit,
+	Defeat
+};
 
 UCLASS()
 class KAVERIMONSOONSPIRE_API AEnemyAI : public AEnemyBase
@@ -42,6 +54,31 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
 	class USceneComponent* FirePoint;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Animation")
+	UPaperFlipbookComponent* Sprite;
+
+	// Named after the enemy and the move, such as Imp_Attack. An enemy without a move of its own keeps standing.
+	// Not used by Blueprints that have a picture of their own
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Animation")
+	TMap<FName, TSoftObjectPtr<UPaperFlipbook>> Flipbooks;
+
+	// The sprites are drawn larger than they show, like Kaveri's
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Animation")
+	float SpritePixelScale = 0.6f;
+
+	// It stops and begins its attack move this long before the shot leaves. RELEASE in Art/Enemies/source/build_enemies.py must match
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Animation")
+	float AttackLeadTime = 0.35f;
+
+	// The whole attack move, before and after the shot
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Animation")
+	float AttackTime = 0.7f;
+
+	UFUNCTION(BlueprintPure, Category = "Animation")
+	EEnemyAnim GetAnim() const { return CurrentAnim; }
+
+	virtual float TakeDamage(float Amount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
@@ -53,6 +90,16 @@ private:
 	float ShootTimer = 0.0f;
 	int32 Direction = 1;
 	float BlockedTime = 0.0f;
+	float AttackTimeLeft = 0.0f;
+	EEnemyAnim CurrentAnim = EEnemyAnim::Idle;
+
+	UPROPERTY(Transient)
+	TMap<EEnemyAnim, UPaperFlipbook*> LoadedFlipbooks;
+
+	void LoadFlipbooks();
+	void PlayAnim(EEnemyAnim Anim);
+	void UpdateAnim(float DeltaSeconds);
+	bool IsAttacking() const { return AttackTimeLeft > 0.0f; }
 
 	void Patrol(float DeltaSeconds);
 	void ImpBehavior();

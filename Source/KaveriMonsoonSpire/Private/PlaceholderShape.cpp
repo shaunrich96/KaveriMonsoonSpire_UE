@@ -6,6 +6,7 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
 #include "PaperFlipbookComponent.h"
+#include "PaperSprite.h"
 #include "PaperSpriteComponent.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -65,4 +66,14 @@ void PlaceholderShape::SetColor(UStaticMeshComponent* Shape, const FLinearColor&
 	{
 		Material->SetVectorParameterValue(TEXT("Color"), Color);
 	}
+}
+
+TSoftObjectPtr<UPaperSprite> PlaceholderShape::LevelPicture(const TCHAR* Name)
+{
+	return TSoftObjectPtr<UPaperSprite>(FSoftObjectPath(FString::Printf(TEXT("/Game/Level/Frames/Temple_%s.Temple_%s"), Name, Name)));
+}
+
+void PlaceholderShape::MakeSeeThrough(UMeshComponent* Sprite)
+{
+	Sprite->SetMaterial(0, LoadObject<UMaterialInterface>(nullptr, TEXT("/Paper2D/TranslucentUnlitSpriteMaterial.TranslucentUnlitSpriteMaterial")));
 }
