@@ -27,6 +27,9 @@ struct FEnemyShot
 	// The velocity that makes an Ember or Boulder come down on Target. Speed is how fast it covers ground
 	static FVector GetLobVelocity(const UWorld* World, const FVector& From, const FVector& Target, float Speed);
 
+	// How far this place is past the left or right edge of the screen. 0 on the screen
+	static float GetDistanceOffScreen(const UObject* Context, float X);
+
 	// All pictures. Keep them in a UPROPERTY, so that they aren't loaded again for each shot
 	static TArray<UPaperFlipbook*> LoadArt();
 };

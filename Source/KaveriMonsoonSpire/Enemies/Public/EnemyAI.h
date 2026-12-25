@@ -103,6 +103,8 @@ private:
 	bool IsAttacking() const { return AttackTimeLeft > 0.0f; }
 
 	void Patrol(float DeltaSeconds);
+	bool HasFloorAhead(int32 Way) const;
+	bool FellIntoPit() const;
 	void ImpBehavior();
 	void GuardBehavior();
 	void SpiritBehavior();

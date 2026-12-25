@@ -657,6 +657,70 @@ bool FKaveriBossesTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriBossPressureTest, "Kaveri.Play.BossKeepsUpThePressure", KaveriPlayTests::Flags)
+bool FKaveriBossPressureTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+
+	TSharedRef<int32> AllHits = MakeShared<int32>(0);
+
+	// Touching it hurts, even if it never attacks
+	P->Start();
+	P->SpawnEnemy(AYakshaGatekeeper::StaticClass(), 300.0f, true);
+	P->Do([P]() { Cast<AKaveriBoss>(P->Enemy.Get())->Phase1Attacks.Reset(); });
+	P->Press(EKeys::D);
+	P->Until(TEXT("walking into the boss hurts her"), 3.0f, []() { return FPlay::Kaveri()->GetCurrentHp() < FPlay::Kaveri()->GetMaxHp(); });
+	P->Release(EKeys::D);
+
+	for (const TSubclassOf<AKaveriBoss>& BossClass : { TSubclassOf<AKaveriBoss>(AYakshaGatekeeper::StaticClass()), TSubclassOf<AKaveriBoss>(AArchivist::StaticClass()),
+		TSubclassOf<AKaveriBoss>(AEclipseWarden::StaticClass()), TSubclassOf<AKaveriBoss>(ADroughtAsura::StaticClass()) })
+	{
+		const FString Name = BossClass->GetName() + TEXT(": ");
+		P->Start();
+		P->SpawnEnemy(BossClass, 500.0f, true);
+		TSharedRef<int32> Hits = MakeShared<int32>(0);
+		TSharedRef<int32> Frames = MakeShared<int32>(0);
+		P->Until(TEXT("20 seconds pass"), 21.0f, [Hits, Frames]()
+		{
+			AKaveriCharacter* Kaveri = FPlay::Kaveri();
+			if (Kaveri->GetCurrentHp() < Kaveri->GetMaxHp())
+			{
+				++*Hits;
+				Kaveri->Heal(Kaveri->GetMaxHp());
+			}
+			return ++*Frames >= 1200;
+		});
+		P->Do([P, Name, Hits, AllHits]()
+		{
+			UE_LOG(LogTemp, Display, TEXT("%s%d hits in 20 seconds"), *Name, *Hits);
+			*AllHits += *Hits;
+
+			// Running out of its arena doesn't make it forget her
+			P->Enemy->SetActorLocation(P->Enemy->GetActorLocation() + FVector(1000.0f, 0.0f, 0.0f));
+			FPlay::Kaveri()->StartLevelAt(P->Enemy->GetActorLocation() + FVector(600.0f, 0.0f, 0.0f));
+		});
+		P->Until(TEXT("it still attacks her outside its arena"), 8.0f, []() { return FPlay::Kaveri()->GetCurrentHp() < FPlay::Kaveri()->GetMaxHp(); });
+	}
+
+	// Its teleport strike stays in the arena, because there are pits outside
+	P->Start();
+	P->SpawnEnemy(AYakshaGatekeeper::StaticClass(), 500.0f, true);
+	P->Do([P]()
+	{
+		AKaveriBoss* Boss = Cast<AKaveriBoss>(P->Enemy.Get());
+		Boss->bCanTeleport = false;
+		Boss->Phase1Attacks = Boss->Phase2Attacks.FilterByPredicate([](const FBossAttackPattern& Attack) { return Attack.AttackName == TEXT("TeleportStrike"); });
+		P->StartX = Boss->GetActorLocation().X;
+		FPlay::Kaveri()->StartLevelAt(Boss->GetActorLocation() + FVector(1700.0f, 0.0f, 0.0f));
+	});
+	P->Wait(8.0f);
+	P->Do([this, P]() { TestTrue(TEXT("The boss doesn't teleport out of its arena"), P->Enemy->GetActorLocation().X - P->StartX < 1100.0f); });
+
+	P->Do([this, AllHits]() { TestTrue(FString::Printf(TEXT("Standing still is punished, 16 hits or more from the four of them (was %d)"), *AllHits), *AllHits >= 16); });
+	P->Finish();
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriFallTest, "Kaveri.Play.FallingOutIsDeath", KaveriPlayTests::Flags)
 bool FKaveriFallTest::RunTest(const FString& Parameters)
 {

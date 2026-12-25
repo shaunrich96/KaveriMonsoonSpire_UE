@@ -121,7 +121,7 @@ public:
 	float EnragedHealthThreshold = 0.15f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
-	float PhaseTransitionTime = 3.0f;
+	float PhaseTransitionTime = 1.5f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
 	bool bInvulnerableDuringTransition = true;
@@ -130,10 +130,14 @@ public:
 	TArray<FVector> TeleportPositions;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
-	float MinTimeBetweenAttacks = 2.0f;
+	float MinTimeBetweenAttacks = 1.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
 	float MaxTimeBetweenAttacks = 5.0f;
+
+	// Damage for touching its body, except while it changes phase. A dash goes through unhurt
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
+	int32 ContactDamage = 1;
 
 	// Warning before each special attack, so she has time to dodge. RELEASE in Art/Bosses/source/build_bosses.py must match
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
@@ -214,7 +218,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Boss")
 	void EnterEnragedState();
 
-	// From the moment she enters the arena until the boss is beaten
+	// From the moment it is on the screen, or she enters the arena, until the boss is beaten
 	UFUNCTION(BlueprintPure, Category = "Boss")
 	bool IsFightActive() const { return bFightStarted && CurrentHealth > 0; }
 
@@ -231,13 +235,12 @@ protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void UpdateState(float DeltaSeconds) override;
+	virtual void MoveTowardsTarget(float DeltaSeconds) override;
 	virtual void UpdateAttack(float DeltaSeconds) override;
 
 	UFUNCTION()
 	void OnPlayerEnteredArena(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
 
-	UFUNCTION()
-	void OnPlayerLeftArena(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex);
 
 private:
 	FBossAttackPattern PendingAttack;
@@ -246,6 +249,9 @@ private:
 	float NextAttackDelay = 0.0f;
 	FVector ArenaCenter;
 	bool bFightStarted = false;
+
+	bool IsOnScreen() const;
+	void HurtOnTouch();
 
 	FBossAttackPattern VolleyAttack;
 	int32 VolleysLeft = 0;

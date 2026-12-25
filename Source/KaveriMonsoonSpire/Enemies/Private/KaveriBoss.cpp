@@ -29,7 +29,6 @@ AKaveriBoss::AKaveriBoss()
 	ArenaBoundary->SetCollisionProfileName(TEXT("Trigger"));
 	ArenaBoundary->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 	ArenaBoundary->OnComponentBeginOverlap.AddDynamic(this, &AKaveriBoss::OnPlayerEnteredArena);
-	ArenaBoundary->OnComponentEndOverlap.AddDynamic(this, &AKaveriBoss::OnPlayerLeftArena);
 
 	// Phase transition effect
 	PhaseTransitionEffect = CreateDefaultSubobject<UParticleSystemComponent>(TEXT("PhaseTransitionEffect"));
@@ -76,9 +75,9 @@ AKaveriBoss::AKaveriBoss()
 	MaxHealth = 120;
 	CurrentHealth = MaxHealth;
 	StunChance = 0.0f; // Her fastest weapons would otherwise hold a boss still for good
-	MoveSpeed = 150.0f;
+	MoveSpeed = 200.0f;
 	ChaseRange = 2000.0f;
-	AttackRange = 800.0f;
+	AttackRange = 900.0f;
 	TeleportCooldown = 8.0f;
 	TeleportRange = 1000.0f;
 }
@@ -222,7 +221,7 @@ void AKaveriBoss::Tick(float DeltaSeconds)
 		return;
 	}
 
-	if (TargetPlayer && FVector::Dist(TargetPlayer->GetActorLocation(), ArenaCenter) <= ArenaBoundary->GetScaledSphereRadius())
+	if (IsOnScreen() || (TargetPlayer && FVector::Dist(TargetPlayer->GetActorLocation(), ArenaCenter) <= ArenaBoundary->GetScaledSphereRadius()))
 	{
 		bFightStarted = true;
 	}
@@ -256,6 +255,7 @@ void AKaveriBoss::UpdateBoss(float DeltaSeconds)
 	}
 
 	UpdateVolleys(DeltaSeconds);
+	HurtOnTouch();
 
 	TeleportTimer += DeltaSeconds;
 
@@ -263,6 +263,52 @@ void AKaveriBoss::UpdateBoss(float DeltaSeconds)
 	if (bCanTeleport && !bWindingUp && TeleportTimer >= TeleportCooldown)
 	{
 		TeleportToRandomPosition();
+	}
+}
+
+bool AKaveriBoss::IsOnScreen() const
+{
+	const APlayerController* Controller = GetWorld()->GetFirstPlayerController();
+	if (!Controller || !Controller->PlayerCameraManager)
+		return false;
+
+	const FMinimalViewInfo& View = Controller->PlayerCameraManager->GetCameraCacheView();
+	if (View.ProjectionMode != ECameraProjectionMode::Orthographic)
+		return false;
+
+	int32 Width = 0, Height = 0;
+	Controller->GetViewportSize(Width, Height);
+	const float Shape = Width > 0 && Height > 0 ? (float)Height / Width : 9.0f / 16.0f;
+	const FVector Away = GetActorLocation() - View.Location;
+	return FMath::Abs(Away.X) < View.OrthoWidth * 0.5f + GetCapsuleComponent()->GetScaledCapsuleRadius()
+		&& FMath::Abs(Away.Z) < View.OrthoWidth * 0.5f * Shape + GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+}
+
+void AKaveriBoss::HurtOnTouch()
+{
+	if (ContactDamage <= 0)
+		return;
+
+	// The bodies stop each other, so nearly touching counts
+	constexpr float Margin = 6.0f;
+	const UCapsuleComponent* Mine = GetCapsuleComponent();
+	const UCapsuleComponent* Hers = TargetPlayer->GetCapsuleComponent();
+	const FVector Away = TargetPlayer->GetActorLocation() - GetActorLocation();
+	if (FMath::Abs(Away.X) < Mine->GetScaledCapsuleRadius() + Hers->GetScaledCapsuleRadius() + Margin
+		&& FMath::Abs(Away.Z) < Mine->GetScaledCapsuleHalfHeight() + Hers->GetScaledCapsuleHalfHeight() + Margin)
+	{
+		TargetPlayer->TakeKaveriDamage(ContactDamage);
+	}
+}
+
+void AKaveriBoss::MoveTowardsTarget(float DeltaSeconds)
+{
+	// It doesn't follow her out of the arena, where there are pits
+	const float FromCenter = GetActorLocation().X - ArenaCenter.X;
+	const float ToHer = TargetPlayer ? TargetPlayer->GetActorLocation().X - GetActorLocation().X : 0.0f;
+	if (FMath::Abs(FromCenter) < TeleportRange || FromCenter * ToHer < 0.0f)
+	{
+		Super::MoveTowardsTarget(DeltaSeconds);
 	}
 }
 
@@ -303,8 +349,8 @@ void AKaveriBoss::UpdateAttack(float DeltaSeconds)
 		return;
 	}
 
-	// Close in between attacks, so the short-range ones get used too
-	if (Distance > 150.0f)
+	// Close in between attacks, so the short-range ones get used too. Stops short of touching her
+	if (Distance > 210.0f)
 	{
 		MoveTowardsTarget(DeltaSeconds);
 	}
@@ -388,7 +434,7 @@ void AKaveriBoss::CompletePhaseTransition()
 
 	// Update attack patterns based on new phase
 	CurrentAttackIndex = 0;
-	AttackTimer = 0.0f;
+	AttackTimer = NextAttackDelay; // the new phase opens with an attack
 
 	// Could trigger phase-specific effects here
 }
@@ -431,6 +477,14 @@ void AKaveriBoss::SelectNextAttack()
 		const bool bTeleports = Attack.AttackName.Contains(TEXT("TeleportStrike"));
 
 		if (!bTeleports && Distance > Attack.Range)
+			continue;
+
+		// Out there it could land in a pit
+		if (bTeleports && FMath::Abs(TargetPlayer->GetActorLocation().X - ArenaCenter.X) > ArenaBoundary->GetScaledSphereRadius())
+			continue;
+
+		// One round of shots at a time. It can still strike while they fly
+		if (VolleysLeft > 0 && IsShotAttack(Attack.AttackName))
 			continue;
 
 		CurrentAttackIndex = (Index + 1) % Attacks.Num();
@@ -528,6 +582,7 @@ void AKaveriBoss::SpawnProjectiles(const FBossAttackPattern& Attack, int32 Volle
 	const FVector Center = GetActorLocation() + Attack.ProjectileOffset;
 	const float FloorZ = GetActorLocation().Z - GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 	const float Side = TargetLocation.X < Center.X ? -1.0f : 1.0f;
+	const FVector Aim = (TargetLocation - Center).GetSafeNormal();
 
 	if (Attack.AttackName.Contains(TEXT("GroundWave")))
 	{
@@ -556,20 +611,20 @@ void AKaveriBoss::SpawnProjectiles(const FBossAttackPattern& Attack, int32 Volle
 		const float FromMiddle = i - (Attack.ProjectileCount - 1) / 2.0f;
 		if (Attack.AttackName.Contains(TEXT("MeteorRain")))
 		{
-			// Falls around where she stood, at uneven heights so there are gaps to run through
-			const FVector Above(FromMiddle * 150.0f, 0.0f, 400.0f + Attack.ProjectileOffset.Z + FMath::FRandRange(0.0f, 300.0f));
+			// Falls around where she is heading, at uneven heights so there are gaps to run through
+			const float Ahead = TargetPlayer->GetVelocity().X * 0.4f;
+			const FVector Above(Ahead + FromMiddle * 150.0f, 0.0f, 400.0f + Attack.ProjectileOffset.Z + FMath::FRandRange(0.0f, 300.0f));
 			SpawnShot(Attack, TargetLocation + Above, FVector(0.0f, 0.0f, -1.0f), i);
 		}
 		else if (Attack.AttackName.Contains(TEXT("Wheel")))
 		{
-			// Evenly in all directions, like the spokes of a wheel. Turning each round makes the spokes curl
+			// Evenly in all directions, like the spokes of a wheel, the first one straight at her. Turning each round makes the spokes curl
 			const float Angle = 360.0f * i / Attack.ProjectileCount + Attack.VolleyTurn * Volley;
-			SpawnShot(Attack, Center, FVector(Side, 0.0f, 0.0f).RotateAngleAxis(Angle, FVector(0.0f, 1.0f, 0.0f)), i);
+			SpawnShot(Attack, Center, Aim.RotateAngleAxis(Angle, FVector(0.0f, 1.0f, 0.0f)), i);
 		}
 		else
 		{
 			// Fans out up and down, because the game is played side-on
-			const FVector Aim = (TargetLocation - Center).GetSafeNormal();
 			SpawnShot(Attack, Center, Aim.RotateAngleAxis(FromMiddle * Attack.ProjectileSpread, FVector(0.0f, 1.0f, 0.0f)), i);
 		}
 	}
@@ -596,7 +651,7 @@ void AKaveriBoss::SpawnShot(const FBossAttackPattern& Attack, const FVector& Loc
 		{
 			const bool bRolls = Attack.AttackName.Contains(TEXT("GroundWave"));
 			const EEnemyShot Kind = bRolls || ShotKinds.Num() == 0 ? EEnemyShot::Wheel : ShotKinds[ColorIndex % ShotKinds.Num()];
-			const float Lifetime = Bullet->Lifetime;
+			constexpr float Lifetime = 3.0f;
 			const bool bHasPicture = FEnemyShot::Dress(Bullet, Kind);
 			if (!bRolls)
 			{
@@ -628,7 +683,7 @@ void AKaveriBoss::TeleportToRandomPosition()
 		if (TargetPlayer)
 		{
 			const float Side = FMath::FRand() < 0.5f ? -1.0f : 1.0f;
-			NewLocation.X = TargetPlayer->GetActorLocation().X + Side * FMath::FRandRange(0.25f, 0.75f) * AttackRange;
+			NewLocation.X = TargetPlayer->GetActorLocation().X + Side * FMath::FRandRange(200.0f, 600.0f);
 		}
 		NewLocation.X = FMath::Clamp(NewLocation.X, ArenaCenter.X - TeleportRange, ArenaCenter.X + TeleportRange);
 		TeleportTo(NewLocation, GetActorRotation());
@@ -703,19 +758,6 @@ void AKaveriBoss::OnPlayerEnteredArena(UPrimitiveComponent* OverlappedComp, AAct
 	{
 		TargetPlayer = Player;
 		SetState(EEnemyState::Chase);
-	}
-}
-
-void AKaveriBoss::OnPlayerLeftArena(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
-{
-	if (AKaveriCharacter* Player = Cast<AKaveriCharacter>(OtherActor))
-	{
-		if (Player == TargetPlayer)
-		{
-			TargetPlayer = nullptr;
-			CancelWindup();
-			SetState(EEnemyState::Idle);
-		}
 	}
 }
 

@@ -1,6 +1,7 @@
 #include "EnemyAI.h"
 #include "Bullet.h"
 #include "EnemyShot.h"
+#include "LevelTraps.h"
 #include "KaveriCharacter.h"
 #include "Kismet/GameplayStatics.h"
 #include "Components/SceneComponent.h"
@@ -11,6 +12,7 @@
 #include "PaperSpriteComponent.h"
 #include "PlaceholderShape.h"
 #include "Components/CapsuleComponent.h"
+#include "Engine/DamageEvents.h"
 #include "Engine/World.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -23,6 +25,8 @@ AEnemyAI::AEnemyAI()
 	DefaultBulletMesh = SphereMesh.Object;
 
 	GetCharacterMovement()->bCanWalkOffLedges = false;
+	// Unreal lets a character stand with only its side on a ledge, which looks like hanging in the air. Pushed that far, it falls
+	GetCharacterMovement()->PerchRadiusThreshold = GetCapsuleComponent()->GetUnscaledCapsuleRadius();
 
 	// A little behind Kaveri, so she is never hidden
 	Sprite = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("Sprite"));
@@ -98,6 +102,12 @@ void AEnemyAI::Tick(float DeltaSeconds)
 	if (bIsDead)
 		return;
 
+	if (FellIntoPit())
+	{
+		TakeDamage(CurrentHp, FDamageEvent(), nullptr, nullptr);
+		return;
+	}
+
 	// The base class Tick already runs UpdateAI
 	if (IsStunned())
 	{
@@ -107,6 +117,12 @@ void AEnemyAI::Tick(float DeltaSeconds)
 	else
 	{
 		ShootTimer += DeltaSeconds;
+
+		// She has to be able to see an attack coming, so it waits until it is on the screen
+		if (FEnemyShot::GetDistanceOffScreen(this, GetActorLocation().X) > 0.0f)
+		{
+			ShootTimer = FMath::Min(ShootTimer, ShootInterval * 0.5f);
+		}
 	}
 	UpdateAnim(DeltaSeconds);
 }
@@ -244,7 +260,15 @@ void AEnemyAI::Patrol(float DeltaSeconds)
 	else if (Offset < -PatrolDistance)
 		NewDirection = 1;
 
-	// Also turn at walls and ledges, where it stops
+	// Turn before its feet leave the floor
+	if (GetCharacterMovement()->IsMovingOnGround() && !HasFloorAhead(NewDirection))
+	{
+		NewDirection = -NewDirection;
+		if (!HasFloorAhead(NewDirection))
+			return; // no room to walk at all
+	}
+
+	// Also turn at walls, where it stops
 	BlockedTime = FMath::Abs(GetVelocity().X) < 5.0f ? BlockedTime + DeltaSeconds : 0.0f;
 	if (BlockedTime > 0.25f)
 	{
@@ -258,6 +282,20 @@ void AEnemyAI::Patrol(float DeltaSeconds)
 		FlipSprite();
 	}
 	AddMovementInput(FVector(1.0f, 0.0f, 0.0f), Direction);
+}
+
+bool AEnemyAI::HasFloorAhead(int32 Way) const
+{
+	const UCapsuleComponent* Body = GetCapsuleComponent();
+	const FVector Ahead = GetActorLocation() + FVector(Way * Body->GetScaledCapsuleRadius(), 0.0f, 0.0f);
+	const float Down = Body->GetScaledCapsuleHalfHeight() + GetCharacterMovement()->MaxStepHeight;
+	FHitResult Hit;
+	return GetWorld()->LineTraceSingleByChannel(Hit, Ahead, Ahead - FVector(0.0f, 0.0f, Down), ECC_Pawn, FCollisionQueryParams(SCENE_QUERY_STAT(EnemyFloor), false, this));
+}
+
+bool AEnemyAI::FellIntoPit() const
+{
+	return GetCharacterMovement()->IsMovingOnGround() && Cast<ASpikePit>(GetCharacterMovement()->CurrentFloor.HitResult.GetActor());
 }
 
 void AEnemyAI::ImpBehavior()
