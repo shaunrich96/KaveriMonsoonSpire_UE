@@ -66,6 +66,12 @@ void AEnemyBase::Tick(float DeltaSeconds)
 	if (bIsDead)
 		return;
 
+	if (IsStunned())
+	{
+		StunTimeLeft -= DeltaSeconds;
+		return;
+	}
+
 	UpdateAI();
 }
 

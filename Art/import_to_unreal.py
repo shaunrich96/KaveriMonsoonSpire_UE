@@ -1,4 +1,4 @@
-"""Imports the enemies and the temple into Unreal and builds the enemies' flipbooks.
+"""Imports the enemies, the temple and Kaveri's weapons into Unreal and builds their flipbooks.
 
 In the editor: Tools > Execute Python Script, then pick this file. Safe to run again after the art changes.
 Kaveri has her own script, Art/Kaveri/import_to_unreal.py.
@@ -77,7 +77,16 @@ def main():
             frames = [found['%s_%s_%02d' % (enemy, anim, i)] for i in range(a['frames'])]
             flipbook('/Game/Enemies/Flipbooks', 'FB_%s_%s' % (enemy, anim), frames, a['fps'])
             books += 1
-    unreal.log('Enemies and level: imported %d sprites and built %d flipbooks' % (sprites, books))
+
+    weapons = json.load(open(os.path.join(HERE, 'Weapons', 'Arsenal_Animations.json')))
+    for weapon, animations in weapons.items():
+        found = import_sheet('Weapons/%s_Sheet.paper2dsprites' % weapon, '/Game/Weapons/' + weapon)
+        sprites += len(found)
+        for name, a in animations.items():
+            frames = [found['Arsenal_%s_%02d' % (name, i)] for i in range(a['frames'])]
+            flipbook('/Game/Weapons/Flipbooks', 'FB_Arsenal_' + name, frames, a['fps'])
+            books += 1
+    unreal.log('Enemies, level and weapons: imported %d sprites and built %d flipbooks' % (sprites, books))
 
 
 main()

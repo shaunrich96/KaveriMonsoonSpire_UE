@@ -2,6 +2,7 @@
 #include "AudioManager.h"
 #include "KaveriGameMode.h"
 #include "SkillTreeUI.h"
+#include "WeaponMoves.h"
 #include "WeaponSystem.h"
 #include "EnhancedInputSubsystems.h"
 #include "Camera/CameraComponent.h"
@@ -18,6 +19,8 @@
 
 namespace
 {
+	constexpr float ComboWindow = 0.45f; // seconds after an attack in which the next one carries on the row
+	constexpr float PlungeSpeed = 1900.0f;
 	constexpr float PowerUpDamage = 1.0f;
 	constexpr float PowerUpMoveSpeed = 0.4f; // a quarter of the normal 1.6
 }
@@ -50,6 +53,13 @@ AKaveriCharacter::AKaveriCharacter()
 	Sprite->SetRelativeScale3D(FVector(SpritePixelScale));
 	Sprite->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Sprite->SetGenerateOverlapEvents(false);
+
+	ChargeGlow = CreateDefaultSubobject<UPaperFlipbookComponent>(TEXT("ChargeGlow"));
+	ChargeGlow->SetupAttachment(GetCapsuleComponent());
+	ChargeGlow->SetRelativeLocation(FVector(0.0f, 5.0f, 0.0f));
+	ChargeGlow->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	ChargeGlow->SetGenerateOverlapEvents(false);
+	ChargeGlow->SetVisibility(false);
 
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
 	CameraBoom->SetupAttachment(GetCapsuleComponent());
@@ -164,7 +174,8 @@ void AKaveriCharacter::Tick(float DeltaSeconds)
 
 	UpdateDash(DeltaSeconds);
 	UpdateFluidMovement(DeltaSeconds);
-	UpdateShot(DeltaSeconds);
+	UpdateCharge(DeltaSeconds);
+	UpdateMove(DeltaSeconds);
 	UpdateAnimation();
 	UpdateIdleJiggle(DeltaSeconds);
 }
@@ -181,7 +192,9 @@ void AKaveriCharacter::UpdateFluidMovement(float DeltaSeconds)
 
 	if (Stats)
 	{
-		MoveComp->MaxWalkSpeed = BaseWalkSpeed * Stats->GetMoveSpeedMultiplier();
+		// Her feet are planted for the heavier blows
+		const float Footing = Move && !MoveComp->IsFalling() ? Move->WalkSpeed : 1.0f;
+		MoveComp->MaxWalkSpeed = BaseWalkSpeed * Stats->GetMoveSpeedMultiplier() * Footing;
 	}
 
 	if (InputDirection != 0.0f)
@@ -341,13 +354,10 @@ void AKaveriCharacter::UpdateAnimation()
 	const bool bMoving = Speed > 10.0f;
 	float PlayRate = 1.0f;
 
-	AttackAnimTimer = FMath::Max(0.0f, AttackAnimTimer - GetWorld()->GetDeltaSeconds());
-
-	if (AttackAnimTimer > 0.0f && !bIsDashing)
+	if (Move && !bIsDashing)
 	{
-		// Let the bow shot finish before movement takes the sprite back
-		PlayAnim(EKaveriAnim::Attack);
-		PlayRate = AttackPlayRate;
+		// Let the attack finish before movement takes the sprite back
+		ShowMove();
 	}
 	else if (bIsDashing)
 	{
@@ -566,6 +576,7 @@ void AKaveriCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 	PlayerInputComponent->BindAction(TEXT("Jump"), IE_Released, this, &AKaveriCharacter::OnJumpReleased);
 	PlayerInputComponent->BindAction(TEXT("Dash"), IE_Pressed, this, &AKaveriCharacter::Dash);
 	PlayerInputComponent->BindAction(TEXT("Shoot"), IE_Pressed, this, &AKaveriCharacter::OnAttackPressed);
+	PlayerInputComponent->BindAction(TEXT("Shoot"), IE_Released, this, &AKaveriCharacter::OnAttackReleased);
 
 	PlayerInputComponent->BindAxis(TEXT("AimX"), this, &AKaveriCharacter::AimX);
 	PlayerInputComponent->BindAxis(TEXT("AimY"), this, &AKaveriCharacter::AimY);
@@ -730,18 +741,87 @@ void AKaveriCharacter::OnAttackPressed()
 		return;
 	}
 
-	if (ShotTimer > 0.0f)
+	bAttackHeld = true;
+	HeldSeconds = 0.0f;
+	if (CanStartMove())
 	{
-		bShotQueued = true; // pressed while she is still drawing: shoot again right after
+		StartMove(false);
 	}
-	else if (WeaponSystem->CanFire())
+	else
 	{
-		StartShot();
+		bAttackQueued = true; // pressed a little early: attack again as soon as she can
 	}
 }
 
-void AKaveriCharacter::StartShot()
+void AKaveriCharacter::OnAttackReleased()
 {
+	if (bAttackHeld && GetCharge() >= 1.0f && !bIsDead)
+	{
+		bSpecialQueued = true;
+		bAttackQueued = false;
+	}
+	bAttackHeld = false;
+	HeldSeconds = 0.0f;
+}
+
+float AKaveriCharacter::GetChargeTime() const
+{
+	return ChargeTime * (Stats ? Stats->GetFireRateMultiplier() : 1.0f);
+}
+
+float AKaveriCharacter::GetCharge() const
+{
+	return bAttackHeld ? FMath::Clamp(HeldSeconds / FMath::Max(0.05f, GetChargeTime()), 0.0f, 1.0f) : 0.0f;
+}
+
+void AKaveriCharacter::UpdateCharge(float DeltaSeconds)
+{
+	if (bAttackHeld)
+	{
+		HeldSeconds += DeltaSeconds;
+	}
+
+	// A quick tap shows nothing
+	const float Charge = GetCharge();
+	const bool bShow = Charge > 0.35f && !bPlunging;
+	if (bShow && !ChargeGlow->IsVisible())
+	{
+		ChargeGlow->SetFlipbook(WeaponSystem->FindArt(TEXT("Charge") + UWeaponSystem::GetArtName(WeaponSystem->GetCurrentWeapon())));
+		ChargeGlow->PlayFromStart();
+	}
+	ChargeGlow->SetVisibility(bShow);
+	ChargeGlow->SetPlayRate(Charge >= 1.0f ? 2.0f : 1.0f);
+	ChargeGlow->SetRelativeScale3D(FVector(Charge >= 1.0f ? 0.85f : 0.35f + 0.3f * Charge));
+}
+
+UPaperFlipbook* AKaveriCharacter::GetMoveFlipbook(const FWeaponMove& InMove) const
+{
+	if (*InMove.Art)
+	{
+		if (UPaperFlipbook* Flipbook = WeaponSystem->FindArt(InMove.Art))
+		{
+			return Flipbook;
+		}
+	}
+	UPaperFlipbook* const* BowShot = LoadedFlipbooks.Find(EKaveriAnim::Attack);
+	return BowShot ? *BowShot : nullptr;
+}
+
+bool AKaveriCharacter::CanStartMove() const
+{
+	if (Move)
+	{
+		return bMoveLanded && !bPlunging && MovePosition >= Move->Strike + Move->FollowThrough * MoveRate
+			&& (Move->RepeatUntil > 0.0f || WeaponSystem->CanFire()); // the bow draws while it cools down, and waits at full draw
+	}
+	return WeaponSystem->CanFire();
+}
+
+void AKaveriCharacter::StartMove(bool bSpecial)
+{
+	bAttackQueued = false;
+	bSpecialQueued = false;
+
 	// Turn towards the shot when aiming behind her
 	const FVector2D Aim = GetAimDirection();
 	if (FMath::Abs(Aim.X) > 0.1f)
@@ -749,63 +829,146 @@ void AKaveriCharacter::StartShot()
 		bFacingRight = Aim.X > 0.0f;
 	}
 
-	if (!LoadedFlipbooks.Contains(EKaveriAnim::Attack))
+	const float Now = GetWorld()->GetTimeSeconds();
+	Combo = !bSpecial && Now < ComboEnds ? Combo + 1 : 0;
+	const FWeaponMove* Previous = Move;
+	const FWeaponMove& Next = FWeaponMove::Pick(WeaponSystem->GetCurrentWeapon(), Combo, GetCharacterMovement()->IsFalling(), bSpecial);
+	const bool bSwitchStrike = WeaponSystem->UseSwitchStrike();
+	MoveBonus = bSwitchStrike ? WeaponSystem->SwitchStrikeDamage : 0.0f;
+
+	if (!GetMoveFlipbook(Next))
 	{
-		WeaponSystem->TryShoot();
+		// No art at all: the attack still works
+		Move = nullptr;
+		if (Next.Effect == EMoveEffect::Plunge)
+			WeaponSystem->Strike(FWeaponMove::PlungeLanding(), MoveBonus);
+		else
+			WeaponSystem->Strike(Next, MoveBonus);
+		ComboEnds = Now + ComboWindow;
 		return;
 	}
 
-	// Seconds into the 30 fps flipbook. She has the bow in hand from BowOut until BowAway, and lets go at Loose
-	constexpr float BowOut = 7.0f / 30.0f;
-	constexpr float Loose = 12.0f / 30.0f;
-	constexpr float BowAway = 17.0f / 30.0f;
-	const bool bAlreadyShooting = CurrentAnim == EKaveriAnim::Attack && AttackAnimTimer > 0.0f;
-	const float Position = bAlreadyShooting ? Sprite->GetPlaybackPosition() : 0.0f;
-	const bool bBowInHand = Position >= BowOut && Position < BowAway;
-	const float Start = bBowInHand ? BowOut : 0.0f; // quick repeat shots only draw the string again
+	const bool bWeaponInHand = Previous && Previous->RepeatUntil > 0.0f && Next.RepeatUntil > 0.0f && MovePosition >= Next.RepeatFrom && MovePosition < Next.RepeatUntil;
+	Move = &Next;
+	MovePosition = bWeaponInHand ? Next.RepeatFrom : 0.0f;
+	bMoveLanded = false;
+	bPlunging = false;
 
-	PlayAnim(EKaveriAnim::Attack);
-	Sprite->PlayFromStart();
-	Sprite->SetPlaybackPosition(Start, false);
-
-	// Rapid Fire has to speed up the draw too, or the animation holds the shots back
-	const float DrawTime = Stats ? Stats->GetFireRateMultiplier() : 1.0f;
-	AttackPlayRate = 1.0f / FMath::Max(0.1f, DrawTime);
-	AttackAnimTimer = (Sprite->GetFlipbookLength() - Start) / AttackPlayRate;
-	ShotTimer = (Loose - Start) / AttackPlayRate;
+	// Rapid Fire has to speed up the animation too, or it holds the attacks back
+	MoveRate = 1.0f / FMath::Max(0.1f, Stats ? Stats->GetFireRateMultiplier() : 1.0f);
+	if (bSwitchStrike)
+	{
+		MoveRate *= 1.4f;
+	}
+	ShowMove();
 }
 
-void AKaveriCharacter::UpdateShot(float DeltaSeconds)
+void AKaveriCharacter::EndMove()
 {
-	if (ShotTimer <= 0.0f)
+	Move = nullptr;
+	bPlunging = false;
+}
+
+void AKaveriCharacter::OnWeaponChanged()
+{
+	EndMove();
+	Combo = 0;
+	ComboEnds = 0.0f;
+	bAttackQueued = bSpecialQueued = false;
+	HeldSeconds = 0.0f;
+	ChargeGlow->SetVisibility(false);
+}
+
+void AKaveriCharacter::ShowMove()
+{
+	UPaperFlipbook* Flipbook = GetMoveFlipbook(*Move);
+	if (Sprite->GetFlipbook() != Flipbook)
+	{
+		Sprite->SetFlipbook(Flipbook);
+	}
+	CurrentAnim = EKaveriAnim::Attack;
+	Sprite->Stop(); // the move keeps its own time
+	Sprite->SetPlaybackPosition(FMath::Min(MovePosition, Flipbook->GetTotalDuration() - 0.001f), false);
+}
+
+void AKaveriCharacter::UpdateMove(float DeltaSeconds)
+{
+	if ((bSpecialQueued || bAttackQueued) && CanStartMove())
+	{
+		StartMove(bSpecialQueued);
+	}
+
+	if (!Move)
 	{
 		return;
 	}
 
-	ShotTimer -= DeltaSeconds;
-	if (ShotTimer > 0.0f)
+	UCharacterMovementComponent* MoveComp = GetCharacterMovement();
+	MovePosition += DeltaSeconds * MoveRate;
+
+	if (!bMoveLanded && MovePosition >= Move->Strike)
 	{
+		if (!WeaponSystem->CanFire())
+		{
+			MovePosition = Move->Strike; // the weapon is still cooling down
+			return;
+		}
+		bMoveLanded = true;
+		ComboEnds = GetWorld()->GetTimeSeconds() + Move->FollowThrough + ComboWindow;
+		if (Move->Effect == EMoveEffect::Plunge)
+		{
+			bPlunging = true;
+		}
+		else
+		{
+			WeaponSystem->Strike(*Move, MoveBonus);
+		}
+	}
+
+	if (bPlunging)
+	{
+		if (!MoveComp->IsFalling())
+		{
+			// She lands: go on from the moment the bell hits the floor
+			bPlunging = false;
+			WeaponSystem->Strike(*Move, MoveBonus);
+			Move = &FWeaponMove::PlungeLanding();
+			MovePosition = FWeaponMove::PlungeLandingStart;
+			ComboEnds = 0.0f;
+			return;
+		}
+		if (!bIsDashing)
+		{
+			MoveComp->Velocity.Z = -PlungeSpeed;
+		}
+		constexpr float LoopTime = 2.0f / 30.0f;
+		while (MovePosition >= FWeaponMove::PlungeLoopStart + LoopTime)
+		{
+			MovePosition -= LoopTime;
+		}
 		return;
 	}
 
-	if (!WeaponSystem->CanFire())
+	// She hangs in the air for a special attack
+	if (Move->bHeld && MoveComp->IsFalling() && !bIsDashing)
 	{
-		ShotTimer = KINDA_SMALL_NUMBER; // the weapon is still cooling down, try again next frame
-		return;
+		MoveComp->Velocity.Z = FMath::Max(MoveComp->Velocity.Z, -40.0f);
 	}
 
-	ShotTimer = 0.0f;
-	WeaponSystem->TryShoot();
-	if (bShotQueued)
+	const UPaperFlipbook* Flipbook = GetMoveFlipbook(*Move);
+	if (!Flipbook || MovePosition >= Flipbook->GetTotalDuration())
 	{
-		bShotQueued = false;
-		StartShot();
+		EndMove();
 	}
 }
 
 void AKaveriCharacter::TakeKaveriDamage(int32 Amount)
 {
 	if (bIsDead || InvulnTimer > 0.0f)
+		return;
+
+	// Nothing touches her while she rides the bell down
+	if (bPlunging)
 		return;
 
 	// A stray shot must not undo a win
@@ -851,8 +1014,9 @@ void AKaveriCharacter::Die()
 	bIsDead = true;
 	DeathTimer = 0.0f;
 	bIsDashing = false;
-	ShotTimer = 0.0f;
-	bShotQueued = false;
+	EndMove();
+	bAttackHeld = bAttackQueued = bSpecialQueued = false;
+	ChargeGlow->SetVisibility(false);
 	GetWorldTimerManager().ClearTimer(DashTimerHandle);
 	StopJumping();
 

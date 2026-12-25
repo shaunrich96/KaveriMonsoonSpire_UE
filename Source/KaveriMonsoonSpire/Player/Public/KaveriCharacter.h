@@ -11,6 +11,7 @@ class UPaperFlipbook;
 class UPaperFlipbookComponent;
 class USpringArmComponent;
 class UWeaponSystem;
+struct FWeaponMove;
 
 UENUM(BlueprintType)
 enum class EKaveriAnim : uint8
@@ -92,6 +93,10 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	USpringArmComponent* CameraBoom;
 
+	// Light that gathers round her while attack is held
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
+	UPaperFlipbookComponent* ChargeGlow;
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	UCameraComponent* SideCamera;
 
@@ -160,6 +165,23 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	void OnAttackPressed();
+
+	UFUNCTION(BlueprintCallable, Category = "Input")
+	void OnAttackReleased();
+
+	// How long attack must be held for the weapon's special attack
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	float ChargeTime = 0.6f;
+
+	// 0 when attack isn't held, 1 when letting go will release the special attack
+	UFUNCTION(BlueprintPure, Category = "Combat")
+	float GetCharge() const;
+
+	// The attack she is in the middle of, or null
+	const FWeaponMove* GetCurrentMove() const { return Move; }
+
+	// Called by the weapon system: the old weapon's attack is cut short
+	void OnWeaponChanged();
 
 	// Switches to a weapon by its place in the loadout, counted from 0
 	UFUNCTION(BlueprintCallable, Category = "Input")
@@ -273,10 +295,21 @@ private:
 	// Flipbooks kept loaded while she is in play
 	UPROPERTY(Transient)
 	TMap<EKaveriAnim, UPaperFlipbook*> LoadedFlipbooks;
-	float AttackAnimTimer = 0.0f; // seconds left of the attack flipbook
-	float AttackPlayRate = 1.0f; // faster while Rapid Fire lasts
-	float ShotTimer = 0.0f; // seconds until the arrow leaves the bow
-	bool bShotQueued = false; // attack was pressed again before the arrow left
+
+	// The attack in progress
+	const FWeaponMove* Move = nullptr;
+	float MovePosition = 0.0f; // seconds into its flipbook
+	float MoveRate = 1.0f; // faster while Rapid Fire lasts
+	float MoveBonus = 0.0f; // extra damage of a switch strike
+	bool bMoveLanded = false;
+	bool bPlunging = false; // riding the bell down
+
+	bool bAttackQueued = false; // attack was pressed before the last one was over
+	bool bAttackHeld = false;
+	bool bSpecialQueued = false; // let go while fully charged
+	float HeldSeconds = 0.0f;
+	int32 Combo = 0; // attacks in an unbroken row
+	float ComboEnds = 0.0f;
 
 	bool bIsDead = false;
 	float DeathTimer = 0.0f; // seconds since she died
@@ -342,8 +375,14 @@ private:
 	void OnSkillTreePressed();
 	void EndTimedPowerUp(EPowerUpType Type);
 	void UpdateAnimation();
-	void StartShot();
-	void UpdateShot(float DeltaSeconds);
+	void StartMove(bool bSpecial);
+	void EndMove();
+	void UpdateMove(float DeltaSeconds);
+	void UpdateCharge(float DeltaSeconds);
+	void ShowMove();
+	bool CanStartMove() const;
+	UPaperFlipbook* GetMoveFlipbook(const FWeaponMove& InMove) const;
+	float GetChargeTime() const;
 	void UpdateIdleJiggle(float DeltaSeconds);
 	void UpdateFluidMovement(float DeltaSeconds);
 	void HandleJumpBuffer(float DeltaSeconds);

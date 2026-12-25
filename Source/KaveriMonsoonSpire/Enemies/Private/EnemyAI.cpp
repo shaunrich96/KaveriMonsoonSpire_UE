@@ -97,7 +97,15 @@ void AEnemyAI::Tick(float DeltaSeconds)
 		return;
 
 	// The base class Tick already runs UpdateAI
-	ShootTimer += DeltaSeconds;
+	if (IsStunned())
+	{
+		ShootTimer = 0.0f; // it has to start its attack over
+		AttackTimeLeft = 0.0f;
+	}
+	else
+	{
+		ShootTimer += DeltaSeconds;
+	}
 	UpdateAnim(DeltaSeconds);
 }
 

@@ -150,6 +150,7 @@ bool FKaveriBowTest::RunTest(const FString& Parameters)
 	P->OwnSkill(TEXT("wbow"));
 	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 600.0f, false);
 	P->Tap(EKeys::Two);
+	P->Wait(1.2f); // the first attack right after a switch is stronger
 	P->Tap(EKeys::Z);
 	P->Until(TEXT("an arrow reaches an enemy further off"), 2.0f, [P]() { return P->Enemy->CurrentHealth < 5; });
 	P->Wait(0.5f);
