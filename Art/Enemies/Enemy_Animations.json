@@ -174,6 +174,11 @@
     "fps": 22,
     "loop": false
    },
+   "WheelBreak": {
+    "frames": 16,
+    "fps": 24,
+    "loop": false
+   },
    "WispBreak": {
     "frames": 7,
     "fps": 24,
