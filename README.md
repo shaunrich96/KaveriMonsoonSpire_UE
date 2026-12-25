@@ -64,6 +64,7 @@ KaveriMonsoonSpire_UE/
 │   └── Audio/                     # Sound effects and layered music
 ├── Config/                        # Start map, key bindings, project settings
 ├── Art/                           # Sprites of Kaveri, her weapons, the enemies and the temple, and the scripts that import them
+├── Content/Python/                # Imports the art when the project opens
 └── .github/workflows/             # Online Unreal build and play tests
 ```
 
@@ -72,7 +73,7 @@ KaveriMonsoonSpire_UE/
 ### 1. Open and play
 1. Install **Unreal Engine 5.9** from the Epic Games Launcher, and Xcode (Mac) or Visual Studio 2022 (Windows).
 2. Open `KaveriMonsoonSpire.uproject` and let Unreal build the missing modules.
-3. **Tools > Execute Python Script**, pick `Art/Kaveri/import_to_unreal.py`. It imports Kaveri's sprites, which takes several minutes and is needed once. Without them she is invisible. Then run `Art/import_to_unreal.py` the same way for the enemies, the temple and the weapons. Without it enemies, temple and shots are plain shapes, and every weapon shows the bow.
+3. The first time, wait while Unreal imports the art by itself, which takes several minutes. It happens again only when the art changes, see `Content/Python/init_unreal.py`. If characters are invisible or plain shapes, it didn't finish: **Window > Output Log** says why, and opening the project again retries. To run it by hand, use **Tools > Execute Python Script** with `Art/Kaveri/import_to_unreal.py`, then `Art/import_to_unreal.py`.
 4. Press Play. The project opens Unreal's empty `Entry` map, and `AKaveriGameMode` builds level 1 in it. No maps or Blueprints are needed.
 
 ### 2. Automatic build and tests
