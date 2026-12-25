@@ -98,6 +98,10 @@ public:
 	UPROPERTY()
 	bool bUnbreakable = false;
 
+	// How far it flies before it fades. A returning shot turns back there instead. 0 means no limit
+	UPROPERTY()
+	float Range = 0.0f;
+
 	static constexpr float ArcGravityScale = 1.6f;
 
 	// Without a front, its picture stays upright and is only mirrored when it flies left. Call after Initialize
@@ -124,6 +128,14 @@ private:
 	UPaperFlipbookComponent* Look = nullptr;
 
 	float LookLift = 0.0f;
+	float LookScale = 1.0f;
+	FVector Start = FVector::ZeroVector;
+	float GetDistanceFlown() const;
+	void UpdateRange();
+
+	// What it was already touching when it appeared, before it knew whose shot it was
+	TArray<TWeakObjectPtr<UPrimitiveComponent>> TouchedAtStart;
+	void Touch(AActor* OtherActor, UPrimitiveComponent* OtherComp);
 	bool bComingBack = false;
 	float OrbitRadius = 0.0f;
 	float OrbitAngle = 0.0f;

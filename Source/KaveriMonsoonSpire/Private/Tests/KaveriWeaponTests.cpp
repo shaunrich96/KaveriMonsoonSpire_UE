@@ -5,6 +5,7 @@
 #include "Bullet.h"
 #include "Components/SphereComponent.h"
 #include "EnemyAI.h"
+#include "LevelTiles.h"
 #include "Camera/PlayerCameraManager.h"
 #include "EngineUtils.h"
 #include "PaperFlipbookComponent.h"
@@ -70,7 +71,7 @@ bool FKaveriBladeHeldTest::RunTest(const FString& Parameters)
 {
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	P->Start();
-	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 600.0f, false);
+	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 400.0f, false);
 	P->Press(EKeys::Z);
 	P->Wait(1.0f);
 	P->Do([this, P]()
@@ -92,7 +93,7 @@ bool FKaveriBowHeldTest::RunTest(const FString& Parameters)
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	P->Start();
 	TakeWeapon(*P, TEXT("wbow"), EKeys::Two);
-	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 600.0f, false);
+	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 400.0f, false);
 	P->Do([P]() { P->Enemy->CurrentHealth = 50; });
 	HoldAttack(*P);
 	P->Wait(1.5f);
@@ -246,7 +247,7 @@ bool FKaveriSwitchTest::RunTest(const FString& Parameters)
 	P->Start();
 	P->OwnSkill(TEXT("wbow"));
 	P->OwnSkill(TEXT("wlotus"));
-	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 500.0f, false);
+	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 400.0f, false);
 	P->Do([P]() { P->Enemy->CurrentHealth = 50; });
 
 	P->Tap(EKeys::E);
@@ -269,7 +270,7 @@ bool FKaveriSwitchTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriArrowRangeTest, "Kaveri.Play.ArrowsEndAtTheScreenEdge", KaveriPlayTests::Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriArrowRangeTest, "Kaveri.Play.ShotsHaveAShortRange", KaveriPlayTests::Flags)
 bool FKaveriArrowRangeTest::RunTest(const FString& Parameters)
 {
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
@@ -277,33 +278,96 @@ bool FKaveriArrowRangeTest::RunTest(const FString& Parameters)
 	P->OwnSkill(TEXT("spread")); // the bow shoots three with or without it
 	TakeWeapon(*P, TEXT("wbow"), EKeys::Two);
 
-	// One enemy just inside the right edge of the screen and one just outside it
-	TSharedRef<TWeakObjectPtr<AKaveriEnemy>> Seen = MakeShared<TWeakObjectPtr<AKaveriEnemy>>();
-	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 700.0f, false);
-	P->Do([P, Seen]() { *Seen = P->Enemy; });
-	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 900.0f, false);
-	P->Do([P, Seen]()
+	// One enemy within reach and one further off, still well inside the screen
+	TSharedRef<TWeakObjectPtr<AKaveriEnemy>> Near = MakeShared<TWeakObjectPtr<AKaveriEnemy>>();
+	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 420.0f, false);
+	P->Do([P, Near]() { *Near = P->Enemy; });
+	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 740.0f, false);
+	P->Do([P, Near]() { (*Near)->CurrentHealth = P->Enemy->CurrentHealth = 50; });
+	P->Tap(EKeys::Z);
+	P->Until(TEXT("she shoots three arrows"), 1.0f, []() { return CountShots() == 3; });
+	P->Until(TEXT("the arrows are gone"), 1.0f, []() { return CountShots() == 0; });
+	P->Do([this, P, Near]()
+	{
+		TestTrue(TEXT("An enemy within reach is hit"), (*Near)->CurrentHealth < 50);
+		TestEqual(TEXT("An enemy further off is not"), P->Enemy->CurrentHealth, 50);
+	});
+	HoldAttack(*P);
+	P->Wait(1.5f);
+	P->Do([this, P]() { TestEqual(TEXT("Lightning flies further, but not that far"), P->Enemy->CurrentHealth, 50); });
+
+	// Whatever its range, a shot of hers ends at the edge of the screen
+	P->Do([P, Near]()
 	{
 		const APlayerCameraManager* Camera = FPlay::Controller()->PlayerCameraManager;
 		const float Edge = Camera->GetCameraLocation().X + Camera->GetCameraCacheView().OrthoWidth * 0.5f;
 		const FVector Here = FPlay::Kaveri()->GetActorLocation();
-		(*Seen)->SetActorLocation(FVector(Edge - 80.0f, Here.Y, Here.Z));
+		(*Near)->SetActorLocation(FVector(Edge - 80.0f, Here.Y, Here.Z));
 		P->Enemy->SetActorLocation(FVector(Edge + 60.0f, Here.Y, Here.Z));
-		(*Seen)->CurrentHealth = P->Enemy->CurrentHealth = 50;
+		(*Near)->CurrentHealth = P->Enemy->CurrentHealth = 50;
+		ABullet* Shot = FPlay::World()->SpawnActor<ABullet>(Here + FVector(60.0f, 0.0f, 0.0f), FRotator::ZeroRotator);
+		Shot->Initialize(FVector::ForwardVector, 1600.0f, 1.0f, true, FLinearColor::White, TEXT("Player"));
 	});
-	P->Tap(EKeys::Z);
-	P->Until(TEXT("she shoots three arrows"), 1.0f, []() { return CountShots() == 3; });
-	P->Until(TEXT("the arrows are gone"), 1.0f, []() { return CountShots() == 0; });
-	P->Do([this, P, Seen]()
+	P->Until(TEXT("the long shot is gone"), 1.5f, []() { return CountShots() == 0; });
+	P->Do([this, P, Near]()
 	{
-		TestTrue(TEXT("An enemy on the screen is hit"), (*Seen)->CurrentHealth < 50);
-		TestEqual(TEXT("An enemy off the screen is not"), P->Enemy->CurrentHealth, 50);
+		TestEqual(TEXT("It hits at the edge of the screen"), (*Near)->CurrentHealth, 49);
+		TestEqual(TEXT("It doesn't hit off the screen"), P->Enemy->CurrentHealth, 50);
 	});
+	P->Finish();
+	return true;
+}
 
-	// The lightning arrow obeys the same limit
-	HoldAttack(*P);
-	P->Wait(1.5f);
-	P->Do([this, P]() { TestEqual(TEXT("Lightning doesn't reach it either"), P->Enemy->CurrentHealth, 50); });
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriShotsBreakWallsTest, "Kaveri.Play.ShotsBreakWalls", KaveriPlayTests::Flags)
+bool FKaveriShotsBreakWallsTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	P->Start();
+	TSharedRef<TWeakObjectPtr<AActor>> Wall = MakeShared<TWeakObjectPtr<AActor>>();
+	const TPair<const TCHAR*, FKey> Shooters[] = {{TEXT("wbow"), EKeys::Two}, {TEXT("wgourd"), EKeys::Three}, {TEXT("wlotus"), EKeys::Five}};
+	for (const TPair<const TCHAR*, FKey>& Shooter : Shooters)
+	{
+		TakeWeapon(*P, Shooter.Key, Shooter.Value);
+		for (float X : {86.0f, 260.0f}) // right against her, and a few steps off
+		{
+			P->Do([Wall, X]() { *Wall = FPlay::World()->SpawnActor<ABreakableWall>(FPlay::Kaveri()->GetActorLocation() + FVector(X, 0.0f, -38.0f), FRotator::ZeroRotator); });
+			P->Tap(EKeys::Z);
+			P->Until(*FString::Printf(TEXT("%s breaks a wall %.0f away"), Shooter.Key, X), 1.5f, [Wall]() { return !Wall->IsValid(); });
+			P->Wait(1.0f);
+		}
+	}
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriLotusSpinTest, "Kaveri.Play.LotusSpin", KaveriPlayTests::Flags)
+bool FKaveriLotusSpinTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	P->Start();
+	TakeWeapon(*P, TEXT("wlotus"), EKeys::Five);
+	P->Tap(EKeys::SpaceBar);
+	P->Wait(0.1f);
+	P->Tap(EKeys::SpaceBar);
+	P->Until(TEXT("she spins"), 0.5f, []() { return FPlay::Kaveri()->IsSpinning(); });
+	P->Press(EKeys::Z);
+	P->Until(TEXT("eight lotuses fly out"), 0.3f, []() { return CountShots() == 8; });
+	P->Do([this]()
+	{
+		// One in each eighth of the circle
+		TSet<int32> Ways;
+		for (TActorIterator<ABullet> It(FPlay::World()); It; ++It)
+		{
+			if (It->BulletOwner == TEXT("Player"))
+				Ways.Add((FMath::RoundToInt(FMath::RadiansToDegrees(FMath::Atan2(It->Direction.Z, It->Direction.X)) / 45.0f) + 8) % 8);
+		}
+		TestEqual(TEXT("They fly in all directions"), Ways.Num(), 8);
+		TestTrue(TEXT("She keeps spinning"), FPlay::Kaveri()->IsSpinning() && FPlay::Kaveri()->GetCurrentMove() == nullptr);
+	});
+	P->Release(EKeys::Z);
+	P->Until(TEXT("they come back to her"), 2.0f, []() { return CountShots() == 0; });
+	P->Until(TEXT("she lands"), 2.0f, []() { return FPlay::OnGround(); });
+	P->Do([this]() { TestFalse(TEXT("On the ground she no longer spins"), FPlay::Kaveri()->IsSpinning()); });
 	P->Finish();
 	return true;
 }
