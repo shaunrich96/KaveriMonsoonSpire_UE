@@ -4,6 +4,7 @@
 #include "KaveriEnemy.h"
 #include "KaveriBoss.generated.h"
 
+class UPaperFlipbook;
 class UParticleSystemComponent;
 class UPrimitiveComponent;
 class USphereComponent;
@@ -17,6 +18,18 @@ enum class EBossPhase : uint8
 	Phase3,
 	Enraged,
 	Defeated
+};
+
+// The moves every boss is drawn with
+UENUM(BlueprintType)
+enum class EBossAnim : uint8
+{
+	Idle,
+	Strike,
+	Slam,
+	Cast,
+	Rage,
+	Defeat
 };
 
 USTRUCT(BlueprintType)
@@ -56,6 +69,16 @@ struct FBossAttackPattern
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float ProjectileSpeed = 800.0f;
+
+	// Shots can come in several rounds, VolleyDelay seconds apart. VolleyTurn turns each round of a Wheel by so many degrees
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int32 Volleys = 1;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float VolleyDelay = 0.3f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float VolleyTurn = 0.0f;
 };
 
 UCLASS()
@@ -111,7 +134,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
 	float MaxTimeBetweenAttacks = 5.0f;
 
-	// Warning before each special attack, so she has time to dodge
+	// Warning before each special attack, so she has time to dodge. RELEASE in Art/Bosses/source/build_bosses.py must match
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
 	float AttackWindupTime = 0.6f;
 
@@ -121,6 +144,22 @@ public:
 	// Look of the plain shot used by attacks that have no ProjectileClass
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
 	UStaticMesh* DefaultProjectileMesh = nullptr;
+
+	// The colors of the plain shots, taken in turn
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
+	TArray<FLinearColor> ShotColors = { FLinearColor::Red };
+
+	// Which drawings it uses: /Game/Bosses/Flipbooks/FB_<ArtName>_<move>. They face left. Without them it is a plain shape
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Animation")
+	FString ArtName;
+
+	// Unreal units for one pixel of the drawings. SPRITE_SCALE in build_bosses.py must match
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Animation")
+	float SpritePixelScale = 0.9f;
+
+	// How high its drawing floats above the floor
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Animation")
+	float HoverHeight = 0.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
 	bool bCanTeleport = true;
@@ -170,6 +209,16 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Boss")
 	void EnterEnragedState();
 
+	// From the moment she enters the arena until the boss is beaten
+	UFUNCTION(BlueprintPure, Category = "Boss")
+	bool IsFightActive() const { return bFightStarted && CurrentHealth > 0; }
+
+	UFUNCTION(BlueprintPure, Category = "Animation")
+	EBossAnim GetAnim() const { return CurrentAnim; }
+
+	UFUNCTION(BlueprintPure, Category = "Animation")
+	bool HasAnim(EBossAnim Anim) const { return LoadedFlipbooks.Contains(Anim); }
+
 	virtual void ApplyHit(int32 Damage, FVector KnockbackDirection, float KnockbackForce) override;
 	virtual void Die() override;
 
@@ -191,6 +240,23 @@ private:
 	float WindupTimer = 0.0f;
 	float NextAttackDelay = 0.0f;
 	FVector ArenaCenter;
+	bool bFightStarted = false;
+
+	FBossAttackPattern VolleyAttack;
+	int32 VolleysLeft = 0;
+	float VolleyTimer = 0.0f;
+
+	EBossAnim CurrentAnim = EBossAnim::Idle;
+
+	UPROPERTY(Transient)
+	TMap<EBossAnim, UPaperFlipbook*> LoadedFlipbooks;
+
+	void StandOnFloor();
+	void LoadFlipbooks();
+	void PlayAnim(EBossAnim Anim);
+	void UpdateAnim();
+	static EBossAnim GetAttackAnim(const FString& AttackName);
+	static bool IsShotAttack(const FString& AttackName);
 
 	void UpdateBoss(float DeltaSeconds);
 	void UpdatePhaseTransitions(float DeltaSeconds);
@@ -201,7 +267,9 @@ private:
 	void TeleportBesideTarget(float Distance);
 	void SetPhaseMusic() const;
 	void PerformAttack(const FBossAttackPattern& Attack);
-	void SpawnProjectiles(const FBossAttackPattern& Attack);
+	void SpawnProjectiles(const FBossAttackPattern& Attack, int32 Volley = 0);
+	void SpawnShot(const FBossAttackPattern& Attack, const FVector& Location, const FVector& Direction, int32 ColorIndex);
+	void UpdateVolleys(float DeltaSeconds);
 	void UpdatePhaseTransition(float DeltaSeconds);
 	void StartPhaseTransition(EBossPhase NextPhase);
 	void CompletePhaseTransition();

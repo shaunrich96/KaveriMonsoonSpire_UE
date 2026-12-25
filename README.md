@@ -11,7 +11,7 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 | Feature | Description |
 |---------|-------------|
 | **10 levels** | Built at random each time: floor, pits, platforms, enemies, breakable walls with chests behind them, pots and an exit door. |
-| **Bosses** | On levels 3, 6, 9 and 10. The door stays shut until the boss is beaten. Each boss has four phases with their own attacks. |
+| **Bosses** | On levels 3, 6, 9 and 10. The door stays shut until the boss is beaten. Yaksha Gatekeeper, The Archivist, Eclipse Warden and Drought Asura each have their own attacks in four phases. |
 | **Enemies** | Imps and Guards patrol and stop to shoot, Spirits float and shoot in all directions, Cultists stand still and shoot in bursts. Touching one hurts. |
 | **Weapon arsenal (5)** | Veena Blade, Thunder Bow, Monsoon Gourd, Temple Bell, Lotus Shuriken. Each has its own ground, air and held attack, see [Art/Weapons](Art/Weapons/README.md). Skills unlock all but the first. |
 | **Switch strike** | The first attack within a second of switching weapons is faster and does 1 more damage. Switching also cuts the old attack short. |
@@ -19,7 +19,7 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 | **Persistent skill tree** | 12 skills, bought with raindrops and kept between runs. |
 | **Controller support** | Xbox and PlayStation controllers. |
 
-Not made yet: art for the bosses, pickups and enemy shots (plain coloured shapes stand in for them), a look of its own for each region (all levels use the same temple), sounds and music (the code is there, the files aren't), a title menu, the hub and the hidden Monsoon Sanctum levels.
+Not made yet: art for pickups and enemy shots (plain coloured shapes stand in for them), a look of its own for each region (all levels use the same temple), sounds and music (the code is there, the files aren't), a title menu, the hub and the hidden Monsoon Sanctum levels.
 
 ## Controls
 
@@ -63,7 +63,7 @@ KaveriMonsoonSpire_UE/
 │   ├── UI/                        # On-screen health and messages, skill tree
 │   └── Audio/                     # Sound effects and layered music
 ├── Config/                        # Start map, key bindings, project settings
-├── Art/                           # Sprites of Kaveri, her weapons, the enemies and the temple, and the scripts that import them
+├── Art/                           # Sprites of Kaveri, her weapons, the enemies, the bosses and the temple, and the scripts that import them
 ├── Content/Python/                # Imports the art when the project opens
 └── .github/workflows/             # Online Unreal build and play tests
 ```
@@ -89,7 +89,7 @@ Make a Blueprint from the C++ class, give it a sprite, flipbook or mesh, and set
 | Blueprint based on | Set it in |
 |---|---|
 | `AEnemyAI` (pick its Enemy Type) | **Enemy Classes** on the level generator |
-| `AKaveriBoss` | **Boss Classes** on the level generator, one for each of levels 3, 6, 9 and 10 |
+| `AKaveriBoss`, or a boss in `KaveriBosses.h` | **Boss Classes** on the level generator, one for each of levels 3, 6, 9 and 10 |
 | `ALevelTile`, or any actor with a solid 100 x 100 unit tile centred on its pivot | **Tile Floor Prefab** and **Tile Wall Prefab** on the level generator |
 | `ABreakableWall`, `APot`, `AChest`, `AExitDoor` | the prefab of the same name on the level generator |
 | `APowerUp` (pick its Power Up Type) | the prefabs on an `ItemSpawner` |

@@ -9,7 +9,7 @@
 #include "PaperFlipbookComponent.h"
 #include "PaperSpriteComponent.h"
 #include "ItemSpawner.h"
-#include "KaveriBoss.h"
+#include "KaveriBosses.h"
 #include "LevelGenerator.h"
 #include "LevelLoader.h"
 #include "LevelTiles.h"
@@ -444,13 +444,16 @@ bool FKaveriBossLevelTest::RunTest(const FString& Parameters)
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	OpenGame(P);
 
-	for (int32 Index : { 2, 9 })
+	for (int32 Index : { 2, 5, 8, 9 })
 	{
 		LoadLevel(P, Index);
 		P->Do([this, Index]()
 		{
 			const FString Level = FString::Printf(TEXT("Level %d "), Index + 1);
 			TestEqual(Level + TEXT("has one boss"), Count<AKaveriBoss>(), 1);
+			UClass* Expected = Index == 2 ? AYakshaGatekeeper::StaticClass() : Index == 5 ? AArchivist::StaticClass() : Index == 8 ? AEclipseWarden::StaticClass() : ADroughtAsura::StaticClass();
+			TestTrue(Level + TEXT("has its own boss"), First<AKaveriBoss>()->GetClass() == Expected);
+			TestTrue(Level + TEXT("lets the boss stand on the floor"), First<AKaveriBoss>()->GetCharacterMovement()->IsMovingOnGround());
 			TestEqual(Level + TEXT("has no other enemies"), Count<AEnemyBase>(), 0);
 			TestTrue(Level + TEXT("knows about the boss"), FPlay::Game()->bIsBossAlive);
 			FPlay::Kaveri()->InvulnTimer = 1000.0f;
