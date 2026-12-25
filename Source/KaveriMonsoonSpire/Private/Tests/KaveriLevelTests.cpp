@@ -12,8 +12,11 @@
 #include "KaveriBosses.h"
 #include "LevelGenerator.h"
 #include "LevelLoader.h"
+#include "LevelRegions.h"
 #include "LevelTiles.h"
+#include "LevelTraps.h"
 #include "PowerUp.h"
+#include "Components/CapsuleComponent.h"
 #include "Engine/DamageEvents.h"
 #include "EngineUtils.h"
 
@@ -60,6 +63,193 @@ namespace
 		P->Until(TEXT("she lands in the new level"), 2.0f, []() { return FPlay::OnGround(); });
 	}
 
+	// Finds its way along a level with her real keys: runs, jumps gaps and steps, dashes over the long ones,
+	// waits for rafts and lifts, and hits what is in the way
+	class FRunner
+	{
+	public:
+		int32 Falls = 0;
+
+		void Step()
+		{
+			AKaveriCharacter* Kaveri = FPlay::Kaveri();
+			const FVector At = Kaveri->GetActorLocation();
+			const double Feet = At.Z - Kaveri->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+			Falls += LastX - At.X > 120.0 ? 1 : 0;
+			LastX = At.X;
+
+			if (EnemyAhead(At))
+			{
+				// Enemies are solid, so she beats them before she goes on
+				Hold(EKeys::SpaceBar, bJumping, false);
+				Hold(EKeys::D, bRunning, !FPlay::OnGround() && At.X < LandingX);
+				if (GFrameCounter % 20 == 0)
+				{
+					FPlay::SendKey(EKeys::Z, IE_Pressed);
+					FPlay::SendKey(EKeys::Z, IE_Released);
+				}
+				return;
+			}
+
+			if (FPlay::OnGround())
+			{
+				if (bJumping && ++FramesHeld < 12)
+				{
+					return; // the jump is only just asked for
+				}
+				FramesDown = bJumping ? 0 : FramesDown; // a key let go and pressed in one frame counts as held
+				Hold(EKeys::SpaceBar, bJumping, false);
+				Hold(EKeys::X, bDashing, false);
+				if (++FramesDown < 4)
+				{
+					return;
+				}
+				// She takes off at the very edge, at full speed
+				if (HasFloor(At.X + 30.0, Feet) && !IsBlocked(At.X, Feet))
+				{
+					Hold(EKeys::D, bRunning, true);
+					LandingX = UE_BIG_NUMBER;
+					return;
+				}
+
+				bNeedsDash = false;
+				if (FindLanding(At.X, Feet))
+				{
+					Hold(EKeys::D, bRunning, true);
+					Hold(EKeys::SpaceBar, bJumping, true);
+					FramesHeld = 0;
+					return;
+				}
+				// Nothing in reach yet: stand and wait, or break what is there
+				Hold(EKeys::D, bRunning, false);
+				if (GFrameCounter % 30 == 0)
+				{
+					FPlay::SendKey(EKeys::Z, IE_Pressed);
+					FPlay::SendKey(EKeys::Z, IE_Released);
+				}
+				return;
+			}
+
+			FramesDown = 0;
+			const double Rise = Kaveri->GetVelocity().Z;
+			if (bNeedsDash && Rise < 200.0)
+			{
+				Hold(EKeys::X, bDashing, true);
+				bNeedsDash = false;
+			}
+			if (Rise < 0.0)
+			{
+				Hold(EKeys::SpaceBar, bJumping, false);
+			}
+			// She can come to rest against the corner of a block, so she always moves on in the end
+			Hold(EKeys::D, bRunning, At.X < LandingX || FMath::Abs(Rise) < 5.0);
+		}
+
+		void Stop()
+		{
+			Hold(EKeys::D, bRunning, false);
+			Hold(EKeys::SpaceBar, bJumping, false);
+			Hold(EKeys::X, bDashing, false);
+		}
+
+	private:
+		bool bRunning = false;
+		bool bJumping = false;
+		bool bDashing = false;
+		bool bNeedsDash = false;
+		int32 FramesHeld = 0; // since jump was pressed
+		int32 FramesDown = 0; // since she landed
+		double LandingX = 0.0;
+		double LastX = 0.0;
+
+		static void Hold(const FKey& Key, bool& bHeld, bool bWanted)
+		{
+			if (bHeld != bWanted)
+			{
+				bHeld = bWanted;
+				FPlay::SendKey(Key, bWanted ? IE_Pressed : IE_Released);
+			}
+		}
+
+		static FCollisionQueryParams Unseen()
+		{
+			FCollisionQueryParams Params(NAME_None, false, FPlay::Kaveri());
+			for (TActorIterator<AEnemyBase> It(FPlay::World()); It; ++It)
+			{
+				Params.AddIgnoredActor(*It); // one that floats over a pit is no place to land
+			}
+			return Params;
+		}
+
+		// What a plumb line meets, unless it is the bottom of a pit
+		static bool Plumb(double X, double From, double To, FHitResult& Hit)
+		{
+			return FPlay::World()->LineTraceSingleByChannel(Hit, FVector(X, 0.0, From), FVector(X, 0.0, To), ECC_WorldStatic, Unseen())
+				&& !Cast<ASpikePit>(Hit.GetActor());
+		}
+
+		static bool EnemyAhead(const FVector& At)
+		{
+			for (TActorIterator<AEnemyBase> It(FPlay::World()); It; ++It)
+			{
+				const FVector Away = It->GetActorLocation() - At;
+				if (Away.X > -30.0 && Away.X < 110.0 && FMath::Abs(Away.Z) < 120.0)
+				{
+					return true;
+				}
+			}
+			return false;
+		}
+
+		static bool HasFloor(double X, double Feet)
+		{
+			FHitResult Hit;
+			return Plumb(X, Feet + 100.0, Feet - 900.0, Hit);
+		}
+
+		static bool IsBlocked(double X, double Feet)
+		{
+			FHitResult Hit;
+			for (const double Height : { 45.0, 100.0, 170.0 })
+			{
+				if (FPlay::World()->LineTraceSingleByChannel(Hit, FVector(X, 0.0, Feet + Height), FVector(X + 75.0, 0.0, Feet + Height), ECC_WorldStatic, Unseen()))
+				{
+					return true;
+				}
+			}
+			return false;
+		}
+
+		bool FindLanding(double X, double Feet)
+		{
+			for (double Away = 60.0; Away < 700.0; Away += 20.0)
+			{
+				FHitResult Hit;
+				if (!Plumb(X + Away, Feet + 380.0, Feet - 900.0, Hit))
+				{
+					continue;
+				}
+				if (Hit.bStartPenetrating)
+				{
+					return false; // too high to jump on
+				}
+				// Seconds until she comes down to this height, from her jump speed and gravity
+				const double Height = Hit.ImpactPoint.Z - Feet;
+				const double Gravity = 980.0 * 2.2;
+				const double Seconds = (1300.0 + FMath::Sqrt(FMath::Max(0.0, 1300.0 * 1300.0 - 2.0 * Gravity * Height))) / Gravity;
+				const double Reach = 320.0 * Seconds - 25.0;
+				if (Height > 360.0 || Away > Reach + 220.0)
+				{
+					return false;
+				}
+				bNeedsDash = Away > Reach;
+				LandingX = X + Away + 45.0;
+				return true;
+			}
+			return false;
+		}
+	};
+
 	// The map has a level of its own far below, so a test has to keep hold of what it spawns
 	template <typename T>
 	T* SpawnBeside(float X, float Z = 0.0f)
@@ -92,64 +282,229 @@ bool FKaveriFreshStartTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriLevelShapeTest, "Kaveri.Play.LevelsCanBeCrossed", KaveriPlayTests::Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriLevelShapeTest, "Kaveri.Play.RegionsAreWellFormed", KaveriPlayTests::Flags)
 bool FKaveriLevelShapeTest::RunTest(const FString& Parameters)
 {
+	TestEqual(TEXT("There are ten regions"), LevelRegions::Num(), 10);
+	TSet<FName> Names;
+	for (int32 Index = 0; Index < LevelRegions::Num(); ++Index)
+	{
+		const FLevelRegion& Region = LevelRegions::Get(Index);
+		Names.Add(Region.Name);
+		int32 Pits = 0;
+		int32 Traps = 0;
+		for (int32 i = 0; i < Region.Rooms.Num(); ++i)
+		{
+			const FLevelRoom& Room = Region.Rooms[i];
+			const FString Which = FString::Printf(TEXT("%s, room %d: "), *Region.Name.ToString(), i + 1);
+			for (const FString& Row : Room.Rows)
+			{
+				TestEqual(Which + TEXT("each row is as long as a room"), Row.Len(), LevelRegions::RoomWidth);
+				for (const TCHAR Mark : Row)
+				{
+					TestTrue(Which + TEXT("only known marks are used"), FString(TEXT("#.~^tfokeM>L|pcb")).Contains(FString::Chr(Mark), ESearchCase::CaseSensitive));
+					Traps += FString(TEXT("^tfok~ML")).Contains(FString::Chr(Mark), ESearchCase::CaseSensitive) ? 1 : 0;
+				}
+			}
+			for (int32 X = 0; X < LevelRegions::RoomWidth; ++X)
+			{
+				Pits += Room.At(X, 0) != TEXT('#') && Room.At(X - 1, 0) == TEXT('#') ? 1 : 0;
+				for (int32 Z = 0; Z < Room.Rows.Num(); ++Z)
+				{
+					const TCHAR Mark = Room.At(X, Z);
+					if (Mark != TEXT('.') && FString(TEXT("^tfepc")).Contains(FString::Chr(Mark), ESearchCase::CaseSensitive))
+					{
+						TestTrue(Which + FString::Printf(TEXT("%c in column %d stands on something"), Mark, X), Room.At(X, Z - 1) == TEXT('#'));
+					}
+				}
+				if (X < 2 || X > 16)
+				{
+					TestTrue(Which + TEXT("it starts and ends on floor"), Room.At(X, 0) == TEXT('#'));
+					TestTrue(Which + TEXT("nothing solid stands on its ends"), Room.At(X, 1) != TEXT('#') && Room.At(X, 2) != TEXT('#'));
+				}
+			}
+		}
+		AddInfo(FString::Printf(TEXT("%s: %d rooms, %d pits, %d traps and moving parts"), *Region.Name.ToString(), Region.Rooms.Num(), Pits, Traps));
+		TestTrue(Region.Name.ToString() + TEXT(" has several pits"), Pits >= 3);
+		TestTrue(Region.Name.ToString() + TEXT(" is not a boss's arena only"), Region.Rooms.Num() >= 3);
+	}
+	TestEqual(TEXT("Every region has pictures of its own"), Names.Num(), LevelRegions::Num());
+
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	OpenGame(P);
 	P->Do([this]()
 	{
 		ALevelGenerator* Generator = First<ALevelGenerator>();
-		Generator->PitChance = 1.0f;
-		int32 TooLow = 0;
-		int32 InWall = 0;
-		int32 High = 0;
-		int32 OutOfReach = 0;
-		for (int32 Try = 0; Try < 40; ++Try)
+		for (int32 Index = 0; Index < LevelRegions::Num(); ++Index)
 		{
-			Generator->PitChance = Try % 2 ? 1.0f : 0.25f;
+			Generator->LevelIndex = Index;
 			Generator->GenerateLevel();
-			TArray<FVector> Platforms;
-			for (TActorIterator<ALevelTile> It(FPlay::World()); It; ++It)
+			const FString Level = FString::Printf(TEXT("Level %d: "), Index + 1);
+			for (TActorIterator<ASpikePit> It(FPlay::World()); It; ++It)
 			{
-				const FVector Location = It->GetActorLocation();
-				const bool bInside = Location.X > 0.0f && Location.X < Generator->GetLevelWidth() * Generator->TileSize;
-				// The floor's top is at 50 and she is 176 tall
-				if (bInside && It->GetClass() == ALevelTile::StaticClass() && Location.Z > 0.0f && Location.Z - 50.0f < 50.0f + 180.0f)
+				FHitResult Hit;
+				const bool bFloor = FPlay::World()->LineTraceSingleByChannel(Hit, It->WayBack, It->WayBack - FVector(0.0f, 0.0f, 150.0f), ECC_WorldStatic);
+				TestTrue(Level + TEXT("the way back from a pit is on solid ground"), bFloor && !Hit.bStartPenetrating && Cast<ALevelTile>(Hit.GetActor()) && It->WayBack.X < It->GetActorLocation().X);
+				for (TActorIterator<ALevelTrap> Trap(FPlay::World()); Trap; ++Trap)
 				{
-					++TooLow;
-				}
-				if (bInside && It->GetClass() == ALevelTile::StaticClass() && Location.Z > 0.0f)
-				{
-					Platforms.Add(Location);
-				}
-			}
-			for (const FVector& Tile : Platforms)
-			{
-				if (Tile.Z > 300.0f)
-				{
-					++High;
-					const bool bStep = Platforms.ContainsByPredicate([&Tile](const FVector& Other)
-					{
-						// Up to two open tiles and the rest of the same platform between them
-						return Other.Z == 300.0f && FMath::Abs(Other.X - Tile.X) < 650.0f;
-					});
-					OutOfReach += bStep ? 0 : 1;
+					const bool bStandsStill = Trap->IsA<ASpikes>() || Trap->IsA<AFireJet>();
+					TestFalse(Level + TEXT("the way back from a pit is not into another trap"), bStandsStill && FMath::Abs(Trap->GetActorLocation().X - It->WayBack.X) < 60.0);
 				}
 			}
 			for (TActorIterator<AEnemyBase> It(FPlay::World()); It; ++It)
 			{
-				if (FMath::Abs(It->GetActorLocation().Z - 145.0f) > 5.0f)
+				const double AboveBlock = FMath::Fmod(It->GetActorLocation().Z, 100.0);
+				TestTrue(Level + TEXT("no enemy starts inside something"), FMath::Abs(AboveBlock - 45.0) < 5.0);
+			}
+			if (Generator->IsBossLevel())
+			{
+				const float Middle = (Generator->Chunks - 1) * Generator->ChunkWidth * Generator->TileSize;
+				for (TActorIterator<ALevelTrap> It(FPlay::World()); It; ++It)
 				{
-					++InWall; // it was pushed out of something
+					TestTrue(Level + TEXT("the boss has no traps or pits around it"), FMath::Abs(It->GetActorLocation().X - Middle) > 1500.0f);
 				}
 			}
+			for (TActorIterator<ALevelTile> It(FPlay::World()); It; ++It)
+			{
+				TestTrue(Level + TEXT("everything belongs to its region"), It->Region == LevelRegions::Get(Index).Name);
+			}
 		}
-		TestEqual(TEXT("No platform hangs too low to walk under"), TooLow, 0);
-		TestTrue(TEXT("Some platforms are higher than one jump"), High > 0);
-		TestEqual(TEXT("Every high platform has a low one beside it"), OutOfReach, 0);
-		TestEqual(TEXT("No enemy starts inside something"), InWall, 0);
 	});
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriCrossingTest, "Kaveri.Play.EveryLevelCanBeCrossed", KaveriPlayTests::Flags)
+bool FKaveriCrossingTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	OpenGame(P);
+	for (int32 Index = 0; Index < LevelRegions::Num(); ++Index)
+	{
+		TSharedRef<FRunner> Runner = MakeShared<FRunner>();
+		LoadLevel(P, Index);
+		P->Do([]() { FPlay::Kaveri()->InvulnTimer = 100000.0f; }); // this is about the way, not about dying
+		P->Until(*FString::Printf(TEXT("she gets through level %d"), Index + 1), 240.0f, [Runner]()
+		{
+			Runner->Step();
+			const ALevelGenerator* Generator = First<ALevelGenerator>();
+			const int32 Rooms = Generator->Chunks - (Generator->IsBossLevel() ? 2 : 0);
+			return FPlay::Game()->HasWon() || FPlay::Kaveri()->GetActorLocation().X > Rooms * Generator->ChunkWidth * Generator->TileSize;
+		});
+		P->Do([this, Runner, Index]()
+		{
+			Runner->Stop();
+			AddInfo(FString::Printf(TEXT("Level %d crossed with %d falls into pits"), Index + 1, Runner->Falls));
+		});
+	}
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriTrapsTest, "Kaveri.Play.PitsAndTraps", KaveriPlayTests::Flags)
+bool FKaveriTrapsTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	TSharedRef<TWeakObjectPtr<AActor>> Part = MakeShared<TWeakObjectPtr<AActor>>();
+	P->Start();
+
+	const auto Reset = [P, Part]()
+	{
+		P->Do([Part]()
+		{
+			if (Part->IsValid())
+			{
+				(*Part)->Destroy();
+			}
+			AKaveriCharacter* Kaveri = FPlay::Kaveri();
+			Kaveri->StartLevelAt(FVector(0.0f, 0.0f, KaveriPlayTests::FloorZ + 90.0f));
+			Kaveri->Stats->CurrentHp = Kaveri->GetMaxHp();
+			Kaveri->InvulnTimer = 0.0f;
+		});
+		P->Wait(0.3f);
+	};
+	const auto Hurt = []() { return FPlay::Kaveri()->GetCurrentHp() < FPlay::Kaveri()->GetMaxHp(); };
+	constexpr float OnFloor = -38.0f;
+
+	// The pit's own floor lies at the height of this one
+	P->Do([Part]()
+	{
+		ASpikePit* Pit = FPlay::World()->SpawnActor<ASpikePit>(FVector(300.0f, 0.0f, KaveriPlayTests::FloorZ + 150.0f), FRotator::ZeroRotator);
+		Pit->WayBack = FVector(-200.0f, 0.0f, KaveriPlayTests::FloorZ + 100.0f);
+		*Part = Pit;
+	});
+	P->Press(EKeys::D);
+	P->Until(TEXT("the spikes of a pit cost her health"), 3.0f, Hurt);
+	P->Release(EKeys::D);
+	P->Do([this]()
+	{
+		TestEqual(TEXT("One hit"), FPlay::Kaveri()->GetMaxHp() - FPlay::Kaveri()->GetCurrentHp(), 1);
+		TestTrue(TEXT("She is put back in front of the pit"), FPlay::Kaveri()->GetActorLocation().X < -150.0f);
+	});
+	P->Wait(0.7f);
+	P->Do([this]() { TestTrue(TEXT("She stays there"), FMath::Abs(FPlay::Kaveri()->GetActorLocation().X + 200.0f) < 60.0f && !FPlay::Kaveri()->IsDead()); });
+
+	Reset();
+	P->Do([Part]()
+	{
+		ASpikes* Spikes = SpawnBeside<ASpikes>(0.0f, OnFloor);
+		Spikes->bComesAndGoes = true;
+		*Part = Spikes;
+	});
+	P->Wait(1.0f);
+	P->Do([this, Hurt]() { TestFalse(TEXT("Spikes that are in don't hurt"), Hurt()); });
+	P->Until(TEXT("they come out and hurt her"), 2.0f, Hurt);
+
+	Reset();
+	P->Do([Part]() { *Part = SpawnBeside<AFireJet>(0.0f, OnFloor); });
+	P->Wait(1.6f);
+	P->Do([this, Hurt]() { TestFalse(TEXT("The warning flame doesn't hurt"), Hurt()); });
+	P->Until(TEXT("the fire burns her"), 1.0f, Hurt);
+
+	Reset();
+	P->Do([Part]()
+	{
+		AFallingWeight* Weight = SpawnBeside<AFallingWeight>(600.0f, OnFloor + 500.0f);
+		Weight->Drop = 485.0f;
+		*Part = Weight;
+	});
+	P->Wait(1.0f);
+	P->Do([this, Part]() { TestTrue(TEXT("The weight hangs while she is away"), Cast<ALevelTile>(Part->Get())->Picture->GetRelativeLocation().Z == 0.0f); });
+	P->Do([]() { FPlay::Kaveri()->StartLevelAt(FVector(600.0f, 0.0f, KaveriPlayTests::FloorZ + 90.0f)); });
+	P->Until(TEXT("it falls on her"), 2.0f, Hurt);
+
+	Reset();
+	P->Do([Part]()
+	{
+		ASwingingBlade* Blade = SpawnBeside<ASwingingBlade>(200.0f, OnFloor + 500.0f);
+		Blade->Length = 455.0f;
+		*Part = Blade;
+	});
+	P->Until(TEXT("the blade swings into her"), 4.0f, Hurt);
+
+	// Rafts carry her, ledges drop her
+	Reset();
+	P->Do([Part]()
+	{
+		const FTransform Place(FPlay::Kaveri()->GetActorLocation() + FVector(0.0f, 0.0f, 150.0f));
+		AMovingPlatform* Raft = FPlay::World()->SpawnActorDeferred<AMovingPlatform>(AMovingPlatform::StaticClass(), Place);
+		Raft->Travel = FVector(500.0f, 0.0f, 0.0f);
+		Raft->FinishSpawning(Place);
+		*Part = Raft;
+		FPlay::Kaveri()->StartLevelAt(Place.GetLocation() + FVector(0.0f, 0.0f, 150.0f));
+	});
+	P->Until(TEXT("a raft carries her along"), 6.0f, []() { return FPlay::OnGround() && FPlay::Kaveri()->GetActorLocation().X > 450.0f; });
+
+	Reset();
+	P->Do([Part]()
+	{
+		const FVector Place = FPlay::Kaveri()->GetActorLocation() + FVector(0.0f, 0.0f, 250.0f);
+		*Part = FPlay::World()->SpawnActor<ACrumblingLedge>(Place, FRotator::ZeroRotator);
+		FPlay::Kaveri()->StartLevelAt(Place + FVector(0.0f, 0.0f, 145.0f));
+	});
+	P->Wait(0.3f);
+	P->Do([this]() { TestTrue(TEXT("A crumbling ledge holds her at first"), FPlay::OnGround() && FPlay::Kaveri()->GetActorLocation().Z > KaveriPlayTests::FloorZ + 300.0f); });
+	P->Until(TEXT("then it lets her fall"), 2.0f, []() { return FPlay::OnGround() && FPlay::Kaveri()->GetActorLocation().Z < KaveriPlayTests::FloorZ + 150.0f; });
 	P->Finish();
 	return true;
 }
@@ -299,46 +654,14 @@ bool FKaveriPlayLevelTest::RunTest(const FString& Parameters)
 {
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	OpenGame(P);
-	P->Do([]()
+	TSharedRef<FRunner> Runner = MakeShared<FRunner>();
+	P->Do([]() { FPlay::Kaveri()->InvulnTimer = 1000.0f; });
+	P->Until(TEXT("she reaches the door with the real keys"), 240.0f, [Runner]()
 	{
-		// Pits everywhere they can be, and no dying: this is about the way to the door
-		First<ALevelGenerator>()->PitChance = 1.0f;
-		First<ALevelLoader>()->LoadLevel(0);
-		FPlay::Kaveri()->InvulnTimer = 1000.0f;
+		Runner->Step();
+		return FPlay::Game()->HasWon();
 	});
-	P->Wait(0.5f);
-	P->Press(EKeys::D);
-
-	// Runs right, jumps at pits and walls, and keeps attacking
-	P->Until(TEXT("she reaches the door with the real keys"), 120.0f, []()
-	{
-		AKaveriCharacter* Kaveri = FPlay::Kaveri();
-		if (FPlay::Game()->HasWon() || Kaveri->IsDead())
-		{
-			return FPlay::Game()->HasWon();
-		}
-
-		const FVector Ahead = Kaveri->GetActorLocation() + FVector(60.0f, 0.0f, 0.0f);
-		FHitResult Hit;
-		const bool bFloorAhead = FPlay::World()->LineTraceSingleByChannel(Hit, Ahead, Ahead - FVector(0.0f, 0.0f, 300.0f), ECC_WorldStatic);
-		const bool bBlocked = Kaveri->GetVelocity().X < 20.0f && GFrameCounter % 90 == 0;
-		if (FPlay::OnGround() && (!bFloorAhead || bBlocked))
-		{
-			FPlay::SendKey(EKeys::SpaceBar, IE_Pressed);
-		}
-		else if (!FPlay::OnGround() && Kaveri->GetVelocity().Z < 0.0f)
-		{
-			FPlay::SendKey(EKeys::SpaceBar, IE_Released);
-		}
-		if (GFrameCounter % 20 == 0)
-		{
-			FPlay::SendKey(EKeys::Z, IE_Pressed);
-			FPlay::SendKey(EKeys::Z, IE_Released);
-		}
-		return false;
-	});
-	P->Release(EKeys::SpaceBar);
-	P->Release(EKeys::D);
+	P->Do([Runner]() { Runner->Stop(); });
 	P->Do([this]()
 	{
 		TestTrue(TEXT("The level is won"), FPlay::Game()->CurrentGameState == EGameState::LevelEnd);
@@ -560,7 +883,11 @@ bool FKaveriBossLevelTest::RunTest(const FString& Parameters)
 			UClass* Expected = Index == 2 ? AYakshaGatekeeper::StaticClass() : Index == 5 ? AArchivist::StaticClass() : Index == 8 ? AEclipseWarden::StaticClass() : ADroughtAsura::StaticClass();
 			TestTrue(Level + TEXT("has its own boss"), First<AKaveriBoss>()->GetClass() == Expected);
 			TestTrue(Level + TEXT("lets the boss stand on the floor"), First<AKaveriBoss>()->GetCharacterMovement()->IsMovingOnGround());
-			TestEqual(Level + TEXT("has no other enemies"), Count<AEnemyBase>(), 0);
+			for (TActorIterator<AEnemyBase> It(FPlay::World()); It; ++It)
+			{
+				const double Away = FMath::Abs(It->GetActorLocation().X - First<AKaveriBoss>()->GetActorLocation().X);
+				TestTrue(Level + TEXT("keeps other enemies away from the boss"), Away > 1500.0);
+			}
 			TestTrue(Level + TEXT("knows about the boss"), FPlay::Game()->bIsBossAlive);
 			FPlay::Kaveri()->InvulnTimer = 1000.0f;
 			FPlay::Kaveri()->StartLevelAt(First<ALevelGenerator>()->GetExitPosition());

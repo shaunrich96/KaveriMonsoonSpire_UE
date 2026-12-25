@@ -5,6 +5,7 @@
 #include "LevelBackdrop.generated.h"
 
 class UPaperSprite;
+struct FLevelRegion;
 class UPaperSpriteComponent;
 
 // What is seen behind a level: the sky and far towers, a row of temple pillars above the tank that pits open into, and solid stone beyond both ends.
@@ -32,8 +33,12 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Backdrop")
 	float NearParallax = 0.12f;
 
+	// Drifts through the air, in front of her and behind
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Backdrop")
+	TSoftObjectPtr<UPaperSprite> MotePicture;
+
 	// Covers a level whose floor starts at X = 0 and is this long
-	void Build(float LevelLength, float TileSize);
+	void Build(const FLevelRegion& Region, float LevelLength, float TileSize);
 
 	virtual void Tick(float DeltaSeconds) override;
 
@@ -44,8 +49,13 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<USceneComponent> Pillars;
 
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UPaperSpriteComponent>> Motes;
+
+	FVector2D MoteSpeed = FVector2D::ZeroVector;
 	float Length = 0.0f;
 
 	UPaperSpriteComponent* AddPicture(UPaperSprite* Picture, USceneComponent* Parent, const FVector& Location, bool bSeeThrough);
 	void FollowCamera();
+	void DriftMotes(float DeltaSeconds);
 };

@@ -41,6 +41,8 @@ AKaveriCharacter::AKaveriCharacter()
 	GetCharacterMovement()->BrakingDecelerationWalking = GroundDeceleration;
 	GetCharacterMovement()->BrakingDecelerationFalling = AirDeceleration;
 	GetCharacterMovement()->MaxStepHeight = 40.0f;
+	// Her rounded lower end would get stuck against the corner of a block when a jump falls just short
+	GetCharacterMovement()->bUseFlatBaseForFloorChecks = true;
 
 	GetCharacterMovement()->SetPlaneConstraintEnabled(true);
 	GetCharacterMovement()->SetPlaneConstraintNormal(FVector(0.0f, 1.0f, 0.0f));
@@ -1197,7 +1199,9 @@ bool AKaveriCharacter::HasWonLevel() const
 void AKaveriCharacter::StartLevelAt(const FVector& Location)
 {
 	SetActorLocation(Location);
+	EndDash();
 	GetCharacterMovement()->StopMovementImmediately();
+	GetCharacterMovement()->PendingLaunchVelocity = FVector::ZeroVector; // a hit just before must not throw her from the new place
 	GetCharacterMovement()->SetMovementMode(MOVE_Falling); // a fall after a win switches movement off
 	bSnapCamera = true;
 }
@@ -1292,7 +1296,7 @@ void AKaveriCharacter::Dash()
 	LaunchCharacter(DashDirection * DashSpeed, false, false);
 
 	// Set invulnerability
-	InvulnTimer = DashInvulnDuration;
+	InvulnTimer = FMath::Max(InvulnTimer, DashInvulnDuration); // dashing must not cut short what a hit gave her
 
 	// Set dash state
 	bIsDashing = true;
