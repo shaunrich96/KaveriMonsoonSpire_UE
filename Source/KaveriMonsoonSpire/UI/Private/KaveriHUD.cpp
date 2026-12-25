@@ -427,7 +427,7 @@ void AKaveriHUD::DrawControls()
 		{TEXT("Move"), TEXT("A D / Arrows"), TEXT("Left stick")},
 		{TEXT("Jump"), TEXT("Space / W"), TEXT("A / Cross")},
 		{TEXT("Attack, hold to charge"), TEXT("Z"), TEXT("X / Square")},
-		{TEXT("Dash"), TEXT("X"), TEXT("B / Circle")},
+		{TEXT("Dash, hold to sprint"), TEXT("X"), TEXT("B / Circle")},
 		{TEXT("Weapons"), TEXT("1-5 / Q E"), TEXT("LB RB")},
 		{TEXT("Skill tree"), TEXT("S"), TEXT("Y / Triangle")}};
 
