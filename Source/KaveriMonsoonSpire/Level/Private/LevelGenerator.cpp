@@ -86,14 +86,36 @@ void ALevelGenerator::GenerateLevel()
 		// Keep the first few tiles clear so she never starts inside something
 		int32 StartGap = c == 0 ? 5 : 0;
 
-		// Platforms
-		int32 PlatformCount = FMath::RandRange(1, 2);
+		// Platforms. Lower than 3 leaves less room than her height underneath and would wall off the level.
+		// One at 3 can be jumped to from the floor. A higher one only comes one or two tiles beside such a low one, as the next step up
+		const int32 PlatformCount = FMath::RandRange(1, 2);
+		int32 StepStart = 0;
+		int32 StepEnd = -1; // the first platform's tiles, none yet
 		for (int32 p = 0; p < PlatformCount; ++p)
 		{
 			int32 Px = ChunkStart + FMath::RandRange(FMath::Max(2, StartGap), ChunkWidth - 4);
-			// Lower than 3 leaves less room than her height underneath, and she can't jump on top either, so it would wall off the level
-			int32 Py = FMath::RandRange(3, 5);
+			int32 Py = 3;
 			const int32 Length = FMath::RandRange(2, 4);
+
+			if (StepEnd >= StepStart)
+			{
+				const int32 Gap = FMath::RandRange(1, 2);
+				const bool bFitsAfter = StepEnd + Gap + Length < ChunkStart + ChunkWidth;
+				const int32 Beside = bFitsAfter ? StepEnd + Gap + 1 : StepStart - Gap - Length;
+				const int32 Height = FMath::RandRange(3, 5);
+
+				bool bPit = false;
+				for (int32 q = 0; q < Length; ++q)
+				{
+					bPit |= IsNearPit(Beside + q, 2);
+				}
+				if (Height > 3 && !bPit && Beside >= ChunkStart + StartGap)
+				{
+					Px = Beside;
+					Py = Height;
+				}
+			}
+
 			for (int32 q = 0; q < Length; ++q)
 			{
 				// A platform over a pit would leave no headroom to jump it
@@ -101,6 +123,11 @@ void ALevelGenerator::GenerateLevel()
 					continue;
 
 				SpawnTile(TileFloorPrefab, FVector((Px + q) * TileSize, 0.0f, Py * TileSize), FName("Platform"));
+				if (p == 0)
+				{
+					StepStart = StepEnd < StepStart ? Px + q : StepStart;
+					StepEnd = Px + q;
+				}
 			}
 		}
 

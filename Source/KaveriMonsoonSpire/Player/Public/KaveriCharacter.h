@@ -222,7 +222,7 @@ protected:
 	float MinJumpVelocity = 400.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Jumping")
-	float MaxJumpVelocity = 940.0f;
+	float MaxJumpVelocity = 1300.0f; // rises about 370; the lowest platforms are 300 above the floor
 
 	// Summersault jump parameters
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Jumping")
@@ -236,7 +236,7 @@ protected:
 	float LandingLagTime = 0.1f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Landing")
-	float HardLandingVelocityThreshold = 1200.0f;
+	float HardLandingVelocityThreshold = 1600.0f; // above the speed she lands at after a plain jump
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Landing")
 	float HardLandingLagTime = 0.25f;
