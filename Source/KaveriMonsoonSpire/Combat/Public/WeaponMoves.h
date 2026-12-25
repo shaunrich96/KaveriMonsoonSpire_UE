@@ -32,6 +32,7 @@ struct FWeaponMove
 	float RepeatFrom = 0.0f;
 	float RepeatUntil = 0.0f;
 	bool bHeld = false;
+	const TCHAR* RunArt = TEXT(""); // the same attack without her legs, for when she runs
 
 	// Combo counts the attacks in an unbroken row, from 0
 	static const FWeaponMove& Pick(EWeaponType Weapon, int32 Combo, bool bInAir, bool bHeldAttack);

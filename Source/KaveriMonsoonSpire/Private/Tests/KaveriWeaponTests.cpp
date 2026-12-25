@@ -5,7 +5,9 @@
 #include "Bullet.h"
 #include "Components/SphereComponent.h"
 #include "EnemyAI.h"
+#include "Camera/PlayerCameraManager.h"
 #include "EngineUtils.h"
+#include "PaperFlipbookComponent.h"
 #include "WeaponMoves.h"
 #include "WeaponSystem.h"
 
@@ -90,11 +92,11 @@ bool FKaveriBowHeldTest::RunTest(const FString& Parameters)
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	P->Start();
 	TakeWeapon(*P, TEXT("wbow"), EKeys::Two);
-	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 900.0f, false);
+	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 600.0f, false);
 	P->Do([P]() { P->Enemy->CurrentHealth = 50; });
 	HoldAttack(*P);
 	P->Wait(1.5f);
-	P->Do([this, P]() { TestEqual(TEXT("A plain arrow (2) and a lightning arrow (6)"), P->Enemy->CurrentHealth, 42); });
+	P->Do([this, P]() { TestEqual(TEXT("Three plain arrows (2 each) and a lightning arrow (6)"), P->Enemy->CurrentHealth, 38); });
 	P->Finish();
 	return true;
 }
@@ -251,7 +253,8 @@ bool FKaveriSwitchTest::RunTest(const FString& Parameters)
 	P->Do([this]() { TestTrue(TEXT("E takes the next weapon"), FPlay::Kaveri()->WeaponSystem->CurrentWeapon == EWeaponType::ThunderBow); });
 	P->Tap(EKeys::Z);
 	P->Until(TEXT("the arrow lands"), 2.0f, [P]() { return P->Enemy->CurrentHealth < 50; });
-	P->Do([this, P]() { TestEqual(TEXT("The first attack after a switch does 1 more"), P->Enemy->CurrentHealth, 47); });
+	P->Wait(0.2f);
+	P->Do([this, P]() { TestEqual(TEXT("Each arrow of the first attack after a switch does 1 more"), P->Enemy->CurrentHealth, 41); });
 
 	P->Tap(EKeys::Q);
 	P->Do([this]() { TestTrue(TEXT("Q takes the one before"), FPlay::Kaveri()->WeaponSystem->CurrentWeapon == EWeaponType::VeenaBlade); });
@@ -262,6 +265,72 @@ bool FKaveriSwitchTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("Q goes round, past the weapons she doesn't own"), FPlay::Kaveri()->WeaponSystem->CurrentWeapon == EWeaponType::LotusShuriken);
 		TestFalse(TEXT("Switching back and forth doesn't give another switch strike at once"), FPlay::Kaveri()->WeaponSystem->IsSwitchStrikeReady());
 	});
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriArrowRangeTest, "Kaveri.Play.ArrowsEndAtTheScreenEdge", KaveriPlayTests::Flags)
+bool FKaveriArrowRangeTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	P->Start();
+	P->OwnSkill(TEXT("spread")); // the bow shoots three with or without it
+	TakeWeapon(*P, TEXT("wbow"), EKeys::Two);
+
+	// One enemy just inside the right edge of the screen and one just outside it
+	TSharedRef<TWeakObjectPtr<AKaveriEnemy>> Seen = MakeShared<TWeakObjectPtr<AKaveriEnemy>>();
+	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 700.0f, false);
+	P->Do([P, Seen]() { *Seen = P->Enemy; });
+	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 900.0f, false);
+	P->Do([P, Seen]()
+	{
+		const APlayerCameraManager* Camera = FPlay::Controller()->PlayerCameraManager;
+		const float Edge = Camera->GetCameraLocation().X + Camera->GetCameraCacheView().OrthoWidth * 0.5f;
+		const FVector Here = FPlay::Kaveri()->GetActorLocation();
+		(*Seen)->SetActorLocation(FVector(Edge - 80.0f, Here.Y, Here.Z));
+		P->Enemy->SetActorLocation(FVector(Edge + 60.0f, Here.Y, Here.Z));
+		(*Seen)->CurrentHealth = P->Enemy->CurrentHealth = 50;
+	});
+	P->Tap(EKeys::Z);
+	P->Until(TEXT("she shoots three arrows"), 1.0f, []() { return CountShots() == 3; });
+	P->Until(TEXT("the arrows are gone"), 1.0f, []() { return CountShots() == 0; });
+	P->Do([this, P, Seen]()
+	{
+		TestTrue(TEXT("An enemy on the screen is hit"), (*Seen)->CurrentHealth < 50);
+		TestEqual(TEXT("An enemy off the screen is not"), P->Enemy->CurrentHealth, 50);
+	});
+
+	// The lightning arrow obeys the same limit
+	HoldAttack(*P);
+	P->Wait(1.5f);
+	P->Do([this, P]() { TestEqual(TEXT("Lightning doesn't reach it either"), P->Enemy->CurrentHealth, 50); });
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriRunAndShootTest, "Kaveri.Play.RunAndShoot", KaveriPlayTests::Flags)
+bool FKaveriRunAndShootTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	P->Start();
+	TakeWeapon(*P, TEXT("wbow"), EKeys::Two);
+	P->Tap(EKeys::Z);
+	P->Do([this]() { TestFalse(TEXT("Standing still she shoots with her feet planted"), FPlay::Kaveri()->Legs->IsVisible()); });
+	P->Wait(1.0f);
+
+	P->Press(EKeys::D);
+	P->Wait(0.5f);
+	P->Tap(EKeys::Z);
+	TSharedRef<float> Before = MakeShared<float>(0.0f);
+	P->Do([this, Before]()
+	{
+		TestTrue(TEXT("On the run her legs are drawn by themselves"), FPlay::Kaveri()->Legs->IsVisible());
+		*Before = FPlay::Kaveri()->Legs->GetPlaybackPosition();
+	});
+	P->Wait(0.1f);
+	P->Do([this, Before]() { TestNotEqual(TEXT("They keep running"), FPlay::Kaveri()->Legs->GetPlaybackPosition(), *Before); });
+	P->Until(TEXT("the shot ends and she sprints on"), 2.0f, []() { return FPlay::Kaveri()->CurrentAnim == EKaveriAnim::Sprint && !FPlay::Kaveri()->Legs->IsVisible(); });
+	P->Release(EKeys::D);
 	P->Finish();
 	return true;
 }
