@@ -338,6 +338,7 @@ bool FKaveriBossesTest::RunTest(const FString& Parameters)
 
 		TSharedRef<TSet<EBossAnim>> Seen = MakeShared<TSet<EBossAnim>>();
 		TSharedRef<int32> MostShots = MakeShared<int32>(0);
+		TSharedRef<bool> bAllDrawn = MakeShared<bool>(true);
 		P->Wait(0.5f);
 		P->Do([this, P, Name]()
 		{
@@ -356,7 +357,7 @@ bool FKaveriBossesTest::RunTest(const FString& Parameters)
 			Seen->Add(Cast<AKaveriBoss>(P->Enemy.Get())->GetAnim());
 			return Seen->Contains(EBossAnim::Strike) && Seen->Contains(EBossAnim::Slam) && Seen->Contains(EBossAnim::Cast);
 		});
-		P->Until(TEXT("the boss can be worn down"), 90.0f, [P, Seen, MostShots]()
+		P->Until(TEXT("the boss can be worn down"), 90.0f, [P, Seen, MostShots, bAllDrawn]()
 		{
 			AKaveriBoss* Boss = Cast<AKaveriBoss>(P->Enemy.Get());
 			if (!Boss)
@@ -365,7 +366,11 @@ bool FKaveriBossesTest::RunTest(const FString& Parameters)
 			int32 Shots = 0;
 			for (TActorIterator<ABullet> It(FPlay::World()); It; ++It)
 			{
-				++Shots;
+				if (It->GetOwner() == Boss) // the level far below has enemies that shoot too
+				{
+					++Shots;
+					*bAllDrawn &= It->HitEffect != nullptr;
+				}
 			}
 			*MostShots = FMath::Max(*MostShots, Shots);
 			if (GFrameCounter % 12 == 0)
@@ -374,12 +379,19 @@ bool FKaveriBossesTest::RunTest(const FString& Parameters)
 			}
 			return Boss->IsDead();
 		});
-		P->Do([this, P, Name, Seen, MostShots]()
+		P->Do([this, P, Name, Seen, MostShots, bAllDrawn]()
 		{
 			AKaveriBoss* Boss = Cast<AKaveriBoss>(P->Enemy.Get());
 			TestTrue(Name + TEXT("it shows its rage between phases"), Seen->Contains(EBossAnim::Rage));
 			TestTrue(Name + TEXT("it threw many shots at once"), *MostShots >= 5);
+			TestTrue(Name + TEXT("its shots are drawn"), *bAllDrawn);
 			TestTrue(Name + TEXT("it falls apart"), Boss->GetAnim() == EBossAnim::Defeat);
+			int32 ShotsLeft = 0;
+			for (TActorIterator<ABullet> It(FPlay::World()); It; ++It)
+			{
+				ShotsLeft += It->GetOwner() == Boss ? 1 : 0;
+			}
+			TestEqual(Name + TEXT("its shots are gone with it"), ShotsLeft, 0);
 			TestFalse(Name + TEXT("the fight is over"), Boss->IsFightActive());
 		});
 	}
