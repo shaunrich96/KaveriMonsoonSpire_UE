@@ -52,7 +52,7 @@ bool FEnemyShot::Dress(ABullet* Bullet, EEnemyShot Kind)
 FVector FEnemyShot::GetLobVelocity(const UWorld* World, const FVector& From, const FVector& Target, float Speed)
 {
 	// Far targets aren't reached: it falls short instead of flying off like a cannonball
-	const float Time = FMath::Clamp(FMath::Abs(Target.X - From.X) / Speed, 0.65f, 1.3f);
+	const float Time = FMath::Clamp(FMath::Abs(Target.X - From.X) / Speed, 0.5f, 0.95f);
 	const float Across = FMath::Clamp((Target.X - From.X) / Time, -1.4f * Speed, 1.4f * Speed);
 	const float Up = FMath::Clamp((Target.Z - From.Z) / Time - 0.5f * World->GetGravityZ() * ABullet::ArcGravityScale * Time, 0.0f, 1400.0f);
 	return FVector(Across, 0.0f, Up);
