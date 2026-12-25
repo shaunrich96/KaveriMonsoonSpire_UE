@@ -1,6 +1,7 @@
 #include "KaveriCharacter.h"
 #include "AudioManager.h"
 #include "KaveriGameMode.h"
+#include "LevelTiles.h"
 #include "PlaceholderShape.h"
 #include "SkillTreeUI.h"
 #include "WeaponMoves.h"
@@ -9,10 +10,13 @@
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/InputComponent.h"
+#include "Engine/DamageEvents.h"
 #include "Engine/LocalPlayer.h"
+#include "Engine/OverlapResult.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
+#include "GameFramework/RootMotionSource.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "PaperFlipbook.h"
 #include "PaperFlipbookComponent.h"
@@ -36,13 +40,17 @@ AKaveriCharacter::AKaveriCharacter()
 	GetCharacterMovement()->GravityScale = 2.2f;
 	GetCharacterMovement()->JumpZVelocity = MaxJumpVelocity;
 	GetCharacterMovement()->AirControl = 0.35f;
-	GetCharacterMovement()->MaxWalkSpeed = 320.0f;
+	GetCharacterMovement()->MaxWalkSpeed = 480.0f;
 	GetCharacterMovement()->MaxAcceleration = GroundAcceleration;
 	GetCharacterMovement()->BrakingDecelerationWalking = GroundDeceleration;
 	GetCharacterMovement()->BrakingDecelerationFalling = AirDeceleration;
 	GetCharacterMovement()->MaxStepHeight = 40.0f;
 	// Her rounded lower end would get stuck against the corner of a block when a jump falls just short
 	GetCharacterMovement()->bUseFlatBaseForFloorChecks = true;
+
+	GetCharacterMovement()->GetNavAgentPropertiesRef().bCanCrouch = true;
+	GetCharacterMovement()->SetCrouchedHalfHeight(58.0f); // as tall as she is drawn
+	GetCharacterMovement()->bCanWalkOffLedgesWhenCrouching = true;
 
 	GetCharacterMovement()->SetPlaneConstraintEnabled(true);
 	GetCharacterMovement()->SetPlaneConstraintNormal(FVector(0.0f, 1.0f, 0.0f));
@@ -145,6 +153,9 @@ AKaveriCharacter::AKaveriCharacter()
 	AddFlipbook(EKaveriAnim::Attack, TEXT("FB_Kaveri_Attack"));
 	AddFlipbook(EKaveriAnim::Dash, TEXT("FB_Kaveri_Dash"));
 	AddFlipbook(EKaveriAnim::Hurt, TEXT("FB_Kaveri_Hurt"));
+	AddFlipbook(EKaveriAnim::Crouch, TEXT("FB_Kaveri_Crouch"));
+	AddFlipbook(EKaveriAnim::CrouchWalk, TEXT("FB_Kaveri_CrouchWalk"));
+	AddFlipbook(EKaveriAnim::CrouchAttack, TEXT("FB_Kaveri_CrouchAttack"));
 	// Turn has no art yet, so she keeps the animation she was in
 
 	bFacingRight = true;
@@ -228,8 +239,15 @@ void AKaveriCharacter::Tick(float DeltaSeconds)
 		GetCharacterMovement()->Velocity.X = 0.0f;
 	}
 
+	if (bDashAsked)
+	{
+		// Not when the key goes down: a direction pressed in the same moment is only known now
+		bDashAsked = false;
+		Dash();
+	}
 	UpdateDash(DeltaSeconds);
 	UpdateSprint();
+	UpdateCrouch();
 	UpdateFluidMovement(DeltaSeconds);
 	UpdateCharge(DeltaSeconds);
 	UpdateMove(DeltaSeconds);
@@ -237,8 +255,13 @@ void AKaveriCharacter::Tick(float DeltaSeconds)
 	UpdateIdleJiggle(DeltaSeconds);
 	if (CurrentAnim != EKaveriAnim::Idle)
 	{
-		Sprite->SetRelativeLocation(FVector(0.0f, 0.0f, StrideLift - GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight()));
+		PutSpriteAtFeet();
 	}
+}
+
+void AKaveriCharacter::PutSpriteAtFeet()
+{
+	Sprite->SetRelativeLocation(FVector(0.0f, 0.0f, StrideLift - GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight()));
 }
 
 void AKaveriCharacter::UpdateFluidMovement(float DeltaSeconds)
@@ -256,6 +279,7 @@ void AKaveriCharacter::UpdateFluidMovement(float DeltaSeconds)
 		// Her feet are planted for the heavier blows
 		const float Footing = Move && !MoveComp->IsFalling() ? Move->WalkSpeed : 1.0f;
 		MoveComp->MaxWalkSpeed = BaseWalkSpeed * Stats->GetMoveSpeedMultiplier() * Footing * (bSprinting ? SprintSpeed : 1.0f);
+		MoveComp->MaxWalkSpeedCrouched = Move ? 0.0f : CrouchSpeed * Stats->GetMoveSpeedMultiplier(); // she kneels to shoot
 	}
 
 	if (InputDirection != 0.0f)
@@ -293,7 +317,8 @@ void AKaveriCharacter::HandleCoyoteTime(float DeltaSeconds)
 	if (bOnGround)
 	{
 		CoyoteTimer = CoyoteTime;
-		AirDashesUsed = 0;
+		bLeftGroundByJump = bDoubleJumpUsed = bIsSummersaulting = false;
+		bDashReady |= !bIsDashing;
 	}
 	else
 	{
@@ -304,22 +329,57 @@ void AKaveriCharacter::HandleCoyoteTime(float DeltaSeconds)
 
 void AKaveriCharacter::HandleJumpBuffer(float DeltaSeconds)
 {
-	// Only a press fills the buffer, so one press never gives more than one jump
-	if (JumpBufferTimer > 0.0f && !GetCharacterMovement()->IsFalling())
-	{
-		JumpBufferTimer = 0.0f;
-		Jump();
-		AAudioManager::Play(this, &AAudioManager::PlayJump);
+	// Only a press fills the buffer, so one press never gives more than one jump.
+	// A press during a dash waits until the dash is over
+	if (JumpBufferTimer <= 0.0f || bIsDashing)
+		return;
 
-		GetWorldTimerManager().SetTimer(JumpTimerHandle, FTimerDelegate::CreateWeakLambda(this, [this]()
+	const bool bInAir = GetCharacterMovement()->IsFalling();
+	const bool bJustSteppedOff = bInAir && CoyoteTimer > 0.0f && !bLeftGroundByJump;
+	if (!bInAir && IsCrouched())
+	{
+		return; // UpdateCrouch lets her stand up first
+	}
+	if (!bInAir || bJustSteppedOff)
+	{
+		if (bJustSteppedOff)
 		{
-			bJumpReleased = true;
-		}), VariableJumpHoldTime, false);
+			// Unreal refuses a first jump in the air
+			GetCharacterMovement()->Velocity.Z = GetCharacterMovement()->JumpZVelocity;
+		}
+		else
+		{
+			Jump();
+		}
+		bLeftGroundByJump = true;
+	}
+	else if (!bDoubleJumpUsed && !bPlunging)
+	{
+		DoubleJump();
 	}
 	else
 	{
-		JumpBufferTimer = FMath::Max(0.0f, JumpBufferTimer - DeltaSeconds);
+		JumpBufferTimer -= DeltaSeconds;
+		return;
 	}
+
+	JumpBufferTimer = 0.0f;
+	bJumpReleased = false;
+	AAudioManager::Play(this, &AAudioManager::PlayJump);
+	GetWorldTimerManager().SetTimer(JumpTimerHandle, FTimerDelegate::CreateWeakLambda(this, [this]()
+	{
+		bJumpReleased = true;
+	}), VariableJumpHoldTime, false);
+}
+
+void AKaveriCharacter::DoubleJump()
+{
+	FVector& Velocity = GetCharacterMovement()->Velocity;
+	Velocity.Z = DoubleJumpVelocity;
+	bDoubleJumpUsed = true;
+	bIsSummersaulting = true;
+	bSummersaultForward = FMath::IsNearlyZero(Velocity.X, 10.0) || (Velocity.X > 0.0) == bFacingRight;
+	SummersaultSeconds = 0.0f;
 }
 
 void AKaveriCharacter::HandleLandingLag(float DeltaSeconds)
@@ -411,6 +471,9 @@ void AKaveriCharacter::UpdateAnimation()
 	Legs->SetVisibility(false);
 	StrideLift = 0.0f;
 
+	SummersaultSeconds += GetWorld()->GetDeltaSeconds();
+	bIsSummersaulting &= SummersaultSeconds < SummersaultTime;
+
 	if (Move && !bIsDashing)
 	{
 		// Let the attack finish before movement takes the sprite back
@@ -427,30 +490,15 @@ void AKaveriCharacter::UpdateAnimation()
 		const float JumpSpeed = GetCharacterMovement()->JumpZVelocity;
 		const float ApexSpeed = JumpSpeed * 0.3f;
 
-		// Check if we should start a summersault
-		const float HorizontalSpeed = FMath::Abs(Velocity.X);
-		const bool bMovingFast = HorizontalSpeed >= SummersaultSpeedThreshold;
-		const bool bShouldSummersault = bQueuedSummersault || (bMovingFast && bQueuedSummersault);
-
-		if (bShouldSummersault && !bIsSummersaulting)
-		{
-			bIsSummersaulting = true;
-			bSummersaultForward = FMath::IsNearlyZero(Velocity.X) || (Velocity.X > 0.0f) == bFacingRight;
-			bQueuedSummersault = false;
-		}
-
 		if (bIsSummersaulting)
 		{
-			// Play summersault animation based on direction
-			if (bSummersaultForward)
-				PlayAnim(EKaveriAnim::JumpSummersaultForward);
-			else
-				PlayAnim(EKaveriAnim::JumpSummersaultBackward);
-
-			// Summersault completes when landing
-			const float SpeedChange = JumpSpeed - ApexSpeed;
-			const float PhaseTime = SpeedChange / FMath::Max(1.0f, -GetCharacterMovement()->GetGravityZ());
-			PlayRate = FMath::Clamp(Sprite->GetFlipbookLength() / FMath::Max(0.01f, PhaseTime), 0.4f, 2.0f);
+			const bool bStarts = CurrentAnim != EKaveriAnim::JumpSummersaultForward && CurrentAnim != EKaveriAnim::JumpSummersaultBackward;
+			PlayAnim(bSummersaultForward ? EKaveriAnim::JumpSummersaultForward : EKaveriAnim::JumpSummersaultBackward);
+			PlayRate = Sprite->GetFlipbookLength() / FMath::Max(0.01f, SummersaultTime);
+			if (bStarts)
+			{
+				Sprite->SetPlaybackPosition(SummersaultSeconds * PlayRate, false); // an attack may have hidden the start
+			}
 		}
 		else
 		{
@@ -470,11 +518,11 @@ void AKaveriCharacter::UpdateAnimation()
 	else if (bIsInLandingLag)
 	{
 		// Landing animation plays during lag
-		// Reset summersault state on landing
-		if (bIsSummersaulting)
-		{
-			bIsSummersaulting = false;
-		}
+	}
+	else if (IsCrouched())
+	{
+		PlayAnim(bMoving ? EKaveriAnim::CrouchWalk : EKaveriAnim::Crouch);
+		PlayRate = bMoving ? 2.0f : 1.0f; // her steps are drawn small
 	}
 	else if (bIsTurning)
 	{
@@ -487,7 +535,7 @@ void AKaveriCharacter::UpdateAnimation()
 		{
 			Sprite->SetPlaybackPosition(FMath::Fmod(StridePosition + StrideTime - StrideAhead, StrideTime), false); // carry on in step
 		}
-		PlayRate = FMath::Clamp(FMath::Abs(GetVelocity().X) / GetCharacterMovement()->MaxWalkSpeed, 0.5f, 1.5f) * (bSprinting ? 1.6f : 1.0f);
+		PlayRate = GetRunRate();
 	}
 	else if (CurrentAnim != EKaveriAnim::Idle)
 	{
@@ -501,6 +549,11 @@ void AKaveriCharacter::UpdateAnimation()
 	const bool bShowSprint = bSprinting && CurrentAnim == EKaveriAnim::Sprint;
 	Sprite->SetRelativeRotation(FRotator(bShowSprint ? -14.0f : 0.0f, bFacingRight ? 0.0f : 180.0f, 0.0f));
 	ShowAfterImages(bShowSprint);
+}
+
+float AKaveriCharacter::GetRunRate() const
+{
+	return FMath::Clamp(FMath::Abs(GetVelocity().X) / FMath::Max(1.0f, DrawnRunSpeed), 0.5f, 2.5f);
 }
 
 void AKaveriCharacter::ShowAfterImages(bool bShow)
@@ -621,7 +674,7 @@ void AKaveriCharacter::PlayAnim(EKaveriAnim NewAnim)
 	if (Flipbook && (NewAnim != CurrentAnim || Sprite->GetFlipbook() != *Flipbook))
 	{
 		Sprite->SetFlipbook(*Flipbook);
-		Sprite->SetLooping(NewAnim == EKaveriAnim::Idle || NewAnim == EKaveriAnim::Sprint);
+		Sprite->SetLooping(NewAnim == EKaveriAnim::Idle || NewAnim == EKaveriAnim::Sprint || NewAnim == EKaveriAnim::Crouch || NewAnim == EKaveriAnim::CrouchWalk);
 		Sprite->PlayFromStart();
 	}
 	CurrentAnim = NewAnim;
@@ -663,8 +716,10 @@ void AKaveriCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 	PlayerInputComponent->BindAction(TEXT("Jump"), IE_Released, this, &AKaveriCharacter::OnJumpReleased);
 	PlayerInputComponent->BindAction(TEXT("Dash"), IE_Pressed, this, &AKaveriCharacter::OnDashPressed);
 	PlayerInputComponent->BindAction(TEXT("Dash"), IE_Released, this, &AKaveriCharacter::OnDashReleased).bExecuteWhenPaused = true; // or she would sprint on by herself
+	PlayerInputComponent->BindAction(TEXT("Crouch"), IE_Pressed, this, &AKaveriCharacter::OnCrouchPressed);
+	PlayerInputComponent->BindAction(TEXT("Crouch"), IE_Released, this, &AKaveriCharacter::OnCrouchReleased).bExecuteWhenPaused = true;
 	PlayerInputComponent->BindAction(TEXT("Shoot"), IE_Pressed, this, &AKaveriCharacter::OnAttackPressed);
-	PlayerInputComponent->BindAction(TEXT("Shoot"), IE_Released, this, &AKaveriCharacter::OnAttackReleased);
+	PlayerInputComponent->BindAction(TEXT("Shoot"), IE_Released, this, &AKaveriCharacter::OnAttackReleased).bExecuteWhenPaused = true;
 
 	PlayerInputComponent->BindAxis(TEXT("AimX"), this, &AKaveriCharacter::AimX);
 	PlayerInputComponent->BindAxis(TEXT("AimY"), this, &AKaveriCharacter::AimY);
@@ -686,7 +741,7 @@ void AKaveriCharacter::OnJumpPressed()
 {
 	if (bIsDead)
 	{
-		// On the game over screen, jump means try again
+		// On the game over screen, jump starts a new climb
 		if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
 		{
 			GM->RetryLevel();
@@ -705,28 +760,12 @@ void AKaveriCharacter::OnJumpPressed()
 	}
 
 	bJumpInputHeld = true;
-	bJumpReleased = false;
 	JumpBufferTimer = JumpBufferTime;
-
-	// Check for double-tap jump to trigger summersault
-	const float CurrentTime = GetWorld()->GetTimeSeconds();
-	const float TimeSinceLastJump = CurrentTime - LastJumpTime;
-
-	if (TimeSinceLastJump <= DoubleTapJumpWindow)
-	{
-		// Double-tap detected - queue summersault
-		bQueuedSummersault = true;
-	}
-	else
-	{
-		LastJumpTime = CurrentTime;
-	}
 }
 
 void AKaveriCharacter::OnJumpReleased()
 {
 	bJumpReleased = true;
-	LastJumpTime = GetWorld()->GetTimeSeconds();
 }
 
 void AKaveriCharacter::NextWeapon()
@@ -905,7 +944,11 @@ UPaperFlipbook* AKaveriCharacter::GetMoveFlipbook(const FWeaponMove& InMove) con
 			return Flipbook;
 		}
 	}
-	UPaperFlipbook* const* BowShot = LoadedFlipbooks.Find(EKaveriAnim::Attack);
+	UPaperFlipbook* const* BowShot = IsCrouched() ? LoadedFlipbooks.Find(EKaveriAnim::CrouchAttack) : nullptr;
+	if (!BowShot)
+	{
+		BowShot = LoadedFlipbooks.Find(EKaveriAnim::Attack);
+	}
 	return BowShot ? *BowShot : nullptr;
 }
 
@@ -1005,7 +1048,7 @@ void AKaveriCharacter::ShowMove()
 
 bool AKaveriCharacter::IsAttackingOnTheRun() const
 {
-	return Move && *Move->RunArt && GetCharacterMovement()->IsMovingOnGround() && FMath::Abs(GetVelocity().X) > 60.0f;
+	return Move && *Move->RunArt && !IsCrouched() && GetCharacterMovement()->IsMovingOnGround() && FMath::Abs(GetVelocity().X) > 60.0f;
 }
 
 void AKaveriCharacter::ShowRunningLegs(UPaperFlipbook* LegsArt)
@@ -1018,7 +1061,7 @@ void AKaveriCharacter::ShowRunningLegs(UPaperFlipbook* LegsArt)
 
 	// As fast as in the sprint, and backwards while she aims behind her
 	const float Speed = GetVelocity().X;
-	const float Rate = FMath::Clamp(FMath::Abs(Speed) / GetCharacterMovement()->MaxWalkSpeed, 0.5f, 1.5f) * (bSprinting ? 1.6f : 1.0f) * ((Speed > 0.0f) == bFacingRight ? 1.0f : -1.0f);
+	const float Rate = GetRunRate() * ((Speed > 0.0f) == bFacingRight ? 1.0f : -1.0f);
 	StridePosition = FMath::Fmod(StridePosition + Rate * GetWorld()->GetDeltaSeconds() + StrideTime, StrideTime);
 
 	Legs->SetFlipbook(LegsArt);
@@ -1154,15 +1197,15 @@ void AKaveriCharacter::Die()
 
 	bIsDead = true;
 	DeathTimer = 0.0f;
-	bIsDashing = false;
+	EndDash();
 	EndMove();
 	Legs->SetVisibility(false);
 	StrideLift = 0.0f;
 	bAttackHeld = bAttackQueued = bSpecialQueued = false;
 	ChargeGlow->SetVisibility(false);
-	GetWorldTimerManager().ClearTimer(DashTimerHandle);
 	StopJumping();
-	bDashHeld = bSprinting = false;
+	bDashHeld = bSprinting = bCrouchHeld = false;
+	UnCrouch();
 	ShowAfterImages(false);
 
 	if (Stats)
@@ -1198,8 +1241,8 @@ bool AKaveriCharacter::HasWonLevel() const
 
 void AKaveriCharacter::StartLevelAt(const FVector& Location)
 {
-	SetActorLocation(Location);
 	EndDash();
+	SetActorLocation(Location);
 	GetCharacterMovement()->StopMovementImmediately();
 	GetCharacterMovement()->PendingLaunchVelocity = FVector::ZeroVector; // a hit just before must not throw her from the new place
 	GetCharacterMovement()->SetMovementMode(MOVE_Falling); // a fall after a win switches movement off
@@ -1208,7 +1251,7 @@ void AKaveriCharacter::StartLevelAt(const FVector& Location)
 
 void AKaveriCharacter::SetCameraBounds(float Left, float Right, float FloorTop)
 {
-	CameraLowest = FloorTop + GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight();
+	CameraLowest = FloorTop + GetDefaultHalfHeight();
 	CameraLeft = Left;
 	CameraRight = Right;
 }
@@ -1218,7 +1261,9 @@ void AKaveriCharacter::CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult)
 	Super::CalcCamera(DeltaTime, OutResult);
 
 	// In the air the camera waits at the height she left, until she gets too far from it
-	const float Height = GetActorLocation().Z;
+	// Ducking lowers the middle of her body, which must not move the view
+	const float Middle = GetActorLocation().Z;
+	const float Height = Middle + GetDefaultHalfHeight() - GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight();
 	if (bSnapCamera || !GetCharacterMovement()->IsFalling())
 	{
 		CameraRestHeight = Height;
@@ -1226,7 +1271,7 @@ void AKaveriCharacter::CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult)
 	const float Target = FMath::Max(CameraLowest, FMath::Clamp(CameraRestHeight, Height - CameraRoomAbove, Height + CameraRoomBelow));
 	CameraHeight = bSnapCamera ? Target : FMath::FInterpTo(CameraHeight, Target, DeltaTime, CameraFollowSpeed);
 	bSnapCamera = false;
-	OutResult.Location.Z += CameraHeight - Height + CameraRise;
+	OutResult.Location.Z += CameraHeight - Middle + CameraRise;
 
 	if (CameraRight > CameraLeft)
 	{
@@ -1264,60 +1309,111 @@ void AKaveriCharacter::Heal(int32 Amount)
 
 void AKaveriCharacter::Dash()
 {
-	// Check if already dashing or on cooldown
-	if (bIsDead || HasWonLevel() || bIsDashing || DashCooldownTimer > 0.0f)
+	if (bIsDead || HasWonLevel() || bIsDashing || !bDashReady || DashCooldownTimer > 0.0f)
 		return;
 
-	// Check air dash availability
-	if (GetCharacterMovement()->IsFalling())
-	{
-		if (!bAllowAirDash || AirDashesUsed >= MaxAirDashes)
-			return;
-		AirDashesUsed++;
-	}
+	UCharacterMovementComponent* MoveComp = GetCharacterMovement();
+	if (MoveComp->IsFalling() && !bAllowAirDash)
+		return;
 
 	bIsDashing = true;
+	bDashReady = false;
+	bIsSummersaulting = false;
+	DashSeconds = 0.0f;
 	DashCooldownTimer = DashCooldownDuration;
-	DashTimer = DashDuration;
 
-	// Determine dash direction based on input or facing direction
-	FVector InputDir = GetLastMovementInputVector();
-	if (FMath::Abs(InputDir.X) > 0.1f)
+	// The way she is steered, or else the way she faces
+	DashWay = FMath::Abs(MoveInput) > 0.1f ? FMath::Sign(MoveInput) : bFacingRight ? 1.0f : -1.0f;
+	bFacingRight = DashWay > 0.0f;
+
+	// This replaces her own speed, gravity, friction and steering until it is over,
+	// so nothing she did before or does meanwhile changes how far she gets
+	const float Buff = Stats ? Stats->GetMoveSpeedMultiplier() : 1.0f;
+	TSharedPtr<FRootMotionSource_ConstantForce> Motion = MakeShared<FRootMotionSource_ConstantForce>();
+	Motion->InstanceName = TEXT("Dash");
+	Motion->AccumulateMode = ERootMotionAccumulateMode::Override;
+	Motion->Priority = 10;
+	Motion->Duration = DashDuration;
+	Motion->Force = FVector(DashWay * DashDistance * Buff / FMath::Max(0.01f, DashDuration), 0.0f, 0.0f);
+	Motion->FinishVelocityParams.Mode = ERootMotionFinishVelocityMode::SetVelocity;
+	DashMotion = MoveComp->ApplyRootMotionSource(Motion);
+	SetPassesEnemies(bDashThroughEnemies);
+
+	// dashing must not cut short what a hit gave her
+	InvulnTimer = FMath::Max3(InvulnTimer, DashInvulnDuration, DashDuration);
+
+	AAudioManager::Play(this, &AAudioManager::PlayDash);
+	PlayAnim(EKaveriAnim::Dash);
+	BreakAhead();
+}
+
+void AKaveriCharacter::BreakAhead()
+{
+	// As high as she is, a little off the floor so that nothing she stands on counts
+	const UCapsuleComponent* Body = GetCapsuleComponent();
+	const float Reach = Body->GetScaledCapsuleRadius() + DashBreakReach;
+	const FVector Middle = GetActorLocation() + FVector(DashWay * Reach * 0.5f, 0.0f, 0.0f);
+	const FCollisionShape Box = FCollisionShape::MakeBox(FVector(Reach * 0.5f, 40.0f, Body->GetScaledCapsuleHalfHeight() - 8.0f));
+
+	TArray<FOverlapResult> Found;
+	GetWorld()->OverlapMultiByObjectType(Found, Middle, FQuat::Identity, FCollisionObjectQueryParams(ECC_WorldDynamic), Box, FCollisionQueryParams(NAME_None, false, this));
+	for (const FOverlapResult& Overlap : Found)
 	{
-		DashDirection = FVector(FMath::Sign(InputDir.X), 0.0f, 0.0f);
-		bFacingRight = InputDir.X > 0.0f;
+		ALevelProp* Prop = Cast<ALevelProp>(Overlap.GetActor());
+		if (Prop && Prop->bBreakable && !Prop->IsActorBeingDestroyed())
+		{
+			Prop->TakeDamage(1.0f, FDamageEvent(), GetController(), this);
+		}
+	}
+}
+
+void AKaveriCharacter::SetPassesEnemies(bool bPasses)
+{
+	bPassesEnemies = bPasses;
+	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Pawn, bPasses ? ECR_Overlap : ECR_Block);
+}
+
+void AKaveriCharacter::OnCrouchPressed()
+{
+	bCrouchHeld = !bIsDead;
+}
+
+void AKaveriCharacter::OnCrouchReleased()
+{
+	bCrouchHeld = false;
+}
+
+void AKaveriCharacter::UpdateCrouch()
+{
+	// The bow is the only weapon drawn for use from a crouch. For the others she stands up
+	const bool bStandsToAttack = Move && WeaponSystem->GetCurrentWeapon() != EWeaponType::ThunderBow;
+	const bool bWanted = bCrouchHeld && !bIsDashing && !bSprinting && !bStandsToAttack && JumpBufferTimer <= 0.0f
+		&& !HasWonLevel() && GetCharacterMovement()->IsMovingOnGround();
+	if (bWanted)
+	{
+		Crouch();
 	}
 	else
 	{
-		DashDirection = bFacingRight ? FVector(1.0f, 0.0f, 0.0f) : FVector(-1.0f, 0.0f, 0.0f);
+		UnCrouch();
 	}
+}
 
-	// Launch character with dash speed
-	LaunchCharacter(DashDirection * DashSpeed, false, false);
+void AKaveriCharacter::OnStartCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust)
+{
+	Super::OnStartCrouch(HalfHeightAdjust, ScaledHalfHeightAdjust);
+	PutSpriteAtFeet();
+}
 
-	// Set invulnerability
-	InvulnTimer = FMath::Max(InvulnTimer, DashInvulnDuration); // dashing must not cut short what a hit gave her
-
-	// Set dash state
-	bIsDashing = true;
-	DashTimer = DashDuration;
-
-	// Set timer to end dash
-	GetWorldTimerManager().SetTimer(DashTimerHandle, this, &AKaveriCharacter::EndDash, DashDuration, false);
-
-	AAudioManager::Play(this, &AAudioManager::PlayDash);
-
-	// Trigger dash animation
-	PlayAnim(EKaveriAnim::Dash);
-
-	// Spawn dash trail effect (if particle system exists)
-	// Could spawn particle system here for trail effect
+void AKaveriCharacter::OnEndCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust)
+{
+	Super::OnEndCrouch(HalfHeightAdjust, ScaledHalfHeightAdjust);
+	PutSpriteAtFeet();
 }
 
 void AKaveriCharacter::OnDashPressed()
 {
-	bDashHeld = !bIsDead;
-	Dash();
+	bDashHeld = bDashAsked = !bIsDead;
 }
 
 void AKaveriCharacter::OnDashReleased()
@@ -1339,28 +1435,39 @@ void AKaveriCharacter::UpdateSprint()
 
 void AKaveriCharacter::EndDash()
 {
+	if (bIsDashing)
+	{
+		GetCharacterMovement()->RemoveRootMotionSourceByID(DashMotion);
+	}
 	bIsDashing = false;
-	DashTimer = 0.0f;
 }
 
 void AKaveriCharacter::UpdateDash(float DeltaSeconds)
 {
-	if (!bIsDashing) return;
+	if (!bIsDashing)
+	{
+		// Enemies are solid again once she is clear of the one she passed through
+		TArray<AActor*> Touching;
+		if (bPassesEnemies)
+		{
+			GetCapsuleComponent()->GetOverlappingActors(Touching, APawn::StaticClass());
+			SetPassesEnemies(Touching.Num() > 0);
+		}
+		return;
+	}
 
-	DashTimer -= DeltaSeconds;
-	if (DashTimer <= 0.0f)
+	const TSharedPtr<FRootMotionSource> Motion = GetCharacterMovement()->GetRootMotionSourceByID(DashMotion);
+	DashSeconds += DeltaSeconds;
+	if (!Motion.IsValid() || DashSeconds > DashDuration + 0.1f)
 	{
 		EndDash();
 		return;
 	}
 
-	// Maintain dash velocity
-	FVector Velocity = GetVelocity();
-	Velocity.X = DashDirection.X * DashSpeed;
-	GetCharacterMovement()->Velocity = Velocity;
-
-	// Spawn dash trail particles
-	// Could spawn particle system at DashTrailSpawnRate intervals
+	// She comes out of it running if she is steered that way, and otherwise stops where it ends
+	const bool bRunsOn = bDashHeld || MoveInput * DashWay > 0.1f;
+	Motion->FinishVelocityParams.SetVelocity = FVector(bRunsOn ? DashWay * GetCharacterMovement()->MaxWalkSpeed : 0.0f, 0.0f, 0.0f);
+	BreakAhead();
 }
 
 bool AKaveriCharacter::CanShoot() const

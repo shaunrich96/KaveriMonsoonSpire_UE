@@ -37,7 +37,7 @@ bool FKaveriBuySkillTest::RunTest(const FString& Parameters)
 		TestEqual(TEXT("A new game starts with no raindrops"), FPlay::Game()->Raindrops, 0);
 		FPlay::Game()->AddRaindrops(24);
 	});
-	P->Tap(EKeys::S);
+	P->Tap(EKeys::T);
 	P->Until(TEXT("the skill tree shows"), 1.0f, []() { return SkillTree() != nullptr; });
 	P->Wait(0.2f);
 
@@ -53,7 +53,7 @@ bool FKaveriBuySkillTest::RunTest(const FString& Parameters)
 		TestFalse(TEXT("A skill that needs another one first is refused"), SkillTree()->BuySkill(4));
 		TestEqual(TEXT("Refused skills cost nothing"), FPlay::Game()->Raindrops, 25);
 	});
-	P->Tap(EKeys::S);
+	P->Tap(EKeys::T);
 	P->Do([this]() { TestTrue(TEXT("The skill tree closes"), SkillTree() == nullptr); });
 
 	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 110.0f, false);
@@ -98,7 +98,7 @@ bool FKaveriSaveTest::RunTest(const FString& Parameters)
 
 	P->Press(EKeys::D);
 	P->Wait(0.6f);
-	P->Do([this]() { TestNearlyEqual(TEXT("Monsoon Step makes her 20% faster"), FPlay::Kaveri()->GetVelocity().X, 384.0, 10.0); });
+	P->Do([this]() { TestNearlyEqual(TEXT("Monsoon Step makes her 20% faster"), FPlay::Kaveri()->GetVelocity().X, 576.0, 10.0); });
 	P->Release(EKeys::D);
 	P->Wait(0.5f);
 	P->Do([]() { FPlay::Kaveri()->StartLevelAt(FVector(0.0f, 0.0f, KaveriPlayTests::FloorZ + 120.0f)); });
