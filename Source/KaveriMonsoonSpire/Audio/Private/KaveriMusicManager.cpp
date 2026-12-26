@@ -2,6 +2,7 @@
 #include "KaveriBoss.h"
 #include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
+#include "AudioThread.h"
 #include "Components/AudioComponent.h"
 #include "EngineUtils.h"
 #include "EnemyBase.h"
@@ -174,10 +175,14 @@ void AKaveriMusicManager::ChangeTrack(FName NewTrack)
 
 	FMusicDeck Deck;
 	Deck.Track = NewTrack;
-	Deck.Calm = StartPart(NewTrack);
-	if (HasFightPart(NewTrack))
 	{
-		Deck.Fight = StartPart(FightPart(NewTrack));
+		// Holds the audio thread, so that it sees both parts at once. Otherwise the drums can come in 0.02 seconds late
+		FAudioThreadSuspendContext BothAtOnce;
+		Deck.Calm = StartPart(NewTrack);
+		if (HasFightPart(NewTrack))
+		{
+			Deck.Fight = StartPart(FightPart(NewTrack));
+		}
 	}
 	if (Decks.IsEmpty())
 	{
