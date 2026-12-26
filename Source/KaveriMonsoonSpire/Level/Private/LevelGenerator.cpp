@@ -323,6 +323,15 @@ void ALevelGenerator::ClearLevel()
 	}
 	SpawnedTiles.Empty();
 
+	// Enemies that came during play, such as a boss's helpers
+	for (TActorIterator<AEnemyAI> It(GetWorld()); It; ++It)
+	{
+		if (It->ActorHasTag(AEnemyAI::SummonedTag))
+		{
+			It->Destroy();
+		}
+	}
+
 	for (TActorIterator<AItemSpawner> It(GetWorld()); It; ++It)
 	{
 		It->ClearItems();

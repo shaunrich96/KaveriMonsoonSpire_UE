@@ -1,0 +1,1791 @@
+{
+ "frames": {
+  "Crocodile_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Idle_01": {
+   "frame": {
+    "x": 732,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Idle_02": {
+   "frame": {
+    "x": 1464,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Idle_03": {
+   "frame": {
+    "x": 2196,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Idle_04": {
+   "frame": {
+    "x": 2928,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Idle_05": {
+   "frame": {
+    "x": 3660,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Idle_06": {
+   "frame": {
+    "x": 4392,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Idle_07": {
+   "frame": {
+    "x": 5124,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Idle_08": {
+   "frame": {
+    "x": 0,
+    "y": 363,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Idle_09": {
+   "frame": {
+    "x": 732,
+    "y": 363,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Idle_10": {
+   "frame": {
+    "x": 1464,
+    "y": 363,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Idle_11": {
+   "frame": {
+    "x": 2196,
+    "y": 363,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Strike_00": {
+   "frame": {
+    "x": 2928,
+    "y": 363,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Strike_01": {
+   "frame": {
+    "x": 3660,
+    "y": 363,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Strike_02": {
+   "frame": {
+    "x": 4392,
+    "y": 363,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Strike_03": {
+   "frame": {
+    "x": 5124,
+    "y": 363,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Strike_04": {
+   "frame": {
+    "x": 0,
+    "y": 726,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Strike_05": {
+   "frame": {
+    "x": 732,
+    "y": 726,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Strike_06": {
+   "frame": {
+    "x": 1464,
+    "y": 726,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Strike_07": {
+   "frame": {
+    "x": 2196,
+    "y": 726,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Strike_08": {
+   "frame": {
+    "x": 2928,
+    "y": 726,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Strike_09": {
+   "frame": {
+    "x": 3660,
+    "y": 726,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Strike_10": {
+   "frame": {
+    "x": 4392,
+    "y": 726,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Strike_11": {
+   "frame": {
+    "x": 5124,
+    "y": 726,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Strike_12": {
+   "frame": {
+    "x": 0,
+    "y": 1089,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Strike_13": {
+   "frame": {
+    "x": 732,
+    "y": 1089,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Slam_00": {
+   "frame": {
+    "x": 1464,
+    "y": 1089,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Slam_01": {
+   "frame": {
+    "x": 2196,
+    "y": 1089,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Slam_02": {
+   "frame": {
+    "x": 2928,
+    "y": 1089,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Slam_03": {
+   "frame": {
+    "x": 3660,
+    "y": 1089,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Slam_04": {
+   "frame": {
+    "x": 4392,
+    "y": 1089,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Slam_05": {
+   "frame": {
+    "x": 5124,
+    "y": 1089,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Slam_06": {
+   "frame": {
+    "x": 0,
+    "y": 1452,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Slam_07": {
+   "frame": {
+    "x": 732,
+    "y": 1452,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Slam_08": {
+   "frame": {
+    "x": 1464,
+    "y": 1452,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Slam_09": {
+   "frame": {
+    "x": 2196,
+    "y": 1452,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Slam_10": {
+   "frame": {
+    "x": 2928,
+    "y": 1452,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Slam_11": {
+   "frame": {
+    "x": 3660,
+    "y": 1452,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Slam_12": {
+   "frame": {
+    "x": 4392,
+    "y": 1452,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Slam_13": {
+   "frame": {
+    "x": 5124,
+    "y": 1452,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Cast_00": {
+   "frame": {
+    "x": 0,
+    "y": 1815,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Cast_01": {
+   "frame": {
+    "x": 732,
+    "y": 1815,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Cast_02": {
+   "frame": {
+    "x": 1464,
+    "y": 1815,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Cast_03": {
+   "frame": {
+    "x": 2196,
+    "y": 1815,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Cast_04": {
+   "frame": {
+    "x": 2928,
+    "y": 1815,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Cast_05": {
+   "frame": {
+    "x": 3660,
+    "y": 1815,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Cast_06": {
+   "frame": {
+    "x": 4392,
+    "y": 1815,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Cast_07": {
+   "frame": {
+    "x": 5124,
+    "y": 1815,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Cast_08": {
+   "frame": {
+    "x": 0,
+    "y": 2178,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Cast_09": {
+   "frame": {
+    "x": 732,
+    "y": 2178,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Cast_10": {
+   "frame": {
+    "x": 1464,
+    "y": 2178,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Cast_11": {
+   "frame": {
+    "x": 2196,
+    "y": 2178,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Cast_12": {
+   "frame": {
+    "x": 2928,
+    "y": 2178,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Cast_13": {
+   "frame": {
+    "x": 3660,
+    "y": 2178,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Rage_00": {
+   "frame": {
+    "x": 4392,
+    "y": 2178,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Rage_01": {
+   "frame": {
+    "x": 5124,
+    "y": 2178,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Rage_02": {
+   "frame": {
+    "x": 0,
+    "y": 2541,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Rage_03": {
+   "frame": {
+    "x": 732,
+    "y": 2541,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Rage_04": {
+   "frame": {
+    "x": 1464,
+    "y": 2541,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Rage_05": {
+   "frame": {
+    "x": 2196,
+    "y": 2541,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Rage_06": {
+   "frame": {
+    "x": 2928,
+    "y": 2541,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Rage_07": {
+   "frame": {
+    "x": 3660,
+    "y": 2541,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Defeat_00": {
+   "frame": {
+    "x": 4392,
+    "y": 2541,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Defeat_01": {
+   "frame": {
+    "x": 5124,
+    "y": 2541,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Defeat_02": {
+   "frame": {
+    "x": 0,
+    "y": 2904,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Defeat_03": {
+   "frame": {
+    "x": 732,
+    "y": 2904,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Defeat_04": {
+   "frame": {
+    "x": 1464,
+    "y": 2904,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Defeat_05": {
+   "frame": {
+    "x": 2196,
+    "y": 2904,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Defeat_06": {
+   "frame": {
+    "x": 2928,
+    "y": 2904,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Defeat_07": {
+   "frame": {
+    "x": 3660,
+    "y": 2904,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Defeat_08": {
+   "frame": {
+    "x": 4392,
+    "y": 2904,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Defeat_09": {
+   "frame": {
+    "x": 5124,
+    "y": 2904,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Defeat_10": {
+   "frame": {
+    "x": 0,
+    "y": 3267,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  },
+  "Crocodile_Defeat_11": {
+   "frame": {
+    "x": 732,
+    "y": 3267,
+    "w": 732,
+    "h": 363
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 732,
+    "h": 363
+   },
+   "sourceSize": {
+    "w": 732,
+    "h": 363
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9173553719008265
+   }
+  }
+ },
+ "meta": {
+  "app": "draw_great_beasts.py",
+  "image": "Crocodile_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 5856,
+   "h": 3630
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}

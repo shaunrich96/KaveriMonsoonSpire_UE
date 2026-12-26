@@ -1,0 +1,1791 @@
+{
+ "frames": {
+  "Makara_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Idle_01": {
+   "frame": {
+    "x": 621,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Idle_02": {
+   "frame": {
+    "x": 1242,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Idle_03": {
+   "frame": {
+    "x": 1863,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Idle_04": {
+   "frame": {
+    "x": 2484,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Idle_05": {
+   "frame": {
+    "x": 3105,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Idle_06": {
+   "frame": {
+    "x": 3726,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Idle_07": {
+   "frame": {
+    "x": 4347,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Idle_08": {
+   "frame": {
+    "x": 0,
+    "y": 495,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Idle_09": {
+   "frame": {
+    "x": 621,
+    "y": 495,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Idle_10": {
+   "frame": {
+    "x": 1242,
+    "y": 495,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Idle_11": {
+   "frame": {
+    "x": 1863,
+    "y": 495,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Strike_00": {
+   "frame": {
+    "x": 2484,
+    "y": 495,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Strike_01": {
+   "frame": {
+    "x": 3105,
+    "y": 495,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Strike_02": {
+   "frame": {
+    "x": 3726,
+    "y": 495,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Strike_03": {
+   "frame": {
+    "x": 4347,
+    "y": 495,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Strike_04": {
+   "frame": {
+    "x": 0,
+    "y": 990,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Strike_05": {
+   "frame": {
+    "x": 621,
+    "y": 990,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Strike_06": {
+   "frame": {
+    "x": 1242,
+    "y": 990,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Strike_07": {
+   "frame": {
+    "x": 1863,
+    "y": 990,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Strike_08": {
+   "frame": {
+    "x": 2484,
+    "y": 990,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Strike_09": {
+   "frame": {
+    "x": 3105,
+    "y": 990,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Strike_10": {
+   "frame": {
+    "x": 3726,
+    "y": 990,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Strike_11": {
+   "frame": {
+    "x": 4347,
+    "y": 990,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Strike_12": {
+   "frame": {
+    "x": 0,
+    "y": 1485,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Strike_13": {
+   "frame": {
+    "x": 621,
+    "y": 1485,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Slam_00": {
+   "frame": {
+    "x": 1242,
+    "y": 1485,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Slam_01": {
+   "frame": {
+    "x": 1863,
+    "y": 1485,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Slam_02": {
+   "frame": {
+    "x": 2484,
+    "y": 1485,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Slam_03": {
+   "frame": {
+    "x": 3105,
+    "y": 1485,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Slam_04": {
+   "frame": {
+    "x": 3726,
+    "y": 1485,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Slam_05": {
+   "frame": {
+    "x": 4347,
+    "y": 1485,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Slam_06": {
+   "frame": {
+    "x": 0,
+    "y": 1980,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Slam_07": {
+   "frame": {
+    "x": 621,
+    "y": 1980,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Slam_08": {
+   "frame": {
+    "x": 1242,
+    "y": 1980,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Slam_09": {
+   "frame": {
+    "x": 1863,
+    "y": 1980,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Slam_10": {
+   "frame": {
+    "x": 2484,
+    "y": 1980,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Slam_11": {
+   "frame": {
+    "x": 3105,
+    "y": 1980,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Slam_12": {
+   "frame": {
+    "x": 3726,
+    "y": 1980,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Slam_13": {
+   "frame": {
+    "x": 4347,
+    "y": 1980,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Cast_00": {
+   "frame": {
+    "x": 0,
+    "y": 2475,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Cast_01": {
+   "frame": {
+    "x": 621,
+    "y": 2475,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Cast_02": {
+   "frame": {
+    "x": 1242,
+    "y": 2475,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Cast_03": {
+   "frame": {
+    "x": 1863,
+    "y": 2475,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Cast_04": {
+   "frame": {
+    "x": 2484,
+    "y": 2475,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Cast_05": {
+   "frame": {
+    "x": 3105,
+    "y": 2475,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Cast_06": {
+   "frame": {
+    "x": 3726,
+    "y": 2475,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Cast_07": {
+   "frame": {
+    "x": 4347,
+    "y": 2475,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Cast_08": {
+   "frame": {
+    "x": 0,
+    "y": 2970,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Cast_09": {
+   "frame": {
+    "x": 621,
+    "y": 2970,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Cast_10": {
+   "frame": {
+    "x": 1242,
+    "y": 2970,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Cast_11": {
+   "frame": {
+    "x": 1863,
+    "y": 2970,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Cast_12": {
+   "frame": {
+    "x": 2484,
+    "y": 2970,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Cast_13": {
+   "frame": {
+    "x": 3105,
+    "y": 2970,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Rage_00": {
+   "frame": {
+    "x": 3726,
+    "y": 2970,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Rage_01": {
+   "frame": {
+    "x": 4347,
+    "y": 2970,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Rage_02": {
+   "frame": {
+    "x": 0,
+    "y": 3465,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Rage_03": {
+   "frame": {
+    "x": 621,
+    "y": 3465,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Rage_04": {
+   "frame": {
+    "x": 1242,
+    "y": 3465,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Rage_05": {
+   "frame": {
+    "x": 1863,
+    "y": 3465,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Rage_06": {
+   "frame": {
+    "x": 2484,
+    "y": 3465,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Rage_07": {
+   "frame": {
+    "x": 3105,
+    "y": 3465,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Defeat_00": {
+   "frame": {
+    "x": 3726,
+    "y": 3465,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Defeat_01": {
+   "frame": {
+    "x": 4347,
+    "y": 3465,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Defeat_02": {
+   "frame": {
+    "x": 0,
+    "y": 3960,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Defeat_03": {
+   "frame": {
+    "x": 621,
+    "y": 3960,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Defeat_04": {
+   "frame": {
+    "x": 1242,
+    "y": 3960,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Defeat_05": {
+   "frame": {
+    "x": 1863,
+    "y": 3960,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Defeat_06": {
+   "frame": {
+    "x": 2484,
+    "y": 3960,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Defeat_07": {
+   "frame": {
+    "x": 3105,
+    "y": 3960,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Defeat_08": {
+   "frame": {
+    "x": 3726,
+    "y": 3960,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Defeat_09": {
+   "frame": {
+    "x": 4347,
+    "y": 3960,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Defeat_10": {
+   "frame": {
+    "x": 0,
+    "y": 4455,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  },
+  "Makara_Defeat_11": {
+   "frame": {
+    "x": 621,
+    "y": 4455,
+    "w": 621,
+    "h": 495
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 621,
+    "h": 495
+   },
+   "sourceSize": {
+    "w": 621,
+    "h": 495
+   },
+   "pivot": {
+    "x": 0.5072463768115942,
+    "y": 0.9575757575757575
+   }
+  }
+ },
+ "meta": {
+  "app": "draw_great_beasts.py",
+  "image": "Makara_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 4968,
+   "h": 4950
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}

@@ -3,6 +3,7 @@
 #if WITH_DEV_AUTOMATION_TESTS
 
 #include "Bullet.h"
+#include "EnemyRoster.h"
 #include "KaveriBosses.h"
 #include "LevelTiles.h"
 #include "PaperFlipbookComponent.h"
@@ -583,12 +584,31 @@ bool FKaveriBossFightTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriBossesTest, "Kaveri.Play.EachBoss", KaveriPlayTests::Flags)
+// A run for the first ten levels and one for the later ones, so that neither takes too long
+static TArray<TSubclassOf<AKaveriBoss>> GetBosses(const FString& Levels)
+{
+	TArray<TSubclassOf<AKaveriBoss>> Bosses;
+	const bool bLater = Levels == TEXT("Later");
+	for (int32 Level = bLater ? 10 : 0; Level < (bLater ? 50 : 10); ++Level)
+	{
+		if (UClass* Boss = EnemyRoster::GetBoss(Level))
+		{
+			Bosses.Add(Boss);
+		}
+	}
+	return Bosses;
+}
+
+IMPLEMENT_COMPLEX_AUTOMATION_TEST(FKaveriBossesTest, "Kaveri.Play.EachBoss", KaveriPlayTests::Flags)
+void FKaveriBossesTest::GetTests(TArray<FString>& Names, TArray<FString>& Commands) const
+{
+	Names = Commands = { TEXT("First"), TEXT("Later") };
+}
+
 bool FKaveriBossesTest::RunTest(const FString& Parameters)
 {
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
-	for (const TSubclassOf<AKaveriBoss>& BossClass : { TSubclassOf<AKaveriBoss>(AYakshaGatekeeper::StaticClass()), TSubclassOf<AKaveriBoss>(AArchivist::StaticClass()),
-		TSubclassOf<AKaveriBoss>(AEclipseWarden::StaticClass()), TSubclassOf<AKaveriBoss>(ADroughtAsura::StaticClass()) })
+	for (const TSubclassOf<AKaveriBoss>& BossClass : GetBosses(Parameters))
 	{
 		const FString Name = BossClass->GetName() + TEXT(": ");
 		P->Start();
@@ -657,7 +677,12 @@ bool FKaveriBossesTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriBossPressureTest, "Kaveri.Play.BossKeepsUpThePressure", KaveriPlayTests::Flags)
+IMPLEMENT_COMPLEX_AUTOMATION_TEST(FKaveriBossPressureTest, "Kaveri.Play.BossKeepsUpThePressure", KaveriPlayTests::Flags)
+void FKaveriBossPressureTest::GetTests(TArray<FString>& Names, TArray<FString>& Commands) const
+{
+	Names = Commands = { TEXT("First"), TEXT("Later") };
+}
+
 bool FKaveriBossPressureTest::RunTest(const FString& Parameters)
 {
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
@@ -672,8 +697,8 @@ bool FKaveriBossPressureTest::RunTest(const FString& Parameters)
 	P->Until(TEXT("walking into the boss hurts her"), 3.0f, []() { return FPlay::Kaveri()->GetCurrentHp() < FPlay::Kaveri()->GetMaxHp(); });
 	P->Release(EKeys::D);
 
-	for (const TSubclassOf<AKaveriBoss>& BossClass : { TSubclassOf<AKaveriBoss>(AYakshaGatekeeper::StaticClass()), TSubclassOf<AKaveriBoss>(AArchivist::StaticClass()),
-		TSubclassOf<AKaveriBoss>(AEclipseWarden::StaticClass()), TSubclassOf<AKaveriBoss>(ADroughtAsura::StaticClass()) })
+	const TArray<TSubclassOf<AKaveriBoss>> Bosses = GetBosses(Parameters);
+	for (const TSubclassOf<AKaveriBoss>& BossClass : Bosses)
 	{
 		const FString Name = BossClass->GetName() + TEXT(": ");
 		P->Start();
@@ -716,7 +741,7 @@ bool FKaveriBossPressureTest::RunTest(const FString& Parameters)
 	P->Wait(8.0f);
 	P->Do([this, P]() { TestTrue(TEXT("The boss doesn't teleport out of its arena"), P->Enemy->GetActorLocation().X - P->StartX < 1100.0f); });
 
-	P->Do([this, AllHits]() { TestTrue(FString::Printf(TEXT("Standing still is punished, 16 hits or more from the four of them (was %d)"), *AllHits), *AllHits >= 16); });
+	P->Do([this, AllHits, Least = 4 * Bosses.Num()]() { TestTrue(FString::Printf(TEXT("Standing still is punished, %d hits or more from all of them (was %d)"), Least, *AllHits), *AllHits >= Least); });
 	P->Finish();
 	return true;
 }

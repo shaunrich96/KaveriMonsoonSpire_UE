@@ -1,0 +1,879 @@
+{
+ "frames": {
+  "Moth_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Idle_01": {
+   "frame": {
+    "x": 388,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Idle_02": {
+   "frame": {
+    "x": 776,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Idle_03": {
+   "frame": {
+    "x": 1164,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Idle_04": {
+   "frame": {
+    "x": 1552,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Idle_05": {
+   "frame": {
+    "x": 1940,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Idle_06": {
+   "frame": {
+    "x": 2328,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Idle_07": {
+   "frame": {
+    "x": 2716,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Attack_00": {
+   "frame": {
+    "x": 0,
+    "y": 308,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Attack_01": {
+   "frame": {
+    "x": 388,
+    "y": 308,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Attack_02": {
+   "frame": {
+    "x": 776,
+    "y": 308,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Attack_03": {
+   "frame": {
+    "x": 1164,
+    "y": 308,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Attack_04": {
+   "frame": {
+    "x": 1552,
+    "y": 308,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Attack_05": {
+   "frame": {
+    "x": 1940,
+    "y": 308,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Attack_06": {
+   "frame": {
+    "x": 2328,
+    "y": 308,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Attack_07": {
+   "frame": {
+    "x": 2716,
+    "y": 308,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Attack_08": {
+   "frame": {
+    "x": 0,
+    "y": 616,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Attack_09": {
+   "frame": {
+    "x": 388,
+    "y": 616,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Attack_10": {
+   "frame": {
+    "x": 776,
+    "y": 616,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Attack_11": {
+   "frame": {
+    "x": 1164,
+    "y": 616,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Attack_12": {
+   "frame": {
+    "x": 1552,
+    "y": 616,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Attack_13": {
+   "frame": {
+    "x": 1940,
+    "y": 616,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Hit_00": {
+   "frame": {
+    "x": 2328,
+    "y": 616,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Hit_01": {
+   "frame": {
+    "x": 2716,
+    "y": 616,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Hit_02": {
+   "frame": {
+    "x": 0,
+    "y": 924,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Hit_03": {
+   "frame": {
+    "x": 388,
+    "y": 924,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Hit_04": {
+   "frame": {
+    "x": 776,
+    "y": 924,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Defeat_00": {
+   "frame": {
+    "x": 1164,
+    "y": 924,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Defeat_01": {
+   "frame": {
+    "x": 1552,
+    "y": 924,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Defeat_02": {
+   "frame": {
+    "x": 1940,
+    "y": 924,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Defeat_03": {
+   "frame": {
+    "x": 2328,
+    "y": 924,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Defeat_04": {
+   "frame": {
+    "x": 2716,
+    "y": 924,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Defeat_05": {
+   "frame": {
+    "x": 0,
+    "y": 1232,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Defeat_06": {
+   "frame": {
+    "x": 388,
+    "y": 1232,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Defeat_07": {
+   "frame": {
+    "x": 776,
+    "y": 1232,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  },
+  "Moth_Defeat_08": {
+   "frame": {
+    "x": 1164,
+    "y": 1232,
+    "w": 388,
+    "h": 308
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 388,
+    "h": 308
+   },
+   "sourceSize": {
+    "w": 388,
+    "h": 308
+   },
+   "pivot": {
+    "x": 0.4329896907216495,
+    "y": 0.6753246753246753
+   }
+  }
+ },
+ "meta": {
+  "app": "draw_beasts.py",
+  "image": "Moth_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 3104,
+   "h": 1540
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}

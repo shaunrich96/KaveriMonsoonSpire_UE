@@ -1,0 +1,1071 @@
+{
+ "frames": {
+  "Boar_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Idle_01": {
+   "frame": {
+    "x": 348,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Idle_02": {
+   "frame": {
+    "x": 696,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Idle_03": {
+   "frame": {
+    "x": 1044,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Idle_04": {
+   "frame": {
+    "x": 1392,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Idle_05": {
+   "frame": {
+    "x": 1740,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Idle_06": {
+   "frame": {
+    "x": 2088,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Idle_07": {
+   "frame": {
+    "x": 2436,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Move_00": {
+   "frame": {
+    "x": 0,
+    "y": 172,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Move_01": {
+   "frame": {
+    "x": 348,
+    "y": 172,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Move_02": {
+   "frame": {
+    "x": 696,
+    "y": 172,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Move_03": {
+   "frame": {
+    "x": 1044,
+    "y": 172,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Move_04": {
+   "frame": {
+    "x": 1392,
+    "y": 172,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Move_05": {
+   "frame": {
+    "x": 1740,
+    "y": 172,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Move_06": {
+   "frame": {
+    "x": 2088,
+    "y": 172,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Move_07": {
+   "frame": {
+    "x": 2436,
+    "y": 172,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Attack_00": {
+   "frame": {
+    "x": 0,
+    "y": 344,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Attack_01": {
+   "frame": {
+    "x": 348,
+    "y": 344,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Attack_02": {
+   "frame": {
+    "x": 696,
+    "y": 344,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Attack_03": {
+   "frame": {
+    "x": 1044,
+    "y": 344,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Attack_04": {
+   "frame": {
+    "x": 1392,
+    "y": 344,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Attack_05": {
+   "frame": {
+    "x": 1740,
+    "y": 344,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Attack_06": {
+   "frame": {
+    "x": 2088,
+    "y": 344,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Attack_07": {
+   "frame": {
+    "x": 2436,
+    "y": 344,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Attack_08": {
+   "frame": {
+    "x": 0,
+    "y": 516,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Attack_09": {
+   "frame": {
+    "x": 348,
+    "y": 516,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Attack_10": {
+   "frame": {
+    "x": 696,
+    "y": 516,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Attack_11": {
+   "frame": {
+    "x": 1044,
+    "y": 516,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Attack_12": {
+   "frame": {
+    "x": 1392,
+    "y": 516,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Attack_13": {
+   "frame": {
+    "x": 1740,
+    "y": 516,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Hit_00": {
+   "frame": {
+    "x": 2088,
+    "y": 516,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Hit_01": {
+   "frame": {
+    "x": 2436,
+    "y": 516,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Hit_02": {
+   "frame": {
+    "x": 0,
+    "y": 688,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Hit_03": {
+   "frame": {
+    "x": 348,
+    "y": 688,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Hit_04": {
+   "frame": {
+    "x": 696,
+    "y": 688,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Defeat_00": {
+   "frame": {
+    "x": 1044,
+    "y": 688,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Defeat_01": {
+   "frame": {
+    "x": 1392,
+    "y": 688,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Defeat_02": {
+   "frame": {
+    "x": 1740,
+    "y": 688,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Defeat_03": {
+   "frame": {
+    "x": 2088,
+    "y": 688,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Defeat_04": {
+   "frame": {
+    "x": 2436,
+    "y": 688,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Defeat_05": {
+   "frame": {
+    "x": 0,
+    "y": 860,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Defeat_06": {
+   "frame": {
+    "x": 348,
+    "y": 860,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Defeat_07": {
+   "frame": {
+    "x": 696,
+    "y": 860,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  },
+  "Boar_Defeat_08": {
+   "frame": {
+    "x": 1044,
+    "y": 860,
+    "w": 348,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 348,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 348,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.9302325581395349
+   }
+  }
+ },
+ "meta": {
+  "app": "draw_beasts.py",
+  "image": "Boar_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2784,
+   "h": 1032
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}

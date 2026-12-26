@@ -1,0 +1,1071 @@
+{
+ "frames": {
+  "Drummer_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Idle_01": {
+   "frame": {
+    "x": 272,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Idle_02": {
+   "frame": {
+    "x": 544,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Idle_03": {
+   "frame": {
+    "x": 816,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Idle_04": {
+   "frame": {
+    "x": 1088,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Idle_05": {
+   "frame": {
+    "x": 1360,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Idle_06": {
+   "frame": {
+    "x": 1632,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Idle_07": {
+   "frame": {
+    "x": 1904,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Move_00": {
+   "frame": {
+    "x": 0,
+    "y": 272,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Move_01": {
+   "frame": {
+    "x": 272,
+    "y": 272,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Move_02": {
+   "frame": {
+    "x": 544,
+    "y": 272,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Move_03": {
+   "frame": {
+    "x": 816,
+    "y": 272,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Move_04": {
+   "frame": {
+    "x": 1088,
+    "y": 272,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Move_05": {
+   "frame": {
+    "x": 1360,
+    "y": 272,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Move_06": {
+   "frame": {
+    "x": 1632,
+    "y": 272,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Move_07": {
+   "frame": {
+    "x": 1904,
+    "y": 272,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Attack_00": {
+   "frame": {
+    "x": 0,
+    "y": 544,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Attack_01": {
+   "frame": {
+    "x": 272,
+    "y": 544,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Attack_02": {
+   "frame": {
+    "x": 544,
+    "y": 544,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Attack_03": {
+   "frame": {
+    "x": 816,
+    "y": 544,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Attack_04": {
+   "frame": {
+    "x": 1088,
+    "y": 544,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Attack_05": {
+   "frame": {
+    "x": 1360,
+    "y": 544,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Attack_06": {
+   "frame": {
+    "x": 1632,
+    "y": 544,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Attack_07": {
+   "frame": {
+    "x": 1904,
+    "y": 544,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Attack_08": {
+   "frame": {
+    "x": 0,
+    "y": 816,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Attack_09": {
+   "frame": {
+    "x": 272,
+    "y": 816,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Attack_10": {
+   "frame": {
+    "x": 544,
+    "y": 816,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Attack_11": {
+   "frame": {
+    "x": 816,
+    "y": 816,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Attack_12": {
+   "frame": {
+    "x": 1088,
+    "y": 816,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Attack_13": {
+   "frame": {
+    "x": 1360,
+    "y": 816,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Hit_00": {
+   "frame": {
+    "x": 1632,
+    "y": 816,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Hit_01": {
+   "frame": {
+    "x": 1904,
+    "y": 816,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Hit_02": {
+   "frame": {
+    "x": 0,
+    "y": 1088,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Hit_03": {
+   "frame": {
+    "x": 272,
+    "y": 1088,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Hit_04": {
+   "frame": {
+    "x": 544,
+    "y": 1088,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Defeat_00": {
+   "frame": {
+    "x": 816,
+    "y": 1088,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Defeat_01": {
+   "frame": {
+    "x": 1088,
+    "y": 1088,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Defeat_02": {
+   "frame": {
+    "x": 1360,
+    "y": 1088,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Defeat_03": {
+   "frame": {
+    "x": 1632,
+    "y": 1088,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Defeat_04": {
+   "frame": {
+    "x": 1904,
+    "y": 1088,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Defeat_05": {
+   "frame": {
+    "x": 0,
+    "y": 1360,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Defeat_06": {
+   "frame": {
+    "x": 272,
+    "y": 1360,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Defeat_07": {
+   "frame": {
+    "x": 544,
+    "y": 1360,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  },
+  "Drummer_Defeat_08": {
+   "frame": {
+    "x": 816,
+    "y": 1360,
+    "w": 272,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 272,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 272,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5441176470588235,
+    "y": 0.9705882352941176
+   }
+  }
+ },
+ "meta": {
+  "app": "draw_beasts.py",
+  "image": "Drummer_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2176,
+   "h": 1632
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}

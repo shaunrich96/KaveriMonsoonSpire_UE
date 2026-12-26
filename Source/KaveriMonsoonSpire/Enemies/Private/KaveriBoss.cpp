@@ -1,14 +1,17 @@
 #include "KaveriBoss.h"
 #include "Bullet.h"
+#include "EnemyAI.h"
 #include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
 #include "KaveriMusicManager.h"
+#include "LevelTraps.h"
 #include "PaperFlipbook.h"
 #include "PaperFlipbookComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SphereComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/DamageEvents.h"
 #include "Particles/ParticleSystemComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
@@ -154,6 +157,7 @@ void AKaveriBoss::LoadFlipbooks()
 void AKaveriBoss::PlayAnim(EBossAnim Anim)
 {
 	CurrentAnim = Anim;
+	Sprite->SetPlayRate(1.0f);
 
 	UPaperFlipbook* const* Found = LoadedFlipbooks.Find(Anim);
 	if (!Found)
@@ -194,7 +198,7 @@ void AKaveriBoss::UpdateAnim()
 
 	if (TargetPlayer)
 	{
-		const float ToPlayer = TargetPlayer->GetActorLocation().X - GetActorLocation().X;
+		const float ToPlayer = IsRushing() ? RushWay * 100.0f : TargetPlayer->GetActorLocation().X - GetActorLocation().X;
 		if (FMath::Abs(ToPlayer) > 5.0f)
 		{
 			Sprite->SetRelativeRotation(FRotator(0.0f, ToPlayer > 0.0f ? 180.0f : 0.0f, 0.0f));
@@ -204,9 +208,11 @@ void AKaveriBoss::UpdateAnim()
 
 EBossAnim AKaveriBoss::GetAttackAnim(const FString& AttackName)
 {
-	if (AttackName.Contains(TEXT("Melee")) || AttackName.Contains(TEXT("TeleportStrike")))
+	if (AttackName.Contains(TEXT("Melee")) || AttackName.Contains(TEXT("TeleportStrike")) || AttackName.Contains(TEXT("Charge"))
+		|| AttackName.Contains(TEXT("Sweep")))
 		return EBossAnim::Strike;
-	if (AttackName.Contains(TEXT("GroundSlam")) || AttackName.Contains(TEXT("GroundWave")) || AttackName.Contains(TEXT("MeteorRain")))
+	if (AttackName.Contains(TEXT("GroundSlam")) || AttackName.Contains(TEXT("GroundWave")) || AttackName.Contains(TEXT("MeteorRain"))
+		|| AttackName.Contains(TEXT("Leap")) || AttackName.Contains(TEXT("Eruption")))
 		return EBossAnim::Slam;
 	return EBossAnim::Cast;
 }
@@ -257,10 +263,17 @@ void AKaveriBoss::UpdateBoss(float DeltaSeconds)
 	UpdateVolleys(DeltaSeconds);
 	HurtOnTouch();
 
+	// Solid again once she is out of its way
+	if (bLetsHerThrough && !IsRushing() && !IsTouchingHer(0.0f))
+	{
+		bLetsHerThrough = false;
+		GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Pawn, ECR_Block);
+	}
+
 	TeleportTimer += DeltaSeconds;
 
 	// Move to a new spot now and then, but never in the middle of an attack
-	if (bCanTeleport && !bWindingUp && TeleportTimer >= TeleportCooldown)
+	if (bCanTeleport && !bWindingUp && !IsRushing() && TeleportTimer >= TeleportCooldown)
 	{
 		TeleportToRandomPosition();
 	}
@@ -290,15 +303,19 @@ void AKaveriBoss::HurtOnTouch()
 		return;
 
 	// The bodies stop each other, so nearly touching counts
-	constexpr float Margin = 6.0f;
-	const UCapsuleComponent* Mine = GetCapsuleComponent();
-	const UCapsuleComponent* Hers = TargetPlayer->GetCapsuleComponent();
-	const FVector Away = TargetPlayer->GetActorLocation() - GetActorLocation();
-	if (FMath::Abs(Away.X) < Mine->GetScaledCapsuleRadius() + Hers->GetScaledCapsuleRadius() + Margin
-		&& FMath::Abs(Away.Z) < Mine->GetScaledCapsuleHalfHeight() + Hers->GetScaledCapsuleHalfHeight() + Margin)
+	if (IsTouchingHer(6.0f))
 	{
 		TargetPlayer->TakeKaveriDamage(ContactDamage);
 	}
+}
+
+bool AKaveriBoss::IsTouchingHer(float Margin) const
+{
+	const UCapsuleComponent* Mine = GetCapsuleComponent();
+	const UCapsuleComponent* Hers = TargetPlayer->GetCapsuleComponent();
+	const FVector Away = TargetPlayer->GetActorLocation() - GetActorLocation();
+	return FMath::Abs(Away.X) < Mine->GetScaledCapsuleRadius() + Hers->GetScaledCapsuleRadius() + Margin
+		&& FMath::Abs(Away.Z) < Mine->GetScaledCapsuleHalfHeight() + Hers->GetScaledCapsuleHalfHeight() + Margin;
 }
 
 void AKaveriBoss::MoveTowardsTarget(float DeltaSeconds)
@@ -314,7 +331,11 @@ void AKaveriBoss::MoveTowardsTarget(float DeltaSeconds)
 
 void AKaveriBoss::UpdateState(float DeltaSeconds)
 {
-	if (!bIsTransitioning)
+	if (IsRushing())
+	{
+		UpdateRush(DeltaSeconds);
+	}
+	else if (!bIsTransitioning)
 	{
 		Super::UpdateState(DeltaSeconds);
 	}
@@ -404,6 +425,7 @@ void AKaveriBoss::StartPhaseTransition(EBossPhase NextPhase)
 		return;
 
 	CancelWindup();
+	StopRush();
 	VolleysLeft = 0;
 	bIsTransitioning = true;
 	bIsStunned = true;
@@ -487,6 +509,15 @@ void AKaveriBoss::SelectNextAttack()
 		if (VolleysLeft > 0 && IsShotAttack(Attack.AttackName))
 			continue;
 
+		if (Attack.AttackName.Contains(TEXT("Summon")) && !HasRoomForHelpers())
+			continue;
+
+		// At the end of its arena there is nowhere to run to
+		if ((Attack.AttackName.Contains(TEXT("Charge")) || Attack.AttackName.Contains(TEXT("Leap")))
+			&& FMath::Abs(GetActorLocation().X - ArenaCenter.X) > TeleportRange - 50.0f
+			&& (GetActorLocation().X - ArenaCenter.X) * (TargetPlayer->GetActorLocation().X - GetActorLocation().X) > 0.0f)
+			continue;
+
 		CurrentAttackIndex = (Index + 1) % Attacks.Num();
 		AttackTimer = 0.0f;
 		NextAttackDelay = FMath::Clamp(Attack.Cooldown, MinTimeBetweenAttacks, MaxTimeBetweenAttacks);
@@ -500,6 +531,7 @@ void AKaveriBoss::SelectNextAttack()
 		bWindingUp = true;
 		WindupTimer = AttackWindupTime;
 		PlayAnim(GetAttackAnim(Attack.AttackName));
+		Sprite->SetPlayRate(0.6f / FMath::Max(AttackWindupTime, 0.1f)); // the blow is drawn 0.6 seconds in
 		return;
 	}
 }
@@ -540,6 +572,14 @@ void AKaveriBoss::PerformAttack(const FBossAttackPattern& Attack)
 	{
 		HitTarget(Attack, true);
 	}
+	else if (Attack.AttackName.Contains(TEXT("Charge")) || Attack.AttackName.Contains(TEXT("Leap")))
+	{
+		StartRush(Attack);
+	}
+	else if (Attack.AttackName.Contains(TEXT("Summon")))
+	{
+		SummonHelpers(Attack);
+	}
 	else if (IsShotAttack(Attack.AttackName))
 	{
 		SpawnProjectiles(Attack);
@@ -551,7 +591,7 @@ void AKaveriBoss::PerformAttack(const FBossAttackPattern& Attack)
 
 bool AKaveriBoss::IsShotAttack(const FString& AttackName)
 {
-	for (const TCHAR* Kind : { TEXT("Shockwave"), TEXT("MeteorRain"), TEXT("Wheel"), TEXT("GroundWave"), TEXT("Lanes") })
+	for (const TCHAR* Kind : { TEXT("Shockwave"), TEXT("MeteorRain"), TEXT("Wheel"), TEXT("GroundWave"), TEXT("Lanes"), TEXT("Eruption"), TEXT("Sweep") })
 	{
 		if (AttackName.Contains(Kind))
 			return true;
@@ -584,6 +624,12 @@ void AKaveriBoss::SpawnProjectiles(const FBossAttackPattern& Attack, int32 Volle
 	const float Side = TargetLocation.X < Center.X ? -1.0f : 1.0f;
 	const FVector Aim = (TargetLocation - Center).GetSafeNormal();
 
+	if (Attack.AttackName.Contains(TEXT("Eruption")))
+	{
+		Erupt(Attack, Volley);
+		return;
+	}
+
 	if (Attack.AttackName.Contains(TEXT("GroundWave")))
 	{
 		// Runs along the floor to both sides. Jump over it
@@ -591,6 +637,13 @@ void AKaveriBoss::SpawnProjectiles(const FBossAttackPattern& Attack, int32 Volle
 		{
 			SpawnShot(Attack, FVector(Center.X, Center.Y, FloorZ + 45.0f), FVector(Way, 0.0f, 0.0f), Volley);
 		}
+		return;
+	}
+
+	if (Attack.AttackName.Contains(TEXT("Sweep")))
+	{
+		// Low, one after the other, on her side only
+		SpawnShot(Attack, FVector(Center.X, Center.Y, FloorZ + 40.0f), FVector(Side, 0.0f, 0.0f), 0);
 		return;
 	}
 
@@ -650,10 +703,11 @@ void AKaveriBoss::SpawnShot(const FBossAttackPattern& Attack, const FVector& Loc
 		if (bUseDefault)
 		{
 			const bool bRolls = Attack.AttackName.Contains(TEXT("GroundWave"));
-			const EEnemyShot Kind = bRolls || ShotKinds.Num() == 0 ? EEnemyShot::Wheel : ShotKinds[ColorIndex % ShotKinds.Num()];
+			const bool bErupts = Attack.AttackName.Contains(TEXT("Eruption"));
+			const EEnemyShot Kind = bErupts ? EruptionKind : bRolls || ShotKinds.Num() == 0 ? WaveKind : ShotKinds[ColorIndex % ShotKinds.Num()];
 			constexpr float Lifetime = 3.0f;
 			const bool bHasPicture = FEnemyShot::Dress(Bullet, Kind);
-			if (!bRolls)
+			if (!bRolls && !bErupts)
 			{
 				// The attack sets the path, so the shot must not fall or weave off it
 				Bullet->SetMotion(EBulletMotion::Straight, Lifetime, Bullet->CollisionComponent->GetUnscaledSphereRadius());
@@ -669,6 +723,134 @@ void AKaveriBoss::SpawnShot(const FBossAttackPattern& Attack, const FVector& Loc
 		if (UPrimitiveComponent* RootComp = Cast<UPrimitiveComponent>(Projectile->GetRootComponent()))
 		{
 			RootComp->SetPhysicsLinearVelocity(Direction * Attack.ProjectileSpeed);
+		}
+	}
+}
+
+void AKaveriBoss::Erupt(const FBossAttackPattern& Attack, int32 Volley)
+{
+	// Rounds come in pairs: one shows where the floor will break, the next breaks it
+	if (Volley % 2 == 1)
+	{
+		for (const FVector& Place : MarkedPlaces)
+		{
+			SpawnShot(Attack, Place + FVector(0.0f, 0.0f, 15.0f), FVector(0.0f, 0.0f, 1.0f), Volley);
+		}
+		return;
+	}
+
+	MarkedPlaces.Reset();
+	const FVector Hers = TargetPlayer->GetActorLocation();
+	const float Ahead = TargetPlayer->GetVelocity().X * 0.35f;
+	const FCollisionQueryParams Params(SCENE_QUERY_STAT(BossEruption), false, this);
+	for (int32 i = 0; i < Attack.ProjectileCount; ++i)
+	{
+		constexpr float Gap = 200.0f; // she fits between two of them
+		const FVector Above(Hers.X + Ahead + (i - (Attack.ProjectileCount - 1) / 2.0f) * Gap, Hers.Y, Hers.Z);
+		FHitResult Floor;
+		if (GetWorld()->LineTraceSingleByObjectType(Floor, Above, Above - FVector(0.0f, 0.0f, 900.0f), FCollisionObjectQueryParams(ECC_WorldStatic), Params)
+			&& !Floor.bStartPenetrating && !Cast<ASpikePit>(Floor.GetActor()))
+		{
+			MarkedPlaces.Add(Floor.ImpactPoint);
+			FEnemyShot::PlayEffect(GetWorld(), TEXT("Warn"), Floor.ImpactPoint + FVector(0.0f, 0.0f, 12.0f));
+		}
+	}
+}
+
+void AKaveriBoss::StartRush(const FBossAttackPattern& Attack)
+{
+	if (!TargetPlayer)
+		return;
+
+	const float Here = GetActorLocation().X;
+	const float Hers = TargetPlayer->GetActorLocation().X;
+	RushAttack = Attack;
+	RushWay = Hers < Here ? -1.0f : 1.0f;
+
+	// Not past the ends of the arena, where there are pits. She isn't pushed along, only hurt
+	const bool bLeaps = Attack.AttackName.Contains(TEXT("Leap"));
+	RushTo = FMath::Clamp(bLeaps ? Hers : Hers + RushWay * 380.0f, ArenaCenter.X - TeleportRange, ArenaCenter.X + TeleportRange);
+	if ((RushTo - Here) * RushWay <= 0.0f && !bLeaps)
+		return;
+
+	bLetsHerThrough = true;
+	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
+	if (bLeaps)
+	{
+		constexpr float Time = 0.85f;
+		RushTime = RushTimeLeft = Time + 1.0f; // it ends when it lands
+		LaunchCharacter(FVector((RushTo - Here) / Time, 0.0f, -0.5f * GetCharacterMovement()->GetGravityZ() * Time), true, true);
+	}
+	else
+	{
+		const float Speed = FMath::Max(Attack.ProjectileSpeed, 100.0f);
+		RushTime = RushTimeLeft = FMath::Abs(RushTo - Here) / Speed + 0.5f;
+		GetCharacterMovement()->MaxWalkSpeed = Speed;
+	}
+}
+
+void AKaveriBoss::UpdateRush(float DeltaSeconds)
+{
+	RushTimeLeft -= DeltaSeconds;
+	const float Elapsed = RushTime - RushTimeLeft;
+	if (RushAttack.AttackName.Contains(TEXT("Leap")))
+	{
+		if (Elapsed > 0.2f && GetCharacterMovement()->IsMovingOnGround())
+		{
+			// The floor shakes where it lands
+			HitTarget(RushAttack, true);
+			FBossAttackPattern Wave = RushAttack;
+			Wave.AttackName = TEXT("GroundWave");
+			SpawnProjectiles(Wave);
+			StopRush();
+		}
+		return;
+	}
+
+	const bool bBlocked = Elapsed > 0.3f && FMath::Abs(GetVelocity().X) < 40.0f;
+	if (bBlocked || RushTimeLeft <= 0.0f || (RushTo - GetActorLocation().X) * RushWay <= 0.0f)
+	{
+		StopRush();
+		return;
+	}
+	AddMovementInput(FVector(RushWay, 0.0f, 0.0f), 1.0f);
+}
+
+void AKaveriBoss::StopRush()
+{
+	if (IsRushing())
+	{
+		RushTimeLeft = 0.0f;
+		GetCharacterMovement()->MaxWalkSpeed = MoveSpeed;
+	}
+}
+
+bool AKaveriBoss::HasRoomForHelpers() const
+{
+	int32 Alive = 0;
+	for (const TWeakObjectPtr<AEnemyAI>& Helper : Helpers)
+	{
+		Alive += Helper.IsValid() && !Helper->bIsDead;
+	}
+	return Alive < 2;
+}
+
+void AKaveriBoss::SummonHelpers(const FBossAttackPattern& Attack)
+{
+	// As much tougher as this boss was made
+	const AKaveriBoss* Untouched = GetClass()->GetDefaultObject<AKaveriBoss>();
+	const float HealthFactor = Untouched->MaxHealth > 0 ? (float)MaxHealth / Untouched->MaxHealth : 1.0f;
+	const float FloorZ = GetActorLocation().Z - GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+	for (int32 i = 0; i < Attack.ProjectileCount && HasRoomForHelpers(); ++i)
+	{
+		const float Side = i % 2 == 0 ? 1.0f : -1.0f;
+		const float X = FMath::Clamp(GetActorLocation().X + Side * 280.0f, ArenaCenter.X - TeleportRange, ArenaCenter.X + TeleportRange);
+		if (AEnemyAI* Helper = AEnemyAI::Summon(GetWorld(), SummonType, FVector(X, GetActorLocation().Y, FloorZ + 100.0f), HealthFactor))
+		{
+			Helper->RaindropValue = 0; // no harvest from a long fight
+			Helper->ItemDropChance = 0.0f;
+			Helpers.Add(Helper);
+			FEnemyShot::PlayEffect(GetWorld(), TEXT("BigBurst"), Helper->GetActorLocation());
 		}
 	}
 }
@@ -737,6 +919,7 @@ void AKaveriBoss::EnterEnragedState()
 		return;
 
 	CancelWindup();
+	StopRush();
 	VolleysLeft = 0;
 	CurrentPhase = EBossPhase::Enraged;
 	bIsTransitioning = true;
@@ -772,6 +955,7 @@ void AKaveriBoss::ApplyHit(int32 Damage, FVector KnockbackDirection, float Knock
 void AKaveriBoss::Die()
 {
 	CancelWindup();
+	StopRush();
 	VolleysLeft = 0;
 	CurrentPhase = EBossPhase::Defeated;
 	Super::Die();
@@ -783,6 +967,15 @@ void AKaveriBoss::Die()
 		if (It->GetOwner() == this)
 		{
 			It->Break();
+		}
+	}
+
+	// Its helpers go with it
+	for (const TWeakObjectPtr<AEnemyAI>& Helper : Helpers)
+	{
+		if (Helper.IsValid() && !Helper->bIsDead)
+		{
+			Helper->TakeDamage(Helper->CurrentHp, FDamageEvent(), nullptr, nullptr);
 		}
 	}
 

@@ -78,6 +78,12 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Animation")
 	EEnemyAnim GetAnim() const { return CurrentAnim; }
 
+	virtual void BecomeType(EEnemyType Type) override;
+
+	// For enemies that appear during play, such as a boss's helpers. Clearing a level removes them by this tag
+	static const FName SummonedTag;
+	static AEnemyAI* Summon(UWorld* World, EEnemyType Type, const FVector& Location, float HealthFactor = 1.0f, float SpeedFactor = 1.0f);
+
 	virtual float TakeDamage(float Amount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 
 protected:
@@ -105,6 +111,39 @@ private:
 	void Patrol(float DeltaSeconds);
 	bool HasFloorAhead(int32 Way) const;
 	bool FellIntoPit() const;
+	void TakeShape();
+	bool Floats() const;
+	void WaitForReach(bool bCanReach);
+	float GetWayToHer() const;
+	bool IsOnHerFloor() const;
+	bool HasFloorAt(float X, float Z) const;
+	void HurtOnTouch();
+
+	void CrabBehavior();
+	void HarpoonerBehavior();
+	void KingfisherBehavior();
+	void CobraBehavior();
+	void BoarBehavior();
+	void GhostBehavior();
+	void DrummerBehavior();
+	void LeaperBehavior();
+	void LamplingBehavior();
+	void MothBehavior();
+	void PuppetBehavior();
+	void HuskBehavior();
+	void LeapAtHer();
+	void Burst();
+	bool FindBlinkPlace(FVector& Place) const;
+
+	// How long a charge, a dive or a fuse still lasts
+	float ActionTimeLeft = 0.0f;
+	float ActionTime = 0.0f;
+	float ActionWay = 1.0f;
+	FVector ActionFrom = FVector::ZeroVector;
+	FVector ActionTo = FVector::ZeroVector;
+	bool bBlinked = false;
+	bool bTypeSet = false;
+
 	void ImpBehavior();
 	void GuardBehavior();
 	void SpiritBehavior();

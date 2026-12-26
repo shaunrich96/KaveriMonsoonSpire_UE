@@ -174,5 +174,341 @@
     "loop": false
    }
   }
+ },
+ "Crocodile": {
+  "cell": [
+   732,
+   363
+  ],
+  "pivot_px": [
+   366,
+   333
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 12,
+    "fps": 15,
+    "loop": true
+   },
+   "Strike": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Slam": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Cast": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Rage": {
+    "frames": 8,
+    "fps": 15,
+    "loop": true
+   },
+   "Defeat": {
+    "frames": 12,
+    "fps": 15,
+    "loop": false
+   }
+  }
+ },
+ "Makara": {
+  "cell": [
+   621,
+   495
+  ],
+  "pivot_px": [
+   315,
+   474
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 12,
+    "fps": 15,
+    "loop": true
+   },
+   "Strike": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Slam": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Cast": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Rage": {
+    "frames": 8,
+    "fps": 15,
+    "loop": true
+   },
+   "Defeat": {
+    "frames": 12,
+    "fps": 15,
+    "loop": false
+   }
+  }
+ },
+ "Vetala": {
+  "cell": [
+   453,
+   552
+  ],
+  "pivot_px": [
+   237,
+   546
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 12,
+    "fps": 15,
+    "loop": true
+   },
+   "Strike": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Slam": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Cast": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Rage": {
+    "frames": 8,
+    "fps": 15,
+    "loop": true
+   },
+   "Defeat": {
+    "frames": 12,
+    "fps": 15,
+    "loop": false
+   }
+  }
+ },
+ "Banyan": {
+  "cell": [
+   690,
+   603
+  ],
+  "pivot_px": [
+   345,
+   576
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 12,
+    "fps": 15,
+    "loop": true
+   },
+   "Strike": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Slam": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Cast": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Rage": {
+    "frames": 8,
+    "fps": 15,
+    "loop": true
+   },
+   "Defeat": {
+    "frames": 12,
+    "fps": 15,
+    "loop": false
+   }
+  }
+ },
+ "Chariot": {
+  "cell": [
+   507,
+   594
+  ],
+  "pivot_px": [
+   276,
+   564
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 12,
+    "fps": 15,
+    "loop": true
+   },
+   "Strike": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Slam": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Cast": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Rage": {
+    "frames": 8,
+    "fps": 15,
+    "loop": true
+   },
+   "Defeat": {
+    "frames": 12,
+    "fps": 15,
+    "loop": false
+   }
+  }
+ },
+ "BronzeYali": {
+  "cell": [
+   579,
+   411
+  ],
+  "pivot_px": [
+   276,
+   402
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 12,
+    "fps": 15,
+    "loop": true
+   },
+   "Strike": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Slam": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Cast": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Rage": {
+    "frames": 8,
+    "fps": 15,
+    "loop": true
+   },
+   "Defeat": {
+    "frames": 12,
+    "fps": 15,
+    "loop": false
+   }
+  }
+ },
+ "Puppeteer": {
+  "cell": [
+   717,
+   507
+  ],
+  "pivot_px": [
+   357,
+   477
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 12,
+    "fps": 15,
+    "loop": true
+   },
+   "Strike": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Slam": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Cast": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Rage": {
+    "frames": 8,
+    "fps": 15,
+    "loop": true
+   },
+   "Defeat": {
+    "frames": 12,
+    "fps": 15,
+    "loop": false
+   }
+  }
+ },
+ "Serpent": {
+  "cell": [
+   696,
+   597
+  ],
+  "pivot_px": [
+   306,
+   585
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 12,
+    "fps": 15,
+    "loop": true
+   },
+   "Strike": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Slam": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Cast": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Rage": {
+    "frames": 8,
+    "fps": 15,
+    "loop": true
+   },
+   "Defeat": {
+    "frames": 12,
+    "fps": 15,
+    "loop": false
+   }
+  }
  }
 }

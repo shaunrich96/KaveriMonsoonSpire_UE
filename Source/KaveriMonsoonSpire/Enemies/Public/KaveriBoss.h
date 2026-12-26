@@ -1,10 +1,12 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "EnemyBase.h"
 #include "EnemyShot.h"
 #include "KaveriEnemy.h"
 #include "KaveriBoss.generated.h"
 
+class AEnemyAI;
 class UPaperFlipbook;
 class UParticleSystemComponent;
 class UPrimitiveComponent;
@@ -154,6 +156,17 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
 	TArray<EEnemyShot> ShotKinds = { EEnemyShot::Ember };
 
+	// What runs along the floor in a GroundWave, and what breaks out of it in an Eruption
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
+	EEnemyShot WaveKind = EEnemyShot::Wheel;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
+	EEnemyShot EruptionKind = EEnemyShot::Root;
+
+	// Who comes to help in a Summon
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
+	EEnemyType SummonType = EEnemyType::Puppet;
+
 	// The colors of the plain shots that stand in for missing art, taken in turn
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
 	TArray<FLinearColor> ShotColors = { FLinearColor::Red };
@@ -228,6 +241,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Animation")
 	bool HasAnim(EBossAnim Anim) const { return LoadedFlipbooks.Contains(Anim); }
 
+	// Running or leaping across the arena
+	UFUNCTION(BlueprintPure, Category = "Boss")
+	bool IsRushing() const { return RushTimeLeft > 0.0f; }
+
 	virtual void ApplyHit(int32 Damage, FVector KnockbackDirection, float KnockbackForce) override;
 	virtual void Die() override;
 
@@ -256,6 +273,27 @@ private:
 	FBossAttackPattern VolleyAttack;
 	int32 VolleysLeft = 0;
 	float VolleyTimer = 0.0f;
+
+	// Charge and Leap
+	FBossAttackPattern RushAttack;
+	float RushTimeLeft = 0.0f;
+	float RushTime = 0.0f;
+	float RushTo = 0.0f;
+	float RushWay = 1.0f;
+	bool bLetsHerThrough = false;
+
+	bool IsTouchingHer(float Margin) const;
+	void StartRush(const FBossAttackPattern& Attack);
+	void UpdateRush(float DeltaSeconds);
+	void StopRush();
+
+	// Where the floor is about to break open
+	TArray<FVector> MarkedPlaces;
+	void Erupt(const FBossAttackPattern& Attack, int32 Volley);
+
+	TArray<TWeakObjectPtr<AEnemyAI>> Helpers;
+	bool HasRoomForHelpers() const;
+	void SummonHelpers(const FBossAttackPattern& Attack);
 
 	EBossAnim CurrentAnim = EBossAnim::Idle;
 

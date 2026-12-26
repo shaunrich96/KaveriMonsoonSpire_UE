@@ -200,5 +200,560 @@
     "loop": false
    }
   }
+ },
+ "Crab": {
+  "cell": [
+   344,
+   176
+  ],
+  "pivot_px": [
+   172,
+   168
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 8,
+    "fps": 10,
+    "loop": true
+   },
+   "Move": {
+    "frames": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "Attack": {
+    "frames": 14,
+    "fps": 20,
+    "loop": false
+   },
+   "Hit": {
+    "frames": 5,
+    "fps": 16,
+    "loop": false
+   },
+   "Defeat": {
+    "frames": 9,
+    "fps": 20,
+    "loop": false
+   }
+  }
+ },
+ "Harpooner": {
+  "cell": [
+   304,
+   232
+  ],
+  "pivot_px": [
+   140,
+   224
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 8,
+    "fps": 10,
+    "loop": true
+   },
+   "Move": {
+    "frames": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "Attack": {
+    "frames": 14,
+    "fps": 20,
+    "loop": false
+   },
+   "Hit": {
+    "frames": 5,
+    "fps": 16,
+    "loop": false
+   },
+   "Defeat": {
+    "frames": 9,
+    "fps": 20,
+    "loop": false
+   }
+  }
+ },
+ "Kingfisher": {
+  "cell": [
+   352,
+   236
+  ],
+  "pivot_px": [
+   160,
+   200
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 8,
+    "fps": 10,
+    "loop": true
+   },
+   "Attack": {
+    "frames": 14,
+    "fps": 20,
+    "loop": false
+   },
+   "Hit": {
+    "frames": 5,
+    "fps": 16,
+    "loop": false
+   },
+   "Defeat": {
+    "frames": 9,
+    "fps": 20,
+    "loop": false
+   }
+  }
+ },
+ "Cobra": {
+  "cell": [
+   320,
+   252
+  ],
+  "pivot_px": [
+   156,
+   244
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 8,
+    "fps": 10,
+    "loop": true
+   },
+   "Attack": {
+    "frames": 14,
+    "fps": 20,
+    "loop": false
+   },
+   "Hit": {
+    "frames": 5,
+    "fps": 16,
+    "loop": false
+   },
+   "Defeat": {
+    "frames": 9,
+    "fps": 20,
+    "loop": false
+   }
+  }
+ },
+ "Boar": {
+  "cell": [
+   348,
+   172
+  ],
+  "pivot_px": [
+   200,
+   160
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 8,
+    "fps": 10,
+    "loop": true
+   },
+   "Move": {
+    "frames": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "Attack": {
+    "frames": 14,
+    "fps": 20,
+    "loop": false
+   },
+   "Hit": {
+    "frames": 5,
+    "fps": 16,
+    "loop": false
+   },
+   "Defeat": {
+    "frames": 9,
+    "fps": 20,
+    "loop": false
+   }
+  }
+ },
+ "Ghost": {
+  "cell": [
+   272,
+   272
+  ],
+  "pivot_px": [
+   124,
+   248
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 8,
+    "fps": 10,
+    "loop": true
+   },
+   "Attack": {
+    "frames": 14,
+    "fps": 20,
+    "loop": false
+   },
+   "Hit": {
+    "frames": 5,
+    "fps": 16,
+    "loop": false
+   },
+   "Defeat": {
+    "frames": 9,
+    "fps": 20,
+    "loop": false
+   }
+  }
+ },
+ "Yali": {
+  "cell": [
+   372,
+   224
+  ],
+  "pivot_px": [
+   168,
+   216
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 8,
+    "fps": 10,
+    "loop": true
+   },
+   "Move": {
+    "frames": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "Attack": {
+    "frames": 14,
+    "fps": 20,
+    "loop": false
+   },
+   "Hit": {
+    "frames": 5,
+    "fps": 16,
+    "loop": false
+   },
+   "Defeat": {
+    "frames": 9,
+    "fps": 20,
+    "loop": false
+   }
+  }
+ },
+ "Drummer": {
+  "cell": [
+   272,
+   272
+  ],
+  "pivot_px": [
+   148,
+   264
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 8,
+    "fps": 10,
+    "loop": true
+   },
+   "Move": {
+    "frames": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "Attack": {
+    "frames": 14,
+    "fps": 20,
+    "loop": false
+   },
+   "Hit": {
+    "frames": 5,
+    "fps": 16,
+    "loop": false
+   },
+   "Defeat": {
+    "frames": 9,
+    "fps": 20,
+    "loop": false
+   }
+  }
+ },
+ "Lampling": {
+  "cell": [
+   224,
+   268
+  ],
+  "pivot_px": [
+   88,
+   260
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 8,
+    "fps": 10,
+    "loop": true
+   },
+   "Move": {
+    "frames": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "Attack": {
+    "frames": 14,
+    "fps": 20,
+    "loop": false
+   },
+   "Hit": {
+    "frames": 5,
+    "fps": 16,
+    "loop": false
+   },
+   "Defeat": {
+    "frames": 9,
+    "fps": 20,
+    "loop": false
+   }
+  }
+ },
+ "Puppet": {
+  "cell": [
+   312,
+   384
+  ],
+  "pivot_px": [
+   200,
+   372
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 8,
+    "fps": 10,
+    "loop": true
+   },
+   "Attack": {
+    "frames": 14,
+    "fps": 20,
+    "loop": false
+   },
+   "Hit": {
+    "frames": 5,
+    "fps": 16,
+    "loop": false
+   },
+   "Defeat": {
+    "frames": 9,
+    "fps": 20,
+    "loop": false
+   }
+  }
+ },
+ "Moth": {
+  "cell": [
+   388,
+   308
+  ],
+  "pivot_px": [
+   168,
+   208
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 8,
+    "fps": 10,
+    "loop": true
+   },
+   "Attack": {
+    "frames": 14,
+    "fps": 20,
+    "loop": false
+   },
+   "Hit": {
+    "frames": 5,
+    "fps": 16,
+    "loop": false
+   },
+   "Defeat": {
+    "frames": 9,
+    "fps": 20,
+    "loop": false
+   }
+  }
+ },
+ "Husk": {
+  "cell": [
+   388,
+   328
+  ],
+  "pivot_px": [
+   208,
+   312
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 8,
+    "fps": 10,
+    "loop": true
+   },
+   "Move": {
+    "frames": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "Attack": {
+    "frames": 14,
+    "fps": 20,
+    "loop": false
+   },
+   "Hit": {
+    "frames": 5,
+    "fps": 16,
+    "loop": false
+   },
+   "Defeat": {
+    "frames": 9,
+    "fps": 20,
+    "loop": false
+   }
+  }
+ },
+ "Shard": {
+  "cell": [
+   208,
+   176
+  ],
+  "pivot_px": [
+   116,
+   164
+  ],
+  "animations": {
+   "Idle": {
+    "frames": 8,
+    "fps": 10,
+    "loop": true
+   },
+   "Move": {
+    "frames": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "Attack": {
+    "frames": 14,
+    "fps": 20,
+    "loop": false
+   },
+   "Hit": {
+    "frames": 5,
+    "fps": 16,
+    "loop": false
+   },
+   "Defeat": {
+    "frames": 9,
+    "fps": 20,
+    "loop": false
+   }
+  }
+ },
+ "Bolt": {
+  "animations": {
+   "Bubble": {
+    "frames": 6,
+    "fps": 12,
+    "loop": true
+   },
+   "Harpoon": {
+    "frames": 4,
+    "fps": 12,
+    "loop": true
+   },
+   "Venom": {
+    "frames": 4,
+    "fps": 14,
+    "loop": true
+   },
+   "Flame": {
+    "frames": 6,
+    "fps": 18,
+    "loop": true
+   },
+   "Beat": {
+    "frames": 4,
+    "fps": 14,
+    "loop": true
+   },
+   "Knife": {
+    "frames": 8,
+    "fps": 24,
+    "loop": true
+   },
+   "Dust": {
+    "frames": 6,
+    "fps": 14,
+    "loop": true
+   },
+   "Fig": {
+    "frames": 8,
+    "fps": 14,
+    "loop": true
+   },
+   "Root": {
+    "frames": 4,
+    "fps": 12,
+    "loop": true
+   },
+   "Pillar": {
+    "frames": 4,
+    "fps": 16,
+    "loop": true
+   },
+   "Warn": {
+    "frames": 12,
+    "fps": 16,
+    "loop": false
+   },
+   "BubbleBreak": {
+    "frames": 7,
+    "fps": 24,
+    "loop": false
+   },
+   "WoodBreak": {
+    "frames": 7,
+    "fps": 24,
+    "loop": false
+   },
+   "VenomBreak": {
+    "frames": 7,
+    "fps": 24,
+    "loop": false
+   },
+   "FlameBreak": {
+    "frames": 7,
+    "fps": 24,
+    "loop": false
+   },
+   "GoldBreak": {
+    "frames": 7,
+    "fps": 24,
+    "loop": false
+   },
+   "DustBreak": {
+    "frames": 7,
+    "fps": 24,
+    "loop": false
+   },
+   "FigBreak": {
+    "frames": 7,
+    "fps": 24,
+    "loop": false
+   },
+   "BigBurst": {
+    "frames": 10,
+    "fps": 24,
+    "loop": false
+   }
+  }
  }
 }

@@ -11,7 +11,25 @@ enum class EEnemyType : uint8
 	Guard,
 	Spirit,
 	Cultist,
-	Boss
+	Boss,
+
+	// Levels 11 to 20
+	Crab,
+	Harpooner,
+	Kingfisher,
+	// Levels 21 to 30
+	Cobra,
+	Boar,
+	Ghost,
+	// Levels 31 to 40
+	Drummer,
+	Yali,
+	Lampling,
+	// Levels 41 to 50. A broken Husk goes on as two Shards
+	Moth,
+	Puppet,
+	Husk,
+	Shard
 };
 
 UCLASS()
@@ -53,6 +71,9 @@ public:
 
 	UPROPERTY()
 	bool bIsDead = false;
+
+	// Sets what it is, with the health, speed and shots of its kind. Call before BeginPlay, and change its numbers after this
+	virtual void BecomeType(EEnemyType Type) { EnemyType = Type; }
 
 	virtual float TakeDamage(float Amount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 

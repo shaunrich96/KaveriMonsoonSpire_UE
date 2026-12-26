@@ -340,4 +340,4 @@ if __name__ == '__main__':
     for name in sys.argv[1:] or ALL:
         b = ALL[name](); order, ims = b.build(); done = pack(b, order, ims); print(name, len(ims), 'frames of', ims[0].size)
         now = json.load(open(path)) if os.path.exists(path) else {}; now[name] = done      # read late: bosses can be built side by side
-        json.dump({n: now[n] for n in ALL if n in now}, open(path, 'w'), indent=1)
+        json.dump({n: now[n] for n in [*ALL, *now] if n in now}, open(path, 'w'), indent=1)

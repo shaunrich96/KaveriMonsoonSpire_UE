@@ -1,0 +1,1071 @@
+{
+ "frames": {
+  "Shard_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Idle_01": {
+   "frame": {
+    "x": 208,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Idle_02": {
+   "frame": {
+    "x": 416,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Idle_03": {
+   "frame": {
+    "x": 624,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Idle_04": {
+   "frame": {
+    "x": 832,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Idle_05": {
+   "frame": {
+    "x": 1040,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Idle_06": {
+   "frame": {
+    "x": 1248,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Idle_07": {
+   "frame": {
+    "x": 1456,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Move_00": {
+   "frame": {
+    "x": 0,
+    "y": 176,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Move_01": {
+   "frame": {
+    "x": 208,
+    "y": 176,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Move_02": {
+   "frame": {
+    "x": 416,
+    "y": 176,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Move_03": {
+   "frame": {
+    "x": 624,
+    "y": 176,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Move_04": {
+   "frame": {
+    "x": 832,
+    "y": 176,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Move_05": {
+   "frame": {
+    "x": 1040,
+    "y": 176,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Move_06": {
+   "frame": {
+    "x": 1248,
+    "y": 176,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Move_07": {
+   "frame": {
+    "x": 1456,
+    "y": 176,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Attack_00": {
+   "frame": {
+    "x": 0,
+    "y": 352,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Attack_01": {
+   "frame": {
+    "x": 208,
+    "y": 352,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Attack_02": {
+   "frame": {
+    "x": 416,
+    "y": 352,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Attack_03": {
+   "frame": {
+    "x": 624,
+    "y": 352,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Attack_04": {
+   "frame": {
+    "x": 832,
+    "y": 352,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Attack_05": {
+   "frame": {
+    "x": 1040,
+    "y": 352,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Attack_06": {
+   "frame": {
+    "x": 1248,
+    "y": 352,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Attack_07": {
+   "frame": {
+    "x": 1456,
+    "y": 352,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Attack_08": {
+   "frame": {
+    "x": 0,
+    "y": 528,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Attack_09": {
+   "frame": {
+    "x": 208,
+    "y": 528,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Attack_10": {
+   "frame": {
+    "x": 416,
+    "y": 528,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Attack_11": {
+   "frame": {
+    "x": 624,
+    "y": 528,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Attack_12": {
+   "frame": {
+    "x": 832,
+    "y": 528,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Attack_13": {
+   "frame": {
+    "x": 1040,
+    "y": 528,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Hit_00": {
+   "frame": {
+    "x": 1248,
+    "y": 528,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Hit_01": {
+   "frame": {
+    "x": 1456,
+    "y": 528,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Hit_02": {
+   "frame": {
+    "x": 0,
+    "y": 704,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Hit_03": {
+   "frame": {
+    "x": 208,
+    "y": 704,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Hit_04": {
+   "frame": {
+    "x": 416,
+    "y": 704,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Defeat_00": {
+   "frame": {
+    "x": 624,
+    "y": 704,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Defeat_01": {
+   "frame": {
+    "x": 832,
+    "y": 704,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Defeat_02": {
+   "frame": {
+    "x": 1040,
+    "y": 704,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Defeat_03": {
+   "frame": {
+    "x": 1248,
+    "y": 704,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Defeat_04": {
+   "frame": {
+    "x": 1456,
+    "y": 704,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Defeat_05": {
+   "frame": {
+    "x": 0,
+    "y": 880,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Defeat_06": {
+   "frame": {
+    "x": 208,
+    "y": 880,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Defeat_07": {
+   "frame": {
+    "x": 416,
+    "y": 880,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  },
+  "Shard_Defeat_08": {
+   "frame": {
+    "x": 624,
+    "y": 880,
+    "w": 208,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5576923076923077,
+    "y": 0.9318181818181818
+   }
+  }
+ },
+ "meta": {
+  "app": "draw_beasts.py",
+  "image": "Shard_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1664,
+   "h": 1056
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}
