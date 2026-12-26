@@ -123,7 +123,7 @@ void AKaveriBoss::StandOnFloor()
 	const float HalfHeight = GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 	FHitResult Floor;
 	FCollisionQueryParams Params(SCENE_QUERY_STAT(BossFloor), false, this);
-	if (GetWorld()->LineTraceSingleByObjectType(Floor, Location, Location - FVector(0.0f, 0.0f, 400.0f), FCollisionObjectQueryParams(ECC_WorldStatic), Params)
+	if (GetWorld()->LineTraceSingleByChannel(Floor, Location, Location - FVector(0.0f, 0.0f, 400.0f), ECC_Visibility, Params)
 		&& Floor.Distance < HalfHeight)
 	{
 		SetActorLocation(Floor.ImpactPoint + FVector(0.0f, 0.0f, HalfHeight + 2.0f));
@@ -748,7 +748,7 @@ void AKaveriBoss::Erupt(const FBossAttackPattern& Attack, int32 Volley)
 		constexpr float Gap = 200.0f; // she fits between two of them
 		const FVector Above(Hers.X + Ahead + (i - (Attack.ProjectileCount - 1) / 2.0f) * Gap, Hers.Y, Hers.Z);
 		FHitResult Floor;
-		if (GetWorld()->LineTraceSingleByObjectType(Floor, Above, Above - FVector(0.0f, 0.0f, 900.0f), FCollisionObjectQueryParams(ECC_WorldStatic), Params)
+		if (GetWorld()->LineTraceSingleByChannel(Floor, Above, Above - FVector(0.0f, 0.0f, 900.0f), ECC_Visibility, Params)
 			&& !Floor.bStartPenetrating && !Cast<ASpikePit>(Floor.GetActor()))
 		{
 			MarkedPlaces.Add(Floor.ImpactPoint);

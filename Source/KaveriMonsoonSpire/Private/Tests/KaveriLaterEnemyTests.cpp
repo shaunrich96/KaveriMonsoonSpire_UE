@@ -298,6 +298,17 @@ bool FKaveriBossRushTest::RunTest(const FString& Parameters)
 			TestTrue(Name + TEXT("it is on the floor again"), FMath::Abs(P->Enemy->GetActorLocation().Z - P->Enemy->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() - KaveriPlayTests::FloorZ) < 10.0 || Cast<AKaveriBoss>(P->Enemy.Get())->IsRushing());
 		});
 	}
+
+	// The one that can't walk has to be put on the floor, and what it calls has to come out of that floor
+	P->Start();
+	P->SpawnEnemy(ABrahmarakshasa::StaticClass(), 500.0f, true);
+	P->Do([this, P]()
+	{
+		AKaveriBoss* Boss = Cast<AKaveriBoss>(P->Enemy.Get());
+		TestTrue(TEXT("The banyan stands on the floor"), FMath::Abs(Boss->GetActorLocation().Z - Boss->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() - KaveriPlayTests::FloorZ) < 10.0);
+		Boss->Phase1Attacks = Boss->Phase1Attacks.FilterByPredicate([](const FBossAttackPattern& A) { return A.AttackName == TEXT("Eruption"); });
+	});
+	P->Until(TEXT("roots come up out of the floor and hurt her"), 8.0f, []() { return FPlay::Kaveri()->GetCurrentHp() < 4; });
 	P->Finish();
 	return true;
 }
