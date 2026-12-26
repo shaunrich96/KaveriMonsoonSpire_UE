@@ -89,6 +89,32 @@ void FEnemyShot::PlayEffect(UWorld* World, const TCHAR* Name, const FVector& Loc
 	AWeaponEffect::Play(World, FindArt(Name, true), Location, PictureScale);
 }
 
+FName FEnemyShot::GetSound(EEnemyShot Kind)
+{
+	switch (Kind)
+	{
+	case EEnemyShot::Ember:
+	case EEnemyShot::Flame:
+	case EEnemyShot::Dust:
+	case EEnemyShot::Pillar:
+		return TEXT("ShotFire");
+	case EEnemyShot::Boulder:
+	case EEnemyShot::Wheel:
+	case EEnemyShot::Beat:
+	case EEnemyShot::Fig:
+	case EEnemyShot::Root:
+		return TEXT("ShotStone");
+	case EEnemyShot::Bubble:
+	case EEnemyShot::Venom:
+		return TEXT("ShotWater");
+	case EEnemyShot::Harpoon:
+	case EEnemyShot::Knife:
+		return TEXT("EnemySwing");
+	default:
+		return TEXT("ShotMagic");
+	}
+}
+
 TArray<UPaperFlipbook*> FEnemyShot::LoadArt()
 {
 	TArray<UPaperFlipbook*> Art;

@@ -7,7 +7,6 @@
 #include "WeaponEffect.h"
 #include "Components/SphereComponent.h"
 #include "Components/StaticMeshComponent.h"
-#include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "PaperFlipbook.h"
@@ -93,11 +92,6 @@ void APowerUp::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* Other
 
 	Apply(Player);
 
-	if (AAudioManager* AM = Cast<AAudioManager>(UGameplayStatics::GetActorOfClass(GetWorld(), AAudioManager::StaticClass())))
-	{
-		AM->PlayCoin();
-	}
-
 	AWeaponEffect::Play(GetWorld(), LoadArt(TEXT("Collect")), GetActorLocation(), 1.0f, nullptr);
 	Destroy();
 }
@@ -151,6 +145,5 @@ void APowerUp::Apply(AKaveriCharacter* Player)
 		break;
 	}
 
-	if (AAudioManager* AM = Cast<AAudioManager>(UGameplayStatics::GetActorOfClass(GetWorld(), AAudioManager::StaticClass())))
-		AM->PlayPowerUp();
+	AAudioManager::Play(this, PowerUpType == EPowerUpType::Coin ? TEXT("Raindrop") : PowerUpType == EPowerUpType::Heal ? TEXT("Heal") : TEXT("PowerUp"));
 }

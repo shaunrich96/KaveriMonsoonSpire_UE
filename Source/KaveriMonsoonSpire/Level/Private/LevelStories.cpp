@@ -69,3 +69,8 @@ bool LevelRegions::FollowsGate(int32 LevelIndex)
 {
 	return LevelIndex >= 10 && LevelIndex < Num() && LevelIndex % 5 == 0;
 }
+
+int32 LevelRegions::GetGateLevel(int32 Gate)
+{
+	return 5 + 5 * Gate;
+}

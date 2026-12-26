@@ -1,4 +1,5 @@
 #include "SkillTreeUI.h"
+#include "AudioManager.h"
 #include "KaveriGameMode.h"
 #include "KaveriCharacter.h"
 #include "KaveriUIArt.h"
@@ -267,7 +268,10 @@ bool USkillTreeUI::CanBuy(int32 Index) const
 bool USkillTreeUI::BuySkill(int32 Index)
 {
 	if (!CanBuy(Index))
+	{
+		AAudioManager::Play(this, TEXT("MenuRefuse"));
 		return false;
+	}
 
 	AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode());
 	if (!GM->PurchaseSkill(Skills[Index].Id, Skills[Index].Cost))
@@ -279,6 +283,7 @@ bool USkillTreeUI::BuySkill(int32 Index)
 			Player->Stats->ApplySkill(Skills[Index].Id);
 	}
 
+	AAudioManager::Play(this, TEXT("SkillBought"));
 	Refresh();
 	FocusFirstBuyable(); // the button just used is now switched off
 	return true;

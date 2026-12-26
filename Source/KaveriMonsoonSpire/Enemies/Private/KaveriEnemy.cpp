@@ -306,7 +306,7 @@ void AKaveriEnemy::ApplyHit(int32 Damage, FVector KnockbackDirection, float Knoc
 	if (CurrentHealth <= 0) return;
 
 	CurrentHealth -= Damage;
-	AAudioManager::Play(this, &AAudioManager::PlayEnemyHit);
+	AAudioManager::PlayAt(this, CurrentHealth > 0 ? HitSound : DefeatSound, GetActorLocation());
 	ApplyVisualDamageFeedback();
 
 	// Check for stun

@@ -11,6 +11,7 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 | Feature | Description |
 |---------|-------------|
 | **Title screen and story** | The game opens on Kaveri before the Spire, with a menu for keys, controller and mouse. Before the first climb the story scrolls away into an eclipse. Jump skips it, and the menu shows it again. |
+| **Temple Courtyard** | Every game starts in the courtyard where Kaveri learned to dance. Nothing can hurt her there. A round stone reminds the player of the skill tree, nine lamps show which gates of the Spire she has ever been past, and the door at the end starts the climb at level 1. After a defeat, jump starts a new climb at once and the skill tree key wakes her in the courtyard. |
 | **50 levels** | Five groups of ten: the way up the spire, the water country, the hills, the festival town and the lands under the eclipse. Every level is a place with its own look and rooms, put in a new order each time. Later levels also borrow rooms from the six places before them, so no two runs are the same. |
 | **A story in the scenery** | The Spire stands in the sky of every open level, grows as she comes closer, and lights up gate by gate. The nine gates are at the ends of level 10 and of every fifth level after it. Along the way stand sealed urns of stolen water, chained rain clouds, dry wells, eclipse altars and carvings of the dancers before her, and each level opens with its name and a line of its story. |
 | **Rising difficulty** | Each level is a step harder than the last: more rooms, more and tougher enemies, quicker shots and traps, stronger bosses, and more raindrops to spend. The numbers are in `Level/Private/LevelDifficulty.cpp`. |
@@ -20,10 +21,11 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 | **Weapon arsenal (5)** | Veena Blade, Thunder Bow, Monsoon Gourd, Temple Bell, Lotus Shuriken. Each has its own ground, air and held attack, see [Art/Weapons](Art/Weapons/README.md). Skills unlock all but the first. |
 | **Switch strike** | The first attack within a second of switching weapons is faster and does 1 more damage. Switching also cuts the old attack short. |
 | **Power-ups** | From chests and sometimes from beaten enemies: heal, rapid fire, spread shot, damage, shield, speed. Pots drop raindrops. |
+| **Hidden Monsoon Sanctums** | Every stretch of five levels hides a stone lotus behind a weak wall high up, in another level each climb. Touching it opens a Sanctum once the level is won: a short, peaceful place where it still rains, with raindrops to collect, a chest and a bowl that gives back all her health. There are five, one for each ten levels. |
 | **Persistent skill tree** | 12 skills, bought with raindrops and kept for good. Dying sends her back to level 1 without the raindrops she hasn't spent. |
+| **Sound and music** | South Indian music written for the game: veena, flute, nadaswaram, violin and hand drums, each piece in a raga of its own. Every group of ten levels has its music, and the drums join in when enemies are near. Bosses, the title, the story and the end screens have theirs, and each move, weapon, enemy shot and trap has a sound. See [Art/Sound](Art/Sound/README.md). |
 | **Controller support** | Xbox and PlayStation controllers. |
 
-Not made yet: sounds and music (the code is there, the files aren't), the hub and the hidden Monsoon Sanctum levels.
 
 ## Controls
 
@@ -66,10 +68,10 @@ KaveriMonsoonSpire_UE/
 │   ├── Enemies/                   # Enemies and bosses
 │   ├── Level/                     # Level generator, tiles, level loader, item drops
 │   ├── UI/                        # On-screen health and messages, skill tree
-│   └── Audio/                     # Sound effects and layered music
+│   └── Audio/                     # Plays the sound effects and the music
 ├── Config/                        # Start map, key bindings, project settings
-├── Art/                           # Sprites of Kaveri, her weapons, the enemies, the bosses and the temple, and the scripts that import them
-├── Content/Python/                # Imports the art when the project opens
+├── Art/                           # Sprites, sounds and music, and the scripts that make and import them
+├── Content/Python/                # Imports the art and the sounds when the project opens
 └── .github/workflows/             # Online Unreal build and play tests
 ```
 
@@ -78,7 +80,7 @@ KaveriMonsoonSpire_UE/
 ### 1. Open and play
 1. Install **Unreal Engine 5.9** from the Epic Games Launcher, and Xcode (Mac) or Visual Studio 2022 (Windows).
 2. Open `KaveriMonsoonSpire.uproject` and let Unreal build the missing modules.
-3. The first time, wait while Unreal imports the art by itself, which takes several minutes. It happens again only when the art changes, see `Content/Python/init_unreal.py`. If characters are invisible or plain shapes, it didn't finish: **Window > Output Log** says why, and opening the project again retries. To run it by hand, use **Tools > Execute Python Script** with `Art/Kaveri/import_to_unreal.py`, then `Art/import_to_unreal.py`.
+3. The first time, wait while Unreal imports the art and the sounds by itself, which takes several minutes. It happens again only when the art changes, see `Content/Python/init_unreal.py`. If characters are invisible or plain shapes, it didn't finish: **Window > Output Log** says why, and opening the project again retries. To run it by hand, use **Tools > Execute Python Script** with `Art/Kaveri/import_to_unreal.py`, then `Art/import_to_unreal.py` and `Art/Sound/import_to_unreal.py`.
 4. Press Play. The project opens Unreal's empty `Entry` map, and `AKaveriGameMode` shows the title screen and builds level 1 in it. No maps or Blueprints are needed. With `-SkipTitle` on the command line the game goes straight into level 1.
 
 ### 2. Automatic build and tests
@@ -107,9 +109,7 @@ To use them you need a map of your own, because the empty map always gets the bu
 No input assets are needed. The keys are action and axis mappings in `Config/DefaultInput.ini`, and `AKaveriCharacter::SetupPlayerInputComponent` binds them. When playing inside the editor, Esc stops the session unless you change that editor shortcut.
 
 ### 5. Audio
-Import `.wav` or `.ogg` files into `Content/Audio/`. Place these two in your map and assign the sounds:
-- `AAudioManager`: Shoot, Shoot2 (blade), Jump, Dash, Hit, EnemyHit, Die, Coin, PowerUp, ChestOpen, BossAlert
-- `AKaveriMusicManager`: one sound per instrument layer of each track. It follows the level, the boss phases and the end screens by itself.
+Nothing has to be set up. `AKaveriGameMode` places an `AAudioManager` for the effects and an `AKaveriMusicManager` for the music in every map. To set how loud either is, place your own in a map and change **Sound Volume** or **Music Volume**. How the sounds are made, and how to change or add one, is in [Art/Sound](Art/Sound/README.md).
 
 ### 6. Save System
 The save system uses `UKaveriSaveGame` with slot name `"KaveriSave"`. `AKaveriGameMode` loads it when a map starts and creates it on the first run. It saves after each skill purchase, when a level is won, and when the map closes or the game quits. Owned skills, raindrops, and max level persist between sessions. To start over, delete `Saved/SaveGames/KaveriSave.sav`.
@@ -127,7 +127,7 @@ To check it:
 - Turn **Shuffle Rooms** off on the generator to get the rooms in the order they are drawn in.
 - Walk into the door. LEVEL CLEAR should appear, and jump should load the next level after a second.
 - On level 3 the last stretch should be flat, without pits or traps, and the door should do nothing until the boss is dead.
-- Win level 10. VICTORY should appear, and jump should start again from level 1 with full health.
+- Win level 50. VICTORY should appear, and jump should lead to the temple courtyard with full health.
 
 ## Extending the Game
 
@@ -136,6 +136,9 @@ The text is at the top of `Source/KaveriMonsoonSpire/UI/Private/KaveriHUDTitle.c
 
 ### Change a Level's Layout
 The rooms are drawn in text in `Source/KaveriMonsoonSpire/Level/Private/LevelRegions.cpp`, and `LevelRegions.h` lists the marks. The test `Kaveri.Play.EveryLevelCanBeCrossed` plays every level with the real keys, without sprinting, and fails if one can't be crossed.
+
+### Change the Courtyard or a Sanctum
+Their rooms and lines are in `Source/KaveriMonsoonSpire/Level/Private/LevelRegionsBeside.cpp`, drawn with the same marks. What the stone, the lamps, the spring and the bowl do is in `LevelShrines.cpp`. How many levels share one spring is `LevelsPerSanctum` in `KaveriGameMode.h`.
 
 ### Change a Level's Story
 The line under each level's name is in `Source/KaveriMonsoonSpire/Level/Private/LevelStories.cpp`, at most 76 letters. Which three story pieces stand in a level is in `STORIES` in `Art/Level/source/draw_lore.py`.

@@ -43,6 +43,9 @@ struct FEnemyShot
 	// A picture that plays once at a place, such as Warn, where the floor is about to break open
 	static void PlayEffect(UWorld* World, const TCHAR* Name, const FVector& Location);
 
+	// The sound it makes when it is thrown
+	static FName GetSound(EEnemyShot Kind);
+
 	// All pictures. Keep them in a UPROPERTY, so that they aren't loaded again for each shot
 	static TArray<UPaperFlipbook*> LoadArt();
 };

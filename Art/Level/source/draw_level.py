@@ -4,8 +4,9 @@ import numpy as np
 from PIL import Image
 from draw_blocks import blocks, MIDDLE
 from draw_detail import aged
-from draw_lore import LEVELS, in_the_sky, number, pictures_for
+from draw_lore import BESIDE, LEVELS, in_the_sky, number, pictures_for
 from draw_moods import MOODS, tone, views
+from draw_sanctum import SANCTUMS, views as sanctum_views
 from pixel_kit import PIXEL
 
 FAR_W, FAR_H = 2400, 1400
@@ -13,10 +14,12 @@ MID_BASE = 16                                                              # how
 
 def pictures(place):
     if place in MOODS: near, mid, far, style = views(place)
+    elif place in SANCTUMS: near, mid, far, style = sanctum_views(place)
     else: m = importlib.import_module('draw_' + place.lower()); mid, far, near, style = m.mid(), m.far(), m.near(), m.STYLE
     n = number(place); near, mid, far = aged(near, n, below=262), aged(mid, n + 50, .8), in_the_sky(far, place)
     out = {'Far': (far, MIDDLE), 'Mid': (mid, (.5, 1 + MID_BASE / mid.h)), 'Near': (near, (.5, 1))}; out.update(blocks(style)); out.update(pictures_for(place, style, tone(MOODS[place], .45) if place in MOODS else None))
     if place == 'Temple': out.update(importlib.import_module('draw_props').props())
+    if place == 'Courtyard': out.update(importlib.import_module('draw_courtyard').own())
     return {n: (a.big(), at) for n, (a, at) in out.items()}
 
 def pack(name, pics, folder):
@@ -36,4 +39,4 @@ def pack(name, pics, folder):
     print('%s: %d pictures, %d x %d' % (name, len(frames), W, H))
 
 if __name__ == '__main__':
-    for place in sys.argv[1:] or LEVELS: pack(place, pictures(place), os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    for place in sys.argv[1:] or LEVELS + BESIDE: pack(place, pictures(place), os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

@@ -335,6 +335,7 @@ void AKaveriCharacter::HandleJumpBuffer(float DeltaSeconds)
 	if (JumpBufferTimer <= 0.0f || bIsDashing)
 		return;
 
+	bool bSecondJump = false;
 	const bool bInAir = GetCharacterMovement()->IsFalling();
 	const bool bJustSteppedOff = bInAir && CoyoteTimer > 0.0f && !bLeftGroundByJump;
 	if (!bInAir && IsCrouched())
@@ -356,6 +357,7 @@ void AKaveriCharacter::HandleJumpBuffer(float DeltaSeconds)
 	}
 	else if (!bDoubleJumpUsed && !bPlunging)
 	{
+		bSecondJump = true;
 		DoubleJump();
 	}
 	else
@@ -366,7 +368,7 @@ void AKaveriCharacter::HandleJumpBuffer(float DeltaSeconds)
 
 	JumpBufferTimer = 0.0f;
 	bJumpReleased = false;
-	AAudioManager::Play(this, &AAudioManager::PlayJump);
+	AAudioManager::Play(this, bSecondJump ? TEXT("DoubleJump") : TEXT("Jump"));
 	GetWorldTimerManager().SetTimer(JumpTimerHandle, FTimerDelegate::CreateWeakLambda(this, [this]()
 	{
 		bJumpReleased = true;
@@ -386,6 +388,12 @@ void AKaveriCharacter::DoubleJump()
 void AKaveriCharacter::HandleLandingLag(float DeltaSeconds)
 {
 	const bool bOnGround = !GetCharacterMovement()->IsFalling();
+
+	if (bWasInAir && bOnGround && AirTime >= ShortestAirTimeForLag)
+	{
+		AAudioManager::Play(this, TEXT("Land"));
+		StepWay = 0.0f;
+	}
 
 	// Bumping her head on a low platform brings her straight down again. That is no landing to recover from.
 	// Sprinting carries on through a landing
@@ -545,11 +553,26 @@ void AKaveriCharacter::UpdateAnimation()
 
 	bWasInAir = GetCharacterMovement()->IsFalling();
 	Sprite->SetPlayRate(PlayRate);
+	UpdateSteps(Speed);
 
 	// Sprinting is her run with the look of her dash: leaning into it, with blue after-images
 	const bool bShowSprint = bSprinting && CurrentAnim == EKaveriAnim::Sprint;
 	Sprite->SetRelativeRotation(FRotator(bShowSprint ? -14.0f : 0.0f, bFacingRight ? 0.0f : 180.0f, 0.0f));
 	ShowAfterImages(bShowSprint);
+}
+
+void AKaveriCharacter::UpdateSteps(float Speed)
+{
+	if (GetCharacterMovement()->IsFalling() || bIsDashing || Speed < 60.0f)
+		return;
+
+	// As her feet come down in the running animation, which speeds up with her. Crouched she takes small, soft steps
+	StepWay += (IsCrouched() ? 1.0f : GetRunRate()) * GetWorld()->GetDeltaSeconds();
+	if (StepWay >= StrideTime * 0.5f)
+	{
+		StepWay = 0.0f;
+		AAudioManager::Play(this, TEXT("Step"), IsCrouched() ? 0.4f : 1.0f);
+	}
 }
 
 float AKaveriCharacter::GetRunRate() const
@@ -918,6 +941,7 @@ float AKaveriCharacter::GetCharge() const
 
 void AKaveriCharacter::UpdateCharge(float DeltaSeconds)
 {
+	const float Before = GetCharge();
 	if (bAttackHeld)
 	{
 		HeldSeconds += DeltaSeconds;
@@ -926,6 +950,10 @@ void AKaveriCharacter::UpdateCharge(float DeltaSeconds)
 	// A quick tap shows nothing
 	const float Charge = GetCharge();
 	const bool bShow = Charge > 0.35f && !bPlunging;
+	if (bShow && Before < 1.0f && Charge >= 1.0f)
+	{
+		AAudioManager::Play(this, TEXT("ChargeReady"));
+	}
 	if (bShow && !ChargeGlow->IsVisible())
 	{
 		ChargeGlow->SetFlipbook(WeaponSystem->FindArt(TEXT("Charge") + UWeaponSystem::GetArtName(WeaponSystem->GetCurrentWeapon())));
@@ -1177,6 +1205,7 @@ void AKaveriCharacter::TakeKaveriDamage(int32 Amount)
 	{
 		Stats->bShieldActive = false;
 		InvulnTimer = 1.0f;
+		AAudioManager::Play(this, TEXT("ShotBlocked"));
 		return;
 	}
 
@@ -1184,6 +1213,7 @@ void AKaveriCharacter::TakeKaveriDamage(int32 Amount)
 	{
 		Stats->bStartingShieldReady = false;
 		InvulnTimer = 1.0f;
+		AAudioManager::Play(this, TEXT("ShotBlocked"));
 		return;
 	}
 
@@ -1193,7 +1223,7 @@ void AKaveriCharacter::TakeKaveriDamage(int32 Amount)
 	}
 
 	InvulnTimer = InvulnDuration;
-	AAudioManager::Play(this, &AAudioManager::PlayHit);
+	AAudioManager::Play(this, TEXT("Hurt"));
 
 	FVector KnockbackDir = bFacingRight ? FVector(-1.0f, 0.0f, 1.0f) : FVector(1.0f, 0.0f, 1.0f);
 	LaunchCharacter(KnockbackDir * 600.0f, false, false);
@@ -1205,6 +1235,11 @@ void AKaveriCharacter::TakeKaveriDamage(int32 Amount)
 }
 
 void AKaveriCharacter::Die()
+{
+	Die(false);
+}
+
+void AKaveriCharacter::Die(bool bImpaled)
 {
 	if (bIsDead)
 		return;
@@ -1227,7 +1262,7 @@ void AKaveriCharacter::Die()
 		Stats->CurrentHp = 0;
 	}
 
-	AAudioManager::Play(this, &AAudioManager::PlayDie);
+	AAudioManager::Play(this, bImpaled ? TEXT("Impaled") : TEXT("Die"));
 	PlayAnim(Defeat);
 	Sprite->SetPlayRate(1.0f);
 
@@ -1253,7 +1288,7 @@ void AKaveriCharacter::Impale(float FloorHeight)
 	{
 		Defeat = EKaveriAnim::Impaled;
 	}
-	Die();
+	Die(true);
 }
 
 void AKaveriCharacter::FellOutOfWorld(const UDamageType& DamageType)
@@ -1375,7 +1410,7 @@ void AKaveriCharacter::Dash()
 	// dashing must not cut short what a hit gave her
 	InvulnTimer = FMath::Max3(InvulnTimer, DashInvulnDuration, DashDuration);
 
-	AAudioManager::Play(this, &AAudioManager::PlayDash);
+	AAudioManager::Play(this, TEXT("Dash"));
 	PlayAnim(EKaveriAnim::Dash);
 	BreakAhead();
 }

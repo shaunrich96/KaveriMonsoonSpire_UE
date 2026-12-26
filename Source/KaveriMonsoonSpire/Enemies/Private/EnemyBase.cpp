@@ -87,7 +87,7 @@ float AEnemyBase::TakeDamage(float Amount, FDamageEvent const& DamageEvent, ACon
 
 	Super::TakeDamage(Amount, DamageEvent, EventInstigator, DamageCauser);
 	CurrentHp -= FMath::FloorToInt(Amount);
-	AAudioManager::Play(this, &AAudioManager::PlayEnemyHit);
+	AAudioManager::PlayAt(this, CurrentHp > 0 ? TEXT("EnemyHit") : TEXT("EnemyDie"), GetActorLocation());
 
 	if (CurrentHp <= 0)
 	{

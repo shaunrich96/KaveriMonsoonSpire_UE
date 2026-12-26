@@ -62,9 +62,11 @@ private:
 	FString Message;
 	float MessageEndTime = 0.0f;
 
-	// The level whose name is on the screen, and since when
-	int32 PlaceShown = INDEX_NONE;
+	// The level or place whose name is on the screen, and since when
+	int32 LevelShown = INDEX_NONE;
+	EClimbPlace PlaceShown = EClimbPlace::Level;
 	float PlaceTime = 0.0f;
+	bool bShowsPlace = false;
 
 	// Screen pixels to one pixel of the art. 1 in a window 720 pixels high
 	float UiScale = 1.0f;

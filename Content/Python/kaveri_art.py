@@ -1,6 +1,6 @@
-"""Remembers which version of the pictures in Art/ this computer has imported.
+"""Remembers which version of the pictures and sounds in Art/ this computer has imported.
 
-Git keeps the pictures and not Unreal's own copies of them, so every computer imports them once,
+Git keeps them and not Unreal's own copies of them, so every computer imports them once,
 and again after the art changes. init_unreal.py does that when the project opens.
 """
 import hashlib
@@ -19,16 +19,19 @@ IMPORTS = {
     'import_to_unreal.py': (
         ['Level', 'Enemies', 'Bosses', 'Weapons', 'UI'],
         ['Level', 'Enemies', 'Bosses', 'Weapons', 'UI']),
+    'Sound/import_to_unreal.py': (
+        ['Sound/Effects', 'Sound/Music'],
+        ['Sound']),
 }
 
 
 def _files(source):
-    """A file, or the sheets and animation lists directly in a folder."""
+    """A file, or the sheets, animation lists and sounds directly in a folder."""
     path = os.path.join(ART, source)
     if os.path.isfile(path):
         return [path]
     return [os.path.join(path, n) for n in sorted(os.listdir(path))
-            if n.endswith(('_Sheet.png', '.paper2dsprites', '.json'))]
+            if n.endswith(('_Sheet.png', '.paper2dsprites', '.json', '.wav', '.ogg'))]
 
 
 def _version(script):

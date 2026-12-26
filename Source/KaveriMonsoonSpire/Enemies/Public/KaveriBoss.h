@@ -317,7 +317,6 @@ private:
 	void CancelWindup();
 	void HitTarget(const FBossAttackPattern& Attack, bool bGroundOnly);
 	void TeleportBesideTarget(float Distance);
-	void SetPhaseMusic() const;
 	void PerformAttack(const FBossAttackPattern& Attack);
 	void SpawnProjectiles(const FBossAttackPattern& Attack, int32 Volley = 0);
 	void SpawnShot(const FBossAttackPattern& Attack, const FVector& Location, const FVector& Direction, int32 ColorIndex);

@@ -31,4 +31,20 @@ def weak_wall():
     a = Art(25, 25); bricks(a, 0, 25, [CLAY[0], CLAY[2], CLAY[3]], 4, 5, 8); a.line([(12, 0), (10, 5), (14, 9), (9, 13), (14, 17), (11, 24)], INK, 2); a.line([(9, 13), (4, 16), (2, 20)], INK); a.line([(14, 9), (20, 7), (22, 3)], INK); a.line([(14, 17), (19, 20)], INK); [a.dot(x, y, CLAY[4]) for x, y in ((14, 5), (16, 10), (12, 14), (16, 18), (13, 23), (14, 1))]
     a.rect(0, 0, 25, 1, INK); a.rect(0, 24, 25, 1, INK); a.rect(0, 0, 1, 25, INK); a.rect(24, 0, 1, 25, INK); return a
 
-def props(): return {'BreakableWall': (weak_wall(), MIDDLE), 'Pot': (pot(), FOOT), 'Chest': (chest(), FOOT), 'Door': (door(), FOOT)}
+def spring(open_):
+    """A lotus of stone in a small basin, behind a weak wall. It opens under her hand, and water comes up through it"""
+    S = ramp('2c3c60 48688c 7098ac a8ccc8 e8fce8'); a = Art(31, 30); slab(a, 3, 24, 25, 6, S); slab(a, 0, 20, 31, 5, S); a.rect(2, 20, 27, 1, TEAL[3] if open_ else S[0])
+    if open_:
+        for x, y, h in ((15, 0, 14), (11, 4, 10), (19, 4, 10), (8, 9, 6), (22, 9, 6)): a.rect(x, y, 1, h, TEAL[3]); a.dot(x, y, CLOTH[3])
+        a.poly([(1, 13), (8, 12), (15, 20), (7, 20)], SPICE[4][1]); a.poly([(29, 13), (22, 12), (15, 20), (23, 20)], SPICE[4][1]); a.poly([(6, 8), (13, 13), (15, 20), (10, 19)], SPICE[4][2]); a.poly([(24, 8), (17, 13), (15, 20), (20, 19)], SPICE[4][2]); a.oval(13, 14, 5, 4, CLOTH[2]); a.dot(15, 15, CLOTH[3])
+    else: a.poly([(15, 6), (21, 13), (19, 20), (11, 20), (9, 13)], S[2]); a.poly([(15, 6), (9, 13), (11, 20), (14, 20)], S[3]); a.line([(15, 6), (13, 13), (14, 19)], S[1]); a.line([(15, 6), (18, 13), (17, 19)], S[1])
+    return a.outlined(INK)
+
+def rain_bowl(full):
+    """A brass bowl on a stand that catches the rain of a Sanctum. A drink from it heals her"""
+    S = ramp('2c3c60 48688c 7098ac a8ccc8 e8fce8'); a = Art(37, 38); slab(a, 6, 32, 25, 6, S); slab(a, 11, 20, 15, 12, S); a.poly([(1, 10), (35, 10), (29, 20), (7, 20)], GOLD[2]); a.poly([(1, 10), (12, 10), (12, 20), (7, 20)], GOLD[3]); a.rect(0, 8, 37, 3, GOLD[3]); a.rect(0, 8, 37, 1, GOLD[4]); a.rect(27, 12, 5, 4, GOLD[1])
+    if full: a.rect(3, 6, 31, 3, TEAL[2]); a.rect(3, 6, 31, 1, CLOTH[3]); [a.rect(x, y, 1, 4, TEAL[3]) for x, y in ((9, 1), (18, 0), (27, 2))]; [a.rect(x, 10, 1, h, TEAL[3]) for x, h in ((6, 6), (31, 9))]
+    else: a.rect(4, 7, 29, 1, INK)
+    return a.outlined(INK)
+
+def props(): return {'Spring': (spring(False), FOOT), 'SpringOpen': (spring(True), FOOT), 'RainBowl': (rain_bowl(True), FOOT), 'RainBowlEmpty': (rain_bowl(False), FOOT), 'BreakableWall': (weak_wall(), MIDDLE), 'Pot': (pot(), FOOT), 'Chest': (chest(), FOOT), 'Door': (door(), FOOT)}
