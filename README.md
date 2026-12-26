@@ -4,15 +4,16 @@ A 2D pixel-art Metroidvania bullet-rain game rebuilt in Unreal Engine 5.
 
 ## Story
 
-The Drought Asura choked the celestial monsoon behind nine gates atop the Spire of Nine Skies. **Kaveri** — a temple dancer from the Chola coast with brown skin, pink hair, and blue Jasmine-like silks with a gold belt — wields her ancestral Veena-Blade and monsoon chants to climb the spire, restore the rain, and face a major boss every 3 levels.
+The Drought Asura choked the celestial monsoon behind nine gates atop the Spire of Nine Skies. **Kaveri** — a temple dancer from the Chola coast with brown skin, pink hair, and blue Jasmine-like silks with a gold belt — wields her ancestral Veena-Blade and monsoon chants to climb the spire, restore the rain, and face a major boss every few levels.
 
 ## Features
 
 | Feature | Description |
 |---------|-------------|
-| **10 levels** | Ten places with their own look, enemies and layout: temple, spice market, banyan jungle, flooded ruins, coconut grove, palm-leaf library, spice mine, palace, spire and eclipse core. Each is made of three to five drawn rooms, put in a new order each time. |
+| **50 levels** | Five groups of ten: the way up the spire, the water country, the hills, the festival town and the lands under the eclipse. Every level is a place with its own look and rooms, put in a new order each time. Later levels also borrow rooms from the six places before them, so no two runs are the same. |
+| **Rising difficulty** | Each level is a step harder than the last: more rooms, more and tougher enemies, quicker shots and traps, stronger bosses, and more raindrops to spend. The numbers are in `Level/Private/LevelDifficulty.cpp`. |
 | **Pits and traps** | Spiked pits, spikes that come and go, swinging blades, fire jets, falling weights she can stand on, rafts, lifts and crumbling ledges. A pit kills her outright. |
-| **Bosses** | On levels 3, 6, 9 and 10. The door stays shut until the boss is beaten. Yaksha Gatekeeper, The Archivist, Eclipse Warden and Drought Asura each have their own attacks in four phases. |
+| **Bosses** | On levels 3, 6, 9 and 10, then on every fifth level. The door stays shut until the boss is beaten. Yaksha Gatekeeper, The Archivist, Eclipse Warden and Drought Asura each have their own attacks in four phases. |
 | **Enemies** | Imps and Guards patrol and stop to shoot, Spirits float and shoot in all directions, Cultists stand still and shoot in bursts. Touching one hurts. |
 | **Weapon arsenal (5)** | Veena Blade, Thunder Bow, Monsoon Gourd, Temple Bell, Lotus Shuriken. Each has its own ground, air and held attack, see [Art/Weapons](Art/Weapons/README.md). Skills unlock all but the first. |
 | **Switch strike** | The first attack within a second of switching weapons is faster and does 1 more damage. Switching also cuts the old attack short. |

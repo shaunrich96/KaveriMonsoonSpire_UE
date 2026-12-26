@@ -34,10 +34,7 @@ void AddWaterRegions(TArray<FLevelRegion>& Regions)
 			TEXT("####.###.###.###.###")}},
 		{{
 			TEXT(".........c.........."),
-			TEXT("........###........."),
-			TEXT("...................."),
-			TEXT("...................."),
-			TEXT("#####M>>>>>M>>>>####")}}}});
+			TEXT("#####M>>>##M>>>>####")}}}});
 
 	// 13. The coconut grove in a cyclone: nuts come down, planks give way
 	Regions.Add({TEXT("GroveStorm"), TEXT("Cyclone Grove"), 60, FVector2D(-160.0, -1250.0), {

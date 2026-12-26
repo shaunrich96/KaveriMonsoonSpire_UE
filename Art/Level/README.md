@@ -1,6 +1,6 @@
 # Level art
 
-A block is 100 x 100 units and 25 x 25 drawn pixels: every pixel is drawn as a square of 4 x 4 units. Each of the ten places has a sheet, `<Place>_Sheet.png` + `.paper2dsprites`, imported by `../import_to_unreal.py`: `Temple`, `Bazaar`, `Jungle`, `Aqueduct`, `Grove`, `Library`, `Mine`, `Palace`, `Spire` and `Core`. A sheet has the same pictures for each place, named `<Place>_<Picture>`:
+A block is 100 x 100 units and 25 x 25 drawn pixels: every pixel is drawn as a square of 4 x 4 units. Each of the fifty places has a sheet, `<Place>_Sheet.png` + `.paper2dsprites`, imported by `../import_to_unreal.py`. The places and their order are in `Level/Private/LevelRegions*.cpp`. A sheet has the same pictures for each place, named `<Place>_<Picture>`:
 
 | Picture | Use |
 |---|---|
@@ -36,6 +36,7 @@ The style is a South Indian take on the bright pixel art of games like Iconoclas
 | File in `source/` | What is in it |
 |---|---|
 | `draw_<place>.py` | A place: its ramps, `near`, `mid` and `far`, and `STYLE`: what its blocks and traps are made of |
+| `draw_moods.py` | The same place at another hour. `MOODS` turns 17 places into levels of their own at night, in a storm, on fire or under the eclipse: other colours, another sky, and lamps, lanterns, fires or water added |
 | `draw_blocks.py` | The blocks and the traps. `kind` in a `STYLE` is brick, earth or rock; `grass` gives a floor of grass |
 | `draw_props.py` | The pot, the chest, the door and the weak wall |
 | `draw_parts.py` | Things that more than one place uses: roofs, pillars, shrines, trees, lamps, water, rocks, clouds |

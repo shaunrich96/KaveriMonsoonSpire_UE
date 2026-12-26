@@ -26,10 +26,8 @@ void AddFestivalRegions(TArray<FLevelRegion>& Regions)
 	// 32. The spice market after dark
 	Regions.Add({TEXT("BazaarNight"), TEXT("Night Market"), 26, FVector2D(14.0, 34.0), {
 		{{
-			TEXT(".......##...##......"),
-			TEXT("...................."),
 			TEXT("...f.....t......f..."),
-			TEXT("######...##...######")}},
+			TEXT("######..####..######")}},
 		{{
 			TEXT(".....o........o....."),
 			TEXT("...................."),
