@@ -1,0 +1,1239 @@
+{
+ "frames": {
+  "Yali_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Idle_01": {
+   "frame": {
+    "x": 495,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Idle_02": {
+   "frame": {
+    "x": 990,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Idle_03": {
+   "frame": {
+    "x": 1485,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Idle_04": {
+   "frame": {
+    "x": 1980,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Idle_05": {
+   "frame": {
+    "x": 2475,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Idle_06": {
+   "frame": {
+    "x": 2970,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Idle_07": {
+   "frame": {
+    "x": 3465,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Idle_08": {
+   "frame": {
+    "x": 3960,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Idle_09": {
+   "frame": {
+    "x": 4455,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Idle_10": {
+   "frame": {
+    "x": 0,
+    "y": 428,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Idle_11": {
+   "frame": {
+    "x": 495,
+    "y": 428,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Move_00": {
+   "frame": {
+    "x": 990,
+    "y": 428,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Move_01": {
+   "frame": {
+    "x": 1485,
+    "y": 428,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Move_02": {
+   "frame": {
+    "x": 1980,
+    "y": 428,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Move_03": {
+   "frame": {
+    "x": 2475,
+    "y": 428,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Move_04": {
+   "frame": {
+    "x": 2970,
+    "y": 428,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Move_05": {
+   "frame": {
+    "x": 3465,
+    "y": 428,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Move_06": {
+   "frame": {
+    "x": 3960,
+    "y": 428,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Move_07": {
+   "frame": {
+    "x": 4455,
+    "y": 428,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Move_08": {
+   "frame": {
+    "x": 0,
+    "y": 856,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Move_09": {
+   "frame": {
+    "x": 495,
+    "y": 856,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Attack_00": {
+   "frame": {
+    "x": 990,
+    "y": 856,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Attack_01": {
+   "frame": {
+    "x": 1485,
+    "y": 856,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Attack_02": {
+   "frame": {
+    "x": 1980,
+    "y": 856,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Attack_03": {
+   "frame": {
+    "x": 2475,
+    "y": 856,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Attack_04": {
+   "frame": {
+    "x": 2970,
+    "y": 856,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Attack_05": {
+   "frame": {
+    "x": 3465,
+    "y": 856,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Attack_06": {
+   "frame": {
+    "x": 3960,
+    "y": 856,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Attack_07": {
+   "frame": {
+    "x": 4455,
+    "y": 856,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Attack_08": {
+   "frame": {
+    "x": 0,
+    "y": 1284,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Attack_09": {
+   "frame": {
+    "x": 495,
+    "y": 1284,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Attack_10": {
+   "frame": {
+    "x": 990,
+    "y": 1284,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Attack_11": {
+   "frame": {
+    "x": 1485,
+    "y": 1284,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Attack_12": {
+   "frame": {
+    "x": 1980,
+    "y": 1284,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Attack_13": {
+   "frame": {
+    "x": 2475,
+    "y": 1284,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Hit_00": {
+   "frame": {
+    "x": 2970,
+    "y": 1284,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Hit_01": {
+   "frame": {
+    "x": 3465,
+    "y": 1284,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Hit_02": {
+   "frame": {
+    "x": 3960,
+    "y": 1284,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Hit_03": {
+   "frame": {
+    "x": 4455,
+    "y": 1284,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Hit_04": {
+   "frame": {
+    "x": 0,
+    "y": 1712,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Defeat_00": {
+   "frame": {
+    "x": 495,
+    "y": 1712,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Defeat_01": {
+   "frame": {
+    "x": 990,
+    "y": 1712,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Defeat_02": {
+   "frame": {
+    "x": 1485,
+    "y": 1712,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Defeat_03": {
+   "frame": {
+    "x": 1980,
+    "y": 1712,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Defeat_04": {
+   "frame": {
+    "x": 2475,
+    "y": 1712,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Defeat_05": {
+   "frame": {
+    "x": 2970,
+    "y": 1712,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Defeat_06": {
+   "frame": {
+    "x": 3465,
+    "y": 1712,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Defeat_07": {
+   "frame": {
+    "x": 3960,
+    "y": 1712,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Defeat_08": {
+   "frame": {
+    "x": 4455,
+    "y": 1712,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  },
+  "Yali_Defeat_09": {
+   "frame": {
+    "x": 0,
+    "y": 2140,
+    "w": 495,
+    "h": 428
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 428
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 428
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8796728971962616
+   }
+  }
+ },
+ "meta": {
+  "app": "build_enemies.py",
+  "image": "Yali_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 4950,
+   "h": 2568
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}

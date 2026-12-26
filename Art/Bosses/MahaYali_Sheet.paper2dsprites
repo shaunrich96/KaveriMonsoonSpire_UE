@@ -1,0 +1,1791 @@
+{
+ "frames": {
+  "MahaYali_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Idle_01": {
+   "frame": {
+    "x": 623,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Idle_02": {
+   "frame": {
+    "x": 1246,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Idle_03": {
+   "frame": {
+    "x": 1869,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Idle_04": {
+   "frame": {
+    "x": 2492,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Idle_05": {
+   "frame": {
+    "x": 3115,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Idle_06": {
+   "frame": {
+    "x": 3738,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Idle_07": {
+   "frame": {
+    "x": 4361,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Idle_08": {
+   "frame": {
+    "x": 4984,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Idle_09": {
+   "frame": {
+    "x": 5607,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Idle_10": {
+   "frame": {
+    "x": 0,
+    "y": 468,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Idle_11": {
+   "frame": {
+    "x": 623,
+    "y": 468,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Strike_00": {
+   "frame": {
+    "x": 1246,
+    "y": 468,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Strike_01": {
+   "frame": {
+    "x": 1869,
+    "y": 468,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Strike_02": {
+   "frame": {
+    "x": 2492,
+    "y": 468,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Strike_03": {
+   "frame": {
+    "x": 3115,
+    "y": 468,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Strike_04": {
+   "frame": {
+    "x": 3738,
+    "y": 468,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Strike_05": {
+   "frame": {
+    "x": 4361,
+    "y": 468,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Strike_06": {
+   "frame": {
+    "x": 4984,
+    "y": 468,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Strike_07": {
+   "frame": {
+    "x": 5607,
+    "y": 468,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Strike_08": {
+   "frame": {
+    "x": 0,
+    "y": 936,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Strike_09": {
+   "frame": {
+    "x": 623,
+    "y": 936,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Strike_10": {
+   "frame": {
+    "x": 1246,
+    "y": 936,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Strike_11": {
+   "frame": {
+    "x": 1869,
+    "y": 936,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Strike_12": {
+   "frame": {
+    "x": 2492,
+    "y": 936,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Strike_13": {
+   "frame": {
+    "x": 3115,
+    "y": 936,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Slam_00": {
+   "frame": {
+    "x": 3738,
+    "y": 936,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Slam_01": {
+   "frame": {
+    "x": 4361,
+    "y": 936,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Slam_02": {
+   "frame": {
+    "x": 4984,
+    "y": 936,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Slam_03": {
+   "frame": {
+    "x": 5607,
+    "y": 936,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Slam_04": {
+   "frame": {
+    "x": 0,
+    "y": 1404,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Slam_05": {
+   "frame": {
+    "x": 623,
+    "y": 1404,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Slam_06": {
+   "frame": {
+    "x": 1246,
+    "y": 1404,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Slam_07": {
+   "frame": {
+    "x": 1869,
+    "y": 1404,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Slam_08": {
+   "frame": {
+    "x": 2492,
+    "y": 1404,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Slam_09": {
+   "frame": {
+    "x": 3115,
+    "y": 1404,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Slam_10": {
+   "frame": {
+    "x": 3738,
+    "y": 1404,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Slam_11": {
+   "frame": {
+    "x": 4361,
+    "y": 1404,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Slam_12": {
+   "frame": {
+    "x": 4984,
+    "y": 1404,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Slam_13": {
+   "frame": {
+    "x": 5607,
+    "y": 1404,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Cast_00": {
+   "frame": {
+    "x": 0,
+    "y": 1872,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Cast_01": {
+   "frame": {
+    "x": 623,
+    "y": 1872,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Cast_02": {
+   "frame": {
+    "x": 1246,
+    "y": 1872,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Cast_03": {
+   "frame": {
+    "x": 1869,
+    "y": 1872,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Cast_04": {
+   "frame": {
+    "x": 2492,
+    "y": 1872,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Cast_05": {
+   "frame": {
+    "x": 3115,
+    "y": 1872,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Cast_06": {
+   "frame": {
+    "x": 3738,
+    "y": 1872,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Cast_07": {
+   "frame": {
+    "x": 4361,
+    "y": 1872,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Cast_08": {
+   "frame": {
+    "x": 4984,
+    "y": 1872,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Cast_09": {
+   "frame": {
+    "x": 5607,
+    "y": 1872,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Cast_10": {
+   "frame": {
+    "x": 0,
+    "y": 2340,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Cast_11": {
+   "frame": {
+    "x": 623,
+    "y": 2340,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Cast_12": {
+   "frame": {
+    "x": 1246,
+    "y": 2340,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Cast_13": {
+   "frame": {
+    "x": 1869,
+    "y": 2340,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Rage_00": {
+   "frame": {
+    "x": 2492,
+    "y": 2340,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Rage_01": {
+   "frame": {
+    "x": 3115,
+    "y": 2340,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Rage_02": {
+   "frame": {
+    "x": 3738,
+    "y": 2340,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Rage_03": {
+   "frame": {
+    "x": 4361,
+    "y": 2340,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Rage_04": {
+   "frame": {
+    "x": 4984,
+    "y": 2340,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Rage_05": {
+   "frame": {
+    "x": 5607,
+    "y": 2340,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Rage_06": {
+   "frame": {
+    "x": 0,
+    "y": 2808,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Rage_07": {
+   "frame": {
+    "x": 623,
+    "y": 2808,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Defeat_00": {
+   "frame": {
+    "x": 1246,
+    "y": 2808,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Defeat_01": {
+   "frame": {
+    "x": 1869,
+    "y": 2808,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Defeat_02": {
+   "frame": {
+    "x": 2492,
+    "y": 2808,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Defeat_03": {
+   "frame": {
+    "x": 3115,
+    "y": 2808,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Defeat_04": {
+   "frame": {
+    "x": 3738,
+    "y": 2808,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Defeat_05": {
+   "frame": {
+    "x": 4361,
+    "y": 2808,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Defeat_06": {
+   "frame": {
+    "x": 4984,
+    "y": 2808,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Defeat_07": {
+   "frame": {
+    "x": 5607,
+    "y": 2808,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Defeat_08": {
+   "frame": {
+    "x": 0,
+    "y": 3276,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Defeat_09": {
+   "frame": {
+    "x": 623,
+    "y": 3276,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Defeat_10": {
+   "frame": {
+    "x": 1246,
+    "y": 3276,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  },
+  "MahaYali_Defeat_11": {
+   "frame": {
+    "x": 1869,
+    "y": 3276,
+    "w": 623,
+    "h": 468
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 623,
+    "h": 468
+   },
+   "sourceSize": {
+    "w": 623,
+    "h": 468
+   },
+   "pivot": {
+    "x": 0.5457463884430177,
+    "y": 0.9294871794871795
+   }
+  }
+ },
+ "meta": {
+  "app": "build_bosses.py",
+  "image": "MahaYali_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 6230,
+   "h": 3744
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}

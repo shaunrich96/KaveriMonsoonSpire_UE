@@ -30,6 +30,10 @@ ABullet::ABullet()
 	PrimaryActorTick.bCanEverTick = true;
 	PrimaryActorTick.TickGroup = TG_PrePhysics;
 
+	// Two pictures at the same depth cut black holes into each other where they overlap
+	static int32 Turn = 0;
+	LookDepth += 0.1f * (Turn++ % 8);
+
 	SceneRoot = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 	RootComponent = SceneRoot;
 
@@ -111,7 +115,7 @@ void ABullet::Tick(float DeltaSeconds)
 	{
 		// Every frame, because the picture turns with the shot
 		LookLift = FMath::Max(0.0f, LookLift - 160.0f * DeltaSeconds);
-		Look->SetWorldLocation(CollisionComponent->GetComponentLocation() + FVector(0.0f, 4.0f, LookLift));
+		Look->SetWorldLocation(CollisionComponent->GetComponentLocation() + FVector(0.0f, LookDepth, LookLift));
 	}
 
 	if (Motion == EBulletMotion::Return)
@@ -287,7 +291,7 @@ void ABullet::SetLook(UPaperFlipbook* Flipbook, float Scale, float Lift)
 	Look->RegisterComponent();
 	LookLift = Lift;
 	LookScale = Scale;
-	Look->SetWorldLocation(CollisionComponent->GetComponentLocation() + FVector(0.0f, 4.0f, Lift)); // in front of the characters
+	Look->SetWorldLocation(CollisionComponent->GetComponentLocation() + FVector(0.0f, LookDepth, Lift));
 }
 
 void ABullet::SetMotion(EBulletMotion InMotion, float InLifetime, float Size)

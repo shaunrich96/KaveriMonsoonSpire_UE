@@ -128,6 +128,7 @@ private:
 	UPaperFlipbookComponent* Look = nullptr;
 
 	float LookLift = 0.0f;
+	float LookDepth = 4.0f; // in front of the characters
 	float LookScale = 1.0f;
 	FVector Start = FVector::ZeroVector;
 	float GetDistanceFlown() const;

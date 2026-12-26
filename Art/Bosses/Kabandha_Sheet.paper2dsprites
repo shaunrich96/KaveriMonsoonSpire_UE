@@ -1,0 +1,1791 @@
+{
+ "frames": {
+  "Kabandha_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Idle_01": {
+   "frame": {
+    "x": 739,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Idle_02": {
+   "frame": {
+    "x": 1478,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Idle_03": {
+   "frame": {
+    "x": 2217,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Idle_04": {
+   "frame": {
+    "x": 2956,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Idle_05": {
+   "frame": {
+    "x": 3695,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Idle_06": {
+   "frame": {
+    "x": 4434,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Idle_07": {
+   "frame": {
+    "x": 5173,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Idle_08": {
+   "frame": {
+    "x": 5912,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Idle_09": {
+   "frame": {
+    "x": 6651,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Idle_10": {
+   "frame": {
+    "x": 0,
+    "y": 621,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Idle_11": {
+   "frame": {
+    "x": 739,
+    "y": 621,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Strike_00": {
+   "frame": {
+    "x": 1478,
+    "y": 621,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Strike_01": {
+   "frame": {
+    "x": 2217,
+    "y": 621,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Strike_02": {
+   "frame": {
+    "x": 2956,
+    "y": 621,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Strike_03": {
+   "frame": {
+    "x": 3695,
+    "y": 621,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Strike_04": {
+   "frame": {
+    "x": 4434,
+    "y": 621,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Strike_05": {
+   "frame": {
+    "x": 5173,
+    "y": 621,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Strike_06": {
+   "frame": {
+    "x": 5912,
+    "y": 621,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Strike_07": {
+   "frame": {
+    "x": 6651,
+    "y": 621,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Strike_08": {
+   "frame": {
+    "x": 0,
+    "y": 1242,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Strike_09": {
+   "frame": {
+    "x": 739,
+    "y": 1242,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Strike_10": {
+   "frame": {
+    "x": 1478,
+    "y": 1242,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Strike_11": {
+   "frame": {
+    "x": 2217,
+    "y": 1242,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Strike_12": {
+   "frame": {
+    "x": 2956,
+    "y": 1242,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Strike_13": {
+   "frame": {
+    "x": 3695,
+    "y": 1242,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Slam_00": {
+   "frame": {
+    "x": 4434,
+    "y": 1242,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Slam_01": {
+   "frame": {
+    "x": 5173,
+    "y": 1242,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Slam_02": {
+   "frame": {
+    "x": 5912,
+    "y": 1242,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Slam_03": {
+   "frame": {
+    "x": 6651,
+    "y": 1242,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Slam_04": {
+   "frame": {
+    "x": 0,
+    "y": 1863,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Slam_05": {
+   "frame": {
+    "x": 739,
+    "y": 1863,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Slam_06": {
+   "frame": {
+    "x": 1478,
+    "y": 1863,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Slam_07": {
+   "frame": {
+    "x": 2217,
+    "y": 1863,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Slam_08": {
+   "frame": {
+    "x": 2956,
+    "y": 1863,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Slam_09": {
+   "frame": {
+    "x": 3695,
+    "y": 1863,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Slam_10": {
+   "frame": {
+    "x": 4434,
+    "y": 1863,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Slam_11": {
+   "frame": {
+    "x": 5173,
+    "y": 1863,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Slam_12": {
+   "frame": {
+    "x": 5912,
+    "y": 1863,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Slam_13": {
+   "frame": {
+    "x": 6651,
+    "y": 1863,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Cast_00": {
+   "frame": {
+    "x": 0,
+    "y": 2484,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Cast_01": {
+   "frame": {
+    "x": 739,
+    "y": 2484,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Cast_02": {
+   "frame": {
+    "x": 1478,
+    "y": 2484,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Cast_03": {
+   "frame": {
+    "x": 2217,
+    "y": 2484,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Cast_04": {
+   "frame": {
+    "x": 2956,
+    "y": 2484,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Cast_05": {
+   "frame": {
+    "x": 3695,
+    "y": 2484,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Cast_06": {
+   "frame": {
+    "x": 4434,
+    "y": 2484,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Cast_07": {
+   "frame": {
+    "x": 5173,
+    "y": 2484,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Cast_08": {
+   "frame": {
+    "x": 5912,
+    "y": 2484,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Cast_09": {
+   "frame": {
+    "x": 6651,
+    "y": 2484,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Cast_10": {
+   "frame": {
+    "x": 0,
+    "y": 3105,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Cast_11": {
+   "frame": {
+    "x": 739,
+    "y": 3105,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Cast_12": {
+   "frame": {
+    "x": 1478,
+    "y": 3105,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Cast_13": {
+   "frame": {
+    "x": 2217,
+    "y": 3105,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Rage_00": {
+   "frame": {
+    "x": 2956,
+    "y": 3105,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Rage_01": {
+   "frame": {
+    "x": 3695,
+    "y": 3105,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Rage_02": {
+   "frame": {
+    "x": 4434,
+    "y": 3105,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Rage_03": {
+   "frame": {
+    "x": 5173,
+    "y": 3105,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Rage_04": {
+   "frame": {
+    "x": 5912,
+    "y": 3105,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Rage_05": {
+   "frame": {
+    "x": 6651,
+    "y": 3105,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Rage_06": {
+   "frame": {
+    "x": 0,
+    "y": 3726,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Rage_07": {
+   "frame": {
+    "x": 739,
+    "y": 3726,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Defeat_00": {
+   "frame": {
+    "x": 1478,
+    "y": 3726,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Defeat_01": {
+   "frame": {
+    "x": 2217,
+    "y": 3726,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Defeat_02": {
+   "frame": {
+    "x": 2956,
+    "y": 3726,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Defeat_03": {
+   "frame": {
+    "x": 3695,
+    "y": 3726,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Defeat_04": {
+   "frame": {
+    "x": 4434,
+    "y": 3726,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Defeat_05": {
+   "frame": {
+    "x": 5173,
+    "y": 3726,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Defeat_06": {
+   "frame": {
+    "x": 5912,
+    "y": 3726,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Defeat_07": {
+   "frame": {
+    "x": 6651,
+    "y": 3726,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Defeat_08": {
+   "frame": {
+    "x": 0,
+    "y": 4347,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Defeat_09": {
+   "frame": {
+    "x": 739,
+    "y": 4347,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Defeat_10": {
+   "frame": {
+    "x": 1478,
+    "y": 4347,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  },
+  "Kabandha_Defeat_11": {
+   "frame": {
+    "x": 2217,
+    "y": 4347,
+    "w": 739,
+    "h": 621
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 739,
+    "h": 621
+   },
+   "sourceSize": {
+    "w": 739,
+    "h": 621
+   },
+   "pivot": {
+    "x": 0.5466847090663058,
+    "y": 0.8615136876006442
+   }
+  }
+ },
+ "meta": {
+  "app": "build_bosses.py",
+  "image": "Kabandha_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 7390,
+   "h": 4968
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}

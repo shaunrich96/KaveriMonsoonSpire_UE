@@ -1,0 +1,1791 @@
+{
+ "frames": {
+  "Brahmarakshasa_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Idle_01": {
+   "frame": {
+    "x": 894,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Idle_02": {
+   "frame": {
+    "x": 1788,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Idle_03": {
+   "frame": {
+    "x": 2682,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Idle_04": {
+   "frame": {
+    "x": 3576,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Idle_05": {
+   "frame": {
+    "x": 4470,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Idle_06": {
+   "frame": {
+    "x": 5364,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Idle_07": {
+   "frame": {
+    "x": 6258,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Idle_08": {
+   "frame": {
+    "x": 7152,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Idle_09": {
+   "frame": {
+    "x": 0,
+    "y": 683,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Idle_10": {
+   "frame": {
+    "x": 894,
+    "y": 683,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Idle_11": {
+   "frame": {
+    "x": 1788,
+    "y": 683,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Strike_00": {
+   "frame": {
+    "x": 2682,
+    "y": 683,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Strike_01": {
+   "frame": {
+    "x": 3576,
+    "y": 683,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Strike_02": {
+   "frame": {
+    "x": 4470,
+    "y": 683,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Strike_03": {
+   "frame": {
+    "x": 5364,
+    "y": 683,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Strike_04": {
+   "frame": {
+    "x": 6258,
+    "y": 683,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Strike_05": {
+   "frame": {
+    "x": 7152,
+    "y": 683,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Strike_06": {
+   "frame": {
+    "x": 0,
+    "y": 1366,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Strike_07": {
+   "frame": {
+    "x": 894,
+    "y": 1366,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Strike_08": {
+   "frame": {
+    "x": 1788,
+    "y": 1366,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Strike_09": {
+   "frame": {
+    "x": 2682,
+    "y": 1366,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Strike_10": {
+   "frame": {
+    "x": 3576,
+    "y": 1366,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Strike_11": {
+   "frame": {
+    "x": 4470,
+    "y": 1366,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Strike_12": {
+   "frame": {
+    "x": 5364,
+    "y": 1366,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Strike_13": {
+   "frame": {
+    "x": 6258,
+    "y": 1366,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Slam_00": {
+   "frame": {
+    "x": 7152,
+    "y": 1366,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Slam_01": {
+   "frame": {
+    "x": 0,
+    "y": 2049,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Slam_02": {
+   "frame": {
+    "x": 894,
+    "y": 2049,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Slam_03": {
+   "frame": {
+    "x": 1788,
+    "y": 2049,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Slam_04": {
+   "frame": {
+    "x": 2682,
+    "y": 2049,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Slam_05": {
+   "frame": {
+    "x": 3576,
+    "y": 2049,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Slam_06": {
+   "frame": {
+    "x": 4470,
+    "y": 2049,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Slam_07": {
+   "frame": {
+    "x": 5364,
+    "y": 2049,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Slam_08": {
+   "frame": {
+    "x": 6258,
+    "y": 2049,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Slam_09": {
+   "frame": {
+    "x": 7152,
+    "y": 2049,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Slam_10": {
+   "frame": {
+    "x": 0,
+    "y": 2732,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Slam_11": {
+   "frame": {
+    "x": 894,
+    "y": 2732,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Slam_12": {
+   "frame": {
+    "x": 1788,
+    "y": 2732,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Slam_13": {
+   "frame": {
+    "x": 2682,
+    "y": 2732,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Cast_00": {
+   "frame": {
+    "x": 3576,
+    "y": 2732,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Cast_01": {
+   "frame": {
+    "x": 4470,
+    "y": 2732,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Cast_02": {
+   "frame": {
+    "x": 5364,
+    "y": 2732,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Cast_03": {
+   "frame": {
+    "x": 6258,
+    "y": 2732,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Cast_04": {
+   "frame": {
+    "x": 7152,
+    "y": 2732,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Cast_05": {
+   "frame": {
+    "x": 0,
+    "y": 3415,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Cast_06": {
+   "frame": {
+    "x": 894,
+    "y": 3415,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Cast_07": {
+   "frame": {
+    "x": 1788,
+    "y": 3415,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Cast_08": {
+   "frame": {
+    "x": 2682,
+    "y": 3415,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Cast_09": {
+   "frame": {
+    "x": 3576,
+    "y": 3415,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Cast_10": {
+   "frame": {
+    "x": 4470,
+    "y": 3415,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Cast_11": {
+   "frame": {
+    "x": 5364,
+    "y": 3415,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Cast_12": {
+   "frame": {
+    "x": 6258,
+    "y": 3415,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Cast_13": {
+   "frame": {
+    "x": 7152,
+    "y": 3415,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Rage_00": {
+   "frame": {
+    "x": 0,
+    "y": 4098,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Rage_01": {
+   "frame": {
+    "x": 894,
+    "y": 4098,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Rage_02": {
+   "frame": {
+    "x": 1788,
+    "y": 4098,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Rage_03": {
+   "frame": {
+    "x": 2682,
+    "y": 4098,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Rage_04": {
+   "frame": {
+    "x": 3576,
+    "y": 4098,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Rage_05": {
+   "frame": {
+    "x": 4470,
+    "y": 4098,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Rage_06": {
+   "frame": {
+    "x": 5364,
+    "y": 4098,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Rage_07": {
+   "frame": {
+    "x": 6258,
+    "y": 4098,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Defeat_00": {
+   "frame": {
+    "x": 7152,
+    "y": 4098,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Defeat_01": {
+   "frame": {
+    "x": 0,
+    "y": 4781,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Defeat_02": {
+   "frame": {
+    "x": 894,
+    "y": 4781,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Defeat_03": {
+   "frame": {
+    "x": 1788,
+    "y": 4781,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Defeat_04": {
+   "frame": {
+    "x": 2682,
+    "y": 4781,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Defeat_05": {
+   "frame": {
+    "x": 3576,
+    "y": 4781,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Defeat_06": {
+   "frame": {
+    "x": 4470,
+    "y": 4781,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Defeat_07": {
+   "frame": {
+    "x": 5364,
+    "y": 4781,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Defeat_08": {
+   "frame": {
+    "x": 6258,
+    "y": 4781,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Defeat_09": {
+   "frame": {
+    "x": 7152,
+    "y": 4781,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Defeat_10": {
+   "frame": {
+    "x": 0,
+    "y": 5464,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  },
+  "Brahmarakshasa_Defeat_11": {
+   "frame": {
+    "x": 894,
+    "y": 5464,
+    "w": 894,
+    "h": 683
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 894,
+    "h": 683
+   },
+   "sourceSize": {
+    "w": 894,
+    "h": 683
+   },
+   "pivot": {
+    "x": 0.5111856823266219,
+    "y": 0.9399707174231332
+   }
+  }
+ },
+ "meta": {
+  "app": "build_bosses.py",
+  "image": "Brahmarakshasa_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 8046,
+   "h": 6147
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}

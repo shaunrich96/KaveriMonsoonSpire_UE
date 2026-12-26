@@ -401,7 +401,7 @@ void ALevelGenerator::SpawnEnemy(const FVector& Position)
 		const TArray<EEnemyType>& Types = EnemyRoster::GetEnemies(LevelIndex);
 		const int32 InGroup = LevelIndex % EnemyRoster::LevelsPerGroup;
 		const int32 Known = LevelIndex < EnemyRoster::LevelsPerGroup ? Types.Num() : FMath::Min(Types.Num(), 1 + (InGroup + 2) / 3);
-		Enemy->EnemyType = Types[FMath::RandRange(0, Known - 1)];
+		Enemy->BecomeType(Types[FMath::RandRange(0, Known - 1)]); // its own numbers first, then the level's
 	}
 	FLevelDifficulty::Of(LevelIndex).ApplyTo(*Enemy);
 	Enemy->FinishSpawning(Transform);
@@ -442,6 +442,15 @@ void ALevelGenerator::ClearLevel()
 			Tile->Destroy();
 	}
 	SpawnedTiles.Empty();
+
+	// Enemies that came during play, such as a boss's helpers
+	for (TActorIterator<AEnemyAI> It(GetWorld()); It; ++It)
+	{
+		if (It->ActorHasTag(AEnemyAI::SummonedTag))
+		{
+			It->Destroy();
+		}
+	}
 
 	for (TActorIterator<AItemSpawner> It(GetWorld()); It; ++It)
 	{

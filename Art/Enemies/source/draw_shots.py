@@ -153,21 +153,24 @@ SHOTS = {'Ember': (ember, 8, 16, True), 'Boulder': (boulder, 12, 14, True), 'Whe
          'EmberBreak': (ember_break, 8, 24, False), 'StoneBreak': (stone_break, 8, 22, False), 'WheelBreak': (wheel_break, 16, 24, False), 'WispBreak': (wisp_break, 7, 24, False), 'EclipseBreak': (eclipse_break, 8, 24, False),
          'Leaf': (leaf, 8, 14, True), 'LeafBreak': (leaf_break, 8, 22, False)}
 
-def main():
-    wide, x, y, row, frames, cells = 1024, 0, 0, 0, {}, []
-    for name, (draw, n, _, _) in SHOTS.items():
+def pack_shots(kind, shots, tool, wide=1024, trim=False):
+    """Draws shots, packs them as <kind>_Sheet and lists them in Enemy_Animations.json."""
+    x, y, row, frames, cells = 0, 0, 0, {}, []
+    for name, (draw, n, _, _) in shots.items():
         for i in range(n):
             im = draw(i, n); w, h = im.size
+            if trim:                                                                           # the same off both sides, so that the middle stays the middle
+                a, b, c, d = im.getbbox() or (w // 2 - 2, h // 2 - 2, w // 2 + 2, h // 2 + 2); a, b = min(a, w - c), min(b, h - d); im = im.crop((a, b, w - a, h - b)); w, h = im.size
             if x + w > wide: x, y, row = 0, y + row, 0
             cells.append((im, x, y)); size = {'w': w, 'h': h}; row = max(row, h)
-            frames['Shot_%s_%02d' % (name, i)] = {'frame': {'x': x, 'y': y, **size}, 'rotated': False, 'trimmed': False, 'spriteSourceSize': {'x': 0, 'y': 0, **size}, 'sourceSize': size, 'pivot': {'x': .5, 'y': .5}}
+            frames['%s_%s_%02d' % (kind, name, i)] = {'frame': {'x': x, 'y': y, **size}, 'rotated': False, 'trimmed': False, 'spriteSourceSize': {'x': 0, 'y': 0, **size}, 'sourceSize': size, 'pivot': {'x': .5, 'y': .5}}
             x += w
     sheet = Image.new('RGBA', (wide, y + row))
     for im, x, y in cells: sheet.paste(im, (x, y))
-    sheet.save(os.path.join(OUT, 'Shot_Sheet.png'), optimize=True)
-    json.dump({'frames': frames, 'meta': {'app': 'draw_shots.py', 'image': 'Shot_Sheet.png', 'format': 'RGBA8888', 'size': {'w': sheet.width, 'h': sheet.height}, 'scale': '1', 'target': 'paper2d'}}, open(os.path.join(OUT, 'Shot_Sheet.paper2dsprites'), 'w'), indent=1)
+    picture = kind + '_Sheet.png'; sheet.save(os.path.join(OUT, picture), optimize=True)
+    json.dump({'frames': frames, 'meta': {'app': tool, 'image': picture, 'format': 'RGBA8888', 'size': {'w': sheet.width, 'h': sheet.height}, 'scale': '1', 'target': 'paper2d'}}, open(os.path.join(OUT, kind + '_Sheet.paper2dsprites'), 'w'), indent=1)
     path = os.path.join(OUT, 'Enemy_Animations.json'); info = json.load(open(path))
-    info['Shot'] = {'animations': {name: {'frames': n, 'fps': fps, 'loop': loops} for name, (_, n, fps, loops) in SHOTS.items()}}
-    json.dump(info, open(path, 'w'), indent=1); print('Shot', sheet.size, len(cells), 'pictures')
+    info[kind] = {'animations': {name: {'frames': n, 'fps': fps, 'loop': loops} for name, (_, n, fps, loops) in shots.items()}}
+    json.dump(info, open(path, 'w'), indent=1); print(kind, sheet.size, len(cells), 'pictures')
 
-if __name__ == '__main__': main()
+if __name__ == '__main__': pack_shots('Shot', SHOTS, 'draw_shots.py')

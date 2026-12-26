@@ -3,6 +3,7 @@
 #if WITH_DEV_AUTOMATION_TESTS
 
 #include "Bullet.h"
+#include "EnemyRoster.h"
 #include "KaveriBosses.h"
 #include "LevelTiles.h"
 #include "PaperFlipbookComponent.h"
@@ -583,12 +584,25 @@ bool FKaveriBossFightTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriBossesTest, "Kaveri.Play.EachBoss", KaveriPlayTests::Flags)
-bool FKaveriBossesTest::RunTest(const FString& Parameters)
+// A run for the first ten levels and one for the later ones, so that neither takes too long
+static TArray<TSubclassOf<AKaveriBoss>> GetBosses(const FString& Levels)
 {
-	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
-	for (const TSubclassOf<AKaveriBoss>& BossClass : { TSubclassOf<AKaveriBoss>(AYakshaGatekeeper::StaticClass()), TSubclassOf<AKaveriBoss>(AArchivist::StaticClass()),
-		TSubclassOf<AKaveriBoss>(AEclipseWarden::StaticClass()), TSubclassOf<AKaveriBoss>(ADroughtAsura::StaticClass()) })
+	TArray<TSubclassOf<AKaveriBoss>> Bosses;
+	const bool bLater = Levels == TEXT("Later");
+	for (int32 Level = bLater ? 10 : 0; Level < (bLater ? 50 : 10); ++Level)
+	{
+		if (UClass* Boss = EnemyRoster::GetBoss(Level))
+		{
+			Bosses.Add(Boss);
+		}
+	}
+	return Bosses;
+}
+
+static bool EachBoss(FAutomationTestBase& Test, const FString& Which)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(Test);
+	for (const TSubclassOf<AKaveriBoss>& BossClass : GetBosses(Which))
 	{
 		const FString Name = BossClass->GetName() + TEXT(": ");
 		P->Start();
@@ -598,16 +612,16 @@ bool FKaveriBossesTest::RunTest(const FString& Parameters)
 		TSharedRef<int32> MostShots = MakeShared<int32>(0);
 		TSharedRef<bool> bAllDrawn = MakeShared<bool>(true);
 		P->Wait(0.5f);
-		P->Do([this, P, Name]()
+		P->Do([&Test, P, Name]()
 		{
 			AKaveriBoss* Boss = Cast<AKaveriBoss>(P->Enemy.Get());
 			for (const EBossAnim Anim : { EBossAnim::Idle, EBossAnim::Strike, EBossAnim::Slam, EBossAnim::Cast, EBossAnim::Rage, EBossAnim::Defeat })
 			{
-				TestTrue(Name + TEXT("move ") + StaticEnum<EBossAnim>()->GetNameStringByValue(static_cast<int64>(Anim)) + TEXT(" is drawn"), Boss->HasAnim(Anim));
+				Test.TestTrue(Name + TEXT("move ") + StaticEnum<EBossAnim>()->GetNameStringByValue(static_cast<int64>(Anim)) + TEXT(" is drawn"), Boss->HasAnim(Anim));
 			}
-			TestFalse(Name + TEXT("the plain shape is hidden"), Boss->Placeholder->IsVisible());
-			TestTrue(Name + TEXT("it stands on the floor"), Boss->GetCharacterMovement()->IsMovingOnGround());
-			TestTrue(Name + TEXT("the fight is on"), Boss->IsFightActive());
+			Test.TestFalse(Name + TEXT("the plain shape is hidden"), Boss->Placeholder->IsVisible());
+			Test.TestTrue(Name + TEXT("it stands on the floor"), Boss->GetCharacterMovement()->IsMovingOnGround());
+			Test.TestTrue(Name + TEXT("the fight is on"), Boss->IsFightActive());
 			FPlay::Kaveri()->InvulnTimer = 1000.0f;
 		});
 		P->Until(TEXT("the first phase shows every kind of attack"), 40.0f, [P, Seen]()
@@ -637,30 +651,41 @@ bool FKaveriBossesTest::RunTest(const FString& Parameters)
 			}
 			return Boss->IsDead();
 		});
-		P->Do([this, P, Name, Seen, MostShots, bAllDrawn]()
+		P->Do([&Test, P, Name, Seen, MostShots, bAllDrawn]()
 		{
 			AKaveriBoss* Boss = Cast<AKaveriBoss>(P->Enemy.Get());
-			TestTrue(Name + TEXT("it shows its rage between phases"), Seen->Contains(EBossAnim::Rage));
-			TestTrue(Name + TEXT("it threw many shots at once"), *MostShots >= 5);
-			TestTrue(Name + TEXT("its shots are drawn"), *bAllDrawn);
-			TestTrue(Name + TEXT("it falls apart"), Boss->GetAnim() == EBossAnim::Defeat);
+			Test.TestTrue(Name + TEXT("it shows its rage between phases"), Seen->Contains(EBossAnim::Rage));
+			Test.TestTrue(Name + TEXT("it threw many shots at once"), *MostShots >= 5);
+			Test.TestTrue(Name + TEXT("its shots are drawn"), *bAllDrawn);
+			Test.TestTrue(Name + TEXT("it falls apart"), Boss->GetAnim() == EBossAnim::Defeat);
 			int32 ShotsLeft = 0;
 			for (TActorIterator<ABullet> It(FPlay::World()); It; ++It)
 			{
 				ShotsLeft += It->GetOwner() == Boss ? 1 : 0;
 			}
-			TestEqual(Name + TEXT("its shots are gone with it"), ShotsLeft, 0);
-			TestFalse(Name + TEXT("the fight is over"), Boss->IsFightActive());
+			Test.TestEqual(Name + TEXT("its shots are gone with it"), ShotsLeft, 0);
+			Test.TestFalse(Name + TEXT("the fight is over"), Boss->IsFightActive());
 		});
 	}
 	P->Finish();
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriBossPressureTest, "Kaveri.Play.BossKeepsUpThePressure", KaveriPlayTests::Flags)
-bool FKaveriBossPressureTest::RunTest(const FString& Parameters)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriBossesFirstTest, "Kaveri.Play.EachBoss.First", KaveriPlayTests::Flags)
+bool FKaveriBossesFirstTest::RunTest(const FString&)
 {
-	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	return EachBoss(*this, TEXT("First"));
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriBossesLaterTest, "Kaveri.Play.EachBoss.Later", KaveriPlayTests::Flags)
+bool FKaveriBossesLaterTest::RunTest(const FString&)
+{
+	return EachBoss(*this, TEXT("Later"));
+}
+
+static bool BossKeepsUpThePressure(FAutomationTestBase& Test, const FString& Which)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(Test);
 
 	TSharedRef<int32> AllHits = MakeShared<int32>(0);
 
@@ -672,8 +697,8 @@ bool FKaveriBossPressureTest::RunTest(const FString& Parameters)
 	P->Until(TEXT("walking into the boss hurts her"), 3.0f, []() { return FPlay::Kaveri()->GetCurrentHp() < FPlay::Kaveri()->GetMaxHp(); });
 	P->Release(EKeys::D);
 
-	for (const TSubclassOf<AKaveriBoss>& BossClass : { TSubclassOf<AKaveriBoss>(AYakshaGatekeeper::StaticClass()), TSubclassOf<AKaveriBoss>(AArchivist::StaticClass()),
-		TSubclassOf<AKaveriBoss>(AEclipseWarden::StaticClass()), TSubclassOf<AKaveriBoss>(ADroughtAsura::StaticClass()) })
+	const TArray<TSubclassOf<AKaveriBoss>> Bosses = GetBosses(Which);
+	for (const TSubclassOf<AKaveriBoss>& BossClass : Bosses)
 	{
 		const FString Name = BossClass->GetName() + TEXT(": ");
 		P->Start();
@@ -714,11 +739,23 @@ bool FKaveriBossPressureTest::RunTest(const FString& Parameters)
 		FPlay::Kaveri()->StartLevelAt(Boss->GetActorLocation() + FVector(1700.0f, 0.0f, 0.0f));
 	});
 	P->Wait(8.0f);
-	P->Do([this, P]() { TestTrue(TEXT("The boss doesn't teleport out of its arena"), P->Enemy->GetActorLocation().X - P->StartX < 1100.0f); });
+	P->Do([&Test, P]() { Test.TestTrue(TEXT("The boss doesn't teleport out of its arena"), P->Enemy->GetActorLocation().X - P->StartX < 1100.0f); });
 
-	P->Do([this, AllHits]() { TestTrue(FString::Printf(TEXT("Standing still is punished, 16 hits or more from the four of them (was %d)"), *AllHits), *AllHits >= 16); });
+	P->Do([&Test, AllHits, Least = 4 * Bosses.Num()]() { Test.TestTrue(FString::Printf(TEXT("Standing still is punished, %d hits or more from all of them (was %d)"), Least, *AllHits), *AllHits >= Least); });
 	P->Finish();
 	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriBossPressureFirstTest, "Kaveri.Play.BossKeepsUpThePressure.First", KaveriPlayTests::Flags)
+bool FKaveriBossPressureFirstTest::RunTest(const FString&)
+{
+	return BossKeepsUpThePressure(*this, TEXT("First"));
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriBossPressureLaterTest, "Kaveri.Play.BossKeepsUpThePressure.Later", KaveriPlayTests::Flags)
+bool FKaveriBossPressureLaterTest::RunTest(const FString&)
+{
+	return BossKeepsUpThePressure(*this, TEXT("Later"));
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriFallTest, "Kaveri.Play.FallingOutIsDeath", KaveriPlayTests::Flags)

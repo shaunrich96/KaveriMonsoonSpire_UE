@@ -1,0 +1,951 @@
+{
+ "frames": {
+  "Gandabherunda_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Idle_01": {
+   "frame": {
+    "x": 540,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Idle_02": {
+   "frame": {
+    "x": 1080,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Idle_03": {
+   "frame": {
+    "x": 1620,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Idle_04": {
+   "frame": {
+    "x": 2160,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Idle_05": {
+   "frame": {
+    "x": 2700,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Idle_06": {
+   "frame": {
+    "x": 3240,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Idle_07": {
+   "frame": {
+    "x": 3780,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Idle_08": {
+   "frame": {
+    "x": 4320,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Idle_09": {
+   "frame": {
+    "x": 4860,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Attack_00": {
+   "frame": {
+    "x": 0,
+    "y": 480,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Attack_01": {
+   "frame": {
+    "x": 540,
+    "y": 480,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Attack_02": {
+   "frame": {
+    "x": 1080,
+    "y": 480,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Attack_03": {
+   "frame": {
+    "x": 1620,
+    "y": 480,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Attack_04": {
+   "frame": {
+    "x": 2160,
+    "y": 480,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Attack_05": {
+   "frame": {
+    "x": 2700,
+    "y": 480,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Attack_06": {
+   "frame": {
+    "x": 3240,
+    "y": 480,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Attack_07": {
+   "frame": {
+    "x": 3780,
+    "y": 480,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Attack_08": {
+   "frame": {
+    "x": 4320,
+    "y": 480,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Attack_09": {
+   "frame": {
+    "x": 4860,
+    "y": 480,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Attack_10": {
+   "frame": {
+    "x": 0,
+    "y": 960,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Attack_11": {
+   "frame": {
+    "x": 540,
+    "y": 960,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Attack_12": {
+   "frame": {
+    "x": 1080,
+    "y": 960,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Attack_13": {
+   "frame": {
+    "x": 1620,
+    "y": 960,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Hit_00": {
+   "frame": {
+    "x": 2160,
+    "y": 960,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Hit_01": {
+   "frame": {
+    "x": 2700,
+    "y": 960,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Hit_02": {
+   "frame": {
+    "x": 3240,
+    "y": 960,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Hit_03": {
+   "frame": {
+    "x": 3780,
+    "y": 960,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Hit_04": {
+   "frame": {
+    "x": 4320,
+    "y": 960,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Defeat_00": {
+   "frame": {
+    "x": 4860,
+    "y": 960,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Defeat_01": {
+   "frame": {
+    "x": 0,
+    "y": 1440,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Defeat_02": {
+   "frame": {
+    "x": 540,
+    "y": 1440,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Defeat_03": {
+   "frame": {
+    "x": 1080,
+    "y": 1440,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Defeat_04": {
+   "frame": {
+    "x": 1620,
+    "y": 1440,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Defeat_05": {
+   "frame": {
+    "x": 2160,
+    "y": 1440,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Defeat_06": {
+   "frame": {
+    "x": 2700,
+    "y": 1440,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Defeat_07": {
+   "frame": {
+    "x": 3240,
+    "y": 1440,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Defeat_08": {
+   "frame": {
+    "x": 3780,
+    "y": 1440,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  },
+  "Gandabherunda_Defeat_09": {
+   "frame": {
+    "x": 4320,
+    "y": 1440,
+    "w": 540,
+    "h": 480
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 480
+   },
+   "sourceSize": {
+    "w": 540,
+    "h": 480
+   },
+   "pivot": {
+    "x": 0.4166666666666667,
+    "y": 0.71875
+   }
+  }
+ },
+ "meta": {
+  "app": "build_enemies.py",
+  "image": "Gandabherunda_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 5400,
+   "h": 1920
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}
