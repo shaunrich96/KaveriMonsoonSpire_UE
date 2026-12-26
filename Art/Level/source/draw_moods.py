@@ -23,8 +23,7 @@ def heaven(M):
     a = sky(ramp(M['sky']), (92, 118, 142, 164, 184, 202, 218)); r = random.Random(M['base']); kind = M['kind']
     if kind == 'night':
         for _ in range(110): a.dot(r.randrange(0, 600), r.randrange(60, 200), STARS[r.randrange(3)])
-        [a.stamp(r.randrange(4, 590), r.randrange(68, 170), ('.1.', '121', '.1.'), STARS) for _ in range(9)]; x, y, k = M.get('moon', (420, 130, 26)); B = ramp(M['sky']); [a.disc(x, y, k + d, B[i]) for d, i in ((18, 3), (9, 4))]; a.disc(x, y, k, rgb('f0e8d8')); a.disc(x - 2, y - 2, k - 3, rgb('fffcf0')); [a.disc(x + p * k // 10, y + q * k // 10, max(1, k * s // 10), rgb('e0d8d4')) for p, q, s in ((-3, -3, 2), (3, 2, 3), (-2, 5, 1))]
-        if M.get('sickle'): a.disc(x + k * .5, y - k * .3, k * .86, B[4])
+        [a.stamp(r.randrange(4, 590), r.randrange(68, 170), ('.1.', '121', '.1.'), STARS) for _ in range(9)]      # no moon: it stands before the sun
     if kind == 'eclipse':
         [a.dot(r.randrange(0, 600), r.randrange(60, 170), STARS[r.randrange(2)]) for _ in range(40)]; black_sun(a, *M.get('sun', (300, 146, 34)), ramp(M.get('ring', '7c2c4c b84c4c e88850 fcc874 fff4c8')))
     if kind == 'storm':
@@ -66,11 +65,11 @@ MOODS = {
     'GroveStorm': mood('Grove', 'storm', '142c48 1c3c58 28506c 38687c 508088 709890 98b09c c0c8a8', .38, (.50, .68, .76), (8, 20, 34), cloud='0c2038 183450 284864 3c6478', bolt='4c8c9c b0e8e0 ffffff', rain='88b8b8'),
     'TempleStorm': mood('Temple', 'storm', '28284c 383864 4c5078 64708c 8090a0 a0acac c0c4b4 dcd8bc', .42, (.60, .68, .86), (8, 14, 30), flood(ramp('24386c 34588c 4c84a4 8cbcc0 e0f4e8')), cloud='1c1c40 2c3058 444c74 5c688c', bolt='7878b4 d0d0fc ffffff', rain='a8bccc'),
     'HillsStorm': mood('Hills', 'storm', '30204c 442c60 5c3c70 7c5480 a07088 c8948c e4b88c f4d898', .30, (.62, .60, .74), (18, 8, 34), cloud='241840 382454 543868 74507c', bolt='a868c4 f0c0fc ffffff', rain='c0a0bc'),
-    'AqueductNight': mood('Aqueduct', 'night', '0c1c4c 142c60 1c3c74 285088 38689c 5084ac 74a4bc a0c4cc', .35, (.42, .60, .82), (8, 14, 44), moon=(300, 140, 40)),
-    'JungleNight': mood('Jungle', 'night', '04203c 082c44 0c3c50 144c58 1c6060 2c7868 48946c 74b474', .20, (.36, .56, .72), (4, 12, 34), fireflies, moon=(430, 126, 22), sickle=True),
-    'BazaarNight': mood('Bazaar', 'night', '1c1048 28185c 382070 502c84 6c3c94 90509c b86ca0 dc94a0', .15, (.58, .46, .80), (10, 4, 36), lanterns, moon=(160, 124, 20), sickle=True),
-    'PalaceNight': mood('Palace', 'night', '08185c 0c2470 143488 20489c 3460ac 4c80bc 74a4c8 a8c8d0', .15, (.48, .52, .82), (6, 6, 40), lamps((40, 205, 370, 535, 700), 60), moon=(190, 136, 30)),
-    'TempleNight': mood('Temple', 'night', '200c40 301454 441c64 602874 803878 a44c74 cc6c70 f09870', .20, (.70, .48, .66), (12, 2, 32), lamps(range(14, 825, 58), 48), moon=(450, 120, 18), sickle=True),
+    'AqueductNight': mood('Aqueduct', 'night', '0c1c4c 142c60 1c3c74 285088 38689c 5084ac 74a4bc a0c4cc', .35, (.42, .60, .82), (8, 14, 44)),
+    'JungleNight': mood('Jungle', 'night', '04203c 082c44 0c3c50 144c58 1c6060 2c7868 48946c 74b474', .20, (.36, .56, .72), (4, 12, 34), fireflies),
+    'BazaarNight': mood('Bazaar', 'night', '1c1048 28185c 382070 502c84 6c3c94 90509c b86ca0 dc94a0', .15, (.58, .46, .80), (10, 4, 36), lanterns),
+    'PalaceNight': mood('Palace', 'night', '08185c 0c2470 143488 20489c 3460ac 4c80bc 74a4c8 a8c8d0', .15, (.48, .52, .82), (6, 6, 40), lamps((40, 205, 370, 535, 700), 60)),
+    'TempleNight': mood('Temple', 'night', '200c40 301454 441c64 602874 803878 a44c74 cc6c70 f09870', .20, (.70, .48, .66), (12, 2, 32), lamps(range(14, 825, 58), 48)),
     'MineEmber': mood('Mine', 'fire', '', .05, (.92, .86, .84), (6, 0, 6), first=ember),
     'LibraryDusk': mood('Library', 'fire', '', .05, (.92, .54, .50), (16, 0, 10), fires),
     'PaddyEclipse': mood('Paddy', 'eclipse', '240c30 3c143c 5c2044 802c48 a4404c c45c4c e08050 f0a860', .22, (.72, .54, .56), (14, 0, 22), first=wither),

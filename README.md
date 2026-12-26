@@ -12,6 +12,7 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 |---------|-------------|
 | **Title screen and story** | The game opens on Kaveri before the Spire, with a menu for keys, controller and mouse. Before the first climb the story scrolls away into an eclipse. Jump skips it, and the menu shows it again. |
 | **50 levels** | Five groups of ten: the way up the spire, the water country, the hills, the festival town and the lands under the eclipse. Every level is a place with its own look and rooms, put in a new order each time. Later levels also borrow rooms from the six places before them, so no two runs are the same. |
+| **A story in the scenery** | The Spire stands in the sky of every open level, grows as she comes closer, and lights up gate by gate. The nine gates are at the ends of level 10 and of every fifth level after it. Along the way stand sealed urns of stolen water, chained rain clouds, dry wells, eclipse altars and carvings of the dancers before her, and each level opens with its name and a line of its story. |
 | **Rising difficulty** | Each level is a step harder than the last: more rooms, more and tougher enemies, quicker shots and traps, stronger bosses, and more raindrops to spend. The numbers are in `Level/Private/LevelDifficulty.cpp`. |
 | **Pits and traps** | Spiked pits, spikes that come and go, swinging blades, fire jets, falling weights she can stand on, rafts, lifts and crumbling ledges. A pit kills her outright. |
 | **Bosses** | On levels 3, 6, 9 and 10, then on every fifth level. The door stays shut until the boss is beaten. Yaksha Gatekeeper, The Archivist, Eclipse Warden and Drought Asura each have their own attacks in four phases, and stand in on the later levels until those have bosses of their own. |
@@ -135,6 +136,9 @@ The text is at the top of `Source/KaveriMonsoonSpire/UI/Private/KaveriHUDTitle.c
 
 ### Change a Level's Layout
 The rooms are drawn in text in `Source/KaveriMonsoonSpire/Level/Private/LevelRegions.cpp`, and `LevelRegions.h` lists the marks. The test `Kaveri.Play.EveryLevelCanBeCrossed` plays every level with the real keys, without sprinting, and fails if one can't be crossed.
+
+### Change a Level's Story
+The line under each level's name is in `Source/KaveriMonsoonSpire/Level/Private/LevelStories.cpp`, at most 76 letters. Which three story pieces stand in a level is in `STORIES` in `Art/Level/source/draw_lore.py`.
 
 ### Add More Levels
 Raise **Total Levels** on `AKaveriGameMode`. Every 3rd level and the last one are boss levels, see `ALevelGenerator::IsBossLevel()`.

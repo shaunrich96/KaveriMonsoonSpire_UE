@@ -1,4 +1,4 @@
-"""A garden of jasmine at night: white flowers on trellises, a round moon, ponds and small lamps."""
+"""A garden of jasmine at night: white flowers on trellises, ponds and small lamps."""
 from draw_parts import *
 
 R = random.Random(86)
@@ -50,8 +50,6 @@ def mid():
 def far():
     a = sky(SKY, (92, 118, 142, 164, 184, 202, 218)); foot = 245
     [a.dot(R.randrange(0, 600), R.randrange(60, 190), WHITE[R.choice((1, 2, 3))]) for _ in range(90)]; [a.stamp(R.randrange(4, 590), R.randrange(70, 170), ('.2.', '232', '.2.'), WHITE) for _ in range(11)]
-    for r, c in ((52, '4c489c'), (43, '7068b4'), (34, 'f4ecd8')): a.disc(300, 142, r, rgb(c))
-    a.disc(297, 139, 30, rgb('fffcf0')); [a.disc(x, y, k, rgb('e4dce0')) for x, y, k in ((288, 132, 6), (307, 148, 8), (296, 154, 3), (312, 126, 3))]
     for x, y, w, s in ((20, 120, 140, 1), (400, 110, 160, 2), (180, 168, 100, 3), (330, 176, 110, 4), (520, 168, 90, 6)): a.put(cloud(w, s, CLOUD), x, y)
     ridge(a, 230, 40, ramp('484898 5450a4 7068b4'), 8, foot); G = ramp('28346c 34487c 446490 5c84a0')
     for x in (90, 470): g = gopuram(58, 80, 6, ramp('28285c 343870 444c88 5c64a0 8088b8')); a.put(g, x, 238 - g.h)

@@ -9,6 +9,9 @@ A block is 100 x 100 units and 25 x 25 drawn pixels: every pixel is drawn as a s
 | Near | What stands right behind the walkway. Repeats along the level |
 | Floor1-3 | Floor and platforms, with their upper side showing. Which one shows depends on where the block stands |
 | Ground1-3, Wall1-3 | What is under the floor, and the end walls |
+| Relic1-3 | One ground block in seven: a carving, a lamp niche, roots, a buried pot, bones or crystals |
+| Story1-3 | Three pieces of the story that stand behind the walkway, such as a sealed urn or a chained cloud |
+| OpenGate | The gate she came through, at the start of the level after a gate |
 | Mass | Dark ground beyond both ends |
 | Ledge1-2 | Platforms in the air |
 | Pit, Spikes | The back wall of a pit, and spikes in pits and on the floor |
@@ -17,7 +20,7 @@ A block is 100 x 100 units and 25 x 25 drawn pixels: every pixel is drawn as a s
 | Jet, Flame1-4 | The nozzle of a fire jet and its flame |
 | Raft, Crumble | Moving platforms and crumbling ledges |
 | Mote | The speck that drifts through the air: rain, petals, dust, sparks |
-| BreakableWall, Pot, Chest, Door | Only on the temple's sheet; every place uses them |
+| BreakableWall, Pot, Chest, Door | Only on the temple's sheet; every place uses them. The places with one of the nine gates have a Door of their own, the sealed gate |
 
 A picture that a sheet lacks is taken from the temple.
 
@@ -27,7 +30,7 @@ Everything is drawn in code, pixel by pixel, at its real pixel size, and enlarge
 
 The style is a South Indian take on the bright pixel art of games like Iconoclasts. Its rules:
 
-- All pixels have the same size, PIXEL in `pixel_kit.py`. No blending, no blur, no noise.
+- All pixels have the same size, PIXEL in `pixel_kit.py`. No blending, no blur, no noise: wear is drawn as single chips, cracks and bricks (`draw_detail.py`).
 - A material is a ramp of four or five flat tones. Shadows lean to violet, lights to yellow.
 - Light comes from the upper left. Things in the near row have a dark violet outline, never black.
 - What she can stand on has the brightest edge on the screen, and what hurts is pale and sharp. The near row is a little greyer (`behind`), the middle row fades into the air (`hazy`), the far row has the fewest tones.
@@ -37,6 +40,8 @@ The style is a South Indian take on the bright pixel art of games like Iconoclas
 |---|---|
 | `draw_<place>.py` | A place: its ramps, `near`, `mid` and `far`, and `STYLE`: what its blocks and traps are made of |
 | `draw_moods.py` | The same place at another hour. `MOODS` turns 17 places into levels of their own at night, in a storm, on fire or under the eclipse: other colours, another sky, and lamps, lanterns, fires or water added |
+| `draw_lore.py` | The story: the order of the levels, the Spire in the sky, the nine gates and the pieces that stand in each place |
+| `draw_detail.py` | Chips, cracks, worn bricks and small leaves on flat faces |
 | `draw_blocks.py` | The blocks and the traps. `kind` in a `STYLE` is brick, earth or rock; `grass` gives a floor of grass |
 | `draw_props.py` | The pot, the chest, the door and the weak wall |
 | `draw_parts.py` | Things that more than one place uses: roofs, pillars, shrines, trees, lamps, water, rocks, clouds |
