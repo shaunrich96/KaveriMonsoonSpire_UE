@@ -5,6 +5,8 @@
 #include "KaveriBoss.h"
 #include "KaveriHUD.h"
 #include "PowerUp.h"
+#include "Engine/GameViewportClient.h"
+#include "GenericPlatform/GenericPlatformInputDeviceMapper.h"
 #include "PaperFlipbookComponent.h"
 
 using KaveriPlayTests::FPlay;
@@ -18,6 +20,30 @@ namespace
 		Item->PowerUpType = Type;
 		Item->FinishSpawning(Place);
 		return Item;
+	}
+
+	// Sent the way the game's window passes it on, which FPlay::Press skips. Unreal gives the button to the player the controller belongs to
+	void SendPad(FInputDeviceId Pad, const FKey& Button, EInputEvent Event)
+	{
+		UGameViewportClient* Window = FPlay::World()->GetGameViewport();
+		Window->InputKey(FInputKeyEventArgs(Window->Viewport, Pad, Button, Event, Event == IE_Pressed ? 1.0f : 0.0f, false, FPlatformTime::Cycles64()));
+	}
+
+	// Does what a controller's driver does when one is plugged in
+	FInputDeviceId PlugInPad()
+	{
+		IPlatformInputDeviceMapper& Mapper = IPlatformInputDeviceMapper::Get();
+		const FInputDeviceId Pad = Mapper.AllocateNewInputDeviceId();
+		Mapper.Internal_MapInputDeviceToUser(Pad, Mapper.GetPlatformUserForNewlyConnectedDevice(), EInputDeviceConnectionState::Connected);
+		return Pad;
+	}
+
+	void TapPad(FPlay& P, TSharedRef<FInputDeviceId> Pad, const FKey& Button)
+	{
+		P.Do([Pad, Button]() { SendPad(*Pad, Button, IE_Pressed); });
+		P.Wait(0.05f);
+		P.Do([Pad, Button]() { SendPad(*Pad, Button, IE_Released); });
+		P.Wait(0.05f);
 	}
 }
 
@@ -152,6 +178,63 @@ bool FKaveriTitleTest::RunTest(const FString& Parameters)
 		TestTrue(FString::Printf(TEXT("The story takes one to two minutes (%.0f seconds)"), Length), Length > 60.0f && Length < 120.0f);
 	});
 	P->Until(TEXT("it ends by itself in the courtyard"), 125.0f, Is(EGameState::Hub));
+	P->Do([]() { AKaveriGameMode::bSkipTitle = true; });
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriTitlePadTest, "Kaveri.Play.TitleWithController", KaveriPlayTests::Flags)
+bool FKaveriTitlePadTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	const auto Is = [](EGameState State) { return [State]() { return FPlay::Game()->CurrentGameState == State; }; };
+	TSharedRef<FInputDeviceId> Pad = MakeShared<FInputDeviceId>(INPUTDEVICEID_NONE);
+	const auto ExpectChoice = [this, P, Pad](const FKey& Button, int32 Line)
+	{
+		TapPad(*P, Pad, Button);
+		P->Do([this, Button, Line]()
+		{
+			TestEqual(*FString::Printf(TEXT("The line picked after %s"), *Button.ToString()), Cast<AKaveriHUD>(FPlay::Controller()->GetHUD())->GetMenuChoice(), Line);
+		});
+	};
+
+	P->Start(); // with an empty save
+	P->Do([]() { AKaveriGameMode::bSkipTitle = false; });
+	P->ExpectNewMap();
+	P->Do([]() { UGameplayStatics::OpenLevel(FPlay::World(), TEXT("/Engine/Maps/Entry")); });
+	P->UntilNewMap();
+	P->Until(TEXT("the game opens on the title screen"), 1.0f, Is(EGameState::Title));
+
+	P->Do([Pad]() { *Pad = PlugInPad(); });
+	ExpectChoice(EKeys::Gamepad_DPad_Down, 1);
+	ExpectChoice(EKeys::Gamepad_LeftStick_Down, 2);
+	ExpectChoice(EKeys::Gamepad_DPad_Down, 0);
+	ExpectChoice(EKeys::Gamepad_LeftStick_Up, 2);
+	ExpectChoice(EKeys::Gamepad_DPad_Up, 1);
+	for (const FKey& Button : {EKeys::Gamepad_FaceButton_Right, EKeys::Gamepad_FaceButton_Top, EKeys::Gamepad_FaceButton_Left})
+	{
+		TapPad(*P, Pad, Button);
+		P->Do([this, Is]() { TestTrue(TEXT("The other buttons leave the menu alone"), Is(EGameState::Title)()); });
+	}
+
+	for (const FKey& Skip : {EKeys::Gamepad_FaceButton_Bottom, EKeys::Gamepad_FaceButton_Right, EKeys::Gamepad_Special_Right})
+	{
+		TapPad(*P, Pad, EKeys::Gamepad_FaceButton_Bottom);
+		P->Until(TEXT("A opens the story"), 0.5f, Is(EGameState::Story));
+		TapPad(*P, Pad, Skip);
+		P->Until(TEXT("the controller skips the story"), 0.5f, Is(EGameState::Title));
+	}
+
+	// There is only one player, so a second controller must not belong to somebody else
+	P->Do([Pad]() { *Pad = PlugInPad(); });
+	ExpectChoice(EKeys::Gamepad_LeftStick_Up, 0);
+	TapPad(*P, Pad, EKeys::Gamepad_Special_Right);
+	P->Until(TEXT("Start begins the climb"), 0.5f, []() { return !AKaveriGameMode::IsTitleState(FPlay::Game()->CurrentGameState); });
+	P->Until(TEXT("Kaveri stands in the level"), 3.0f, []() { return FPlay::OnGround(); });
+	P->Do([this]() { TestFalse(TEXT("The same press doesn't pause the game"), FPlay::World()->IsPaused()); });
+	TapPad(*P, Pad, EKeys::Gamepad_FaceButton_Bottom);
+	P->Until(TEXT("A makes her jump"), 0.5f, []() { return !FPlay::OnGround(); });
+
 	P->Do([]() { AKaveriGameMode::bSkipTitle = true; });
 	P->Finish();
 	return true;
