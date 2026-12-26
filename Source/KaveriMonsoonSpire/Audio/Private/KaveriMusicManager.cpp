@@ -485,6 +485,8 @@ void AKaveriMusicManager::FollowGameState()
 	switch (GM->CurrentGameState)
 	{
 	case EGameState::Menu:
+	case EGameState::Title:
+	case EGameState::Story:
 		Wanted = EMusicState::Menu;
 		break;
 	case EGameState::Hub:

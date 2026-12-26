@@ -27,6 +27,11 @@ UPaperSprite* KaveriUIArt::LoadPickup(const FString& Name)
 	return LoadSprite(TEXT("Pickups"), TEXT("Pickup_") + Name);
 }
 
+UPaperSprite* KaveriUIArt::LoadTitle(const FString& Name)
+{
+	return LoadSprite(TEXT("Title"), TEXT("Title_") + Name);
+}
+
 FSlateBrush KaveriUIArt::Brush(UPaperSprite* Sprite, const FVector2D& Size, float Border)
 {
 	FSlateBrush Result;

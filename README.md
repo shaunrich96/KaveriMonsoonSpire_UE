@@ -10,6 +10,7 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 
 | Feature | Description |
 |---------|-------------|
+| **Title screen and story** | The game opens on Kaveri before the Spire, with a menu for keys, controller and mouse. Before the first climb the story scrolls away into an eclipse. Jump skips it, and the menu shows it again. |
 | **10 levels** | Ten places with their own look, enemies and layout: temple, spice market, banyan jungle, flooded ruins, coconut grove, palm-leaf library, spice mine, palace, spire and eclipse core. Each is made of three to five drawn rooms, put in a new order each time. |
 | **Pits and traps** | Spiked pits, spikes that come and go, swinging blades, fire jets, falling weights she can stand on, rafts, lifts and crumbling ledges. A pit kills her outright. |
 | **Bosses** | On levels 3, 6, 9 and 10. The door stays shut until the boss is beaten. Yaksha Gatekeeper, The Archivist, Eclipse Warden and Drought Asura each have their own attacks in four phases. |
@@ -20,7 +21,7 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 | **Persistent skill tree** | 12 skills, bought with raindrops and kept for good. Dying sends her back to level 1 without the raindrops she hasn't spent. |
 | **Controller support** | Xbox and PlayStation controllers. |
 
-Not made yet: sounds and music (the code is there, the files aren't), a title menu, the hub and the hidden Monsoon Sanctum levels.
+Not made yet: sounds and music (the code is there, the files aren't), the hub and the hidden Monsoon Sanctum levels.
 
 ## Controls
 
@@ -76,7 +77,7 @@ KaveriMonsoonSpire_UE/
 1. Install **Unreal Engine 5.9** from the Epic Games Launcher, and Xcode (Mac) or Visual Studio 2022 (Windows).
 2. Open `KaveriMonsoonSpire.uproject` and let Unreal build the missing modules.
 3. The first time, wait while Unreal imports the art by itself, which takes several minutes. It happens again only when the art changes, see `Content/Python/init_unreal.py`. If characters are invisible or plain shapes, it didn't finish: **Window > Output Log** says why, and opening the project again retries. To run it by hand, use **Tools > Execute Python Script** with `Art/Kaveri/import_to_unreal.py`, then `Art/import_to_unreal.py`.
-4. Press Play. The project opens Unreal's empty `Entry` map, and `AKaveriGameMode` builds level 1 in it. No maps or Blueprints are needed.
+4. Press Play. The project opens Unreal's empty `Entry` map, and `AKaveriGameMode` shows the title screen and builds level 1 in it. No maps or Blueprints are needed. With `-SkipTitle` on the command line the game goes straight into level 1.
 
 ### 2. Automatic build and tests
 Each pull request is compiled, and its play tests run, by `.github/workflows/unreal-build.yml`. It needs the repository secret `EPIC_GHCR_TOKEN`, as explained at the top of that file. To run the tests yourself:
@@ -127,6 +128,9 @@ To check it:
 - Win level 10. VICTORY should appear, and jump should start again from level 1 with full health.
 
 ## Extending the Game
+
+### Change the Story
+The text is at the top of `Source/KaveriMonsoonSpire/UI/Private/KaveriHUDTitle.cpp`. Lines are broken by themselves, and the scrolling takes as long as the text needs. The letters are capitals only.
 
 ### Change a Level's Layout
 The rooms are drawn in text in `Source/KaveriMonsoonSpire/Level/Private/LevelRegions.cpp`, and `LevelRegions.h` lists the marks. The test `Kaveri.Play.EveryLevelCanBeCrossed` plays every level with the real keys, without sprinting, and fails if one can't be crossed.

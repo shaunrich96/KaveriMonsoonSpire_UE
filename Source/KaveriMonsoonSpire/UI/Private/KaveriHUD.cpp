@@ -16,6 +16,7 @@
 #include "Fonts/FontMeasure.h"
 #include "Framework/Application/SlateApplication.h"
 #include "GameFramework/PlayerController.h"
+#include "PaperFlipbook.h"
 #include "PaperSprite.h"
 #include "Slate/SlateTextureAtlasInterface.h"
 
@@ -35,6 +36,8 @@ namespace
 AKaveriHUD::AKaveriHUD()
 {
 	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bTickEvenWhenPaused = true; // the story runs while the game stands still
+	bBlockInput = true; // only while it has the keys, see ShowTitle
 	SkillTreeClass = USkillTreeUI::StaticClass();
 }
 
@@ -50,6 +53,11 @@ void AKaveriHUD::BeginPlay()
 	{
 		Pieces.Add(Name, KaveriUIArt::LoadPiece(Name));
 	}
+	for (const TCHAR* Name : {TEXT("Back"), TEXT("Ledge"), TEXT("Story"), TEXT("Logo")})
+	{
+		Pieces.Add(Name, KaveriUIArt::LoadTitle(Name));
+	}
+	IdlePose = Cast<UPaperFlipbook>(FSoftObjectPath(TEXT("/Game/Kaveri/Flipbooks/FB_Kaveri_Idle.FB_Kaveri_Idle")).TryLoad());
 	for (const TCHAR* Name : PickupNames)
 	{
 		Pieces.Add(Name, KaveriUIArt::LoadPickup(Name));
@@ -90,6 +98,13 @@ void AKaveriHUD::ShowMessage(const FString& Text, float Seconds)
 void AKaveriHUD::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+
+	if (TitleState == EGameState::Story && GetTitleSeconds() >= GetStoryLength())
+	{
+		LeaveStory();
+	}
+	if (GetWorld()->IsPaused())
+		return;
 
 	const AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode());
 	const AKaveriCharacter* Kaveri = Cast<AKaveriCharacter>(GetOwningPawn());
@@ -178,6 +193,17 @@ void AKaveriHUD::DrawHUD()
 		return;
 
 	UiScale = Canvas->SizeY / 720.0f;
+
+	if (GM->CurrentGameState == EGameState::Title)
+	{
+		DrawTitle();
+		return;
+	}
+	if (GM->CurrentGameState == EGameState::Story)
+	{
+		DrawStory();
+		return;
+	}
 
 	if (GM->CurrentGameState != EGameState::SkillTree)
 	{
