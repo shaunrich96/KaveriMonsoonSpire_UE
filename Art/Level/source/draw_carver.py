@@ -1,4 +1,4 @@
-"""The hall of a thousand chisels: half-finished pillars, stone beasts still in their blocks, scaffolds and dust in the light."""
+"""The hall of a thousand chisels: half-finished pillars, stone elephants, scaffolds and dust in the light."""
 from draw_parts import *
 
 R = random.Random(92)
@@ -15,12 +15,21 @@ def raw(w, h, seed):
 def half_pillar(h, seed):
     """A pillar that is carved at the top and still raw stone at the foot"""
     p = pillar(h, STONE, 26, seed=seed); a = Art(p.w, h); a.put(p, 0, 0); n = 50 + seed * 17 % 34; b = raw(36, n, seed); a.put(b, a.w // 2 - 19, h - n - 1); return a
-def yali(w=92, k=0):
-    """A stone lion-beast that steps out of its block"""
-    a = Art(w, 112); S = STONE; slab(a, 0, 90, w, 22, S); [a.rect(x, 96, 9, 9, S[1]) or a.rect(x + 2, 98, 5, 5, S[3]) for x in range(5, w - 9, 14)]
-    a.poly([(14, 90), (16, 56), (28, 42), (56, 44), (66, 58), (68, 90), (56, 90), (52, 70), (34, 70), (30, 90)], S[2]); a.poly([(14, 90), (16, 56), (28, 42), (40, 43), (30, 60), (26, 90)], S[3]); a.poly([(56, 90), (56, 60), (66, 58), (68, 90)], S[1])
-    a.line([(16, 60), (6, 50), (8, 36), (14, 32)], S[2], 4); a.oval(38, 12, 40, 38, S[1]); [a.disc(58 + 19 * math.cos(t * .7), 31 + 18 * math.sin(t * .7), 5, S[2] if t % 2 else S[3]) for t in range(9)]; a.oval(44, 16, 30, 28, S[3]); a.rect(66, 28, 16, 9, S[3]); a.rect(66, 37, 14, 5, DARK[0]); a.rect(66, 41, 13, 4, S[2]); [a.rect(x, 37, 2, 3, S[4]) for x in (68, 73, 78)]
-    a.disc(63, 25, 4, S[4]); a.disc(64, 25, 2, DARK[0]); a.rect(56, 17, 13, 3, S[1]); a.poly([(48, 16), (44, 5), (55, 13)], S[3]); a.rect(24, 48, 28, 2, STYLE['trim'][2]) if k else None; [a.rect(x, 86, 5, 4, S[4]) for x in (15, 22, 56, 63)]; return a.outlined(I)
+def elephant(k=0):
+    """A stone elephant with a carved cloth and bells, larger than life"""
+    a = Art(128, 118); S = STONE; slab(a, 6, 102, 104, 16, S); [a.rect(x, 106, 8, 8, S[1]) or a.stamp(x + 1, 107, ('..4..', '.434.', '43434', '.434.', '..4..'), S) for x in range(11, 104, 12)]
+    b = Art(128, 118)
+    for x, c in ((30, 0), (72, 0)): b.poly([(x, 60), (x + 15, 60), (x + 14, 102), (x, 102)], S[c + 1])                  # the far legs
+    b.oval(14, 20, 78, 58, S[1]); b.oval(14, 20, 72, 50, S[2]); b.oval(18, 21, 52, 28, S[3])
+    for x in (18, 60): b.poly([(x - 1, 54), (x + 19, 54), (x + 18, 102), (x, 102)], S[2]); b.poly([(x - 1, 54), (x + 6, 54), (x + 6, 102), (x, 102)], S[3]); b.rect(x + 14, 60, 4, 42, S[1]); b.rect(x, 92, 18, 2, S[1]); b.rect(x, 94, 18, 1, S[4]); [b.rect(q, 98, 4, 4, S[4]) for q in range(x + 1, x + 17, 5)]
+    b.line([(16, 40), (11, 52), (12, 68)], S[1], 3); b.rect(10, 67, 5, 6, S[1]); a.put(b.outlined(I), -1, -1)
+    c = Art(128, 118); c.poly([(32, 21), (66, 21), (74, 62), (26, 62)], S[2]); c.poly([(32, 21), (44, 21), (40, 62), (26, 62)], S[3]); [c.line([(32 - q, y), (66 + q, y)], S[4 if y != 58 else 1]) for q, y in ((1, 27), (5, 55), (5, 58))]
+    for y, xs in ((36, (36, 48, 60)), (46, (32, 44, 56, 67))): [c.stamp(x - 2, y - 2, ('..4..', '.414.', '41414', '.414.', '..4..'), S) for x in xs]
+    [c.rect(x, 62, 3, 4, S[3]) or c.rect(x, 66, 3, 1, S[1]) for x in range(27, 74, 6)]; a.put(c.outlined(I), -1, -1)
+    h = Art(128, 118); h.poly([(100, 40), (112, 46), (115, 66), (112, 84), (118, 92), (124, 88), (125, 93), (117, 99), (107, 93), (104, 80), (104, 66), (96, 58)], S[2]); h.line([(101, 42), (106, 52), (106, 74), (107, 88)], S[3], 3); [h.line([(105, y), (113, y - 1)], S[1]) for y in range(56, 90, 5)]
+    h.oval(74, 14, 38, 42, S[2]); h.oval(76, 14, 26, 26, S[3]); h.oval(84, 11, 18, 12, S[3]); h.rect(88, 12, 8, 2, S[4]); h.poly([(101, 56), (118, 66), (121, 62), (105, 50)], S[4]); h.line([(103, 57), (117, 65)], S[1])
+    h.rect(99, 32, 6, 1, S[1]); h.rect(98, 33, 8, 3, S[0]); h.rect(100, 34, 3, 1, S[4]); h.rect(98, 37, 7, 1, S[1]); [h.disc(82 + q * 5, 20 + abs(q - 2), 1, S[4]) for q in range(1, 5)]; a.put(h.outlined(I), -1, -1)
+    e = Art(128, 118); e.poly([(72, 22), (84, 18), (92, 30), (91, 46), (84, 58), (76, 52), (70, 38)], S[2]); e.poly([(72, 22), (84, 18), (87, 24), (78, 36), (76, 52), (70, 38)], S[3]); e.line([(80, 28), (83, 40), (81, 50)], S[1]); a.put(e.outlined(I), -1, -1); return a
 def scaffold(w, h):
     """Bamboo poles tied with rope, and planks to stand on"""
     a = Art(w, h)
@@ -39,14 +48,14 @@ def near():
     a = Art(825, 275); base = 249; street(a, base - 6, STONE[:3]); beam(a, 0, 0, 825, STONE)
     for i, x in enumerate((10, 170, 326, 482, 640, 772)): t = half_pillar(236, i) if i % 2 else pillar(236, STONE, 26, seed=i); a.put(t, x, base - t.h, wrap=True)
     for x, w, h in ((150, 92, 200), (616, 92, 178)): a.put(scaffold(w, h), x, base + 1 - h)
-    for x, t in ((66, yali()), (250, wheel()), (384, yali(92, 1)), (540, raw(66, 58, 4)), (548, raw(44, 34, 7)), (706, yali())): a.put(t, x, base + 1 - t.h - (58 if t.h == 36 or t.w == 46 else 0))
+    for x, t in ((48, elephant()), (250, wheel()), (374, elephant()), (540, raw(66, 58, 4)), (548, raw(44, 34, 7)), (688, elephant())): a.put(t, x, base + 1 - t.h - (58 if t.h == 36 or t.w == 46 else 0))
     for x, t in ((226, chips(1)), (330, tools()), (470, chips(2)), (516, chips(3)), (612, tools()), (690, chips(5)), (14, chips(6)), (146, chips(7))): a.put(t, x, base + 6 - t.h)
     return behind(a, '84808c', .78, .18, .05)
 
 def mid():
     a = Art(396, 156); beam(a, 0, 0, 396, STONE, False)
     for i in range(6): t = pillar(156, STONE, 18, seed=i) if i % 2 else half_pillar(156, i + 4); a.put(t, i * 66, 0, wrap=True)
-    for x, t in ((36, yali()), (232, wheel()), (300, raw(40, 44, 3)), (170, scaffold(56, 120))): a.put(t, x, 156 - t.h)
+    for x, t in ((20, elephant()), (232, wheel()), (300, raw(40, 44, 3)), (170, scaffold(56, 120))): a.put(t, x, 156 - t.h)
     return hazy(a, 'd4ccb8', .46, .50)
 
 def far():
