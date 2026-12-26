@@ -48,7 +48,7 @@ def import_sheet(sheet, root):
             asset.set_editor_property('mip_gen_settings', unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
             EAL.save_loaded_asset(asset)
         elif isinstance(asset, unreal.PaperSprite) and asset.get_name() in wanted:
-            asset.set_editor_property('pixels_per_unreal_unit', 1.0)
+            asset.set_editor_property('pixels_per_unreal_unit', info['meta'].get('pixels_per_unit', 1.0))
             EAL.save_loaded_asset(asset)
             found[asset.get_name()] = asset
     missing = [n for n in wanted if n not in found]
