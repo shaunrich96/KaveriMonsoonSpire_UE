@@ -38,18 +38,18 @@ namespace
 
 	const FEnemyKind Kinds[] = {
 		{ EEnemyType::Crab, 44.0f, 44.0f, 2, 2, 130.0f, 2.2f, 400.0f, FVector2D(62.0f, 6.0f) },
-		{ EEnemyType::Harpooner, 34.0f, 88.0f, 2, 2, 120.0f, 2.0f, 420.0f, FVector2D(60.0f, 52.0f) },
+		{ EEnemyType::Naga, 34.0f, 88.0f, 2, 2, 120.0f, 2.0f, 420.0f, FVector2D(76.0f, 20.0f) },
 		{ EEnemyType::Kingfisher, 38.0f, 38.0f, 1, 2, 150.0f, 2.6f, 400.0f, FVector2D::ZeroVector, true, true },
 		{ EEnemyType::Cobra, 38.0f, 84.0f, 2, 2, 0.0f, 2.0f, 420.0f, FVector2D(90.0f, 40.0f) },
 		{ EEnemyType::Boar, 52.0f, 58.0f, 3, 3, 140.0f, 2.4f, 400.0f, FVector2D::ZeroVector, false, true },
-		{ EEnemyType::Ghost, 34.0f, 84.0f, 2, 3, 130.0f, 1.9f, 420.0f, FVector2D(44.0f, 76.0f), true, true },
+		{ EEnemyType::Churel, 34.0f, 88.0f, 2, 3, 130.0f, 1.9f, 420.0f, FVector2D(44.0f, 76.0f), true, true },
 		{ EEnemyType::Drummer, 38.0f, 90.0f, 3, 3, 90.0f, 2.2f, 420.0f, FVector2D(50.0f, -48.0f) },
 		{ EEnemyType::Yali, 52.0f, 70.0f, 3, 3, 150.0f, 2.0f, 400.0f, FVector2D::ZeroVector, false, true },
-		{ EEnemyType::Lampling, 30.0f, 68.0f, 1, 2, 130.0f, 1.5f, 400.0f, FVector2D::ZeroVector, false, true },
+		{ EEnemyType::Kuttichathan, 30.0f, 54.0f, 1, 2, 130.0f, 1.5f, 400.0f, FVector2D::ZeroVector, false, true },
 		{ EEnemyType::Moth, 44.0f, 44.0f, 2, 3, 190.0f, 1.8f, 400.0f, FVector2D(0.0f, -30.0f), true, true },
 		{ EEnemyType::Puppet, 34.0f, 88.0f, 2, 3, 0.0f, 2.2f, 460.0f, FVector2D(54.0f, 24.0f) },
-		{ EEnemyType::Husk, 52.0f, 104.0f, 4, 4, 80.0f, 2.2f, 430.0f, FVector2D(80.0f, 10.0f) },
-		{ EEnemyType::Shard, 30.0f, 52.0f, 1, 1, 190.0f, 1.5f, 400.0f, FVector2D::ZeroVector, false, true },
+		{ EEnemyType::Raktabija, 44.0f, 100.0f, 4, 4, 80.0f, 2.2f, 430.0f, FVector2D(80.0f, 10.0f) },
+		{ EEnemyType::Raktabindu, 30.0f, 52.0f, 1, 1, 190.0f, 1.5f, 400.0f, FVector2D::ZeroVector, false, true },
 	};
 
 	const FEnemyKind* FindKind(EEnemyType Type)
@@ -95,11 +95,11 @@ AEnemyAI::AEnemyAI()
 	AddFlipbooks(TEXT("Guard"), { TEXT("Idle"), TEXT("Move"), TEXT("Attack"), TEXT("Hit"), TEXT("Defeat") });
 	AddFlipbooks(TEXT("Spirit"), { TEXT("Idle"), TEXT("Attack"), TEXT("Hit"), TEXT("Defeat") });
 	AddFlipbooks(TEXT("Cultist"), { TEXT("Idle"), TEXT("Attack"), TEXT("Hit"), TEXT("Defeat") });
-	for (const TCHAR* Walker : { TEXT("Crab"), TEXT("Harpooner"), TEXT("Boar"), TEXT("Yali"), TEXT("Drummer"), TEXT("Lampling"), TEXT("Husk"), TEXT("Shard") })
+	for (const TCHAR* Walker : { TEXT("Crab"), TEXT("Naga"), TEXT("Boar"), TEXT("Yali"), TEXT("Drummer"), TEXT("Kuttichathan"), TEXT("Raktabija"), TEXT("Raktabindu") })
 	{
 		AddFlipbooks(Walker, { TEXT("Idle"), TEXT("Move"), TEXT("Attack"), TEXT("Hit"), TEXT("Defeat") });
 	}
-	for (const TCHAR* Other : { TEXT("Kingfisher"), TEXT("Cobra"), TEXT("Ghost"), TEXT("Moth"), TEXT("Puppet") })
+	for (const TCHAR* Other : { TEXT("Kingfisher"), TEXT("Cobra"), TEXT("Churel"), TEXT("Moth"), TEXT("Puppet") })
 	{
 		AddFlipbooks(Other, { TEXT("Idle"), TEXT("Attack"), TEXT("Hit"), TEXT("Defeat") });
 	}
@@ -118,21 +118,21 @@ FLinearColor AEnemyAI::GetPlaceholderColor() const
 	case EEnemyType::Cultist:
 		return FLinearColor(0.45f, 0.15f, 0.55f, 1.0f);
 	case EEnemyType::Crab:
-	case EEnemyType::Harpooner:
+	case EEnemyType::Naga:
 	case EEnemyType::Kingfisher:
 		return FLinearColor(0.1f, 0.5f, 0.7f, 1.0f);
 	case EEnemyType::Cobra:
 	case EEnemyType::Boar:
-	case EEnemyType::Ghost:
+	case EEnemyType::Churel:
 		return FLinearColor(0.2f, 0.55f, 0.25f, 1.0f);
 	case EEnemyType::Drummer:
 	case EEnemyType::Yali:
-	case EEnemyType::Lampling:
+	case EEnemyType::Kuttichathan:
 		return FLinearColor(0.8f, 0.55f, 0.15f, 1.0f);
 	case EEnemyType::Moth:
 	case EEnemyType::Puppet:
-	case EEnemyType::Husk:
-	case EEnemyType::Shard:
+	case EEnemyType::Raktabija:
+	case EEnemyType::Raktabindu:
 		return FLinearColor(0.35f, 0.12f, 0.6f, 1.0f);
 	default:
 		return Super::GetPlaceholderColor();
@@ -193,7 +193,10 @@ void AEnemyAI::TakeShape()
 	GetCharacterMovement()->PerchRadiusThreshold = Kind->Radius;
 	Placeholder->SetRelativeScale3D(FVector(Kind->Radius / 50.0f, 0.65f, Kind->HalfHeight / 50.0f));
 
-	SpritePixelScale = 1.0f; // drawn at its real size
+	// The folklore characters have the first enemies' pixels. The others wait to be redrawn, and are stored at their real size
+	const bool bRedrawn = EnemyType == EEnemyType::Naga || EnemyType == EEnemyType::Churel || EnemyType == EEnemyType::Kuttichathan
+		|| EnemyType == EEnemyType::Raktabija || EnemyType == EEnemyType::Raktabindu;
+	SpritePixelScale = bRedrawn ? 0.6f : 1.0f;
 	const bool bFlies = EnemyType == EEnemyType::Kingfisher || EnemyType == EEnemyType::Moth;
 	Sprite->SetRelativeLocation(FVector(0.0f, -3.0f, bFlies ? -48.0f : -Kind->HalfHeight));
 }
@@ -343,7 +346,7 @@ void AEnemyAI::UpdateAnim(float DeltaSeconds)
 
 	// Drawn facing left. It looks where it walks, and at her when it stands or attacks
 	float Facing = 0.0f;
-	if (ActionTimeLeft > 0.0f && EnemyType != EEnemyType::Lampling)
+	if (ActionTimeLeft > 0.0f && EnemyType != EEnemyType::Kuttichathan)
 		Facing = ActionWay * 100.0f; // it looks where it rushes
 	else if (bWalking && !IsAttacking())
 		Facing = Speed;
@@ -362,12 +365,12 @@ float AEnemyAI::TakeDamage(float Amount, FDamageEvent const& DamageEvent, AContr
 	if (bWasDead)
 		return Taken;
 
-	if (bIsDead && EnemyType == EEnemyType::Husk && !FellIntoPit())
+	if (bIsDead && EnemyType == EEnemyType::Raktabija && !FellIntoPit())
 	{
-		const float Speed = MoveSpeed / FindKind(EEnemyType::Husk)->MoveSpeed;
+		const float Speed = MoveSpeed / FindKind(EEnemyType::Raktabija)->MoveSpeed;
 		for (const float Side : { -55.0f, 55.0f })
 		{
-			Summon(GetWorld(), EEnemyType::Shard, GetActorLocation() + FVector(Side, 0.0f, 0.0f), MaxHp / 4.0f, Speed);
+			Summon(GetWorld(), EEnemyType::Raktabindu, GetActorLocation() + FVector(Side, 0.0f, 0.0f), MaxHp / 4.0f, Speed);
 		}
 	}
 	Sprite->SetPlayRate(1.0f);
@@ -408,8 +411,8 @@ void AEnemyAI::UpdateAI()
 	case EEnemyType::Crab:
 		CrabBehavior();
 		break;
-	case EEnemyType::Harpooner:
-		HarpoonerBehavior();
+	case EEnemyType::Naga:
+		NagaBehavior();
 		break;
 	case EEnemyType::Kingfisher:
 		KingfisherBehavior();
@@ -420,18 +423,18 @@ void AEnemyAI::UpdateAI()
 	case EEnemyType::Boar:
 		BoarBehavior();
 		break;
-	case EEnemyType::Ghost:
-		GhostBehavior();
+	case EEnemyType::Churel:
+		ChurelBehavior();
 		break;
 	case EEnemyType::Drummer:
 		DrummerBehavior();
 		break;
 	case EEnemyType::Yali:
-	case EEnemyType::Shard:
+	case EEnemyType::Raktabindu:
 		LeaperBehavior();
 		break;
-	case EEnemyType::Lampling:
-		LamplingBehavior();
+	case EEnemyType::Kuttichathan:
+		KuttichathanBehavior();
 		break;
 	case EEnemyType::Moth:
 		MothBehavior();
@@ -439,8 +442,8 @@ void AEnemyAI::UpdateAI()
 	case EEnemyType::Puppet:
 		PuppetBehavior();
 		break;
-	case EEnemyType::Husk:
-		HuskBehavior();
+	case EEnemyType::Raktabija:
+		RaktabijaBehavior();
 		break;
 	default:
 		break;
@@ -716,7 +719,7 @@ void AEnemyAI::CrabBehavior()
 	}
 }
 
-void AEnemyAI::HarpoonerBehavior()
+void AEnemyAI::NagaBehavior()
 {
 	Patrol(GetWorld()->GetDeltaSeconds());
 
@@ -806,7 +809,7 @@ void AEnemyAI::BoarBehavior()
 	}
 }
 
-void AEnemyAI::GhostBehavior()
+void AEnemyAI::ChurelBehavior()
 {
 	constexpr float Leash = 900.0f;
 	const float DeltaSeconds = GetWorld()->GetDeltaSeconds();
@@ -897,7 +900,7 @@ void AEnemyAI::LeapAtHer()
 	}
 }
 
-void AEnemyAI::LamplingBehavior()
+void AEnemyAI::KuttichathanBehavior()
 {
 	constexpr float FuseTime = 0.65f;
 	ShootTimer = 0.0f; // it has no shot, only itself
@@ -1037,7 +1040,7 @@ void AEnemyAI::PuppetBehavior()
 	}
 }
 
-void AEnemyAI::HuskBehavior()
+void AEnemyAI::RaktabijaBehavior()
 {
 	constexpr float ArmLength = 215.0f;
 	Patrol(GetWorld()->GetDeltaSeconds());

@@ -15,21 +15,21 @@ enum class EEnemyType : uint8
 
 	// Levels 11 to 20
 	Crab,
-	Harpooner,
+	Naga,
 	Kingfisher,
 	// Levels 21 to 30
 	Cobra,
 	Boar,
-	Ghost,
+	Churel,
 	// Levels 31 to 40
 	Drummer,
 	Yali,
-	Lampling,
-	// Levels 41 to 50. A broken Husk goes on as two Shards
+	Kuttichathan,
+	// Levels 41 to 50. A broken Raktabija goes on as two Raktabindus
 	Moth,
 	Puppet,
-	Husk,
-	Shard
+	Raktabija,
+	Raktabindu
 };
 
 UCLASS()

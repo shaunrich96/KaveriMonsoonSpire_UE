@@ -1,0 +1,1359 @@
+{
+ "frames": {
+  "Raktabindu_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Idle_01": {
+   "frame": {
+    "x": 270,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Idle_02": {
+   "frame": {
+    "x": 540,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Idle_03": {
+   "frame": {
+    "x": 810,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Idle_04": {
+   "frame": {
+    "x": 1080,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Idle_05": {
+   "frame": {
+    "x": 1350,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Idle_06": {
+   "frame": {
+    "x": 1620,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Idle_07": {
+   "frame": {
+    "x": 1890,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Idle_08": {
+   "frame": {
+    "x": 2160,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Idle_09": {
+   "frame": {
+    "x": 2430,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Idle_10": {
+   "frame": {
+    "x": 0,
+    "y": 278,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Idle_11": {
+   "frame": {
+    "x": 270,
+    "y": 278,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Move_00": {
+   "frame": {
+    "x": 540,
+    "y": 278,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Move_01": {
+   "frame": {
+    "x": 810,
+    "y": 278,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Move_02": {
+   "frame": {
+    "x": 1080,
+    "y": 278,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Move_03": {
+   "frame": {
+    "x": 1350,
+    "y": 278,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Move_04": {
+   "frame": {
+    "x": 1620,
+    "y": 278,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Move_05": {
+   "frame": {
+    "x": 1890,
+    "y": 278,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Move_06": {
+   "frame": {
+    "x": 2160,
+    "y": 278,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Move_07": {
+   "frame": {
+    "x": 2430,
+    "y": 278,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Move_08": {
+   "frame": {
+    "x": 0,
+    "y": 556,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Move_09": {
+   "frame": {
+    "x": 270,
+    "y": 556,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Move_10": {
+   "frame": {
+    "x": 540,
+    "y": 556,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Move_11": {
+   "frame": {
+    "x": 810,
+    "y": 556,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Move_12": {
+   "frame": {
+    "x": 1080,
+    "y": 556,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Move_13": {
+   "frame": {
+    "x": 1350,
+    "y": 556,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Attack_00": {
+   "frame": {
+    "x": 1620,
+    "y": 556,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Attack_01": {
+   "frame": {
+    "x": 1890,
+    "y": 556,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Attack_02": {
+   "frame": {
+    "x": 2160,
+    "y": 556,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Attack_03": {
+   "frame": {
+    "x": 2430,
+    "y": 556,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Attack_04": {
+   "frame": {
+    "x": 0,
+    "y": 834,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Attack_05": {
+   "frame": {
+    "x": 270,
+    "y": 834,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Attack_06": {
+   "frame": {
+    "x": 540,
+    "y": 834,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Attack_07": {
+   "frame": {
+    "x": 810,
+    "y": 834,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Attack_08": {
+   "frame": {
+    "x": 1080,
+    "y": 834,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Attack_09": {
+   "frame": {
+    "x": 1350,
+    "y": 834,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Attack_10": {
+   "frame": {
+    "x": 1620,
+    "y": 834,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Attack_11": {
+   "frame": {
+    "x": 1890,
+    "y": 834,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Attack_12": {
+   "frame": {
+    "x": 2160,
+    "y": 834,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Attack_13": {
+   "frame": {
+    "x": 2430,
+    "y": 834,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Hit_00": {
+   "frame": {
+    "x": 0,
+    "y": 1112,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Hit_01": {
+   "frame": {
+    "x": 270,
+    "y": 1112,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Hit_02": {
+   "frame": {
+    "x": 540,
+    "y": 1112,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Hit_03": {
+   "frame": {
+    "x": 810,
+    "y": 1112,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Hit_04": {
+   "frame": {
+    "x": 1080,
+    "y": 1112,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Defeat_00": {
+   "frame": {
+    "x": 1350,
+    "y": 1112,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Defeat_01": {
+   "frame": {
+    "x": 1620,
+    "y": 1112,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Defeat_02": {
+   "frame": {
+    "x": 1890,
+    "y": 1112,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Defeat_03": {
+   "frame": {
+    "x": 2160,
+    "y": 1112,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Defeat_04": {
+   "frame": {
+    "x": 2430,
+    "y": 1112,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Defeat_05": {
+   "frame": {
+    "x": 0,
+    "y": 1390,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Defeat_06": {
+   "frame": {
+    "x": 270,
+    "y": 1390,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Defeat_07": {
+   "frame": {
+    "x": 540,
+    "y": 1390,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Defeat_08": {
+   "frame": {
+    "x": 810,
+    "y": 1390,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Defeat_09": {
+   "frame": {
+    "x": 1080,
+    "y": 1390,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  },
+  "Raktabindu_Defeat_10": {
+   "frame": {
+    "x": 1350,
+    "y": 1390,
+    "w": 270,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6222222222222222,
+    "y": 0.960431654676259
+   }
+  }
+ },
+ "meta": {
+  "app": "build_enemies.py",
+  "image": "Raktabindu_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2700,
+   "h": 1668
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}

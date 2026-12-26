@@ -116,10 +116,10 @@ public:
 
 // Level 50. The last one. Uses what the others know
 UCLASS()
-class KAVERIMONSOONSPIRE_API AEclipseSerpent : public AKaveriBoss
+class KAVERIMONSOONSPIRE_API AVritra : public AKaveriBoss
 {
 	GENERATED_BODY()
 
 public:
-	AEclipseSerpent();
+	AVritra();
 };

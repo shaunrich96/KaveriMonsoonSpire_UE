@@ -335,9 +335,11 @@ def pack(boss, order, ims, cols=10):
     json.dump({'frames': frames, 'meta': {'app': 'build_bosses.py', 'image': name + '_Sheet.png', 'format': 'RGBA8888', 'size': {'w': big.width, 'h': big.height}, 'scale': '1', 'target': 'paper2d'}}, open(os.path.join(OUT, name + '_Sheet.paper2dsprites'), 'w'), indent=1)
     return {'cell': [w, h], 'pivot_px': list(boss.pivot), 'height': boss.units, 'hover': boss.hover, 'animations': {a: {'frames': n, 'fps': FPS, 'loop': a in LOOPS} for a, n in boss.frames.items()}}
 
-if __name__ == '__main__':
+def main(names):
     path = os.path.join(OUT, 'Boss_Animations.json')
-    for name in sys.argv[1:] or ALL:
+    for name in names:
         b = ALL[name](); order, ims = b.build(); done = pack(b, order, ims); print(name, len(ims), 'frames of', ims[0].size)
         now = json.load(open(path)) if os.path.exists(path) else {}; now[name] = done      # read late: bosses can be built side by side
         json.dump({n: now[n] for n in [*ALL, *now] if n in now}, open(path, 'w'), indent=1)
+
+if __name__ == '__main__': main(sys.argv[1:] or ALL)

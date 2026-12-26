@@ -179,7 +179,7 @@ AVetala::AVetala()
 	TeleportCooldown = 5.0f;
 	ShotKinds = { EEnemyShot::Wisp, EEnemyShot::Flame };
 	ShotColors = { FLinearColor(0.3f, 1.0f, 0.6f) };
-	SummonType = EEnemyType::Ghost;
+	SummonType = EEnemyType::Churel;
 
 	Phase1Attacks = { Shots(TEXT("Shockwave"), 2.8f, 5, 480.0f, 2, 0.5f), Hit(TEXT("TeleportStrike"), 2.6f, 290.0f), Hit(TEXT("GroundSlam"), 2.8f, 400.0f), Shots(TEXT("Wheel"), 3.2f, 10, 340.0f, 2, 0.5f, 18.0f) };
 	Phase2Attacks = { Shots(TEXT("Summon"), 2.8f, 1, 0.0f), Hit(TEXT("TeleportStrike"), 2.1f, 290.0f), Shots(TEXT("Wheel"), 2.6f, 12, 360.0f, 3, 0.4f, 10.0f), Hit(TEXT("GroundSlam"), 2.0f, 430.0f) };
@@ -273,12 +273,11 @@ APuppetMaster::APuppetMaster()
 	EnragedAttacks = { Hit(TEXT("TeleportStrike"), 1.2f, 340.0f), Shots(TEXT("Shockwave"), 1.5f, 7, 740.0f, 2, 0.35f), Shots(TEXT("MeteorRain"), 1.7f, 11, 580.0f, 3, 0.6f), Shots(TEXT("Summon"), 1.8f, 2, 0.0f) };
 }
 
-AEclipseSerpent::AEclipseSerpent()
+AVritra::AVritra()
 {
-	ArtName = TEXT("Serpent");
-	SpritePixelScale = 1.0f;
-	BossName = TEXT("The Eclipse Serpent");
-	BossTitle = TEXT("Swallower of the Last Monsoon");
+	ArtName = TEXT("Vritra");
+	BossName = TEXT("Vritra");
+	BossTitle = TEXT("The Serpent Who Swallowed the Rivers");
 	BossLevel = 50;
 	SetBody(this, 110.0f, 210.0f);
 	MaxHealth = CurrentHealth = 280;

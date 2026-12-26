@@ -1,6 +1,6 @@
 """Draws the enemies of levels 11 to 50 and packs their sheets. Three live in each group of ten levels.
 
-Needs numpy, scipy and pillow. Run: python3 draw_beasts.py [Crab Harpooner ...]
+Needs numpy, scipy and pillow. Run: python3 draw_beasts.py [Crab Kingfisher ...]
 """
 from figure_kit import *
 OUT = os.path.dirname(HERE)
@@ -8,6 +8,9 @@ R = 7                                                       # the frame of an at
 def swing(i, *ks): return keys(i, *ks)
 
 # ---------------------------------------------------------------- 11 to 20: water
+
+ORANGE = ramp('6f2440 b34a36 e88030 ffb84a ffe9a0')
+HIDE = ramp('3a0f3f 8a1f46 d6492e ff9a35 ffe28a')
 
 class Crab(Creature):
     """A mud crab with a kolam drawn on its shell. Blows bubbles"""
@@ -44,37 +47,6 @@ class Person(Creature):
         f.put(f.oval(h, 2.2, 2.2), R, base + .06); return h
 
 SEA = ramp('123358 1f5a72 3a8f88 74c49a c6f0b0')
-class Harpooner(Person):
-    """A drowned fisherman in a checked lungi and a turban of weed. Throws his harpoon"""
-    name = 'Harpooner'; cell = (120, 80); skin = SEA; chunk = 5
-    def harpoon(self, f, h, a, base=.6):
-        A = At(*h, a); f.limb(A.rods([(20, 0, .9), (-18, 0, .9)]), WOOD, base=base); f.put(f.poly(A.pts([(-17, -2.5), (-27, 0), (-17, 2.5), (-19, 0)])), COLD, .85); f.put(f.poly(A.pts([(-15, -1.6), (-12, -4), (-13, 0), (-12, 4), (-15, 1.6)])), COLD, .6)
-    def pose(self, t=0, walk=0, lean=0., arm=(8, -20), aim=0., spear=1, hurt=0., front=(-9, -26)):
-        f = self.fig(); b = .8 * sin(t) * (1 - walk) + walk * 1.2 * abs(sin(t)); H = (0 + lean * .12, -21 + b); T = At(*H, -lean + 6 + hurt * 14); S = T(0, -13); self.legs(f, t, walk, H, 1, .28)
-        self.reach(f, T(3, -13), (S[0] + front[0], S[1] + front[1] + 26), .3, bend=-1)
-        self.legs(f, t, walk, H, 0, .5)
-        # lungi, tucked up, with checks
-        sw = walk * 3 * sin(t); m = f.put(f.poly([T(-6, -3), T(6, -3), (H[0] + 8 - sw * .4, H[1] + 10), (H[0] + 2, H[1] + 11.5), (H[0] - 7 - sw, H[1] + 10)]), BLUE, .5)
-        for k in range(-3, 4): f.mark(np.abs(f.x - H[0] - k * 4 - (f.y - H[1]) * k * .1) < .5, BLUE[3], m)
-        for k in range(4): f.mark(np.abs(f.y - H[1] - k * 4) < .5, WHITE[2], m)
-        f.put(f.poly(T.pts([(-5, -1), (5, -1), (6.5, -9), (5.5, -15), (-5, -15.5), (-6, -9)]), True), self.skin, .5); body = f.last
-        for k in range(3): f.line([T(-5, -5 - k * 2.6), T(-1, -4.4 - k * 2.6)], SEA[1], body)
-        f.put(f.oval(T(3, -12), 2, 1.6), BONE, .8)                                              # a barnacle
-        f.limb(T.rods([(-7, -3, 1.2), (6, -2.6, 1.2)]), WHITE, base=.6)
-        h = At(*T(-1, -18), -lean * .3 + hurt * 18); f.put(f.oval(h(-.5, -4), 5.6, 6.2), self.skin, .55); f.put(f.poly(h.pts([(-6, -1.5), (-6.4, 2), (-2, 3), (2, 0)])), self.skin, .42)
-        f.over(f.oval(h(-3.4, -4.4), 1.6, 1.5), INK); f.dot(h(-4, -4.6), GOLD[4], 2, 1); f.line([h(-6, -.4), h(-2.5, -.2)], INK)
-        for k in range(5): f.limb([(*h(4 + k * .4, -7 + k), 1.3), (*h(7 + k * .5 + sin(t + k), -2 + k * 2.6), 1.2), (*h(6 + k * .4 + 1.6 * sin(t + k + 1), 4 + k * 2.4), .6)], GREEN, base=.3 + .06 * k, line=None if k % 2 else INK)
-        f.put(f.poly(h.pts([(-7, -6.5), (-5, -11), (1, -12.5), (6, -10), (6.5, -5.5), (0, -7.5)]), True), RED, .55); f.line([h(-5, -8), h(1, -10.6), h(5, -9)], RED[1], f.last)
-        hand = (S[0] + arm[0], S[1] + arm[1] + 13)
-        if spear: self.harpoon(f, hand, aim)
-        self.reach(f, T(-1, -13), hand, .55, ring=BRASS[3]); return f
-    def idle(self, i, n): t = TAU * i / n; return self.pose(t, arm=(-9, -4 + .6 * sin(t)), aim=82 + 2 * sin(t), front=(4, -11))
-    def move(self, i, n): t = TAU * i / n; return self.pose(t, 1, lean=8, arm=(-6 + 2 * sin(t), 1), aim=12, front=(2 - 5 * sin(t), -12))
-    def attack(self, i, n):
-        k = lambda *q: swing(i, *q); return self.pose(0, lean=k((0, 0), (5, -14), (R, 22), (10, 20), (13, 0)), arm=k((0, (-9, -4)), (5, (13, -21)), (R, (-15, -15)), (10, (-13, -8)), (13, (-9, -4))), aim=k((0, 82), (4, -4), (R, 0), (11, 60), (13, 82)), spear=i < R or i > 11, front=k((0, (4, -11)), (5, (-15, -20)), (R, (6, -14)), (13, (4, -11))))
-    def hit(self, i, n): h = 1 - i / n; f = self.pose(0, lean=-14 * h, arm=(-9, -4), aim=82 - 20 * h, hurt=h); f.flash(k=.75 if i == 0 else .35 if i == 1 else 0); return f
-
-ORANGE = ramp('6f2440 b34a36 e88030 ffb84a ffe9a0')
 class Kingfisher(Creature):
     """The backwater kingfisher, as large as a dog. Hovers, then dives beak first"""
     name = 'Kingfisher'; frames = {'Idle': 8, 'Attack': 14, 'Hit': 5, 'Defeat': 9}; cell = (100, 90); pivot = (50, 58); chunk = 4
@@ -139,27 +111,6 @@ class Boar(Creature):
         return f
     def attack(self, i, n): k = lambda *q: swing(i, *q); return self.pose(t=0, low=k((0, 0), (3, 1), (R, .8), (13, 0)), scrape=(i % 4) / 3 if i < R else 0, steam=1 if i in (2, 3, 4, 6, 7) else 0, run=k((0, 0), (R, 1), (13, .6)))
 
-class Ghost(Creature):
-    """The fire-mouthed ghost of the night fields. Drifts after her and breathes flame"""
-    name = 'Ghost'; cell = (90, 90); chunk = 4; frames = {'Idle': 8, 'Attack': 14, 'Hit': 5, 'Defeat': 9}; G = ramp('3b2a78 6a62b8 a3b4e6 dcecff ffffff')
-    def pose(self, t=0, walk=0, breath=0., arms=0., back=0., hurt=0.):
-        f = self.fig(); G = self.G; y = -44 + 2 * sin(t); P = At(back * 4 + hurt * 4, y, back * 12 + hurt * 14)
-        hair = [P(4, -8), P(14, -4 + 2 * sin(t)), P(17, 10 + 2 * sin(t + 1)), P(22, 22 + 2 * sin(t + 2))]
-        for k in range(5): q = [(x + (k - 2) * 1.8 * j / 3 + k * .5, yy + k * 1.2 - j * (k % 2) * 2) for j, (x, yy) in enumerate(hair)]; f.put(f.tail(q, 3.6, .8), HAIR, .25 + .1 * k)
-        def arm(x, base, ph): s = P(x, 9); h = (s[0] - 13 - arms * 3, s[1] + 3 - arms * 9 + 2 * sin(t + ph)); e, h = two_bones(s, h, 8, 8, -1); f.limb([(*s, 2), (*e, 1.7), (*h, 1.2)], G, base=base); [f.limb([(*h, .9), (h[0] - 4, h[1] + d + 1, .5)], G, base=base, line=None) for d in (-3, 0, 3)]
-        arm(3, .3, 1); body = [P(-5, 6), P(5, 6), P(9, 16)] + [(P(0, 0)[0] + 9 - k * 3.4 + 2 * sin(t + k * .6) + 3, y + 40 + (5 if k % 2 else -2) + sin(t * 2 + k)) for k in range(6)] + [P(-8, 17)]
-        m = f.put(f.poly(body), WHITE, .62, shade=-.16 * (np.sin((f.x + f.y * .22) * .95 + sin(t)) > .55)); f.mark(np.abs(f.y - f.x * .12 - P(0, 20)[1]) < 1.1, RED[2], m); f.mark(np.abs(f.y - f.x * .12 - P(0, 23)[1]) < .6, RED[2], m)
-        f.put(f.poly([P(-6, 6), P(5, 5), P(8, 20), P(4, 20)]), WHITE, .72); f.mark(np.abs(f.x - P(0, 0)[0] - (f.y - P(0, 13)[1]) * .75) < .7, RED[2], f.last); arm(-4, .55, 0)
-        h = At(*P(-1, -2), back * 10); f.put(f.oval(h(0, 0), 8, 9), G, .62); face = f.last; f.put(f.poly(h.pts([(-6, -8), (0, -12), (8, -8), (10, 3), (5, 6), (4, -3)]), True), HAIR, .4)
-        o = 2.2 + breath * 2.6; f.over(f.oval(h(-4.6, 4.2), 3.2 + breath, o), INK); f.over(f.oval(h(-4.8, 4.8), 2.4 + breath, o * .74), FIRE[1]); f.over(f.oval(h(-5, 5.2), 1.6 + breath * .6, o * .5), FIRE[3])
-        f.flame(h(-7 - breath * 1, 4), 3.2 + breath * 4, t * 2, lean=-.5 - breath * .5)
-        for x in (-5, 1): f.over(f.oval(h(x, -2.4), 1.8, 2), INK); f.dot(h(x - .5, -2.8), FIRE[3], 1, 1)
-        f.mark(f.oval(h(-3, -6), 1, 1), RED[2]); return f
-    def idle(self, i, n): return self.pose(TAU * i / n)
-    def attack(self, i, n): k = lambda *q: swing(i, *q); return self.pose(TAU * i / n, breath=k((0, 0), (4, .1), (R, 1), (11, .8), (13, 0)), arms=k((0, 0), (4, .5), (R, 1), (13, 0)), back=k((0, 0), (4, 1), (R, -.7), (13, 0)))
-
-# ---------------------------------------------------------------- 31 to 40: festival, bronze and stone
-
 class Yali(Creature):
     """A young yali that has stepped down from its pillar, still painted. Crouches and leaps"""
     name = 'Yali'; cell = (110, 84); chunk = 6; S = STONE; MANE = RED
@@ -205,28 +156,6 @@ class Drummer(Person):
     def move(self, i, n): t = TAU * i / n; return self.pose(t, 1, a=.2 + .2 * sin(t), b=.2 - .2 * sin(t), lean=4)
     def attack(self, i, n): k = lambda *q: swing(i, *q); return self.pose(0, a=k((0, .2), (5, 1.1), (R, 0), (13, .2)), b=k((0, .2), (5, 1.1), (R, 0), (13, .2)), lean=k((0, 0), (5, -9), (R, 12), (10, 10), (13, 0)), ring=max(0, (i - R + 1) / 6) if R <= i <= R + 4 else 0)
 
-class Lampling(Creature):
-    """A brass temple lamp on thin legs. Runs at her, flares up and bursts"""
-    name = 'Lampling'; cell = (70, 84); chunk = 4
-    def pose(self, t=0, walk=0, flare=0., squat=0., hurt=0., shake=0.):
-        f = self.fig(); b = .6 * sin(t) + walk * 2 * abs(sin(t)); P = At(shake, -14 + b + squat * 5, -9 * walk + 4 * sin(t) * walk + hurt * 14)
-        for s, base in ((1, .3), (-1, .5)):
-            p = t + (math.pi if s > 0 else 0); ft = (s * 4 + walk * 8 * cos(p), -1.8 - walk * 5 * max(0, sin(p))); hip = P(s * 3, 0); kn, ft = two_bones(hip, ft, 7.5, 7.5, 1); f.limb([(*hip, 1.7), (*kn, 1.5), (*ft, 1.3)], BRASS, base=base); f.put(f.poly([(ft[0] + 2, ft[1] - 1), (ft[0] + 2, ft[1] + 1.8), (ft[0] - 5, ft[1] + 1.8), (ft[0] - 2, ft[1] - 1)]), BRASS, base)
-        prof = [(9, 2), (10, -1), (6, -4), (3.4, -7), (4.6, -10), (3, -13), (3, -17), (5, -19), (2.8, -22), (4, -24), (11, -26), (14, -29), (13, -31)]
-        f.put(f.poly(P.pts([(-x, y) for x, y in prof] + [(x, y) for x, y in prof[::-1]])), BRASS, .55, depth=5); m = f.last
-        for y, w in ((-1, 10), (-10, 5), (-19, 5), (-27, 12)): f.line([P(-w, y), P(w, y)], BRASS[1], m); f.line([P(-w, y - 1), P(w * .2, y - 1)], BRASS[4], m)
-        for x in (-3.4, 1): f.over(f.oval(P(x - 1, -14.6), 1.8, 2), INK); f.dot(P(x - 1.6, -15), FIRE[3 if flare < .5 else 4], 2, 1)
-        f.line([P(-5, -11), P(-2, -10.4), P(1, -11.4)], INK)
-        for s in (-1, 1): q = P(s * 5, -18); f.limb([(*q, 1.2), (q[0] + s * 5, q[1] + 3 + 2 * sin(t + s), 1.1), (q[0] + s * 8, q[1] - 2 - 6 * flare + 2 * sin(t + s), 1.3)], BRASS, base=.5)
-        f.put(f.poly(P.pts([(-2, -30), (-1.6, -36), (0, -39), (1.6, -36), (2, -30)])), BRASS, .7)
-        for k, x in enumerate((-12, -6, 6, 12)): f.flame(P(x, -31), 3.6 + flare * 3.6, t * 2 + k * 1.7, lean=.25 * walk)
-        if flare > .6: f.flash((255, 230, 140), (flare - .6) * 1.1)
-        return f
-    def attack(self, i, n): k = lambda *q: swing(i, *q); return self.pose(i * 1.3, flare=k((0, 0), (R, 1), (13, .5)), squat=k((0, 0), (4, 1), (R, -.6), (13, 0)), shake=(-1) ** i if i < R else 0)
-
-# ---------------------------------------------------------------- 41 to 50: shadow and eclipse
-
-HIDE = ramp('3a0f3f 8a1f46 d6492e ff9a35 ffe28a')
 class Puppet(Creature):
     """A leather shadow puppet without a hand to hold it. Folds away and unfolds behind her, then throws its knives"""
     name = 'Puppet'; frames = {'Idle': 8, 'Attack': 14, 'Hit': 5, 'Defeat': 9}; cell = (100, 106); chunk = 4
@@ -274,34 +203,5 @@ class Moth(Creature):
     def idle(self, i, n): t = TAU * i / n * 2; return self.pose(t, flap=sin(t))
     def attack(self, i, n): return self.pose(0, flap=swing(i, (0, 0), (4, 1), (R, -1), (13, 0)), drop=swing(i, (0, 0), (4, 0), (R, 1), (10, .8), (13, 0)))
 
-class Husk(Creature):
-    """The mud of a dead rice field, risen with a painted pot for a head and the drought burning inside. Broken, it goes on as two"""
-    name = 'Husk'; cell = (120, 104); chunk = 7; C = ramp('4a3350 7d6068 b0907c d8bd96 f4e4bc'); big = 1.
-    def pose(self, t=0, walk=0, arm=0., lean=0., glow=0., hurt=0.):
-        f = self.fig(); C = self.C; k = self.big; b = 1 * sin(t) * (1 - walk) + 2 * abs(sin(t)) * walk; rng = np.random.default_rng(4); O = At(0, 0, 0, k)
-        crack = np.zeros(f.x.shape, bool); g = rng.uniform(-1, 1, (90, 2)) * (40, 34) * k + (0, -30 * k); d = np.sort(np.hypot(f.x[..., None] - g[:, 0], f.y[..., None] - g[:, 1] - b), -1); crack = d[..., 1] - d[..., 0] < .9; hot = np.sin(f.x * .16 / k + 1) + np.sin(f.y * .2 / k) + glow * 2 > .35
-        def clay(m, base):
-            m = f.put(m, C, base)
-            if m.any(): inner = nd.binary_erosion(m); f.mark(crack, C[0], inner); f.mark(crack & hot, FIRE[2 if glow < .5 else 3], inner)
-        def leg(s, base):
-            p = t + (math.pi if s > 0 else 0); ft = np.array([s * 7 + walk * 7 * cos(p), -3 - walk * 5 * max(0, sin(p))]); hip = np.array([s * 5 + lean * .1, -22 + b]); kn = (hip + ft) / 2 + (-2, 0); clay(f.rods([(*O(*hip), 5 * k), (*O(*kn), 5.4 * k), (*O(*ft), 5 * k)]), base); clay(f.poly(O.pts([(ft[0] + 6, ft[1] - 2), (ft[0] + 6, ft[1] + 3), (ft[0] - 9, ft[1] + 3), (ft[0] - 7, ft[1] - 2)])), base)
-        def arm_(s, base, up):
-            sh = B(s * 15, -22); a = math.radians(90 + 10 * s - up * 150 + 6 * sin(t + s)); e = (sh[0] - 11 * k * cos(a) * (1 if up else .4) + s * 2 * k, sh[1] + 12 * k * sin(a)); h = (e[0] - 12 * k * cos(a) - 3 * k, e[1] + 12 * k * sin(a)); clay(f.rods([(*sh, 5.4 * k), (*e, 4.6 * k)]), base); clay(f.rods([(*e, 5 * k), (*h, 7 * k)]), base + .04)
-        B = At(*O(lean * .16, -22 + b), -lean + hurt * 10, k); leg(1, .3); arm_(1, .32, arm); leg(-1, .5)
-        for j, (x, l) in enumerate(((9, 9), (12, 13), (15, 10), (17, 7))): f.limb([(*B(x, -25), 1), (*B(x + 2 + j, -26 - l), .5)], GOLD, base=.35)
-        clay(f.poly(B.pts([(-11, 0), (11, 0), (17, -12), (18, -24), (9, -30), (-10, -30), (-18, -24), (-15, -11)]), True), .52)
-        if k > .8: f.over(f.oval(B(-2, -15), 5 + glow, 5.6 + glow), INK); f.over(f.oval(B(-2, -14.6), 3.8 + glow, 4.4 + glow), FIRE[1]); f.over(f.oval(B(-2, -13.8), 2.4 + glow, 3 + glow), FIRE[3])
-        h = At(*B(-4, -31), -lean * .3 + hurt * 12, k * (1 if k > .8 else 1.35)); f.put(f.poly(h.pts([(-5, 3), (5, 3), (9, -2), (9, -8), (4, -13), (-5, -13), (-10, -8), (-10, -2)]), True), ORANGE, .56); m = f.last
-        f.put(f.poly(h.pts([(-6, -12), (5, -12), (7, -16), (-8, -16)])), ORANGE, .66); f.line([h(-6, -15), h(5, -15)], INK)
-        for x in (-9, -5, -1, 3, 7): f.mark(f.oval(h(x, -10.4), .8, .8), WHITE[3], m)                 # a row of rice-flour dots
-        for ps in (((-9, -8), (-3.4, -5.6), (-4, -3), (-8, -4)), ((5, -8), (-.8, -5.6), (0, -3), (4, -4))): f.mark(f.poly(h.pts(ps)), INK, m); c = np.mean(ps, 0); f.mark(f.oval(h(*c), 1.4, 1), FIRE[3], m)
-        f.line(h.pts([(-8, .4), (-6, -1), (-4, 1), (-2, -.6), (0, 1), (2, -1), (4, .4)]), INK, m); f.line(h.pts([(-6, 0), (-4, 2), (-2, .4), (0, 2), (2, 0)]), FIRE[2], m)
-        arm_(-1, .55, arm); return f
-    def attack(self, i, n): q = lambda *a: swing(i, *a); return self.pose(0, arm=q((0, 0), (5, 1), (R, .22), (10, .22), (13, 0)), lean=q((0, 0), (5, -9), (R, 14), (10, 13), (13, 0)), glow=q((0, 0), (5, 1), (R, 1), (13, 0)))
-
-class Shard(Husk):
-    """Half a Husk, small and quick"""
-    name = 'Shard'; cell = (70, 60); big = .5; chunk = 4
-
-ALL = {c.name: c for c in (Crab, Harpooner, Kingfisher, Cobra, Boar, Ghost, Yali, Drummer, Lampling, Puppet, Moth, Husk, Shard)}
+ALL = {c.name: c for c in (Crab, Kingfisher, Cobra, Boar, Yali, Drummer, Puppet, Moth)}
 if __name__ == '__main__': build_all(ALL, OUT, 'Enemy_Animations.json', 'draw_beasts.py')

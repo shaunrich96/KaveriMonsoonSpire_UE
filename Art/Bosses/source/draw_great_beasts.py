@@ -224,26 +224,5 @@ class Puppeteer(Boss):
         return f
 
 DARK = ramp('140a30 2b1a5c 4b338c 7a5cc0 c4a4f4')
-class Serpent(Boss):
-    """The Eclipse Serpent, who swallowed the sun so that no cloud would ever rise again"""
-    name = 'Serpent'; cell = (260, 230); pivot = (130, 220); chunk = 12
-    def pose(self, t=0, move='Idle', w=0., s=0., shake=0):
-        f = self.fig(); st, sl, ca = move == 'Strike', move == 'Slam', move == 'Cast'; rage = move == 'Rage'; dead = move == 'Defeat'; D = DARK; sc = fig_scales(f, 5, .2)
-        fwd = st * (16 * w - 52 * s) + sl * (8 * w - 24 * s) + ca * (12 * w - 8 * s) + 3 * sin(t) + shake * 2; dn = st * (-8 * w + 46 * s) + sl * (-16 * w + 26 * s) + ca * (6 * w - 8 * s) + dead * 34 * w; top = np.array([-6 + fwd, -132 + dn])
-        f.sun((top[0] * .5 + 18, top[1] * .7 - 40), 33 + 7 * ca * s + 3 * rage + sin(t), t / 16 + .4 * s * ca, FIRE, 20, .42)
-        flick = sl * (w * 1.0 - s * .2); tl = curve([(44, -8), (78, -7 - 10 * flick), (100, -16 - 46 * flick + 3 * sin(t)), (108 - 10 * flick, -34 - 62 * flick + 4 * sin(t + 1)), (100 - 20 * flick, -46 - 70 * flick + 5 * sin(t + 1.5))], False, 7); f.limb([(x, y, 9 - 7.6 * k / len(tl)) for k, (x, y) in enumerate(tl)], D, base=.42, shade=sc); [f.put(f.oval(tl[k], 4.6 - (k % 3) * .4, 3), GOLD, .6) for k in (-9, -6, -3)]
-        for y, r, x0, x1, b in ((-10, 11, -58, 62, .42), (-26, 10.4, -48, 50, .48), (-41, 9.6, -36, 40, .54)):
-            f.limb([(x0, y, r), (x1, y, r)], D, base=b, shade=sc, power=.7); m = f.last; f.mark(f.y > y + r - 5, GOLD[2], m); [f.line([(x, y + r - 5), (x + 1, y + r)], GOLD[1], m) for x in range(int(x0) - 10, int(x1) + 12, 5)]; [f.mark(f.oval((x, y - 2), 3, 2.6) & ~f.oval((x, y - 2), 1.6, 1.3), FIRE[1 + (rage or ca)], m) for x in range(int(x0) + 4, int(x1), 16)]
-        nk = curve([(6, -42), (32 - fwd * .1, -62 + dn * .2), (22 + fwd * .25, -88 + dn * .5), (6 + fwd * .7, -108 + dn * .8), tuple(top + (0, 6))], False, 9); f.limb([(x, y, 12.5 - 2.5 * k / len(nk)) for k, (x, y) in enumerate(nk)], D, base=.5, shade=sc); m = f.last; f.mark(f.rods([(x - 6, y + 2, 5) for x, y in nk]), GOLD[2], m); [f.line([(x - 13, y + 1), (x - 1, y + 3)], GOLD[1], m) for x, y in nk[::3]]
-        a = -st * (38 * s - 14 * w) - sl * (26 * s - 16 * w) + ca * (16 * w - 4 * s) + rage * 10 - dead * 26 * w + 2 * sin(t + .8); h = At(*top, a); hd = 1 + .14 * (w + ca * s + rage) + .03 * sin(t)
-        f.put(f.poly([h(x * hd, y) for x, y in ((8, -14), (24, -8), (36, 8), (36, 26), (22, 42), (4, 54), (-14, 44), (-27, 28), (-28, 10), (-18, -6))], True), D, .5, shade=sc * .7, power=.45); m = f.last
-        f.mark(f.poly(h.pts([(-7, 2), (12, 2), (13, 24), (6, 52), (-4, 48), (-11, 24)]), True), GOLD[3], m); g = f.poly(h.pts([(-7, 2), (12, 2), (13, 24), (6, 52), (-4, 48), (-11, 24)]), True) & m; [f.line([h(-13, 6 + k * 5), h(15, 8 + k * 5)], GOLD[1], g) for k in range(9)]
-        for x in (-19, 24): c = h(x * hd, 18); f.mark(f.oval(c, 6.4, 7.6, a), GOLD[4], m); f.mark(f.oval(c, 5, 6.2, a), INK, m); f.mark(f.oval(c, 2.4, 3, a), FIRE[2], m)
-        for k in range(5): f.put(f.poly([h(-6 + k * 6, -14 + abs(k - 2)), h(0 + k * 7 - 2, -34 + abs(k - 2) * 5), h(0 + k * 6, -12)]), GOLD, .6)
-        o = 3 + 15 * (st * (w + s * .3) + ca * s + rage * .8 + sl * w * .5); L = At(*h(4, 4), -o * 1.7); f.put(f.poly(L.pts([(6, -4), (-14, 0), (-34, 0), (-38, 3), (-30, 8), (-8, 12), (7, 10)]), True), D, .42); f.mark(f.y > L(-10, 7)[1] + (f.x - L(-10, 7)[0]) * math.tan(math.radians(L.a)), GOLD[2], f.last); f.over(f.poly([h(2, 1), h(-34, 0), L(-34, 1), L(2, 6)]) & ~f.last, RED[1])
-        if o > 6: f.flame(((h(-8, 4)[0] + L(-8, 4)[0]) / 2, (h(-8, 4)[1] + L(-8, 4)[1]) / 2 + 3), o * .34, t * 2)
-        f.put(f.poly(h.pts([(14, -10), (4, -18), (-10, -16), (-24, -9), (-40, -7), (-42, 0), (-30, 4), (-8, 6), (12, 8), (18, 0)]), True), D, .6, shade=sc * .5); m = f.last; [f.put(f.poly(h.pts([(x - 2.6, 1), (x - .5, 6 + z), (x + 2.6, 2)])), WHITE, .9, line=None) for x, z in ((-37, 11), (-28, 4), (-20, 3))]; [f.put(f.poly(L.pts([(x - 2, 1), (x, -5), (x + 2, 1)])), WHITE, .85, line=None) for x in (-33, -24)]
-        f.put(f.oval(h(-14, -7), 5.8, 4.6, a), GOLD, .6); f.over(f.oval(h(-14.4, -7), 4.2, 3.2), FIRE[2]); f.over(f.oval(h(-15, -7), 1.3, 3.2), INK); f.limb([(*h(-23, -11), 1.6), (*h(-6, -14), 2)], D, base=.75); f.dot(h(-39, -5), INK, 2, 2); f.put(f.oval(h(2, -14), 3.6, 3.6), RED, .65); f.line([h(-34, 2), h(-8, 4), h(6, 2)], D[0], m); return f
-
-ALL = {c.name: c for c in (Crocodile, Makara, Vetala, Banyan, Chariot, BronzeYali, Puppeteer, Serpent)}
+ALL = {c.name: c for c in (Crocodile, Makara, Vetala, Banyan, Chariot, BronzeYali, Puppeteer)}
 if __name__ == '__main__': build_all(ALL, OUT, 'Boss_Animations.json', 'draw_great_beasts.py')

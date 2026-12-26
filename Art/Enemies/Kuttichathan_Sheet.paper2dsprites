@@ -1,0 +1,1215 @@
+{
+ "frames": {
+  "Kuttichathan_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Idle_01": {
+   "frame": {
+    "x": 285,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Idle_02": {
+   "frame": {
+    "x": 570,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Idle_03": {
+   "frame": {
+    "x": 855,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Idle_04": {
+   "frame": {
+    "x": 1140,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Idle_05": {
+   "frame": {
+    "x": 1425,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Idle_06": {
+   "frame": {
+    "x": 1710,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Idle_07": {
+   "frame": {
+    "x": 1995,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Idle_08": {
+   "frame": {
+    "x": 2280,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Idle_09": {
+   "frame": {
+    "x": 2565,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Idle_10": {
+   "frame": {
+    "x": 0,
+    "y": 240,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Idle_11": {
+   "frame": {
+    "x": 285,
+    "y": 240,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Move_00": {
+   "frame": {
+    "x": 570,
+    "y": 240,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Move_01": {
+   "frame": {
+    "x": 855,
+    "y": 240,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Move_02": {
+   "frame": {
+    "x": 1140,
+    "y": 240,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Move_03": {
+   "frame": {
+    "x": 1425,
+    "y": 240,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Move_04": {
+   "frame": {
+    "x": 1710,
+    "y": 240,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Move_05": {
+   "frame": {
+    "x": 1995,
+    "y": 240,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Move_06": {
+   "frame": {
+    "x": 2280,
+    "y": 240,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Move_07": {
+   "frame": {
+    "x": 2565,
+    "y": 240,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Move_08": {
+   "frame": {
+    "x": 0,
+    "y": 480,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Move_09": {
+   "frame": {
+    "x": 285,
+    "y": 480,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Attack_00": {
+   "frame": {
+    "x": 570,
+    "y": 480,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Attack_01": {
+   "frame": {
+    "x": 855,
+    "y": 480,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Attack_02": {
+   "frame": {
+    "x": 1140,
+    "y": 480,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Attack_03": {
+   "frame": {
+    "x": 1425,
+    "y": 480,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Attack_04": {
+   "frame": {
+    "x": 1710,
+    "y": 480,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Attack_05": {
+   "frame": {
+    "x": 1995,
+    "y": 480,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Attack_06": {
+   "frame": {
+    "x": 2280,
+    "y": 480,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Attack_07": {
+   "frame": {
+    "x": 2565,
+    "y": 480,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Attack_08": {
+   "frame": {
+    "x": 0,
+    "y": 720,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Attack_09": {
+   "frame": {
+    "x": 285,
+    "y": 720,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Attack_10": {
+   "frame": {
+    "x": 570,
+    "y": 720,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Attack_11": {
+   "frame": {
+    "x": 855,
+    "y": 720,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Attack_12": {
+   "frame": {
+    "x": 1140,
+    "y": 720,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Attack_13": {
+   "frame": {
+    "x": 1425,
+    "y": 720,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Hit_00": {
+   "frame": {
+    "x": 1710,
+    "y": 720,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Hit_01": {
+   "frame": {
+    "x": 1995,
+    "y": 720,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Hit_02": {
+   "frame": {
+    "x": 2280,
+    "y": 720,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Hit_03": {
+   "frame": {
+    "x": 2565,
+    "y": 720,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Hit_04": {
+   "frame": {
+    "x": 0,
+    "y": 960,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Defeat_00": {
+   "frame": {
+    "x": 285,
+    "y": 960,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Defeat_01": {
+   "frame": {
+    "x": 570,
+    "y": 960,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Defeat_02": {
+   "frame": {
+    "x": 855,
+    "y": 960,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Defeat_03": {
+   "frame": {
+    "x": 1140,
+    "y": 960,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Defeat_04": {
+   "frame": {
+    "x": 1425,
+    "y": 960,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Defeat_05": {
+   "frame": {
+    "x": 1710,
+    "y": 960,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Defeat_06": {
+   "frame": {
+    "x": 1995,
+    "y": 960,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Defeat_07": {
+   "frame": {
+    "x": 2280,
+    "y": 960,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  },
+  "Kuttichathan_Defeat_08": {
+   "frame": {
+    "x": 2565,
+    "y": 960,
+    "w": 285,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 285,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 285,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.9375
+   }
+  }
+ },
+ "meta": {
+  "app": "build_enemies.py",
+  "image": "Kuttichathan_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2850,
+   "h": 1200
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}

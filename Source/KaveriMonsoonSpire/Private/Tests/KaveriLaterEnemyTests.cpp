@@ -19,7 +19,7 @@ using KaveriPlayTests::FPlay;
 namespace KaveriLaterEnemyTests
 {
 	using E = EEnemyType;
-	const E NewEnemies[] = { E::Crab, E::Harpooner, E::Kingfisher, E::Cobra, E::Boar, E::Ghost, E::Drummer, E::Yali, E::Lampling, E::Moth, E::Puppet, E::Husk, E::Shard };
+	const E NewEnemies[] = { E::Crab, E::Naga, E::Kingfisher, E::Cobra, E::Boar, E::Churel, E::Drummer, E::Yali, E::Kuttichathan, E::Moth, E::Puppet, E::Raktabija, E::Raktabindu };
 
 	using FEnemy = TSharedRef<TWeakObjectPtr<AEnemyAI>>;
 
@@ -119,7 +119,7 @@ bool FKaveriLaterEnemiesTest::RunTest(const FString& Parameters)
 		P->Until(*(Name + TEXT(" hurts her")), 12.0f, [Look]() { Look(); return FPlay::Kaveri()->GetCurrentHp() < 4; });
 		P->Do([this, Enemy, Seen, Name, Type]()
 		{
-			const FString Move = TEXT("FB_") + Name + (Type == EEnemyType::Boar || Type == EEnemyType::Shard || Type == EEnemyType::Yali ? TEXT("_Move") : TEXT("_Attack"));
+			const FString Move = TEXT("FB_") + Name + (Type == EEnemyType::Boar || Type == EEnemyType::Raktabindu || Type == EEnemyType::Yali ? TEXT("_Move") : TEXT("_Attack"));
 			TestTrue(Name + TEXT("'s attack is drawn"), Seen->Contains(Move));
 			FPlay::Kaveri()->InvulnTimer = 1000.0f;
 			if (Enemy->IsValid() && !(*Enemy)->bIsDead)
@@ -192,7 +192,7 @@ bool FKaveriRushLedgeTest::RunTest(const FString& Parameters)
 		FPlay::Kaveri()->StartLevelAt(FVector(0.0f, 0.0f, Top + 100.0f));
 	});
 	P->Wait(0.5f);
-	for (EEnemyType Type : { EEnemyType::Boar, EEnemyType::Yali, EEnemyType::Lampling, EEnemyType::Shard, EEnemyType::Crab, EEnemyType::Husk })
+	for (EEnemyType Type : { EEnemyType::Boar, EEnemyType::Yali, EEnemyType::Kuttichathan, EEnemyType::Raktabindu, EEnemyType::Crab, EEnemyType::Raktabija })
 	{
 		FEnemy Enemy = Spawn(*P, Type, FVector(1200.0f, 0.0f, 30.0f));
 		TSharedRef<double> Lowest = MakeShared<double>(MAX_dbl);
@@ -215,19 +215,19 @@ bool FKaveriRushLedgeTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriSummonTest, "Kaveri.Play.HusksSplitAndBossesCallHelp", KaveriPlayTests::Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriSummonTest, "Kaveri.Play.RaktabijasSplitAndBossesCallHelp", KaveriPlayTests::Flags)
 bool FKaveriSummonTest::RunTest(const FString& Parameters)
 {
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	P->Start();
 
-	FEnemy Husk = Spawn(*P, EEnemyType::Husk, FVector(400.0f, 0.0f, 20.0f));
+	FEnemy Raktabija = Spawn(*P, EEnemyType::Raktabija, FVector(400.0f, 0.0f, 20.0f));
 	P->Wait(0.2f);
-	P->Do([this, Husk]()
+	P->Do([this, Raktabija]()
 	{
 		FPlay::Kaveri()->InvulnTimer = 1000.0f;
-		(*Husk)->TakeDamage(100.0f, FDamageEvent(), nullptr, nullptr);
-		TestEqual(TEXT("A broken husk leaves two shards"), CountUpHere(EEnemyType::Shard), 2);
+		(*Raktabija)->TakeDamage(100.0f, FDamageEvent(), nullptr, nullptr);
+		TestEqual(TEXT("A broken husk leaves two shards"), CountUpHere(EEnemyType::Raktabindu), 2);
 	});
 	P->Wait(0.5f);
 	P->Do([this]()
@@ -238,7 +238,7 @@ bool FKaveriSummonTest::RunTest(const FString& Parameters)
 		}
 	});
 	P->Wait(0.1f);
-	P->Do([this]() { TestEqual(TEXT("Clearing the level takes the shards too"), CountUpHere(EEnemyType::Shard), 0); });
+	P->Do([this]() { TestEqual(TEXT("Clearing the level takes the shards too"), CountUpHere(EEnemyType::Raktabindu), 0); });
 
 	P->SpawnEnemy(APuppetMaster::StaticClass(), 500.0f, true);
 	P->Do([P]()

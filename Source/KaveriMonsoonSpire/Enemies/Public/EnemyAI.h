@@ -120,17 +120,17 @@ private:
 	void HurtOnTouch();
 
 	void CrabBehavior();
-	void HarpoonerBehavior();
+	void NagaBehavior();
 	void KingfisherBehavior();
 	void CobraBehavior();
 	void BoarBehavior();
-	void GhostBehavior();
+	void ChurelBehavior();
 	void DrummerBehavior();
 	void LeaperBehavior();
-	void LamplingBehavior();
+	void KuttichathanBehavior();
 	void MothBehavior();
 	void PuppetBehavior();
-	void HuskBehavior();
+	void RaktabijaBehavior();
 	void LeapAtHer();
 	void Burst();
 	bool FindBlinkPlace(FVector& Place) const;

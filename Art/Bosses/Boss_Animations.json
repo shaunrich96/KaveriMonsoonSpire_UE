@@ -175,6 +175,50 @@
    }
   }
  },
+ "Vritra": {
+  "cell": [
+   740,
+   535
+  ],
+  "pivot_px": [
+   343,
+   508
+  ],
+  "height": 470,
+  "hover": 0,
+  "animations": {
+   "Idle": {
+    "frames": 12,
+    "fps": 15,
+    "loop": true
+   },
+   "Strike": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Slam": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Cast": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Rage": {
+    "frames": 8,
+    "fps": 15,
+    "loop": true
+   },
+   "Defeat": {
+    "frames": 12,
+    "fps": 15,
+    "loop": false
+   }
+  }
+ },
  "Crocodile": {
   "cell": [
    732,
@@ -435,48 +479,6 @@
   "pivot_px": [
    357,
    477
-  ],
-  "animations": {
-   "Idle": {
-    "frames": 12,
-    "fps": 15,
-    "loop": true
-   },
-   "Strike": {
-    "frames": 14,
-    "fps": 15,
-    "loop": false
-   },
-   "Slam": {
-    "frames": 14,
-    "fps": 15,
-    "loop": false
-   },
-   "Cast": {
-    "frames": 14,
-    "fps": 15,
-    "loop": false
-   },
-   "Rage": {
-    "frames": 8,
-    "fps": 15,
-    "loop": true
-   },
-   "Defeat": {
-    "frames": 12,
-    "fps": 15,
-    "loop": false
-   }
-  }
- },
- "Serpent": {
-  "cell": [
-   696,
-   597
-  ],
-  "pivot_px": [
-   306,
-   585
   ],
   "animations": {
    "Idle": {
