@@ -36,9 +36,9 @@ def drum():
 
 def kolam(a, x, y):
     """A pattern of rice flour on the ground, seen flat"""
-    for k in range(4):
-        w = 62 - k * 14; h = 10 - k * 2
-        for i in range(48): t = i * math.pi / 24; a.dot(x + w / 2 * math.cos(t) * (1 + .12 * math.cos(6 * t)), y + h / 2 * math.sin(t) * (1 + .12 * math.cos(6 * t)), CLOTH[3 if i % 2 else 2])
+    for w, h in ((60, 11), (24, 5)):
+        for i in range(160): t = i * math.pi / 80; a.dot(round(x + w / 2 * math.cos(t)), round(y + h / 2 * math.sin(t)), CLOTH[3])
+    for side in (-1, 1): a.line([(x, y - 5), (x + side * 29, y), (x, y + 5)], CLOTH[2])
 
 def near():
     a = Art(825, 275); base = 249; street(a, base - 24, ramp('6c4060 a46860 c88c70 e4b080'), ((3, 27), (4, 33), (5, 41), (6, 50), (9, 62), (12, 75)))
