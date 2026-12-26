@@ -1,9 +1,9 @@
 #include "KaveriBoss.h"
+#include "AudioManager.h"
 #include "Bullet.h"
 #include "EnemyAI.h"
 #include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
-#include "KaveriMusicManager.h"
 #include "LevelTraps.h"
 #include "PaperFlipbook.h"
 #include "PaperFlipbookComponent.h"
@@ -23,6 +23,9 @@
 
 AKaveriBoss::AKaveriBoss()
 {
+	HitSound = TEXT("BossHit");
+	DefeatSound = TEXT("BossDie");
+
 	PrimaryActorTick.bCanEverTick = true;
 
 	// Arena boundary
@@ -229,6 +232,10 @@ void AKaveriBoss::Tick(float DeltaSeconds)
 
 	if (IsOnScreen() || (TargetPlayer && FVector::Dist(TargetPlayer->GetActorLocation(), ArenaCenter) <= ArenaBoundary->GetScaledSphereRadius()))
 	{
+		if (!bFightStarted)
+		{
+			AAudioManager::Play(this, TEXT("BossAlert"));
+		}
 		bFightStarted = true;
 	}
 
@@ -431,7 +438,6 @@ void AKaveriBoss::StartPhaseTransition(EBossPhase NextPhase)
 	bIsStunned = true;
 	CurrentPhase = NextPhase;
 	TransitionTimer = 0.0f;
-	SetPhaseMusic();
 
 	SpawnPhaseTransitionEffects();
 
@@ -463,6 +469,7 @@ void AKaveriBoss::CompletePhaseTransition()
 
 void AKaveriBoss::SpawnPhaseTransitionEffects()
 {
+	AAudioManager::Play(this, TEXT("BossRoar"));
 	if (PhaseTransitionEffect)
 	{
 		PhaseTransitionEffect->ActivateSystem();
@@ -566,10 +573,12 @@ void AKaveriBoss::PerformAttack(const FBossAttackPattern& Attack)
 {
 	if (Attack.AttackName.Contains(TEXT("Melee")) || Attack.AttackName.Contains(TEXT("TeleportStrike")))
 	{
+		AAudioManager::PlayAt(this, TEXT("EnemySwing"), GetActorLocation());
 		HitTarget(Attack, false);
 	}
 	else if (Attack.AttackName.Contains(TEXT("GroundSlam")))
 	{
+		AAudioManager::PlayAt(this, TEXT("BossSlam"), GetActorLocation());
 		HitTarget(Attack, true);
 	}
 	else if (Attack.AttackName.Contains(TEXT("Charge")) || Attack.AttackName.Contains(TEXT("Leap")))
@@ -707,6 +716,7 @@ void AKaveriBoss::SpawnShot(const FBossAttackPattern& Attack, const FVector& Loc
 			const EEnemyShot Kind = bErupts ? EruptionKind : bRolls || ShotKinds.Num() == 0 ? WaveKind : ShotKinds[ColorIndex % ShotKinds.Num()];
 			constexpr float Lifetime = 3.0f;
 			const bool bHasPicture = FEnemyShot::Dress(Bullet, Kind);
+			AAudioManager::PlayAt(this, FEnemyShot::GetSound(Kind), GetActorLocation());
 			if (!bRolls && !bErupts)
 			{
 				// The attack sets the path, so the shot must not fall or weave off it
@@ -753,6 +763,7 @@ void AKaveriBoss::Erupt(const FBossAttackPattern& Attack, int32 Volley)
 		{
 			MarkedPlaces.Add(Floor.ImpactPoint);
 			FEnemyShot::PlayEffect(GetWorld(), TEXT("Warn"), Floor.ImpactPoint + FVector(0.0f, 0.0f, 12.0f));
+			AAudioManager::PlayAt(this, TEXT("TrapWarn"), Floor.ImpactPoint);
 		}
 	}
 }
@@ -773,6 +784,7 @@ void AKaveriBoss::StartRush(const FBossAttackPattern& Attack)
 	if ((RushTo - Here) * RushWay <= 0.0f && !bLeaps)
 		return;
 
+	AAudioManager::PlayAt(this, TEXT("EnemySwing"), GetActorLocation());
 	bLetsHerThrough = true;
 	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
 	if (bLeaps)
@@ -798,6 +810,7 @@ void AKaveriBoss::UpdateRush(float DeltaSeconds)
 		if (Elapsed > 0.2f && GetCharacterMovement()->IsMovingOnGround())
 		{
 			// The floor shakes where it lands
+			AAudioManager::PlayAt(this, TEXT("BossSlam"), GetActorLocation());
 			HitTarget(RushAttack, true);
 			FBossAttackPattern Wave = RushAttack;
 			Wave.AttackName = TEXT("GroundWave");
@@ -851,6 +864,7 @@ void AKaveriBoss::SummonHelpers(const FBossAttackPattern& Attack)
 			Helper->ItemDropChance = 0.0f;
 			Helpers.Add(Helper);
 			FEnemyShot::PlayEffect(GetWorld(), TEXT("BigBurst"), Helper->GetActorLocation());
+			AAudioManager::PlayAt(this, TEXT("ShotMagic"), GetActorLocation());
 		}
 	}
 }
@@ -891,28 +905,6 @@ void AKaveriBoss::TeleportBesideTarget(float Distance)
 	}
 }
 
-void AKaveriBoss::SetPhaseMusic() const
-{
-	AKaveriMusicManager* Music = Cast<AKaveriMusicManager>(UGameplayStatics::GetActorOfClass(GetWorld(), AKaveriMusicManager::StaticClass()));
-	if (!Music)
-		return;
-
-	switch (CurrentPhase)
-	{
-	case EBossPhase::Phase2:
-		Music->SetMusicState(EMusicState::Boss_Phase2);
-		break;
-	case EBossPhase::Phase3:
-		Music->SetMusicState(EMusicState::Boss_Phase3);
-		break;
-	case EBossPhase::Enraged:
-		Music->SetMusicState(EMusicState::Boss_Enraged);
-		break;
-	default:
-		break;
-	}
-}
-
 void AKaveriBoss::EnterEnragedState()
 {
 	if (CurrentPhase == EBossPhase::Enraged)
@@ -925,7 +917,6 @@ void AKaveriBoss::EnterEnragedState()
 	bIsTransitioning = true;
 	bIsStunned = true;
 	TransitionTimer = 0.0f;
-	SetPhaseMusic();
 
 	// Increase stats
 	MoveSpeed *= 1.3f;

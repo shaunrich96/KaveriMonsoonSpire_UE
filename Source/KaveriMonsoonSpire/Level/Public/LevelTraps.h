@@ -69,6 +69,7 @@ public:
 
 private:
 	float Out = 0.0f; // when they come and go: 0 inside the block, 1 all the way out
+	bool bHeard = false; // its sound has been played for this time round
 };
 
 // One block of a pit: the shaft, its floor and the spikes on it. They kill her outright
@@ -144,6 +145,8 @@ protected:
 private:
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<UPaperSpriteComponent>> Flames;
+
+	bool bHeard = false; // its sound has been played for this flame
 };
 
 // Hangs still until she comes near, shakes, falls, and is pulled up again.

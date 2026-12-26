@@ -118,7 +118,6 @@ void ALevelProp::OnTouched(UPrimitiveComponent* OverlappedComp, AActor* OtherAct
 {
 	if (Cast<AKaveriCharacter>(OtherActor))
 	{
-		AAudioManager::Play(this, &AAudioManager::PlayChestOpen);
 		Open();
 	}
 }
@@ -128,6 +127,7 @@ void ALevelProp::Open()
 	if (bOpened)
 		return;
 	bOpened = true;
+	AAudioManager::PlayAt(this, OpenSound, GetActorLocation());
 
 	if (Drop != ELevelPropDrop::Nothing)
 	{
@@ -144,6 +144,7 @@ void ALevelProp::Open()
 
 ABreakableWall::ABreakableWall()
 {
+	OpenSound = TEXT("WallBreak");
 	bBreakable = true;
 	Shape->SetGenerateOverlapEvents(true); // or her shots fly through it
 	Color = FLinearColor(0.45f, 0.25f, 0.12f, 1.0f);
@@ -163,6 +164,7 @@ APot::APot()
 
 AChest::AChest()
 {
+	OpenSound = TEXT("ChestOpen");
 	bOpensOnTouch = true;
 	Drop = ELevelPropDrop::RandomItem;
 	Color = FLinearColor(0.9f, 0.65f, 0.1f, 1.0f);

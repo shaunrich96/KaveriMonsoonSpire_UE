@@ -1,6 +1,5 @@
 #include "LevelLoader.h"
 #include "KaveriGameMode.h"
-#include "AudioManager.h"
 #include "KaveriCharacter.h"
 #include "LevelGenerator.h"
 #include "Kismet/GameplayStatics.h"
@@ -25,11 +24,6 @@ void ALevelLoader::LoadLevel(int32 Index)
 		Index = FMath::Clamp(Index, 0, GM->TotalLevels - 1);
 		GM->CurrentLevelIndex = Index;
 		Generator->LevelIndex = Index;
-
-		if (Generator->IsBossLevel())
-		{
-			AAudioManager::Play(this, &AAudioManager::PlayBossAlert);
-		}
 
 		// Move her first: every level's exit is in the same place, and she may still be standing in it
 		AKaveriCharacter* Player = Cast<AKaveriCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0));

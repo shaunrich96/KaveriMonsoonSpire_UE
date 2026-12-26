@@ -1,4 +1,5 @@
 #include "Bullet.h"
+#include "AudioManager.h"
 #include "EnemyBase.h"
 #include "EnemyShot.h"
 #include "LevelTiles.h"
@@ -185,6 +186,7 @@ void ABullet::DestroyEnemyShots()
 		const float Reach = CollisionComponent->GetScaledSphereRadius() + Shot->CollisionComponent->GetScaledSphereRadius() + Margin;
 		if (FMath::PointDistToSegment(FVector::ZeroVector, Before, Now) < Reach)
 		{
+			AAudioManager::PlayAt(this, TEXT("ShotBlocked"), Here);
 			Shot->Break(); // hers flies on
 		}
 	}

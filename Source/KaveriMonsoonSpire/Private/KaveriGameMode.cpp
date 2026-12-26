@@ -1,6 +1,8 @@
 #include "KaveriGameMode.h"
+#include "AudioManager.h"
 #include "KaveriCharacter.h"
 #include "KaveriHUD.h"
+#include "KaveriMusicManager.h"
 #include "KaveriSaveGame.h"
 #include "LevelGenerator.h"
 #include "LevelLoader.h"
@@ -32,6 +34,15 @@ AKaveriGameMode::AKaveriGameMode()
 void AKaveriGameMode::BeginPlay()
 {
 	Super::BeginPlay();
+
+	// A map can have its own, with other volumes
+	for (UClass* Class : { AAudioManager::StaticClass(), AKaveriMusicManager::StaticClass() })
+	{
+		if (!UGameplayStatics::GetActorOfClass(this, Class))
+		{
+			GetWorld()->SpawnActor(Class);
+		}
+	}
 
 	const bool bBlank = IsBlankMap();
 	if (bBlank)
@@ -276,6 +287,11 @@ void AKaveriGameMode::TogglePause()
 	{
 		SetGameState(EGameState::Paused);
 	}
+	else
+	{
+		return;
+	}
+	AAudioManager::Play(this, TEXT("Pause"));
 }
 
 void AKaveriGameMode::ToggleSkillTree()
@@ -288,6 +304,11 @@ void AKaveriGameMode::ToggleSkillTree()
 	{
 		SetGameState(EGameState::SkillTree);
 	}
+	else
+	{
+		return;
+	}
+	AAudioManager::Play(this, TEXT("Pause"));
 }
 
 void AKaveriGameMode::CompleteLevel()
@@ -295,6 +316,7 @@ void AKaveriGameMode::CompleteLevel()
 	if (bIsBossAlive || HasWon() || CurrentGameState == EGameState::GameOver)
 		return;
 
+	AAudioManager::Play(this, TEXT("DoorOpen"));
 	UnlockNextLevel();
 	SetGameState(EGameState::LevelEnd);
 }

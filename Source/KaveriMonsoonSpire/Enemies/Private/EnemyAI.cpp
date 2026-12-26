@@ -1,4 +1,5 @@
 #include "EnemyAI.h"
+#include "AudioManager.h"
 #include "Bullet.h"
 #include "EnemyShot.h"
 #include "LevelTraps.h"
@@ -638,6 +639,7 @@ ABullet* AEnemyAI::SpawnBullet(EEnemyShot Kind, const FVector& Velocity)
 	if (Bullet)
 	{
 		Bullet->Initialize(Dir, Velocity.Size(), BulletDamage, false, FLinearColor::Red, TEXT("Enemy"));
+		AAudioManager::PlayAt(this, FEnemyShot::GetSound(Kind), GetActorLocation());
 		if (EnemyBulletClass == ABullet::StaticClass() && !FEnemyShot::Dress(Bullet, Kind))
 		{
 			Bullet->AddOrb(DefaultBulletMesh, 0.3f);
@@ -756,6 +758,7 @@ void AEnemyAI::GandabherundaBehavior()
 		ActionWay = GetWayToHer();
 		ActionTime = ActionTimeLeft = FMath::Clamp(2.0f * ToHer.Size2D() / (MoveSpeed * 5.0f), 0.8f, 1.5f);
 		AttackTimeLeft = FMath::Max(AttackTimeLeft, ActionTime * 0.6f);
+		AAudioManager::PlayAt(this, TEXT("EnemySwing"), ActionFrom);
 		ShootTimer = 0.0f;
 	}
 }
@@ -801,6 +804,7 @@ void AEnemyAI::MahishaBehavior()
 		ActionTime = ActionTimeLeft = 1.1f;
 		AttackTimeLeft = 0.0f; // the run is drawn as a walk, only faster
 		GetCharacterMovement()->MaxWalkSpeed = MoveSpeed * 4.2f;
+		AAudioManager::PlayAt(this, TEXT("EnemySwing"), GetActorLocation());
 		ShootTimer = 0.0f;
 	}
 }
@@ -892,6 +896,7 @@ void AEnemyAI::LeapAtHer()
 		ActionWay = Way;
 		ActionTime = ActionTimeLeft = Time; // until it lands
 		LaunchCharacter(FVector(Way * Far / Time, 0.0f, 0.5f * Gravity * Time + Rise / Time), true, true);
+		AAudioManager::PlayAt(this, TEXT("EnemySwing"), Here);
 		return;
 	}
 }
@@ -923,6 +928,7 @@ void AEnemyAI::KuttichathanBehavior()
 	{
 		ActionTime = ActionTimeLeft = FuseTime;
 		AttackTimeLeft = FuseTime + 0.1f;
+		AAudioManager::PlayAt(this, TEXT("TrapWarn"), GetActorLocation());
 		PlayAnim(EEnemyAnim::Attack);
 		Sprite->SetPlayRate(0.35f / FuseTime); // it is drawn at its brightest when it bursts
 		return;
@@ -939,6 +945,7 @@ void AEnemyAI::Burst()
 {
 	constexpr float Reach = 185.0f;
 	FEnemyShot::PlayEffect(GetWorld(), TEXT("BigBurst"), GetActorLocation());
+	AAudioManager::PlayAt(this, TEXT("ShotFire"), GetActorLocation());
 	if (AKaveriCharacter* Kaveri = Cast<AKaveriCharacter>(Player))
 	{
 		if (FVector::Dist(Kaveri->GetActorLocation(), GetActorLocation()) < Reach)
@@ -1019,6 +1026,7 @@ void AEnemyAI::MarichaBehavior()
 		if (FVector::Dist(Player->GetActorLocation(), GetActorLocation()) < 900.0f && FindBlinkPlace(ActionTo))
 		{
 			ActionTime = ActionTimeLeft = FoldTime;
+			AAudioManager::PlayAt(this, TEXT("ShotMagic"), GetActorLocation());
 			ActionWay = GetWayToHer();
 		}
 	}
@@ -1047,6 +1055,7 @@ void AEnemyAI::RaktabijaBehavior()
 		{
 			if (AKaveriCharacter* Kaveri = Cast<AKaveriCharacter>(Player))
 			{
+				AAudioManager::PlayAt(this, TEXT("EnemySwing"), GetActorLocation());
 				Kaveri->TakeKaveriDamage(FMath::RoundToInt(BulletDamage));
 			}
 		}

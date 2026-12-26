@@ -4,6 +4,19 @@
 #include "GameFramework/Actor.h"
 #include "AudioManager.generated.h"
 
+class USoundBase;
+
+USTRUCT()
+struct FSoundTakes
+{
+	GENERATED_BODY()
+
+	UPROPERTY()
+	TArray<USoundBase*> Takes;
+};
+
+// Plays the sound effects in /Game/Sound/Effects by name. The game mode places one in every map.
+// To add a sound: make it in Art/Sound/source/effects.py and add its name to the list in AudioManager.cpp
 UCLASS()
 class KAVERIMONSOONSPIRE_API AAudioManager : public AActor
 {
@@ -12,94 +25,38 @@ class KAVERIMONSOONSPIRE_API AAudioManager : public AActor
 public:
 	AAudioManager();
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
-	class USoundBase* ShootSfx;
+	// How loud all effects are together
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio", meta = (ClampMin = "0"))
+	float SoundVolume = 1.0f;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
-	class USoundBase* Shoot2Sfx;
+	// Heard the same wherever it happens. Volume 1 is as loud as it was made
+	static void Play(const UObject* WorldContext, FName Name, float Volume = 1.0f);
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
-	class USoundBase* JumpSfx;
+	// Gets quieter with the distance from Kaveri and is silent beyond Reach, which is 1200 for what happens on the screen
+	static void PlayAt(const UObject* WorldContext, FName Name, const FVector& Location, float Volume = 1.0f, float Reach = 1200.0f);
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
-	class USoundBase* DashSfx;
+	// How often a sound was played since the map was loaded. Also counts without sound hardware
+	int32 GetPlayCount(FName Name) const { return PlayCounts.FindRef(Name); }
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
-	class USoundBase* HitSfx;
+	// Every sound the game knows, and the files of one of them: several that take turns, or one
+	static TArray<FName> GetNames();
+	static TArray<FString> GetPaths(FName Name);
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
-	class USoundBase* EnemyHitSfx;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
-	class USoundBase* DieSfx;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
-	class USoundBase* CoinSfx;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
-	class USoundBase* PowerUpSfx;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
-	class USoundBase* ChestOpenSfx;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
-	class USoundBase* BossAlertSfx;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
-	class USoundBase* HubMusic;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
-	class USoundBase* BossMusic;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
-	class USoundBase* FinalMusic;
-
-	// Plays one of the sounds below if the map has an audio manager, for example Play(this, &AAudioManager::PlayJump)
-	static void Play(const UObject* WorldContext, void (AAudioManager::*Sound)());
-
-	UFUNCTION(BlueprintCallable, Category = "Audio")
-	void PlaySfx(class USoundBase* Clip, float Volume = 0.5f, float Pitch = 1.0f);
-
-	UFUNCTION(BlueprintCallable, Category = "Audio")
-	void PlayShoot() { PlaySfx(ShootSfx, 0.4f, 1.0f); }
-
-	UFUNCTION(BlueprintCallable, Category = "Audio")
-	void PlayShoot2() { PlaySfx(Shoot2Sfx, 0.3f, 1.2f); }
-
-	UFUNCTION(BlueprintCallable, Category = "Audio")
-	void PlayJump() { PlaySfx(JumpSfx, 0.3f, 1.0f); }
-
-	UFUNCTION(BlueprintCallable, Category = "Audio")
-	void PlayDash() { PlaySfx(DashSfx, 0.5f, 0.8f); }
-
-	UFUNCTION(BlueprintCallable, Category = "Audio")
-	void PlayHit() { PlaySfx(HitSfx, 0.4f, 1.0f); }
-
-	UFUNCTION(BlueprintCallable, Category = "Audio")
-	void PlayEnemyHit() { PlaySfx(EnemyHitSfx, 0.3f, 0.8f); }
-
-	UFUNCTION(BlueprintCallable, Category = "Audio")
-	void PlayDie() { PlaySfx(DieSfx, 0.6f, 0.7f); }
-
-	UFUNCTION(BlueprintCallable, Category = "Audio")
-	void PlayCoin() { PlaySfx(CoinSfx, 0.3f, 1.5f); }
-
-	UFUNCTION(BlueprintCallable, Category = "Audio")
-	void PlayPowerUp() { PlaySfx(PowerUpSfx, 0.4f, 1.2f); }
-
-	UFUNCTION(BlueprintCallable, Category = "Audio")
-	void PlayChestOpen() { PlaySfx(ChestOpenSfx, 0.5f, 1.0f); }
-
-	UFUNCTION(BlueprintCallable, Category = "Audio")
-	void PlayBossAlert() { PlaySfx(BossAlertSfx, 0.7f, 1.0f); }
-
-	UFUNCTION(BlueprintCallable, Category = "Audio")
-	void PlayMusic(class USoundBase* Clip);
-
-	UFUNCTION(BlueprintCallable, Category = "Audio")
-	void StopMusic();
+protected:
+	virtual void BeginPlay() override;
 
 private:
 	UPROPERTY(Transient)
-	class UAudioComponent* Music = nullptr;
+	TMap<FName, FSoundTakes> Sounds;
+
+	struct FLastPlay
+	{
+		double Time = -1.0;
+		float Volume = 0.0f;
+		int32 Take = INDEX_NONE;
+	};
+	TMap<FName, FLastPlay> LastPlays;
+	TMap<FName, int32> PlayCounts;
+
+	void PlayNow(FName Name, float Volume);
 };

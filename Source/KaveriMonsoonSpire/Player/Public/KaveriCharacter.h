@@ -431,6 +431,7 @@ private:
 	float LastInputDirection = 0.0f;
 	float LandingLagTimer = 0.0f;
 	float AirTime = 0.0f;
+	float StepWay = 0.0f; // seconds of the running animation since her last footstep
 
 	float CameraLeft = 0.0f;
 	float CameraRight = 0.0f;
@@ -471,6 +472,8 @@ private:
 	void UpdateCrouch();
 	void DoubleJump();
 	float GetRunRate() const;
+	void UpdateSteps(float Speed);
+	void Die(bool bImpaled);
 	void PutSpriteAtFeet();
 	void ShowAfterImages(bool bShow);
 	void MoveRight(float Value);

@@ -1,801 +1,255 @@
 #include "KaveriMusicManager.h"
+#include "KaveriBoss.h"
+#include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
 #include "Components/AudioComponent.h"
-#include "Sound/SoundWave.h"
-#include "Sound/SoundBase.h"
-#include "Sound/SoundMix.h"
+#include "EngineUtils.h"
+#include "EnemyBase.h"
 #include "Kismet/GameplayStatics.h"
-#include "Engine/World.h"
-#include "TimerManager.h"
+#include "Sound/SoundBase.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogKaveriMusic, Log, All);
+
+namespace
+{
+	// One for each group of ten levels. Each has a second part, _Fight, with the drums
+	const TCHAR* const LevelTracks[] = { TEXT("DryLands"), TEXT("WaterCountry"), TEXT("Hills"), TEXT("FestivalTown"), TEXT("Eclipse") };
+	const TCHAR* const OtherTracks[] = { TEXT("Title"), TEXT("Story"), TEXT("Boss"), TEXT("LastBoss"), TEXT("LevelClear"), TEXT("GameOver"), TEXT("Victory") };
+	const FName LevelClear(TEXT("LevelClear")); // plays once, over the piece of the level
+
+	constexpr int32 LevelsPerGroup = 10;
+	constexpr int32 LastGateLevel = 44; // Mayasura on level 45, and after it Vritra
+	constexpr float Silent = 0.0001f;   // a sound at 0 can be dropped, and would no longer be in step
+
+	FName FightPart(FName Track)
+	{
+		return FName(Track.ToString() + TEXT("_Fight"));
+	}
+
+	bool HasFightPart(FName Track)
+	{
+		for (const TCHAR* Name : LevelTracks)
+		{
+			if (Track == Name)
+				return true;
+		}
+		return false;
+	}
+}
 
 AKaveriMusicManager::AKaveriMusicManager()
 {
 	PrimaryActorTick.bCanEverTick = true;
-
-	// Initialize default music tracks
-	InitializeDefaultTracks();
+	PrimaryActorTick.bTickEvenWhenPaused = true;
 }
 
-void AKaveriMusicManager::BeginPlay()
+FName AKaveriMusicManager::GetLevelTrack(int32 LevelIndex)
 {
-	Super::BeginPlay();
+	return LevelTracks[FMath::Clamp(LevelIndex / LevelsPerGroup, 0, UE_ARRAY_COUNT(LevelTracks) - 1)];
+}
 
-	InitializeAudioComponents();
+FName AKaveriMusicManager::GetBossTrack(int32 LevelIndex)
+{
+	return LevelIndex >= LastGateLevel ? TEXT("LastBoss") : TEXT("Boss");
+}
 
-	// SetMusicState ignores the state it is already in, so start the first track directly
-	if (FMusicTrack* Track = GetTrack(CurrentMusicState))
+TArray<FName> AKaveriMusicManager::GetNames()
+{
+	TArray<FName> Names;
+	for (const TCHAR* Name : LevelTracks)
 	{
-		ActivateTrack(*Track);
+		Names.Add(Name);
+		Names.Add(FightPart(Name));
 	}
-}
-
-void AKaveriMusicManager::InitializeDefaultTracks()
-{
-	// Define all music tracks with their instrument layers
-	// Each track represents a game state with layered instrumentation
-
-	// ==================== MENU ====================
-	FMusicTrack MenuTrack;
-	MenuTrack.MusicState = EMusicState::Menu;
-	MenuTrack.TrackName = TEXT("Monsoon Temple Gates");
-	MenuTrack.BaseTempo = 90.0f;
-	MenuTrack.bLoop = true;
-	MenuTrack.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.6f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 0.5f, 1.0f, true, 4.0f, 4.0f},
-		{EInstrumentType::Tabla, nullptr, nullptr, 0.4f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.3f, 0.5f, true, 5.0f, 5.0f},
-		{EInstrumentType::ChipTuneArp, nullptr, nullptr, 0.3f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::SynthBass, nullptr, nullptr, 0.4f, 0.8f, true, 3.0f, 3.0f}
-	};
-	MusicTracks.Add(MenuTrack);
-
-	// ==================== HUB ====================
-	FMusicTrack HubTrack;
-	HubTrack.MusicState = EMusicState::Hub;
-	HubTrack.TrackName = TEXT("Temple Courtyard");
-	HubTrack.BaseTempo = 100.0f;
-	HubTrack.bLoop = true;
-	HubTrack.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.5f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 0.6f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Tabla, nullptr, nullptr, 0.5f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Mridangam, nullptr, nullptr, 0.3f, 1.0f, true, 4.0f, 4.0f},
-		{EInstrumentType::Flute, nullptr, nullptr, 0.4f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::ChipTuneBass, nullptr, nullptr, 0.35f, 0.9f, true, 3.0f, 3.0f},
-		{EInstrumentType::SynthBass, nullptr, nullptr, 0.3f, 0.8f, true, 3.0f, 3.0f}
-	};
-	MusicTracks.Add(HubTrack);
-
-	// ==================== LEVEL: TEMPLE ====================
-	FMusicTrack TempleTrack;
-	TempleTrack.MusicState = EMusicState::Level_Temple;
-	TempleTrack.TrackName = TEXT("Sacred Steps");
-	TempleTrack.BaseTempo = 110.0f;
-	TempleTrack.bLoop = true;
-	TempleTrack.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.4f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 0.7f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::Tabla, nullptr, nullptr, 0.6f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::Mridangam, nullptr, nullptr, 0.4f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Ghatam, nullptr, nullptr, 0.3f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::ChipTuneLead, nullptr, nullptr, 0.4f, 1.2f, true, 2.0f, 2.0f},
-		{EInstrumentType::MetalGuitar, nullptr, nullptr, 0.3f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::ChipTuneBass, nullptr, nullptr, 0.5f, 1.0f, true, 2.0f, 2.0f}
-	};
-	MusicTracks.Add(TempleTrack);
-
-	// ==================== LEVEL: BAZAAR ====================
-	FMusicTrack BazaarTrack;
-	BazaarTrack.MusicState = EMusicState::Level_Bazaar;
-	BazaarTrack.TrackName = TEXT("Spice Market Rhythms");
-	BazaarTrack.BaseTempo = 120.0f;
-	BazaarTrack.bLoop = true;
-	BazaarTrack.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.35f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 0.65f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::Tabla, nullptr, nullptr, 0.7f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::Kanjira, nullptr, nullptr, 0.5f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::Morsing, nullptr, nullptr, 0.4f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::ChipTuneArp, nullptr, nullptr, 0.5f, 1.3f, true, 2.0f, 2.0f},
-		{EInstrumentType::SynthLead, nullptr, nullptr, 0.4f, 1.1f, true, 2.0f, 2.0f},
-		{EInstrumentType::MetalBass, nullptr, nullptr, 0.45f, 1.0f, true, 2.0f, 2.0f}
-	};
-	MusicTracks.Add(BazaarTrack);
-
-	// ==================== LEVEL: JUNGLE ====================
-	FMusicTrack JungleTrack;
-	JungleTrack.MusicState = EMusicState::Level_Jungle;
-	JungleTrack.TrackName = TEXT("Monsoon Canopy");
-	JungleTrack.BaseTempo = 105.0f;
-	JungleTrack.bLoop = true;
-	JungleTrack.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.4f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 0.5f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Tabla, nullptr, nullptr, 0.5f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Flute, nullptr, nullptr, 0.5f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Mridangam, nullptr, nullptr, 0.4f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Choir, nullptr, nullptr, 0.25f, 1.0f, true, 4.0f, 4.0f},
-		{EInstrumentType::ChipTuneLead, nullptr, nullptr, 0.45f, 1.1f, true, 2.0f, 2.0f},
-		{EInstrumentType::SynthBass, nullptr, nullptr, 0.5f, 1.0f, true, 2.0f, 2.0f}
-	};
-	MusicTracks.Add(JungleTrack);
-
-	// ==================== LEVEL: AQUEDUCT ====================
-	FMusicTrack AqueductTrack;
-	AqueductTrack.MusicState = EMusicState::Level_Aqueduct;
-	AqueductTrack.TrackName = TEXT("Flooded Ruins");
-	AqueductTrack.BaseTempo = 95.0f;
-	AqueductTrack.bLoop = true;
-	AqueductTrack.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.5f, 0.8f, true, 3.0f, 3.0f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 0.4f, 0.9f, true, 3.0f, 3.0f},
-		{EInstrumentType::Tabla, nullptr, nullptr, 0.4f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::SynthBass, nullptr, nullptr, 0.6f, 0.7f, true, 3.0f, 3.0f},
-		{EInstrumentType::ChipTuneNoise, nullptr, nullptr, 0.3f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::MetalGuitar, nullptr, nullptr, 0.35f, 0.8f, true, 3.0f, 3.0f},
-		{EInstrumentType::OrchestralStrings, nullptr, nullptr, 0.3f, 1.0f, true, 4.0f, 4.0f}
-	};
-	MusicTracks.Add(AqueductTrack);
-
-	// ==================== LEVEL: GROVE ====================
-	FMusicTrack GroveTrack;
-	GroveTrack.MusicState = EMusicState::Level_Grove;
-	GroveTrack.TrackName = TEXT("Coconut Grove Serenade");
-	GroveTrack.BaseTempo = 100.0f;
-	GroveTrack.bLoop = true;
-	GroveTrack.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.45f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 0.6f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::Tabla, nullptr, nullptr, 0.55f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::Mridangam, nullptr, nullptr, 0.4f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Ghatam, nullptr, nullptr, 0.35f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Flute, nullptr, nullptr, 0.5f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::ChipTuneArp, nullptr, nullptr, 0.4f, 1.1f, true, 2.0f, 2.0f},
-		{EInstrumentType::SynthBass, nullptr, nullptr, 0.45f, 0.9f, true, 2.0f, 2.0f}
-	};
-	MusicTracks.Add(GroveTrack);
-
-	// ==================== LEVEL: LIBRARY ====================
-	FMusicTrack LibraryTrack;
-	LibraryTrack.MusicState = EMusicState::Level_Library;
-	LibraryTrack.TrackName = TEXT("Dusty Archives");
-	LibraryTrack.BaseTempo = 90.0f;
-	LibraryTrack.bLoop = true;
-	LibraryTrack.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.5f, 0.7f, true, 3.0f, 3.0f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 0.4f, 0.8f, true, 3.0f, 3.0f},
-		{EInstrumentType::Tabla, nullptr, nullptr, 0.3f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Veena, nullptr, nullptr, 0.5f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::OrchestralStrings, nullptr, nullptr, 0.4f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::SynthBass, nullptr, nullptr, 0.5f, 0.8f, true, 3.0f, 3.0f},
-		{EInstrumentType::ChipTuneNoise, nullptr, nullptr, 0.25f, 1.0f, true, 2.0f, 2.0f}
-	};
-	MusicTracks.Add(LibraryTrack);
-
-	// ==================== LEVEL: MINE ====================
-	FMusicTrack MineTrack;
-	MineTrack.MusicState = EMusicState::Level_Mine;
-	MineTrack.TrackName = TEXT("Deep Spice Veins");
-	MineTrack.BaseTempo = 115.0f;
-	MineTrack.bLoop = true;
-	MineTrack.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.3f, 0.6f, true, 3.0f, 3.0f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 0.7f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::Tabla, nullptr, nullptr, 0.7f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::MetalGuitar, nullptr, nullptr, 0.6f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::MetalBass, nullptr, nullptr, 0.6f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::MetalDrums, nullptr, nullptr, 0.8f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::ChipTuneBass, nullptr, nullptr, 0.5f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::ChipTuneLead, nullptr, nullptr, 0.5f, 1.2f, true, 2.0f, 2.0f}
-	};
-	MusicTracks.Add(MineTrack);
-
-	// ==================== LEVEL: PALACE ====================
-	FMusicTrack PalaceTrack;
-	PalaceTrack.MusicState = EMusicState::Level_Palace;
-	PalaceTrack.TrackName = TEXT("Monsoon Palace Court");
-	PalaceTrack.BaseTempo = 100.0f;
-	PalaceTrack.bLoop = true;
-	PalaceTrack.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.5f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 0.6f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::Tabla, nullptr, nullptr, 0.5f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::Veena, nullptr, nullptr, 0.5f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Flute, nullptr, nullptr, 0.4f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::OrchestralStrings, nullptr, nullptr, 0.4f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Choir, nullptr, nullptr, 0.3f, 1.0f, true, 4.0f, 4.0f},
-		{EInstrumentType::SynthBass, nullptr, nullptr, 0.4f, 0.9f, true, 2.0f, 2.0f},
-		{EInstrumentType::ChipTuneLead, nullptr, nullptr, 0.35f, 1.1f, true, 2.0f, 2.0f}
-	};
-	MusicTracks.Add(PalaceTrack);
-
-	// ==================== LEVEL: SPIRE ====================
-	FMusicTrack SpireTrack;
-	SpireTrack.MusicState = EMusicState::Level_Spire;
-	SpireTrack.TrackName = TEXT("Eclipse Spire Ascent");
-	SpireTrack.BaseTempo = 110.0f;
-	SpireTrack.bLoop = true;
-	SpireTrack.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.4f, 0.7f, true, 2.0f, 2.0f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 0.7f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::Tabla, nullptr, nullptr, 0.6f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::MetalGuitar, nullptr, nullptr, 0.6f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::MetalBass, nullptr, nullptr, 0.5f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::MetalDrums, nullptr, nullptr, 0.7f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::OrchestralStrings, nullptr, nullptr, 0.4f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::OrchestralBrass, nullptr, nullptr, 0.3f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Choir, nullptr, nullptr, 0.25f, 1.0f, true, 4.0f, 4.0f},
-		{EInstrumentType::ChipTuneLead, nullptr, nullptr, 0.4f, 1.3f, true, 2.0f, 2.0f},
-		{EInstrumentType::SynthLead, nullptr, nullptr, 0.35f, 1.1f, true, 2.0f, 2.0f}
-	};
-	MusicTracks.Add(SpireTrack);
-
-	// ==================== LEVEL: CORE ====================
-	FMusicTrack CoreTrack;
-	CoreTrack.MusicState = EMusicState::Level_Core;
-	CoreTrack.TrackName = TEXT("Eclipse Core - Heart of Drought");
-	CoreTrack.BaseTempo = 120.0f;
-	CoreTrack.bLoop = true;
-	CoreTrack.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.3f, 0.5f, true, 2.0f, 2.0f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 0.8f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::Tabla, nullptr, nullptr, 0.8f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::MetalGuitar, nullptr, nullptr, 0.8f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::MetalBass, nullptr, nullptr, 0.7f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::MetalDrums, nullptr, nullptr, 0.9f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::OrchestralStrings, nullptr, nullptr, 0.4f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::OrchestralBrass, nullptr, nullptr, 0.5f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::Choir, nullptr, nullptr, 0.3f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::ChipTuneLead, nullptr, nullptr, 0.5f, 1.4f, true, 2.0f, 2.0f},
-		{EInstrumentType::SynthLead, nullptr, nullptr, 0.4f, 1.2f, true, 2.0f, 2.0f},
-		{EInstrumentType::SynthBass, nullptr, nullptr, 0.6f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::ChipTuneBass, nullptr, nullptr, 0.5f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::ChipTuneNoise, nullptr, nullptr, 0.3f, 1.0f, true, 2.0f, 2.0f}
-	};
-	MusicTracks.Add(CoreTrack);
-
-	// ==================== BOSS PHASES ====================
-	FMusicTrack BossPhase1Track;
-	BossPhase1Track.MusicState = EMusicState::Boss_Phase1;
-	BossPhase1Track.TrackName = TEXT("Guardian's Challenge");
-	BossPhase1Track.BaseTempo = 130.0f;
-	BossPhase1Track.bLoop = true;
-	BossPhase1Track.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.3f, 0.6f, true, 1.0f, 1.0f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 0.8f, 1.0f, true, 1.0f, 1.0f},
-		{EInstrumentType::Tabla, nullptr, nullptr, 0.8f, 1.0f, true, 1.0f, 1.0f},
-		{EInstrumentType::MetalGuitar, nullptr, nullptr, 0.7f, 1.0f, true, 1.0f, 1.0f},
-		{EInstrumentType::MetalBass, nullptr, nullptr, 0.6f, 1.0f, true, 1.0f, 1.0f},
-		{EInstrumentType::MetalDrums, nullptr, nullptr, 0.8f, 1.0f, true, 1.0f, 1.0f},
-		{EInstrumentType::OrchestralBrass, nullptr, nullptr, 0.4f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::SynthLead, nullptr, nullptr, 0.5f, 1.2f, true, 1.0f, 1.0f}
-	};
-	MusicTracks.Add(BossPhase1Track);
-
-	FMusicTrack BossPhase2Track;
-	BossPhase2Track.MusicState = EMusicState::Boss_Phase2;
-	BossPhase2Track.TrackName = TEXT("Rising Tempest");
-	BossPhase2Track.BaseTempo = 145.0f;
-	BossPhase2Track.bLoop = true;
-	BossPhase2Track.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.2f, 0.5f, true, 0.5f, 0.5f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 0.9f, 1.0f, true, 0.5f, 0.5f},
-		{EInstrumentType::Tabla, nullptr, nullptr, 0.9f, 1.0f, true, 0.5f, 0.5f},
-		{EInstrumentType::MetalGuitar, nullptr, nullptr, 0.8f, 1.0f, true, 0.5f, 0.5f},
-		{EInstrumentType::MetalBass, nullptr, nullptr, 0.7f, 1.0f, true, 0.5f, 0.5f},
-		{EInstrumentType::MetalDrums, nullptr, nullptr, 0.9f, 1.0f, true, 0.5f, 0.5f},
-		{EInstrumentType::OrchestralStrings, nullptr, nullptr, 0.4f, 1.0f, true, 1.0f, 1.0f},
-		{EInstrumentType::OrchestralBrass, nullptr, nullptr, 0.5f, 1.0f, true, 0.5f, 0.5f},
-		{EInstrumentType::Choir, nullptr, nullptr, 0.3f, 1.0f, true, 1.0f, 1.0f},
-		{EInstrumentType::SynthLead, nullptr, nullptr, 0.6f, 1.3f, true, 0.5f, 0.5f},
-		{EInstrumentType::ChipTuneLead, nullptr, nullptr, 0.5f, 1.4f, true, 0.5f, 0.5f}
-	};
-	MusicTracks.Add(BossPhase2Track);
-
-	FMusicTrack BossPhase3Track;
-	BossPhase3Track.MusicState = EMusicState::Boss_Phase3;
-	BossPhase3Track.TrackName = TEXT("Eclipse Unleashed");
-	BossPhase3Track.BaseTempo = 160.0f;
-	BossPhase3Track.bLoop = true;
-	BossPhase3Track.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.1f, 0.4f, true, 0.3f, 0.3f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 1.0f, 1.0f, true, 0.3f, 0.3f},
-		{EInstrumentType::Tabla, nullptr, nullptr, 1.0f, 1.0f, true, 0.3f, 0.3f},
-		{EInstrumentType::MetalGuitar, nullptr, nullptr, 0.9f, 1.0f, true, 0.3f, 0.3f},
-		{EInstrumentType::MetalBass, nullptr, nullptr, 0.8f, 1.0f, true, 0.3f, 0.3f},
-		{EInstrumentType::MetalDrums, nullptr, nullptr, 1.0f, 1.0f, true, 0.3f, 0.3f},
-		{EInstrumentType::OrchestralStrings, nullptr, nullptr, 0.5f, 1.0f, true, 0.5f, 0.5f},
-		{EInstrumentType::OrchestralBrass, nullptr, nullptr, 0.6f, 1.0f, true, 0.3f, 0.3f},
-		{EInstrumentType::Choir, nullptr, nullptr, 0.4f, 1.0f, true, 0.5f, 0.5f},
-		{EInstrumentType::SynthLead, nullptr, nullptr, 0.7f, 1.4f, true, 0.3f, 0.3f},
-		{EInstrumentType::ChipTuneLead, nullptr, nullptr, 0.6f, 1.5f, true, 0.3f, 0.3f},
-		{EInstrumentType::ChipTuneNoise, nullptr, nullptr, 0.4f, 1.0f, true, 0.5f, 0.5f}
-	};
-	MusicTracks.Add(BossPhase3Track);
-
-	FMusicTrack BossEnragedTrack;
-	BossEnragedTrack.MusicState = EMusicState::Boss_Enraged;
-	BossEnragedTrack.TrackName = TEXT("Drought Asura's Wrath");
-	BossEnragedTrack.BaseTempo = 180.0f;
-	BossEnragedTrack.bLoop = true;
-	BossEnragedTrack.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.05f, 0.3f, true, 0.1f, 0.1f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 1.0f, 1.0f, true, 0.1f, 0.1f},
-		{EInstrumentType::Tabla, nullptr, nullptr, 1.0f, 1.0f, true, 0.1f, 0.1f},
-		{EInstrumentType::MetalGuitar, nullptr, nullptr, 1.0f, 1.0f, true, 0.1f, 0.1f},
-		{EInstrumentType::MetalBass, nullptr, nullptr, 1.0f, 1.0f, true, 0.1f, 0.1f},
-		{EInstrumentType::MetalDrums, nullptr, nullptr, 1.0f, 1.0f, true, 0.1f, 0.1f},
-		{EInstrumentType::OrchestralStrings, nullptr, nullptr, 0.6f, 1.0f, true, 0.2f, 0.2f},
-		{EInstrumentType::OrchestralBrass, nullptr, nullptr, 0.7f, 1.0f, true, 0.1f, 0.1f},
-		{EInstrumentType::Choir, nullptr, nullptr, 0.5f, 1.0f, true, 0.2f, 0.2f},
-		{EInstrumentType::SynthLead, nullptr, nullptr, 0.8f, 1.5f, true, 0.1f, 0.1f},
-		{EInstrumentType::ChipTuneLead, nullptr, nullptr, 0.7f, 1.6f, true, 0.1f, 0.1f},
-		{EInstrumentType::ChipTuneNoise, nullptr, nullptr, 0.5f, 1.0f, true, 0.2f, 0.2f},
-		{EInstrumentType::ChipTuneBass, nullptr, nullptr, 0.6f, 1.0f, true, 0.2f, 0.2f}
-	};
-	MusicTracks.Add(BossEnragedTrack);
-
-	FMusicTrack BossVictoryTrack;
-	BossVictoryTrack.MusicState = EMusicState::Boss_Victory;
-	BossVictoryTrack.TrackName = TEXT("Monsoon Restored");
-	BossVictoryTrack.BaseTempo = 95.0f;
-	BossVictoryTrack.bLoop = true;
-	BossVictoryTrack.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.6f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 0.7f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::Tabla, nullptr, nullptr, 0.6f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::Flute, nullptr, nullptr, 0.6f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::Mridangam, nullptr, nullptr, 0.4f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Choir, nullptr, nullptr, 0.5f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::OrchestralStrings, nullptr, nullptr, 0.5f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::SynthBass, nullptr, nullptr, 0.4f, 0.9f, true, 2.0f, 2.0f}
-	};
-	MusicTracks.Add(BossVictoryTrack);
-
-	// ==================== GAME OVER / VICTORY / CREDITS ====================
-	FMusicTrack GameOverTrack;
-	GameOverTrack.MusicState = EMusicState::GameOver;
-	GameOverTrack.TrackName = TEXT("Drought Prevails");
-	GameOverTrack.BaseTempo = 60.0f;
-	GameOverTrack.bLoop = true;
-	GameOverTrack.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.5f, 0.5f, true, 5.0f, 5.0f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 0.3f, 0.5f, true, 5.0f, 5.0f},
-		{EInstrumentType::SynthBass, nullptr, nullptr, 0.4f, 0.6f, true, 5.0f, 5.0f},
-		{EInstrumentType::OrchestralStrings, nullptr, nullptr, 0.3f, 0.5f, true, 5.0f, 5.0f}
-	};
-	MusicTracks.Add(GameOverTrack);
-
-	FMusicTrack VictoryTrack;
-	VictoryTrack.MusicState = EMusicState::Victory;
-	VictoryTrack.TrackName = TEXT("Eternal Monsoon");
-	VictoryTrack.BaseTempo = 100.0f;
-	VictoryTrack.bLoop = true;
-	VictoryTrack.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.6f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 0.8f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::Tabla, nullptr, nullptr, 0.7f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::Flute, nullptr, nullptr, 0.6f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::Veena, nullptr, nullptr, 0.5f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Choir, nullptr, nullptr, 0.6f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::OrchestralStrings, nullptr, nullptr, 0.5f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::OrchestralBrass, nullptr, nullptr, 0.4f, 1.0f, true, 2.0f, 2.0f},
-		{EInstrumentType::SynthBass, nullptr, nullptr, 0.4f, 0.9f, true, 2.0f, 2.0f},
-		{EInstrumentType::SynthLead, nullptr, nullptr, 0.3f, 1.1f, true, 2.0f, 2.0f}
-	};
-	MusicTracks.Add(VictoryTrack);
-
-	FMusicTrack CreditsTrack;
-	CreditsTrack.MusicState = EMusicState::Credits;
-	CreditsTrack.TrackName = TEXT("Eternal Rains");
-	CreditsTrack.BaseTempo = 85.0f;
-	CreditsTrack.bLoop = true;
-	CreditsTrack.Layers = {
-		{EInstrumentType::Tanpura, nullptr, nullptr, 0.7f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::ElectricSitar, nullptr, nullptr, 0.6f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Tabla, nullptr, nullptr, 0.5f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Veena, nullptr, nullptr, 0.5f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Flute, nullptr, nullptr, 0.4f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::Choir, nullptr, nullptr, 0.4f, 1.0f, true, 4.0f, 4.0f},
-		{EInstrumentType::OrchestralStrings, nullptr, nullptr, 0.4f, 1.0f, true, 3.0f, 3.0f},
-		{EInstrumentType::SynthBass, nullptr, nullptr, 0.35f, 0.8f, true, 3.0f, 3.0f}
-	};
-	MusicTracks.Add(CreditsTrack);
-}
-
-void AKaveriMusicManager::InitializeAudioComponents()
-{
-	for (FMusicTrack& Track : MusicTracks)
+	for (const TCHAR* Name : OtherTracks)
 	{
-		for (FInstrumentLayer& Layer : Track.Layers)
-		{
-			if (Layer.SoundWave)
-			{
-				// Layers fade in from silence, and Unreal skips silent sounds unless told not to
-				Layer.SoundWave->VirtualizationMode = EVirtualizationMode::PlayWhenSilent;
-
-				Layer.AudioComponent = NewObject<UAudioComponent>(this);
-				Layer.AudioComponent->SetSound(Layer.SoundWave);
-				Layer.AudioComponent->bAutoActivate = false;
-				Layer.SoundWave->bLooping = Layer.bLoop;
-				Layer.AudioComponent->VolumeMultiplier = 0.0f;
-				Layer.AudioComponent->PitchMultiplier = Layer.Pitch;
-				Layer.AudioComponent->RegisterComponent();
-			}
-		}
+		Names.Add(Name);
 	}
+	return Names;
+}
+
+FString AKaveriMusicManager::GetPath(FName Name)
+{
+	return FString::Printf(TEXT("/Game/Sound/Music/%s.%s"), *Name.ToString(), *Name.ToString());
 }
 
 void AKaveriMusicManager::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 
-	UpdateMusic(DeltaSeconds);
-}
-
-void AKaveriMusicManager::UpdateMusic(float DeltaSeconds)
-{
-	FollowGameState();
-
-	if (bIsTransitioning)
-	{
-		CrossfadeTracks(DeltaSeconds);
-	}
-
-	UpdateAdaptiveMusic(DeltaSeconds);
-	UpdateLayerVolumes(DeltaSeconds);
-}
-
-void AKaveriMusicManager::SetMusicState(EMusicState NewState)
-{
-	if (NewState == CurrentMusicState)
-		return;
-
-	PreviousMusicState = CurrentMusicState;
-	CurrentMusicState = NewState;
-	bIsTransitioning = true;
-	TransitionProgress = 0.0f;
-	TransitionToState(NewState);
-}
-
-void AKaveriMusicManager::TransitionToState(EMusicState NewState)
-{
-	FMusicTrack* NewTrack = GetTrack(NewState);
-	FMusicTrack* OldTrack = GetTrack(PreviousMusicState);
-
-	if (NewTrack)
-	{
-		ActivateTrack(*NewTrack);
-	}
-
-	if (OldTrack)
-	{
-		DeactivateTrack(*OldTrack);
-	}
-}
-
-void AKaveriMusicManager::FollowGameState()
-{
-	const AKaveriGameMode* GM = Cast<AKaveriGameMode>(UGameplayStatics::GetGameMode(this));
+	const AKaveriGameMode* GM = GetWorld()->GetAuthGameMode<AKaveriGameMode>();
 	if (!GM)
 		return;
 
-	EMusicState Wanted = FollowedMusicState;
+	const FName Wanted = GetWantedTrack();
+	if (!Wanted.IsNone() && Wanted != Track)
+	{
+		ChangeTrack(Wanted);
+	}
+
+	const bool bWon = GM->CurrentGameState == EGameState::LevelEnd;
+	if (bWon && !bLevelWasWon)
+	{
+		PlayJingle();
+	}
+	bLevelWasWon = bWon;
+
+	if (!GetWorld()->IsPaused())
+	{
+		JingleTimeLeft -= DeltaSeconds;
+		FightTimeLeft -= DeltaSeconds;
+		LookAgain -= DeltaSeconds;
+		if (LookAgain <= 0.0f)
+		{
+			LookAgain = 0.2f;
+			if (GM->CurrentGameState == EGameState::Playing && IsEnemyNear())
+			{
+				FightTimeLeft = CalmDownTime;
+			}
+		}
+		if (bWon)
+		{
+			FightTimeLeft = 0.0f;
+		}
+	}
+	UpdateVolumes(DeltaSeconds);
+}
+
+FName AKaveriMusicManager::GetWantedTrack() const
+{
+	const AKaveriGameMode* GM = GetWorld()->GetAuthGameMode<AKaveriGameMode>();
 	switch (GM->CurrentGameState)
 	{
-	case EGameState::Menu:
 	case EGameState::Title:
-	case EGameState::Story:
-		Wanted = EMusicState::Menu;
-		break;
 	case EGameState::Hub:
-	case EGameState::SkillTree:
-		Wanted = EMusicState::Hub;
-		break;
-	case EGameState::Playing:
-		// The level tracks are listed in level order. Every ten levels they start over
-		Wanted = GM->bIsBossAlive
-			? EMusicState::Boss_Phase1
-			: static_cast<EMusicState>(static_cast<int32>(EMusicState::Level_Temple) + FMath::Max(GM->CurrentLevelIndex, 0) % 10);
-		break;
-	case EGameState::LevelEnd:
-		Wanted = EMusicState::Boss_Victory;
-		break;
+		return TEXT("Title");
+	case EGameState::Story:
+		return TEXT("Story");
 	case EGameState::GameOver:
-		Wanted = EMusicState::GameOver;
-		break;
+		return TEXT("GameOver");
 	case EGameState::Victory:
-		Wanted = EMusicState::Victory;
-		break;
+		return TEXT("Victory");
+	case EGameState::Playing:
+		for (TActorIterator<AKaveriBoss> It(GetWorld()); It; ++It)
+		{
+			if (It->IsFightActive())
+				return GetBossTrack(GM->CurrentLevelIndex);
+		}
+		return GetLevelTrack(GM->CurrentLevelIndex);
+	case EGameState::LevelEnd:
+		return GetLevelTrack(GM->CurrentLevelIndex);
 	default:
-		break; // Paused: keep what is playing
-	}
-
-	if (Wanted != FollowedMusicState)
-	{
-		FollowedMusicState = Wanted;
-		SetMusicState(Wanted);
+		return NAME_None; // paused, or about to start: what is playing goes on
 	}
 }
 
-void AKaveriMusicManager::UpdateAdaptiveMusic(float DeltaSeconds)
+bool AKaveriMusicManager::IsEnemyNear() const
 {
-	if (!bEnableAdaptiveMusic)
-		return;
+	const APawn* Kaveri = UGameplayStatics::GetPlayerPawn(this, 0);
+	if (!Kaveri)
+		return false;
 
-	FMusicTrack* CurrentTrack = GetTrack(CurrentMusicState);
-	if (!CurrentTrack)
-		return;
-
-	// Adjust layer volumes based on combat intensity
-	for (FInstrumentLayer& Layer : CurrentTrack->Layers)
+	const auto IsNear = [this, Here = Kaveri->GetActorLocation()](const AActor* Enemy)
 	{
-		float IntensityMultiplier = 1.0f;
+		const FVector Away = Enemy->GetActorLocation() - Here;
+		return FMath::Abs(Away.X) < FightRange && FMath::Abs(Away.Z) < FightRange;
+	};
+	for (TActorIterator<AEnemyBase> It(GetWorld()); It; ++It)
+	{
+		if (!It->bIsDead && IsNear(*It))
+			return true;
+	}
+	for (TActorIterator<AKaveriEnemy> It(GetWorld()); It; ++It)
+	{
+		if (!It->IsDead() && IsNear(*It))
+			return true;
+	}
+	return false;
+}
 
-		switch (Layer.InstrumentType)
-		{
-		case EInstrumentType::MetalGuitar:
-		case EInstrumentType::MetalBass:
-		case EInstrumentType::MetalDrums:
-		case EInstrumentType::ChipTuneLead:
-		case EInstrumentType::ChipTuneBass:
-		case EInstrumentType::ChipTuneNoise:
-			IntensityMultiplier = FMath::Lerp(0.2f, 1.0f, CombatIntensity);
-			break;
+void AKaveriMusicManager::ChangeTrack(FName NewTrack)
+{
+	UE_LOG(LogKaveriMusic, Verbose, TEXT("Music %s at %.3f"), *NewTrack.ToString(), GetWorld()->GetRealTimeSeconds());
+	Track = NewTrack;
 
-		case EInstrumentType::OrchestralStrings:
-		case EInstrumentType::OrchestralBrass:
-		case EInstrumentType::Choir:
-		case EInstrumentType::SynthLead:
-		case EInstrumentType::SynthBass:
-			IntensityMultiplier = FMath::Lerp(0.3f, 1.0f, CombatIntensity * 0.8f + ExplorationIntensity * 0.2f);
-			break;
+	FMusicDeck Deck;
+	Deck.Track = NewTrack;
+	Deck.Calm = StartPart(NewTrack);
+	if (HasFightPart(NewTrack))
+	{
+		Deck.Fight = StartPart(FightPart(NewTrack));
+	}
+	if (Decks.IsEmpty())
+	{
+		Deck.Volume = 1.0f; // nothing to fade over from
+	}
+	Decks.Add(Deck);
+}
 
-		case EInstrumentType::ElectricSitar:
-		case EInstrumentType::Tabla:
-		case EInstrumentType::Mridangam:
-		case EInstrumentType::Flute:
-		case EInstrumentType::Veena:
-			IntensityMultiplier = FMath::Lerp(0.5f, 1.0f, ExplorationIntensity * 0.8f + CombatIntensity * 0.2f);
-			break;
+UAudioComponent* AKaveriMusicManager::StartPart(FName Name)
+{
+	USoundBase* Sound = Cast<USoundBase>(FSoftObjectPath(GetPath(Name)).TryLoad());
+	if (!Sound)
+	{
+		UE_LOG(LogKaveriMusic, Warning, TEXT("The music %s is missing. Run Art/Sound/import_to_unreal.py in the editor."), *Name.ToString());
+		return nullptr;
+	}
 
-		case EInstrumentType::Tanpura:
-			IntensityMultiplier = FMath::Lerp(0.6f, 1.0f, ExplorationIntensity);
-			break;
+	// Null without sound hardware
+	UAudioComponent* Part = UGameplayStatics::CreateSound2D(this, Sound, 1.0f, 1.0f, 0.0f, nullptr, false, false);
+	if (Part)
+	{
+		Part->bIsUISound = true; // goes on while the game is paused
+		Part->SetVolumeMultiplier(Silent);
+		Part->Play();
+	}
+	return Part;
+}
 
-		default:
-			IntensityMultiplier = 1.0f;
-			break;
-		}
-
-		Layer.TargetVolume = Layer.Volume * IntensityMultiplier;
+void AKaveriMusicManager::PlayJingle()
+{
+	UE_LOG(LogKaveriMusic, Verbose, TEXT("Jingle at %.3f"), GetWorld()->GetRealTimeSeconds());
+	if (USoundBase* Sound = Cast<USoundBase>(FSoftObjectPath(GetPath(LevelClear)).TryLoad()))
+	{
+		UGameplayStatics::PlaySound2D(this, Sound, MusicVolume * 1.3f, 1.0f, 0.0f, nullptr, this, true);
+		JingleTimeLeft = Sound->GetDuration();
 	}
 }
 
-void AKaveriMusicManager::ApplyCombatIntensity()
+void AKaveriMusicManager::UpdateVolumes(float DeltaSeconds)
 {
-	if (CombatIntensity > 0.5f)
+	const auto Toward = [DeltaSeconds](float From, float To, float Seconds) { return FMath::FInterpConstantTo(From, To, DeltaSeconds, 1.0f / Seconds); };
+	const float Paused = GetWorld()->IsPaused() && Track != TEXT("Title") && Track != TEXT("Story") ? PausedVolume : 1.0f;
+
+	for (int32 i = Decks.Num() - 1; i >= 0; --i)
 	{
-		// Boost combat layers
-		FMusicTrack* CurrentTrack = GetTrack(CurrentMusicState);
-		if (CurrentTrack)
+		FMusicDeck& Deck = Decks[i];
+		const bool bPlaying = i == Decks.Num() - 1;
+		const float Wanted = !bPlaying || JingleTimeLeft > 0.0f ? 0.0f : Paused;
+		Deck.Volume = Toward(Deck.Volume, Wanted, JingleTimeLeft > 0.0f ? 0.4f : FadeTime);
+		Deck.FightVolume = Toward(Deck.FightVolume, IsFighting() ? 1.0f : 0.0f, IsFighting() ? 0.8f : 2.5f);
+
+		if (!bPlaying && Deck.Volume <= 0.0f)
 		{
-			for (FInstrumentLayer& Layer : CurrentTrack->Layers)
+			for (UAudioComponent* Part : { Deck.Calm, Deck.Fight })
 			{
-				if (Layer.InstrumentType == EInstrumentType::MetalGuitar ||
-					Layer.InstrumentType == EInstrumentType::MetalBass ||
-					Layer.InstrumentType == EInstrumentType::MetalDrums)
+				if (Part)
 				{
-					Layer.TargetVolume = Layer.Volume * FMath::Lerp(0.3f, 1.0f, CombatIntensity);
+					Part->Stop();
+					Part->DestroyComponent();
 				}
 			}
+			Decks.RemoveAt(i);
+			continue;
 		}
-	}
-}
 
-void AKaveriMusicManager::ApplyExplorationIntensity()
-{
-	if (ExplorationIntensity > 0.5f)
-	{
-		FMusicTrack* CurrentTrack = GetTrack(CurrentMusicState);
-		if (CurrentTrack)
+		if (Deck.Calm)
 		{
-			for (FInstrumentLayer& Layer : CurrentTrack->Layers)
-			{
-				if (Layer.InstrumentType == EInstrumentType::Flute ||
-					Layer.InstrumentType == EInstrumentType::Veena ||
-					Layer.InstrumentType == EInstrumentType::Choir)
-				{
-					Layer.TargetVolume = Layer.Volume * FMath::Lerp(0.3f, 1.0f, ExplorationIntensity);
-				}
-			}
+			Deck.Calm->SetVolumeMultiplier(FMath::Max(Silent, MusicVolume * Deck.Volume));
 		}
-	}
-}
-
-void AKaveriMusicManager::CrossfadeTracks(float DeltaSeconds)
-{
-	// Each layer fades by its own time; this tracks how far along the change is
-	TransitionProgress = CrossfadeDuration > 0.0f ? FMath::Min(TransitionProgress + DeltaSeconds / CrossfadeDuration, 1.0f) : 1.0f;
-	bIsTransitioning = TransitionProgress < 1.0f;
-}
-
-void AKaveriMusicManager::ActivateTrack(FMusicTrack& Track)
-{
-	for (FInstrumentLayer& Layer : Track.Layers)
-	{
-		if (Layer.AudioComponent && Layer.SoundWave)
+		if (Deck.Fight)
 		{
-			// Starts silent; UpdateLayerVolumes fades it in
-			Layer.bIsActive = true;
-			Layer.CurrentVolume = 0.0f;
-			Layer.TargetVolume = Layer.Volume;
-			Layer.AudioComponent->SetVolumeMultiplier(0.0f);
-			Layer.AudioComponent->SetPitchMultiplier(Layer.Pitch);
-			Layer.AudioComponent->Play();
+			Deck.Fight->SetVolumeMultiplier(FMath::Max(Silent, MusicVolume * Deck.Volume * Deck.FightVolume));
 		}
-	}
-}
-
-void AKaveriMusicManager::DeactivateTrack(FMusicTrack& Track)
-{
-	for (FInstrumentLayer& Layer : Track.Layers)
-	{
-		Layer.bIsActive = false;
-		if (Layer.AudioComponent && Layer.AudioComponent->IsPlaying())
-		{
-			Layer.AudioComponent->FadeOut(Layer.FadeOutTime, 0.0f);
-		}
-	}
-}
-
-void AKaveriMusicManager::UpdateLayerVolumes(float DeltaSeconds)
-{
-	for (FMusicTrack& Track : MusicTracks)
-	{
-		for (FInstrumentLayer& Layer : Track.Layers)
-		{
-			if (Layer.AudioComponent && Layer.bIsActive)
-			{
-				// TargetVolume already includes the layer's own volume
-				const float FadeTime = Layer.TargetVolume > Layer.CurrentVolume ? Layer.FadeInTime : Layer.FadeOutTime;
-				Layer.CurrentVolume = FMath::FInterpConstantTo(Layer.CurrentVolume, Layer.TargetVolume, DeltaSeconds, 1.0f / FMath::Max(FadeTime, 0.01f));
-				Layer.AudioComponent->SetVolumeMultiplier(Layer.CurrentVolume * MusicVolume * MasterVolume);
-			}
-		}
-	}
-}
-
-void AKaveriMusicManager::FadeInLayer(FInstrumentLayer& Layer, float DeltaSeconds)
-{
-	if (!Layer.AudioComponent || !Layer.bIsActive)
-		return;
-
-	Layer.bIsActive = true;
-	Layer.TargetVolume = Layer.Volume;
-	Layer.CurrentVolume = 0.0f;
-
-	if (Layer.AudioComponent && Layer.SoundWave)
-	{
-		Layer.AudioComponent->SetSound(Layer.SoundWave);
-		Layer.AudioComponent->SetVolumeMultiplier(0.0f);
-		Layer.AudioComponent->SetPitchMultiplier(Layer.Pitch);
-		Layer.SoundWave->bLooping = Layer.bLoop;
-		Layer.AudioComponent->Play();
-	}
-}
-
-void AKaveriMusicManager::FadeOutLayer(FInstrumentLayer& Layer, float DeltaSeconds)
-{
-	if (!Layer.AudioComponent)
-		return;
-
-	Layer.bIsActive = false;
-	Layer.TargetVolume = 0.0f;
-
-	// Fade out handled in UpdateLayerVolumes
-}
-
-FMusicTrack* AKaveriMusicManager::GetTrack(EMusicState State)
-{
-	for (FMusicTrack& Track : MusicTracks)
-	{
-		if (Track.MusicState == State)
-		{
-			return &Track;
-		}
-	}
-	return nullptr;
-}
-
-void AKaveriMusicManager::SetMasterVolume(float Volume)
-{
-	MasterVolume = FMath::Clamp(Volume, 0.0f, 1.0f);
-}
-
-void AKaveriMusicManager::SetMusicVolume(float Volume)
-{
-	MusicVolume = FMath::Clamp(Volume, 0.0f, 1.0f);
-}
-
-void AKaveriMusicManager::SetSFXVolume(float Volume)
-{
-	SFXVolume = FMath::Clamp(Volume, 0.0f, 1.0f);
-}
-
-void AKaveriMusicManager::SetCombatIntensity(float Intensity)
-{
-	CombatIntensity = FMath::Clamp(Intensity, 0.0f, 1.0f);
-}
-
-void AKaveriMusicManager::SetExplorationIntensity(float Intensity)
-{
-	ExplorationIntensity = FMath::Clamp(Intensity, 0.0f, 1.0f);
-}
-
-void AKaveriMusicManager::PlaySoundEffect(USoundBase* Sound, FVector Location, float Volume, float Pitch)
-{
-	if (Sound && GetWorld())
-	{
-		UGameplayStatics::PlaySoundAtLocation(GetWorld(), Sound, Location, Volume * SFXVolume * MasterVolume, Pitch);
-	}
-}
-
-void AKaveriMusicManager::PlaySoundEffect2D(USoundBase* Sound, float Volume, float Pitch)
-{
-	if (Sound)
-	{
-		UGameplayStatics::PlaySound2D(this, Sound, Volume * SFXVolume * MasterVolume, Pitch);
-	}
-}
-
-void AKaveriMusicManager::StopAllMusic()
-{
-	for (FMusicTrack& Track : MusicTracks)
-	{
-		for (FInstrumentLayer& Layer : Track.Layers)
-		{
-			if (Layer.AudioComponent && Layer.AudioComponent->IsPlaying())
-			{
-				Layer.AudioComponent->FadeOut(Layer.FadeOutTime, 0.0f);
-			}
-		}
-	}
-}
-
-void AKaveriMusicManager::PauseMusic()
-{
-	for (FMusicTrack& Track : MusicTracks)
-	{
-		for (FInstrumentLayer& Layer : Track.Layers)
-		{
-			if (Layer.AudioComponent && Layer.AudioComponent->IsPlaying())
-			{
-				Layer.AudioComponent->SetPaused(true);
-			}
-		}
-	}
-}
-
-void AKaveriMusicManager::ResumeMusic()
-{
-	for (FMusicTrack& Track : MusicTracks)
-	{
-		for (FInstrumentLayer& Layer : Track.Layers)
-		{
-			if (Layer.AudioComponent)
-			{
-				Layer.AudioComponent->SetPaused(false);
-			}
-		}
-	}
-}
-
-void AKaveriMusicManager::TriggerStinger(USoundBase* Stinger)
-{
-	if (Stinger)
-	{
-		UGameplayStatics::PlaySound2D(this, Stinger, 0.8f * SFXVolume * MasterVolume, 1.0f);
 	}
 }

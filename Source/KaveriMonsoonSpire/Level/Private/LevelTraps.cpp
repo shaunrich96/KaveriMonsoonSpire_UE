@@ -1,4 +1,5 @@
 #include "LevelTraps.h"
+#include "AudioManager.h"
 #include "KaveriCharacter.h"
 #include "PlaceholderShape.h"
 #include "Components/BoxComponent.h"
@@ -17,6 +18,10 @@ namespace
 
 	// Of a pit, seen from the middle of the block that is missing there
 	constexpr float FloorHeight = -150.0f;
+
+	// Those that go on by themselves are heard only close by, or a level with many would never be quiet
+	constexpr float HeardFrom = 650.0f;
+	constexpr float HeardVolume = 0.6f;
 
 	AKaveriCharacter* FindKaveri(const UObject* Context)
 	{
@@ -98,6 +103,11 @@ void ASpikes::Tick(float DeltaSeconds)
 	{
 		const float Now = FMath::Fmod(Clock, InTime + WarningTime + OutTime);
 		const float Wanted = Now < InTime ? 0.0f : Now < InTime + WarningTime ? 0.22f : 1.0f;
+		if (Out < 0.5f && Wanted == 1.0f && !bHeard)
+		{
+			AAudioManager::PlayAt(this, TEXT("TrapSpikes"), GetActorLocation(), HeardVolume, HeardFrom);
+		}
+		bHeard = Wanted == 1.0f;
 		Out = FMath::FInterpConstantTo(Out, Wanted, DeltaSeconds, 9.0f);
 
 		const float Sink = -115.0f * (1.0f - Out);
@@ -221,6 +231,11 @@ void AFireJet::Tick(float DeltaSeconds)
 
 	const float Now = FMath::Fmod(Clock, RestTime + WarningTime + BurnTime);
 	const float Height = Now < RestTime ? 0.0f : Now < RestTime + WarningTime ? 0.2f : 1.0f;
+	if (Height == 1.0f && !bHeard)
+	{
+		AAudioManager::PlayAt(this, TEXT("TrapFire"), GetActorLocation(), HeardVolume, HeardFrom);
+	}
+	bHeard = Height == 1.0f;
 	const int32 Shown = static_cast<int32>(Clock * 12.0f) % 4;
 	for (int32 i = 0; i < Flames.Num(); ++i)
 	{
@@ -268,6 +283,7 @@ void AFallingWeight::Tick(float DeltaSeconds)
 			if (FMath::Abs(Away.X) < Reach && Away.Z < 0.0f && Away.Z > -Drop - 100.0f)
 			{
 				Enter(EPhase::Shaking);
+				AAudioManager::PlayAt(this, TEXT("TrapWarn"), GetActorLocation());
 			}
 		}
 		break;
@@ -283,6 +299,7 @@ void AFallingWeight::Tick(float DeltaSeconds)
 		if (Fallen >= Drop)
 		{
 			Enter(EPhase::Lying);
+			AAudioManager::PlayAt(this, TEXT("BossSlam"), GetActorLocation() - FVector(0.0f, 0.0f, Fallen), 0.7f);
 		}
 		break;
 	case EPhase::Lying:
@@ -373,6 +390,7 @@ void ACrumblingLedge::Tick(float DeltaSeconds)
 		if (!Kaveri || Kaveri->GetMovementBase() != Shape)
 			return;
 		SteppedOn = 0.0f;
+		AAudioManager::Play(this, TEXT("TrapWarn"), 0.7f);
 	}
 	SteppedOn += DeltaSeconds;
 

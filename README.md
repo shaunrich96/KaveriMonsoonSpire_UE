@@ -21,9 +21,10 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 | **Switch strike** | The first attack within a second of switching weapons is faster and does 1 more damage. Switching also cuts the old attack short. |
 | **Power-ups** | From chests and sometimes from beaten enemies: heal, rapid fire, spread shot, damage, shield, speed. Pots drop raindrops. |
 | **Persistent skill tree** | 12 skills, bought with raindrops and kept for good. Dying sends her back to level 1 without the raindrops she hasn't spent. |
+| **Sound and music** | South Indian music written for the game: veena, flute, nadaswaram, violin and hand drums, each piece in a raga of its own. Every group of ten levels has its music, and the drums join in when enemies are near. Bosses, the title, the story and the end screens have theirs, and each move, weapon, enemy shot and trap has a sound. See [Art/Sound](Art/Sound/README.md). |
 | **Controller support** | Xbox and PlayStation controllers. |
 
-Not made yet: sounds and music (the code is there, the files aren't), the hub and the hidden Monsoon Sanctum levels.
+Not made yet: the hub and the hidden Monsoon Sanctum levels.
 
 ## Controls
 
@@ -66,10 +67,10 @@ KaveriMonsoonSpire_UE/
 │   ├── Enemies/                   # Enemies and bosses
 │   ├── Level/                     # Level generator, tiles, level loader, item drops
 │   ├── UI/                        # On-screen health and messages, skill tree
-│   └── Audio/                     # Sound effects and layered music
+│   └── Audio/                     # Plays the sound effects and the music
 ├── Config/                        # Start map, key bindings, project settings
-├── Art/                           # Sprites of Kaveri, her weapons, the enemies, the bosses and the temple, and the scripts that import them
-├── Content/Python/                # Imports the art when the project opens
+├── Art/                           # Sprites, sounds and music, and the scripts that make and import them
+├── Content/Python/                # Imports the art and the sounds when the project opens
 └── .github/workflows/             # Online Unreal build and play tests
 ```
 
@@ -78,7 +79,7 @@ KaveriMonsoonSpire_UE/
 ### 1. Open and play
 1. Install **Unreal Engine 5.9** from the Epic Games Launcher, and Xcode (Mac) or Visual Studio 2022 (Windows).
 2. Open `KaveriMonsoonSpire.uproject` and let Unreal build the missing modules.
-3. The first time, wait while Unreal imports the art by itself, which takes several minutes. It happens again only when the art changes, see `Content/Python/init_unreal.py`. If characters are invisible or plain shapes, it didn't finish: **Window > Output Log** says why, and opening the project again retries. To run it by hand, use **Tools > Execute Python Script** with `Art/Kaveri/import_to_unreal.py`, then `Art/import_to_unreal.py`.
+3. The first time, wait while Unreal imports the art and the sounds by itself, which takes several minutes. It happens again only when the art changes, see `Content/Python/init_unreal.py`. If characters are invisible or plain shapes, it didn't finish: **Window > Output Log** says why, and opening the project again retries. To run it by hand, use **Tools > Execute Python Script** with `Art/Kaveri/import_to_unreal.py`, then `Art/import_to_unreal.py` and `Art/Sound/import_to_unreal.py`.
 4. Press Play. The project opens Unreal's empty `Entry` map, and `AKaveriGameMode` shows the title screen and builds level 1 in it. No maps or Blueprints are needed. With `-SkipTitle` on the command line the game goes straight into level 1.
 
 ### 2. Automatic build and tests
@@ -107,9 +108,7 @@ To use them you need a map of your own, because the empty map always gets the bu
 No input assets are needed. The keys are action and axis mappings in `Config/DefaultInput.ini`, and `AKaveriCharacter::SetupPlayerInputComponent` binds them. When playing inside the editor, Esc stops the session unless you change that editor shortcut.
 
 ### 5. Audio
-Import `.wav` or `.ogg` files into `Content/Audio/`. Place these two in your map and assign the sounds:
-- `AAudioManager`: Shoot, Shoot2 (blade), Jump, Dash, Hit, EnemyHit, Die, Coin, PowerUp, ChestOpen, BossAlert
-- `AKaveriMusicManager`: one sound per instrument layer of each track. It follows the level, the boss phases and the end screens by itself.
+Nothing has to be set up. `AKaveriGameMode` places an `AAudioManager` for the effects and an `AKaveriMusicManager` for the music in every map. To set how loud either is, place your own in a map and change **Sound Volume** or **Music Volume**. How the sounds are made, and how to change or add one, is in [Art/Sound](Art/Sound/README.md).
 
 ### 6. Save System
 The save system uses `UKaveriSaveGame` with slot name `"KaveriSave"`. `AKaveriGameMode` loads it when a map starts and creates it on the first run. It saves after each skill purchase, when a level is won, and when the map closes or the game quits. Owned skills, raindrops, and max level persist between sessions. To start over, delete `Saved/SaveGames/KaveriSave.sav`.
