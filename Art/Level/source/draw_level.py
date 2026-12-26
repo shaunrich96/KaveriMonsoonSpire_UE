@@ -3,15 +3,19 @@ import importlib, json, os, sys
 import numpy as np
 from PIL import Image
 from draw_blocks import blocks, MIDDLE
+from draw_moods import MOODS, views
 from pixel_kit import PIXEL
 
 FAR_W, FAR_H = 2400, 1400
-PLACES = ['Temple', 'Bazaar', 'Jungle', 'Aqueduct', 'Grove', 'Library', 'Mine', 'Palace', 'Spire', 'Core']
+PLACES = ['Temple', 'Bazaar', 'Jungle', 'Aqueduct', 'Grove', 'Library', 'Mine', 'Palace', 'Spire', 'Core',
+          'Paddy', 'Harbour', 'Mangrove', 'Tank', 'Saltpan', 'Falls', 'Reef', 'Hills', 'Bamboo', 'Boulder', 'Ember', 'Gorge', 'Jasmine', 'Banyan',
+          'Weavers', 'Carver', 'Fort', 'Festival', 'Drums', 'Foundry', 'Puppet', 'Riverbed', 'Crown', *MOODS]
 MID_BASE = 16                                                              # how many pixels the middle row stands above the bottom of the near row
 
 def pictures(place):
-    m = importlib.import_module('draw_' + place.lower()); mid = m.mid()
-    out = {'Far': (m.far(), MIDDLE), 'Mid': (mid, (.5, 1 + MID_BASE / mid.h)), 'Near': (m.near(), (.5, 1))}; out.update(blocks(m.STYLE))
+    if place in MOODS: near, mid, far, style = views(place)
+    else: m = importlib.import_module('draw_' + place.lower()); mid, far, near, style = m.mid(), m.far(), m.near(), m.STYLE
+    out = {'Far': (far, MIDDLE), 'Mid': (mid, (.5, 1 + MID_BASE / mid.h)), 'Near': (near, (.5, 1))}; out.update(blocks(style))
     if place == 'Temple': out.update(importlib.import_module('draw_props').props())
     return {n: (a.big(), at) for n, (a, at) in out.items()}
 
