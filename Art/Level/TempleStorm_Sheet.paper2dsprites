@@ -122,8 +122,8 @@
   },
   "TempleStorm_Spikes": {
    "frame": {
-    "x": 5594,
-    "y": 1110,
+    "x": 4866,
+    "y": 1738,
     "w": 100,
     "h": 112
    },
@@ -146,8 +146,8 @@
   },
   "TempleStorm_Crusher": {
    "frame": {
-    "x": 4918,
-    "y": 1110,
+    "x": 4190,
+    "y": 1738,
     "w": 152,
     "h": 132
    },
@@ -170,8 +170,8 @@
   },
   "TempleStorm_Blade": {
    "frame": {
-    "x": 4762,
-    "y": 1110,
+    "x": 4034,
+    "y": 1738,
     "w": 152,
     "h": 152
    },
@@ -194,7 +194,7 @@
   },
   "TempleStorm_Chain": {
    "frame": {
-    "x": 3026,
+    "x": 5590,
     "y": 1738,
     "w": 16,
     "h": 48
@@ -218,7 +218,7 @@
   },
   "TempleStorm_Jet": {
    "frame": {
-    "x": 3046,
+    "x": 5610,
     "y": 1738,
     "w": 84,
     "h": 48
@@ -242,7 +242,7 @@
   },
   "TempleStorm_Raft": {
    "frame": {
-    "x": 2718,
+    "x": 5282,
     "y": 1738,
     "w": 200,
     "h": 88
@@ -266,7 +266,7 @@
   },
   "TempleStorm_Crumble": {
    "frame": {
-    "x": 2922,
+    "x": 5486,
     "y": 1738,
     "w": 100,
     "h": 68
@@ -290,7 +290,7 @@
   },
   "TempleStorm_Mote": {
    "frame": {
-    "x": 3134,
+    "x": 5698,
     "y": 1738,
     "w": 12,
     "h": 12
@@ -314,8 +314,8 @@
   },
   "TempleStorm_Floor1": {
    "frame": {
-    "x": 5074,
-    "y": 1110,
+    "x": 4346,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -338,8 +338,32 @@
   },
   "TempleStorm_Ground1": {
    "frame": {
-    "x": 4098,
-    "y": 1110,
+    "x": 3058,
+    "y": 1738,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "TempleStorm_Relic1": {
+   "frame": {
+    "x": 3162,
+    "y": 1738,
     "w": 100,
     "h": 400
    },
@@ -362,7 +386,7 @@
   },
   "TempleStorm_Wall1": {
    "frame": {
-    "x": 2406,
+    "x": 4970,
     "y": 1738,
     "w": 100,
     "h": 100
@@ -386,8 +410,8 @@
   },
   "TempleStorm_Floor2": {
    "frame": {
-    "x": 5178,
-    "y": 1110,
+    "x": 4450,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -410,8 +434,32 @@
   },
   "TempleStorm_Ground2": {
    "frame": {
-    "x": 4202,
-    "y": 1110,
+    "x": 3266,
+    "y": 1738,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "TempleStorm_Relic2": {
+   "frame": {
+    "x": 3370,
+    "y": 1738,
     "w": 100,
     "h": 400
    },
@@ -434,7 +482,7 @@
   },
   "TempleStorm_Wall2": {
    "frame": {
-    "x": 2510,
+    "x": 5074,
     "y": 1738,
     "w": 100,
     "h": 100
@@ -458,8 +506,8 @@
   },
   "TempleStorm_Floor3": {
    "frame": {
-    "x": 5282,
-    "y": 1110,
+    "x": 4554,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -482,8 +530,32 @@
   },
   "TempleStorm_Ground3": {
    "frame": {
-    "x": 4306,
-    "y": 1110,
+    "x": 3474,
+    "y": 1738,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "TempleStorm_Relic3": {
+   "frame": {
+    "x": 3578,
+    "y": 1738,
     "w": 100,
     "h": 400
    },
@@ -506,7 +578,7 @@
   },
   "TempleStorm_Wall3": {
    "frame": {
-    "x": 2614,
+    "x": 5178,
     "y": 1738,
     "w": 100,
     "h": 100
@@ -530,8 +602,8 @@
   },
   "TempleStorm_Ledge1": {
    "frame": {
-    "x": 5386,
-    "y": 1110,
+    "x": 4658,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -554,8 +626,8 @@
   },
   "TempleStorm_Ledge2": {
    "frame": {
-    "x": 5490,
-    "y": 1110,
+    "x": 4762,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -578,8 +650,8 @@
   },
   "TempleStorm_Flame1": {
    "frame": {
-    "x": 4410,
-    "y": 1110,
+    "x": 3682,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -602,8 +674,8 @@
   },
   "TempleStorm_Flame2": {
    "frame": {
-    "x": 4498,
-    "y": 1110,
+    "x": 3770,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -626,8 +698,8 @@
   },
   "TempleStorm_Flame3": {
    "frame": {
-    "x": 4586,
-    "y": 1110,
+    "x": 3858,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -650,8 +722,8 @@
   },
   "TempleStorm_Flame4": {
    "frame": {
-    "x": 4674,
-    "y": 1110,
+    "x": 3946,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -671,6 +743,78 @@
     "x": 0.5,
     "y": 1
    }
+  },
+  "TempleStorm_Story1": {
+   "frame": {
+    "x": 4542,
+    "y": 1110,
+    "w": 528,
+    "h": 496
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 528,
+    "h": 496
+   },
+   "sourceSize": {
+    "w": 528,
+    "h": 496
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "TempleStorm_Story2": {
+   "frame": {
+    "x": 2406,
+    "y": 1738,
+    "w": 648,
+    "h": 424
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 648,
+    "h": 424
+   },
+   "sourceSize": {
+    "w": 648,
+    "h": 424
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "TempleStorm_Story3": {
+   "frame": {
+    "x": 4098,
+    "y": 1110,
+    "w": 440,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 440,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 440,
+    "h": 512
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
   }
  },
  "meta": {
@@ -679,7 +823,7 @@
   "format": "RGBA8888",
   "size": {
    "w": 5712,
-   "h": 2160
+   "h": 2164
   },
   "scale": "1",
   "target": "paper2d"

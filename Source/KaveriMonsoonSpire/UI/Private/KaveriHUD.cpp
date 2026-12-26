@@ -1,4 +1,5 @@
 #include "KaveriHUD.h"
+#include "LevelRegions.h"
 #include "KaveriBoss.h"
 #include "KaveriCharacter.h"
 #include "KaveriGameMode.h"
@@ -266,6 +267,31 @@ void AKaveriHUD::DrawStatus(const AKaveriGameMode& GM)
 	const float Middle = GetScreenWidth() * 0.5f;
 	DrawFrame(TEXT("Plaque"), Middle - Width * 0.5f, 12.0f, Width, 34.0f, 14.0f);
 	DrawLetters(Level, KaveriUIArt::Cream, Middle, 20.0f, 2.0f, 0.5f);
+	DrawPlace(GM);
+}
+
+void AKaveriHUD::DrawPlace(const AKaveriGameMode& GM)
+{
+	const float Now = GetWorld()->GetTimeSeconds();
+	if (PlaceShown != GM.CurrentLevelIndex)
+	{
+		PlaceShown = GM.CurrentLevelIndex;
+		PlaceTime = Now;
+	}
+
+	// The name of the place and its part of the tale, for as long as it takes to read them
+	const FString Story = LevelRegions::GetStory(PlaceShown);
+	const float Seconds = 3.0f + 0.05f * Story.Len();
+	const float Since = Now - PlaceTime;
+	if (GM.CurrentGameState != EGameState::Playing || Since > Seconds)
+		return;
+
+	const float Light = FMath::Clamp(FMath::Min(Since * 2.0f, (Seconds - Since) * 1.5f), 0.0f, 1.0f);
+	const float Middle = GetScreenWidth() * 0.5f;
+	const float Width = MeasureLetters(Story, 2.0f) + 60.0f;
+	DrawBlock(KaveriUIArt::Night.CopyWithNewOpacity(0.72f * Light), Middle - Width * 0.5f, 142.0f, Width, 78.0f);
+	DrawLetters(LevelRegions::Get(PlaceShown).Title, KaveriUIArt::Gold.CopyWithNewOpacity(Light), Middle, 152.0f, 4.0f, 0.5f);
+	DrawLetters(Story, KaveriUIArt::Cream.CopyWithNewOpacity(Light), Middle, 194.0f, 2.0f, 0.5f);
 }
 
 void AKaveriHUD::DrawHealth(const AKaveriCharacter& Kaveri)

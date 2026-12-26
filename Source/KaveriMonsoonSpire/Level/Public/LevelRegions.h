@@ -42,6 +42,12 @@ namespace LevelRegions
 	// Levels count from 0. After the last region they start over
 	const FLevelRegion& Get(int32 LevelIndex);
 
+	// The part of the tale that this place tells, in one line
+	FString GetStory(int32 LevelIndex);
+
+	// The nine gates of the Spire are at the end of the tenth level and of every fifth after it. She comes into the next level through an open one
+	bool FollowsGate(int32 LevelIndex);
+
 	// Flat ground for a boss
 	const FLevelRoom& Arena();
 }

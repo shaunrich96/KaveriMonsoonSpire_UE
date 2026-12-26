@@ -122,8 +122,8 @@
   },
   "JungleNight_Spikes": {
    "frame": {
-    "x": 5594,
-    "y": 1110,
+    "x": 3962,
+    "y": 1834,
     "w": 100,
     "h": 112
    },
@@ -146,8 +146,8 @@
   },
   "JungleNight_Crusher": {
    "frame": {
-    "x": 4918,
-    "y": 1110,
+    "x": 3286,
+    "y": 1834,
     "w": 152,
     "h": 132
    },
@@ -170,8 +170,8 @@
   },
   "JungleNight_Blade": {
    "frame": {
-    "x": 4762,
-    "y": 1110,
+    "x": 3130,
+    "y": 1834,
     "w": 152,
     "h": 152
    },
@@ -194,7 +194,7 @@
   },
   "JungleNight_Chain": {
    "frame": {
-    "x": 3026,
+    "x": 4686,
     "y": 1834,
     "w": 16,
     "h": 48
@@ -218,7 +218,7 @@
   },
   "JungleNight_Jet": {
    "frame": {
-    "x": 3046,
+    "x": 4706,
     "y": 1834,
     "w": 84,
     "h": 48
@@ -242,7 +242,7 @@
   },
   "JungleNight_Raft": {
    "frame": {
-    "x": 2718,
+    "x": 4378,
     "y": 1834,
     "w": 200,
     "h": 88
@@ -266,7 +266,7 @@
   },
   "JungleNight_Crumble": {
    "frame": {
-    "x": 2922,
+    "x": 4582,
     "y": 1834,
     "w": 100,
     "h": 68
@@ -290,7 +290,7 @@
   },
   "JungleNight_Mote": {
    "frame": {
-    "x": 3134,
+    "x": 4794,
     "y": 1834,
     "w": 12,
     "h": 12
@@ -314,8 +314,8 @@
   },
   "JungleNight_Floor1": {
    "frame": {
-    "x": 5074,
-    "y": 1110,
+    "x": 3442,
+    "y": 1834,
     "w": 100,
     "h": 120
    },
@@ -338,7 +338,31 @@
   },
   "JungleNight_Ground1": {
    "frame": {
-    "x": 4098,
+    "x": 5066,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "JungleNight_Relic1": {
+   "frame": {
+    "x": 5170,
     "y": 1110,
     "w": 100,
     "h": 400
@@ -362,7 +386,7 @@
   },
   "JungleNight_Wall1": {
    "frame": {
-    "x": 2406,
+    "x": 4066,
     "y": 1834,
     "w": 100,
     "h": 100
@@ -386,8 +410,8 @@
   },
   "JungleNight_Floor2": {
    "frame": {
-    "x": 5178,
-    "y": 1110,
+    "x": 3546,
+    "y": 1834,
     "w": 100,
     "h": 120
    },
@@ -410,7 +434,31 @@
   },
   "JungleNight_Ground2": {
    "frame": {
-    "x": 4202,
+    "x": 5274,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "JungleNight_Relic2": {
+   "frame": {
+    "x": 5378,
     "y": 1110,
     "w": 100,
     "h": 400
@@ -434,7 +482,7 @@
   },
   "JungleNight_Wall2": {
    "frame": {
-    "x": 2510,
+    "x": 4170,
     "y": 1834,
     "w": 100,
     "h": 100
@@ -458,8 +506,8 @@
   },
   "JungleNight_Floor3": {
    "frame": {
-    "x": 5282,
-    "y": 1110,
+    "x": 3650,
+    "y": 1834,
     "w": 100,
     "h": 120
    },
@@ -482,7 +530,31 @@
   },
   "JungleNight_Ground3": {
    "frame": {
-    "x": 4306,
+    "x": 5482,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "JungleNight_Relic3": {
+   "frame": {
+    "x": 5586,
     "y": 1110,
     "w": 100,
     "h": 400
@@ -506,7 +578,7 @@
   },
   "JungleNight_Wall3": {
    "frame": {
-    "x": 2614,
+    "x": 4274,
     "y": 1834,
     "w": 100,
     "h": 100
@@ -530,8 +602,8 @@
   },
   "JungleNight_Ledge1": {
    "frame": {
-    "x": 5386,
-    "y": 1110,
+    "x": 3754,
+    "y": 1834,
     "w": 100,
     "h": 120
    },
@@ -554,8 +626,8 @@
   },
   "JungleNight_Ledge2": {
    "frame": {
-    "x": 5490,
-    "y": 1110,
+    "x": 3858,
+    "y": 1834,
     "w": 100,
     "h": 120
    },
@@ -578,8 +650,8 @@
   },
   "JungleNight_Flame1": {
    "frame": {
-    "x": 4410,
-    "y": 1110,
+    "x": 2778,
+    "y": 1834,
     "w": 84,
     "h": 272
    },
@@ -602,8 +674,8 @@
   },
   "JungleNight_Flame2": {
    "frame": {
-    "x": 4498,
-    "y": 1110,
+    "x": 2866,
+    "y": 1834,
     "w": 84,
     "h": 272
    },
@@ -626,8 +698,8 @@
   },
   "JungleNight_Flame3": {
    "frame": {
-    "x": 4586,
-    "y": 1110,
+    "x": 2954,
+    "y": 1834,
     "w": 84,
     "h": 272
    },
@@ -650,8 +722,8 @@
   },
   "JungleNight_Flame4": {
    "frame": {
-    "x": 4674,
-    "y": 1110,
+    "x": 3042,
+    "y": 1834,
     "w": 84,
     "h": 272
    },
@@ -671,6 +743,78 @@
     "x": 0.5,
     "y": 1
    }
+  },
+  "JungleNight_Story1": {
+   "frame": {
+    "x": 2406,
+    "y": 1834,
+    "w": 368,
+    "h": 336
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 368,
+    "h": 336
+   },
+   "sourceSize": {
+    "w": 368,
+    "h": 336
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "JungleNight_Story2": {
+   "frame": {
+    "x": 4638,
+    "y": 1110,
+    "w": 424,
+    "h": 456
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 424,
+    "h": 456
+   },
+   "sourceSize": {
+    "w": 424,
+    "h": 456
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "JungleNight_Story3": {
+   "frame": {
+    "x": 4098,
+    "y": 1110,
+    "w": 536,
+    "h": 472
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 536,
+    "h": 472
+   },
+   "sourceSize": {
+    "w": 536,
+    "h": 472
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
   }
  },
  "meta": {
@@ -679,7 +823,7 @@
   "format": "RGBA8888",
   "size": {
    "w": 5712,
-   "h": 2160
+   "h": 2172
   },
   "scale": "1",
   "target": "paper2d"

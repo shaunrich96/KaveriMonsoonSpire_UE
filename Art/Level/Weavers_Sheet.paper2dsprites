@@ -122,8 +122,8 @@
   },
   "Weavers_Spikes": {
    "frame": {
-    "x": 5594,
-    "y": 1110,
+    "x": 4970,
+    "y": 1738,
     "w": 100,
     "h": 112
    },
@@ -146,8 +146,8 @@
   },
   "Weavers_Crusher": {
    "frame": {
-    "x": 4918,
-    "y": 1110,
+    "x": 4294,
+    "y": 1738,
     "w": 152,
     "h": 132
    },
@@ -170,8 +170,8 @@
   },
   "Weavers_Blade": {
    "frame": {
-    "x": 4762,
-    "y": 1110,
+    "x": 3662,
+    "y": 1738,
     "w": 152,
     "h": 152
    },
@@ -194,7 +194,7 @@
   },
   "Weavers_Chain": {
    "frame": {
-    "x": 3026,
+    "x": 5694,
     "y": 1738,
     "w": 16,
     "h": 48
@@ -218,8 +218,8 @@
   },
   "Weavers_Jet": {
    "frame": {
-    "x": 3046,
-    "y": 1738,
+    "x": 2406,
+    "y": 2142,
     "w": 84,
     "h": 48
    },
@@ -242,7 +242,7 @@
   },
   "Weavers_Raft": {
    "frame": {
-    "x": 2718,
+    "x": 5386,
     "y": 1738,
     "w": 200,
     "h": 88
@@ -266,7 +266,7 @@
   },
   "Weavers_Crumble": {
    "frame": {
-    "x": 2922,
+    "x": 5590,
     "y": 1738,
     "w": 100,
     "h": 68
@@ -290,8 +290,8 @@
   },
   "Weavers_Mote": {
    "frame": {
-    "x": 3134,
-    "y": 1738,
+    "x": 2494,
+    "y": 2142,
     "w": 12,
     "h": 12
    },
@@ -314,8 +314,8 @@
   },
   "Weavers_Floor1": {
    "frame": {
-    "x": 5074,
-    "y": 1110,
+    "x": 4450,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -360,55 +360,7 @@
     "y": 0
    }
   },
-  "Weavers_Wall1": {
-   "frame": {
-    "x": 2406,
-    "y": 1738,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Weavers_Floor2": {
-   "frame": {
-    "x": 5178,
-    "y": 1110,
-    "w": 100,
-    "h": 120
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 120
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 120
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5833333333333334
-   }
-  },
-  "Weavers_Ground2": {
+  "Weavers_Relic1": {
    "frame": {
     "x": 4202,
     "y": 1110,
@@ -432,9 +384,9 @@
     "y": 0
    }
   },
-  "Weavers_Wall2": {
+  "Weavers_Wall1": {
    "frame": {
-    "x": 2510,
+    "x": 5074,
     "y": 1738,
     "w": 100,
     "h": 100
@@ -456,10 +408,10 @@
     "y": 0.5
    }
   },
-  "Weavers_Floor3": {
+  "Weavers_Floor2": {
    "frame": {
-    "x": 5282,
-    "y": 1110,
+    "x": 4554,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -480,7 +432,7 @@
     "y": 0.5833333333333334
    }
   },
-  "Weavers_Ground3": {
+  "Weavers_Ground2": {
    "frame": {
     "x": 4306,
     "y": 1110,
@@ -504,9 +456,129 @@
     "y": 0
    }
   },
+  "Weavers_Relic2": {
+   "frame": {
+    "x": 4410,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Weavers_Wall2": {
+   "frame": {
+    "x": 5178,
+    "y": 1738,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Weavers_Floor3": {
+   "frame": {
+    "x": 4658,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Weavers_Ground3": {
+   "frame": {
+    "x": 4514,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Weavers_Relic3": {
+   "frame": {
+    "x": 4618,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
   "Weavers_Wall3": {
    "frame": {
-    "x": 2614,
+    "x": 5282,
     "y": 1738,
     "w": 100,
     "h": 100
@@ -530,8 +602,8 @@
   },
   "Weavers_Ledge1": {
    "frame": {
-    "x": 5386,
-    "y": 1110,
+    "x": 4762,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -554,8 +626,8 @@
   },
   "Weavers_Ledge2": {
    "frame": {
-    "x": 5490,
-    "y": 1110,
+    "x": 4866,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -578,8 +650,8 @@
   },
   "Weavers_Flame1": {
    "frame": {
-    "x": 4410,
-    "y": 1110,
+    "x": 3310,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -602,8 +674,8 @@
   },
   "Weavers_Flame2": {
    "frame": {
-    "x": 4498,
-    "y": 1110,
+    "x": 3398,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -626,8 +698,8 @@
   },
   "Weavers_Flame3": {
    "frame": {
-    "x": 4586,
-    "y": 1110,
+    "x": 3486,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -650,8 +722,8 @@
   },
   "Weavers_Flame4": {
    "frame": {
-    "x": 4674,
-    "y": 1110,
+    "x": 3574,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -671,6 +743,102 @@
     "x": 0.5,
     "y": 1
    }
+  },
+  "Weavers_Story1": {
+   "frame": {
+    "x": 4722,
+    "y": 1110,
+    "w": 536,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 536,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 536,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Weavers_Story2": {
+   "frame": {
+    "x": 3818,
+    "y": 1738,
+    "w": 472,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 472,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 472,
+    "h": 136
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Weavers_Story3": {
+   "frame": {
+    "x": 2406,
+    "y": 1738,
+    "w": 536,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 536,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 536,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Weavers_OpenGate": {
+   "frame": {
+    "x": 2946,
+    "y": 1738,
+    "w": 360,
+    "h": 376
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 376
+   },
+   "sourceSize": {
+    "w": 360,
+    "h": 376
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
   }
  },
  "meta": {
@@ -679,7 +847,7 @@
   "format": "RGBA8888",
   "size": {
    "w": 5712,
-   "h": 2160
+   "h": 2192
   },
   "scale": "1",
   "target": "paper2d"

@@ -122,8 +122,8 @@
   },
   "LibraryDusk_Spikes": {
    "frame": {
-    "x": 5594,
-    "y": 1110,
+    "x": 4034,
+    "y": 1738,
     "w": 100,
     "h": 112
    },
@@ -146,8 +146,8 @@
   },
   "LibraryDusk_Crusher": {
    "frame": {
-    "x": 4918,
-    "y": 1110,
+    "x": 3358,
+    "y": 1738,
     "w": 152,
     "h": 132
    },
@@ -170,8 +170,8 @@
   },
   "LibraryDusk_Blade": {
    "frame": {
-    "x": 4762,
-    "y": 1110,
+    "x": 3202,
+    "y": 1738,
     "w": 152,
     "h": 152
    },
@@ -194,7 +194,7 @@
   },
   "LibraryDusk_Chain": {
    "frame": {
-    "x": 3026,
+    "x": 4758,
     "y": 1738,
     "w": 16,
     "h": 48
@@ -218,7 +218,7 @@
   },
   "LibraryDusk_Jet": {
    "frame": {
-    "x": 3046,
+    "x": 4778,
     "y": 1738,
     "w": 84,
     "h": 48
@@ -242,7 +242,7 @@
   },
   "LibraryDusk_Raft": {
    "frame": {
-    "x": 2718,
+    "x": 4450,
     "y": 1738,
     "w": 200,
     "h": 88
@@ -266,7 +266,7 @@
   },
   "LibraryDusk_Crumble": {
    "frame": {
-    "x": 2922,
+    "x": 4654,
     "y": 1738,
     "w": 100,
     "h": 68
@@ -290,7 +290,7 @@
   },
   "LibraryDusk_Mote": {
    "frame": {
-    "x": 3134,
+    "x": 4866,
     "y": 1738,
     "w": 12,
     "h": 12
@@ -314,8 +314,8 @@
   },
   "LibraryDusk_Floor1": {
    "frame": {
-    "x": 5074,
-    "y": 1110,
+    "x": 3514,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -338,7 +338,31 @@
   },
   "LibraryDusk_Ground1": {
    "frame": {
-    "x": 4098,
+    "x": 4526,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "LibraryDusk_Relic1": {
+   "frame": {
+    "x": 4630,
     "y": 1110,
     "w": 100,
     "h": 400
@@ -362,7 +386,7 @@
   },
   "LibraryDusk_Wall1": {
    "frame": {
-    "x": 2406,
+    "x": 4138,
     "y": 1738,
     "w": 100,
     "h": 100
@@ -386,8 +410,8 @@
   },
   "LibraryDusk_Floor2": {
    "frame": {
-    "x": 5178,
-    "y": 1110,
+    "x": 3618,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -410,7 +434,31 @@
   },
   "LibraryDusk_Ground2": {
    "frame": {
-    "x": 4202,
+    "x": 4734,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "LibraryDusk_Relic2": {
+   "frame": {
+    "x": 4838,
     "y": 1110,
     "w": 100,
     "h": 400
@@ -434,7 +482,7 @@
   },
   "LibraryDusk_Wall2": {
    "frame": {
-    "x": 2510,
+    "x": 4242,
     "y": 1738,
     "w": 100,
     "h": 100
@@ -458,8 +506,8 @@
   },
   "LibraryDusk_Floor3": {
    "frame": {
-    "x": 5282,
-    "y": 1110,
+    "x": 3722,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -482,7 +530,31 @@
   },
   "LibraryDusk_Ground3": {
    "frame": {
-    "x": 4306,
+    "x": 4942,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "LibraryDusk_Relic3": {
+   "frame": {
+    "x": 5046,
     "y": 1110,
     "w": 100,
     "h": 400
@@ -506,7 +578,7 @@
   },
   "LibraryDusk_Wall3": {
    "frame": {
-    "x": 2614,
+    "x": 4346,
     "y": 1738,
     "w": 100,
     "h": 100
@@ -530,8 +602,8 @@
   },
   "LibraryDusk_Ledge1": {
    "frame": {
-    "x": 5386,
-    "y": 1110,
+    "x": 3826,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -554,8 +626,8 @@
   },
   "LibraryDusk_Ledge2": {
    "frame": {
-    "x": 5490,
-    "y": 1110,
+    "x": 3930,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -578,8 +650,8 @@
   },
   "LibraryDusk_Flame1": {
    "frame": {
-    "x": 4410,
-    "y": 1110,
+    "x": 2850,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -602,8 +674,8 @@
   },
   "LibraryDusk_Flame2": {
    "frame": {
-    "x": 4498,
-    "y": 1110,
+    "x": 2938,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -626,8 +698,8 @@
   },
   "LibraryDusk_Flame3": {
    "frame": {
-    "x": 4586,
-    "y": 1110,
+    "x": 3026,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -650,8 +722,8 @@
   },
   "LibraryDusk_Flame4": {
    "frame": {
-    "x": 4674,
-    "y": 1110,
+    "x": 3114,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -666,6 +738,78 @@
    "sourceSize": {
     "w": 84,
     "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "LibraryDusk_Story1": {
+   "frame": {
+    "x": 2406,
+    "y": 1738,
+    "w": 440,
+    "h": 376
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 440,
+    "h": 376
+   },
+   "sourceSize": {
+    "w": 440,
+    "h": 376
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "LibraryDusk_Story2": {
+   "frame": {
+    "x": 4098,
+    "y": 1110,
+    "w": 424,
+    "h": 456
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 424,
+    "h": 456
+   },
+   "sourceSize": {
+    "w": 424,
+    "h": 456
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "LibraryDusk_Story3": {
+   "frame": {
+    "x": 5150,
+    "y": 1110,
+    "w": 536,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 536,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 536,
+    "h": 400
    },
    "pivot": {
     "x": 0.5,

@@ -122,8 +122,8 @@
   },
   "Festival_Spikes": {
    "frame": {
-    "x": 5594,
-    "y": 1110,
+    "x": 4526,
+    "y": 1738,
     "w": 100,
     "h": 112
    },
@@ -146,8 +146,8 @@
   },
   "Festival_Crusher": {
    "frame": {
-    "x": 4918,
-    "y": 1110,
+    "x": 3850,
+    "y": 1738,
     "w": 152,
     "h": 132
    },
@@ -170,8 +170,8 @@
   },
   "Festival_Blade": {
    "frame": {
-    "x": 4762,
-    "y": 1110,
+    "x": 3218,
+    "y": 1738,
     "w": 152,
     "h": 152
    },
@@ -194,7 +194,7 @@
   },
   "Festival_Chain": {
    "frame": {
-    "x": 3026,
+    "x": 5250,
     "y": 1738,
     "w": 16,
     "h": 48
@@ -218,7 +218,7 @@
   },
   "Festival_Jet": {
    "frame": {
-    "x": 3046,
+    "x": 5270,
     "y": 1738,
     "w": 84,
     "h": 48
@@ -242,7 +242,7 @@
   },
   "Festival_Raft": {
    "frame": {
-    "x": 2718,
+    "x": 4942,
     "y": 1738,
     "w": 200,
     "h": 88
@@ -266,7 +266,7 @@
   },
   "Festival_Crumble": {
    "frame": {
-    "x": 2922,
+    "x": 5146,
     "y": 1738,
     "w": 100,
     "h": 68
@@ -290,7 +290,7 @@
   },
   "Festival_Mote": {
    "frame": {
-    "x": 3134,
+    "x": 5358,
     "y": 1738,
     "w": 12,
     "h": 12
@@ -314,8 +314,8 @@
   },
   "Festival_Floor1": {
    "frame": {
-    "x": 5074,
-    "y": 1110,
+    "x": 4006,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -360,55 +360,7 @@
     "y": 0
    }
   },
-  "Festival_Wall1": {
-   "frame": {
-    "x": 2406,
-    "y": 1738,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Festival_Floor2": {
-   "frame": {
-    "x": 5178,
-    "y": 1110,
-    "w": 100,
-    "h": 120
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 120
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 120
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5833333333333334
-   }
-  },
-  "Festival_Ground2": {
+  "Festival_Relic1": {
    "frame": {
     "x": 4202,
     "y": 1110,
@@ -432,9 +384,9 @@
     "y": 0
    }
   },
-  "Festival_Wall2": {
+  "Festival_Wall1": {
    "frame": {
-    "x": 2510,
+    "x": 4630,
     "y": 1738,
     "w": 100,
     "h": 100
@@ -456,10 +408,10 @@
     "y": 0.5
    }
   },
-  "Festival_Floor3": {
+  "Festival_Floor2": {
    "frame": {
-    "x": 5282,
-    "y": 1110,
+    "x": 4110,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -480,7 +432,7 @@
     "y": 0.5833333333333334
    }
   },
-  "Festival_Ground3": {
+  "Festival_Ground2": {
    "frame": {
     "x": 4306,
     "y": 1110,
@@ -504,9 +456,129 @@
     "y": 0
    }
   },
+  "Festival_Relic2": {
+   "frame": {
+    "x": 4410,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Festival_Wall2": {
+   "frame": {
+    "x": 4734,
+    "y": 1738,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Festival_Floor3": {
+   "frame": {
+    "x": 4214,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Festival_Ground3": {
+   "frame": {
+    "x": 4514,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Festival_Relic3": {
+   "frame": {
+    "x": 4618,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
   "Festival_Wall3": {
    "frame": {
-    "x": 2614,
+    "x": 4838,
     "y": 1738,
     "w": 100,
     "h": 100
@@ -530,8 +602,8 @@
   },
   "Festival_Ledge1": {
    "frame": {
-    "x": 5386,
-    "y": 1110,
+    "x": 4318,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -554,8 +626,8 @@
   },
   "Festival_Ledge2": {
    "frame": {
-    "x": 5490,
-    "y": 1110,
+    "x": 4422,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -578,8 +650,8 @@
   },
   "Festival_Flame1": {
    "frame": {
-    "x": 4410,
-    "y": 1110,
+    "x": 2866,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -602,8 +674,8 @@
   },
   "Festival_Flame2": {
    "frame": {
-    "x": 4498,
-    "y": 1110,
+    "x": 2954,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -626,8 +698,8 @@
   },
   "Festival_Flame3": {
    "frame": {
-    "x": 4586,
-    "y": 1110,
+    "x": 3042,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -650,8 +722,8 @@
   },
   "Festival_Flame4": {
    "frame": {
-    "x": 4674,
-    "y": 1110,
+    "x": 3130,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -666,6 +738,102 @@
    "sourceSize": {
     "w": 84,
     "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Festival_Story1": {
+   "frame": {
+    "x": 4722,
+    "y": 1110,
+    "w": 536,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 536,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 536,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Festival_Story2": {
+   "frame": {
+    "x": 3374,
+    "y": 1738,
+    "w": 472,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 472,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 472,
+    "h": 136
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Festival_Story3": {
+   "frame": {
+    "x": 2406,
+    "y": 1738,
+    "w": 456,
+    "h": 288
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 456,
+    "h": 288
+   },
+   "sourceSize": {
+    "w": 456,
+    "h": 288
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Festival_Door": {
+   "frame": {
+    "x": 5262,
+    "y": 1110,
+    "w": 360,
+    "h": 376
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 376
+   },
+   "sourceSize": {
+    "w": 360,
+    "h": 376
    },
    "pivot": {
     "x": 0.5,

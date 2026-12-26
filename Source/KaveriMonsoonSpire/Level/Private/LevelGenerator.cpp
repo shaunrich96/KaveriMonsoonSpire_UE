@@ -106,6 +106,7 @@ void ALevelGenerator::GenerateLevel()
 	if (ALevelBackdrop* Backdrop = Cast<ALevelBackdrop>(SpawnTile(BackdropClass, FVector::ZeroVector, FName("Backdrop"))))
 	{
 		Backdrop->Build(Region, TotalWidth * TileSize, TileSize);
+		Backdrop->AddStory(Region, FindStoryPlaces(Rooms), TileSize / 2.0f, LevelRegions::FollowsGate(LevelIndex));
 	}
 
 	// Exit door at end
@@ -188,6 +189,36 @@ void ALevelGenerator::AddEnemies(TConstArrayView<const FLevelRoom*> Rooms, int32
 			--Count;
 		}
 	}
+}
+
+TArray<float> ALevelGenerator::FindStoryPlaces(TConstArrayView<const FLevelRoom*> Rooms) const
+{
+	// Unbroken floor with nothing standing on it, so that no trap or chest is lost against the picture
+	constexpr int32 Width = 5;
+	constexpr int32 Apart = 11;
+	constexpr int32 FromEnd = 6; // room for the door
+	const auto IsClear = [this, &Rooms](int32 X)
+	{
+		const FLevelRoom& Room = *Rooms[X / ChunkWidth];
+		const int32 Column = X % ChunkWidth;
+		const TCHAR Above = Room.At(Column, 1);
+		return Room.At(Column, 0) == TEXT('#') && (Above == TEXT('.') || Above == TEXT('e')) && Room.At(Column, 2) != TEXT('#');
+	};
+
+	TArray<float> Places;
+	int32 Run = 0;
+	int32 Next = 6; // not on top of where she starts
+	for (int32 X = 0; X < Rooms.Num() * ChunkWidth - FromEnd; ++X)
+	{
+		Run = X >= Next && IsClear(X) ? Run + 1 : 0;
+		if (Run == Width)
+		{
+			Places.Add((X - Width / 2) * TileSize);
+			Next = X + Apart;
+			Run = 0;
+		}
+	}
+	return Places;
 }
 
 template <typename T>

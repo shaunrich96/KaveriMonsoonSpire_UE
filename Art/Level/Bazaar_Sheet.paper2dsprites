@@ -122,8 +122,8 @@
   },
   "Bazaar_Spikes": {
    "frame": {
-    "x": 5594,
-    "y": 1110,
+    "x": 4066,
+    "y": 1738,
     "w": 100,
     "h": 112
    },
@@ -146,8 +146,8 @@
   },
   "Bazaar_Crusher": {
    "frame": {
-    "x": 4918,
-    "y": 1110,
+    "x": 3390,
+    "y": 1738,
     "w": 152,
     "h": 132
    },
@@ -170,8 +170,8 @@
   },
   "Bazaar_Blade": {
    "frame": {
-    "x": 4762,
-    "y": 1110,
+    "x": 2758,
+    "y": 1738,
     "w": 152,
     "h": 152
    },
@@ -194,7 +194,7 @@
   },
   "Bazaar_Chain": {
    "frame": {
-    "x": 3026,
+    "x": 4790,
     "y": 1738,
     "w": 16,
     "h": 48
@@ -218,7 +218,7 @@
   },
   "Bazaar_Jet": {
    "frame": {
-    "x": 3046,
+    "x": 4810,
     "y": 1738,
     "w": 84,
     "h": 48
@@ -242,7 +242,7 @@
   },
   "Bazaar_Raft": {
    "frame": {
-    "x": 2718,
+    "x": 4482,
     "y": 1738,
     "w": 200,
     "h": 88
@@ -266,7 +266,7 @@
   },
   "Bazaar_Crumble": {
    "frame": {
-    "x": 2922,
+    "x": 4686,
     "y": 1738,
     "w": 100,
     "h": 68
@@ -290,7 +290,7 @@
   },
   "Bazaar_Mote": {
    "frame": {
-    "x": 3134,
+    "x": 4898,
     "y": 1738,
     "w": 12,
     "h": 12
@@ -314,8 +314,8 @@
   },
   "Bazaar_Floor1": {
    "frame": {
-    "x": 5074,
-    "y": 1110,
+    "x": 3546,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -360,55 +360,7 @@
     "y": 0
    }
   },
-  "Bazaar_Wall1": {
-   "frame": {
-    "x": 2406,
-    "y": 1738,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Bazaar_Floor2": {
-   "frame": {
-    "x": 5178,
-    "y": 1110,
-    "w": 100,
-    "h": 120
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 120
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 120
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5833333333333334
-   }
-  },
-  "Bazaar_Ground2": {
+  "Bazaar_Relic1": {
    "frame": {
     "x": 4202,
     "y": 1110,
@@ -432,9 +384,9 @@
     "y": 0
    }
   },
-  "Bazaar_Wall2": {
+  "Bazaar_Wall1": {
    "frame": {
-    "x": 2510,
+    "x": 4170,
     "y": 1738,
     "w": 100,
     "h": 100
@@ -456,10 +408,10 @@
     "y": 0.5
    }
   },
-  "Bazaar_Floor3": {
+  "Bazaar_Floor2": {
    "frame": {
-    "x": 5282,
-    "y": 1110,
+    "x": 3650,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -480,7 +432,7 @@
     "y": 0.5833333333333334
    }
   },
-  "Bazaar_Ground3": {
+  "Bazaar_Ground2": {
    "frame": {
     "x": 4306,
     "y": 1110,
@@ -504,9 +456,129 @@
     "y": 0
    }
   },
+  "Bazaar_Relic2": {
+   "frame": {
+    "x": 4410,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Bazaar_Wall2": {
+   "frame": {
+    "x": 4274,
+    "y": 1738,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Bazaar_Floor3": {
+   "frame": {
+    "x": 3754,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Bazaar_Ground3": {
+   "frame": {
+    "x": 4514,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Bazaar_Relic3": {
+   "frame": {
+    "x": 4618,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
   "Bazaar_Wall3": {
    "frame": {
-    "x": 2614,
+    "x": 4378,
     "y": 1738,
     "w": 100,
     "h": 100
@@ -530,8 +602,8 @@
   },
   "Bazaar_Ledge1": {
    "frame": {
-    "x": 5386,
-    "y": 1110,
+    "x": 3858,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -554,8 +626,8 @@
   },
   "Bazaar_Ledge2": {
    "frame": {
-    "x": 5490,
-    "y": 1110,
+    "x": 3962,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -578,8 +650,8 @@
   },
   "Bazaar_Flame1": {
    "frame": {
-    "x": 4410,
-    "y": 1110,
+    "x": 2406,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -602,8 +674,8 @@
   },
   "Bazaar_Flame2": {
    "frame": {
-    "x": 4498,
-    "y": 1110,
+    "x": 2494,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -626,8 +698,8 @@
   },
   "Bazaar_Flame3": {
    "frame": {
-    "x": 4586,
-    "y": 1110,
+    "x": 2582,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -650,8 +722,8 @@
   },
   "Bazaar_Flame4": {
    "frame": {
-    "x": 4674,
-    "y": 1110,
+    "x": 2670,
+    "y": 1738,
     "w": 84,
     "h": 272
    },
@@ -666,6 +738,78 @@
    "sourceSize": {
     "w": 84,
     "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Bazaar_Story1": {
+   "frame": {
+    "x": 2914,
+    "y": 1738,
+    "w": 472,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 472,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 472,
+    "h": 136
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Bazaar_Story2": {
+   "frame": {
+    "x": 4722,
+    "y": 1110,
+    "w": 536,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 536,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 536,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Bazaar_Story3": {
+   "frame": {
+    "x": 5262,
+    "y": 1110,
+    "w": 368,
+    "h": 336
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 368,
+    "h": 336
+   },
+   "sourceSize": {
+    "w": 368,
+    "h": 336
    },
    "pivot": {
     "x": 0.5,

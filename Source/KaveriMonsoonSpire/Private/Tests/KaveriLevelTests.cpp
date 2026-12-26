@@ -311,10 +311,14 @@ bool FKaveriLevelShapeTest::RunTest(const FString& Parameters)
 {
 	TestEqual(TEXT("Every level is a region of its own"), LevelRegions::Num(), GetDefault<AKaveriGameMode>()->TotalLevels);
 	TSet<FName> Names;
+	TSet<FString> Stories;
 	for (int32 Index = 0; Index < LevelRegions::Num(); ++Index)
 	{
 		const FLevelRegion& Region = LevelRegions::Get(Index);
 		Names.Add(Region.Name);
+		const FString Story = LevelRegions::GetStory(Index);
+		TestTrue(Region.Name.ToString() + TEXT(" has a line of its own that fits on the screen"), Story.Len() > 20 && Story.Len() <= 76 && !Stories.Contains(Story));
+		Stories.Add(Story);
 		int32 Pits = 0;
 		int32 Traps = 0;
 		for (int32 i = 0; i < Region.Rooms.Num(); ++i)

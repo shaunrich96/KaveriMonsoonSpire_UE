@@ -3,19 +3,19 @@ import importlib, json, os, sys
 import numpy as np
 from PIL import Image
 from draw_blocks import blocks, MIDDLE
-from draw_moods import MOODS, views
+from draw_detail import aged
+from draw_lore import LEVELS, in_the_sky, number, pictures_for
+from draw_moods import MOODS, tone, views
 from pixel_kit import PIXEL
 
 FAR_W, FAR_H = 2400, 1400
-PLACES = ['Temple', 'Bazaar', 'Jungle', 'Aqueduct', 'Grove', 'Library', 'Mine', 'Palace', 'Spire', 'Core',
-          'Paddy', 'Harbour', 'Mangrove', 'Tank', 'Saltpan', 'Falls', 'Reef', 'Hills', 'Bamboo', 'Boulder', 'Ember', 'Gorge', 'Jasmine', 'Banyan',
-          'Weavers', 'Carver', 'Fort', 'Festival', 'Drums', 'Foundry', 'Puppet', 'Riverbed', 'Crown', *MOODS]
 MID_BASE = 16                                                              # how many pixels the middle row stands above the bottom of the near row
 
 def pictures(place):
     if place in MOODS: near, mid, far, style = views(place)
     else: m = importlib.import_module('draw_' + place.lower()); mid, far, near, style = m.mid(), m.far(), m.near(), m.STYLE
-    out = {'Far': (far, MIDDLE), 'Mid': (mid, (.5, 1 + MID_BASE / mid.h)), 'Near': (near, (.5, 1))}; out.update(blocks(style))
+    n = number(place); near, mid, far = aged(near, n, below=262), aged(mid, n + 50, .8), in_the_sky(far, place)
+    out = {'Far': (far, MIDDLE), 'Mid': (mid, (.5, 1 + MID_BASE / mid.h)), 'Near': (near, (.5, 1))}; out.update(blocks(style)); out.update(pictures_for(place, style, tone(MOODS[place], .45) if place in MOODS else None))
     if place == 'Temple': out.update(importlib.import_module('draw_props').props())
     return {n: (a.big(), at) for n, (a, at) in out.items()}
 
@@ -36,4 +36,4 @@ def pack(name, pics, folder):
     print('%s: %d pictures, %d x %d' % (name, len(frames), W, H))
 
 if __name__ == '__main__':
-    for place in sys.argv[1:] or PLACES: pack(place, pictures(place), os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    for place in sys.argv[1:] or LEVELS: pack(place, pictures(place), os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

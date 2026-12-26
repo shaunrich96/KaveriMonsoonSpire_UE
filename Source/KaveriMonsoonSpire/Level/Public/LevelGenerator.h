@@ -114,6 +114,7 @@ private:
 
 	void BorrowRooms(TArray<const FLevelRoom*>& Rooms, int32 Wanted) const;
 	void AddEnemies(TConstArrayView<const FLevelRoom*> Rooms, int32 Count);
+	TArray<float> FindStoryPlaces(TConstArrayView<const FLevelRoom*> Rooms) const;
 	void BuildRoom(const FLevelRoom& Room, int32 StartX);
 
 	template <typename T>

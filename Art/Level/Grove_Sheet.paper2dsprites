@@ -122,8 +122,8 @@
   },
   "Grove_Spikes": {
    "frame": {
-    "x": 5594,
-    "y": 1110,
+    "x": 4222,
+    "y": 1738,
     "w": 100,
     "h": 112
    },
@@ -146,8 +146,8 @@
   },
   "Grove_Crusher": {
    "frame": {
-    "x": 4918,
-    "y": 1110,
+    "x": 3546,
+    "y": 1738,
     "w": 152,
     "h": 132
    },
@@ -170,8 +170,8 @@
   },
   "Grove_Blade": {
    "frame": {
-    "x": 4762,
-    "y": 1110,
+    "x": 2914,
+    "y": 1738,
     "w": 152,
     "h": 152
    },
@@ -194,7 +194,7 @@
   },
   "Grove_Chain": {
    "frame": {
-    "x": 3026,
+    "x": 4946,
     "y": 1738,
     "w": 16,
     "h": 48
@@ -218,7 +218,7 @@
   },
   "Grove_Jet": {
    "frame": {
-    "x": 3046,
+    "x": 4966,
     "y": 1738,
     "w": 84,
     "h": 48
@@ -242,7 +242,7 @@
   },
   "Grove_Raft": {
    "frame": {
-    "x": 2718,
+    "x": 4638,
     "y": 1738,
     "w": 200,
     "h": 88
@@ -266,7 +266,7 @@
   },
   "Grove_Crumble": {
    "frame": {
-    "x": 2922,
+    "x": 4842,
     "y": 1738,
     "w": 100,
     "h": 68
@@ -290,7 +290,7 @@
   },
   "Grove_Mote": {
    "frame": {
-    "x": 3134,
+    "x": 5054,
     "y": 1738,
     "w": 12,
     "h": 12
@@ -314,8 +314,8 @@
   },
   "Grove_Floor1": {
    "frame": {
-    "x": 5074,
-    "y": 1110,
+    "x": 3702,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -360,55 +360,7 @@
     "y": 0
    }
   },
-  "Grove_Wall1": {
-   "frame": {
-    "x": 2406,
-    "y": 1738,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Grove_Floor2": {
-   "frame": {
-    "x": 5178,
-    "y": 1110,
-    "w": 100,
-    "h": 120
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 120
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 120
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5833333333333334
-   }
-  },
-  "Grove_Ground2": {
+  "Grove_Relic1": {
    "frame": {
     "x": 4202,
     "y": 1110,
@@ -432,9 +384,9 @@
     "y": 0
    }
   },
-  "Grove_Wall2": {
+  "Grove_Wall1": {
    "frame": {
-    "x": 2510,
+    "x": 4326,
     "y": 1738,
     "w": 100,
     "h": 100
@@ -456,10 +408,10 @@
     "y": 0.5
    }
   },
-  "Grove_Floor3": {
+  "Grove_Floor2": {
    "frame": {
-    "x": 5282,
-    "y": 1110,
+    "x": 3806,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -480,7 +432,7 @@
     "y": 0.5833333333333334
    }
   },
-  "Grove_Ground3": {
+  "Grove_Ground2": {
    "frame": {
     "x": 4306,
     "y": 1110,
@@ -504,9 +456,129 @@
     "y": 0
    }
   },
+  "Grove_Relic2": {
+   "frame": {
+    "x": 4410,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Grove_Wall2": {
+   "frame": {
+    "x": 4430,
+    "y": 1738,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Grove_Floor3": {
+   "frame": {
+    "x": 3910,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Grove_Ground3": {
+   "frame": {
+    "x": 4514,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Grove_Relic3": {
+   "frame": {
+    "x": 4618,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
   "Grove_Wall3": {
    "frame": {
-    "x": 2614,
+    "x": 4534,
     "y": 1738,
     "w": 100,
     "h": 100
@@ -530,8 +602,8 @@
   },
   "Grove_Ledge1": {
    "frame": {
-    "x": 5386,
-    "y": 1110,
+    "x": 4014,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -554,8 +626,8 @@
   },
   "Grove_Ledge2": {
    "frame": {
-    "x": 5490,
-    "y": 1110,
+    "x": 4118,
+    "y": 1738,
     "w": 100,
     "h": 120
    },
@@ -578,7 +650,7 @@
   },
   "Grove_Flame1": {
    "frame": {
-    "x": 4410,
+    "x": 5246,
     "y": 1110,
     "w": 84,
     "h": 272
@@ -602,7 +674,7 @@
   },
   "Grove_Flame2": {
    "frame": {
-    "x": 4498,
+    "x": 5334,
     "y": 1110,
     "w": 84,
     "h": 272
@@ -626,7 +698,7 @@
   },
   "Grove_Flame3": {
    "frame": {
-    "x": 4586,
+    "x": 5422,
     "y": 1110,
     "w": 84,
     "h": 272
@@ -650,7 +722,7 @@
   },
   "Grove_Flame4": {
    "frame": {
-    "x": 4674,
+    "x": 5510,
     "y": 1110,
     "w": 84,
     "h": 272
@@ -666,6 +738,78 @@
    "sourceSize": {
     "w": 84,
     "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Grove_Story1": {
+   "frame": {
+    "x": 4722,
+    "y": 1110,
+    "w": 520,
+    "h": 376
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 520,
+    "h": 376
+   },
+   "sourceSize": {
+    "w": 520,
+    "h": 376
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Grove_Story2": {
+   "frame": {
+    "x": 3070,
+    "y": 1738,
+    "w": 472,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 472,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 472,
+    "h": 136
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Grove_Story3": {
+   "frame": {
+    "x": 2406,
+    "y": 1738,
+    "w": 504,
+    "h": 216
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 504,
+    "h": 216
+   },
+   "sourceSize": {
+    "w": 504,
+    "h": 216
    },
    "pivot": {
     "x": 0.5,
