@@ -21,6 +21,7 @@
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Engine/DamageEvents.h"
+#include "Engine/OverlapResult.h"
 #include "EngineUtils.h"
 
 using KaveriPlayTests::FPlay;
@@ -365,8 +366,15 @@ bool FKaveriLevelShapeTest::RunTest(const FString& Parameters)
 			const FString Level = FString::Printf(TEXT("Level %d: "), Index + 1);
 			for (TActorIterator<AEnemyBase> It(FPlay::World()); It; ++It)
 			{
-				const double AboveBlock = FMath::Fmod(It->GetActorLocation().Z, 100.0);
-				TestTrue(Level + TEXT("no enemy starts inside something"), FMath::Abs(AboveBlock - 45.0) < 5.0);
+				// They come in different sizes, so this asks the level itself
+				const UCapsuleComponent* Body = It->GetCapsuleComponent();
+				const FCollisionShape Shape = FCollisionShape::MakeCapsule(Body->GetScaledCapsuleRadius() - 2.0f, Body->GetScaledCapsuleHalfHeight() - 2.0f);
+				FCollisionQueryParams Params;
+				Params.AddIgnoredActor(*It);
+				TArray<FOverlapResult> Hits;
+				FPlay::World()->OverlapMultiByObjectType(Hits, It->GetActorLocation(), FQuat::Identity, FCollisionObjectQueryParams(FCollisionObjectQueryParams::AllObjects), Shape, Params);
+				const FOverlapResult* Hit = Hits.FindByPredicate([](const FOverlapResult& Found) { return Found.Component.IsValid() && !Found.Component->GetOwner()->IsA<APawn>() && Found.Component->GetCollisionResponseToChannel(ECC_Pawn) == ECR_Block; });
+				TestNull(Level + FString::Printf(TEXT("%s at %.0f, %.0f starts clear of everything, not in %s"), *UEnum::GetValueAsString(It->EnemyType), It->GetActorLocation().X, It->GetActorLocation().Z, Hit ? *GetNameSafe(Hit->GetActor()) : TEXT("anything")), Hit);
 			}
 			if (Generator->IsBossLevel())
 			{
@@ -407,6 +415,8 @@ bool FKaveriDifficultyTest::RunTest(const FString& Parameters)
 		const FLevelDifficulty Easiest = FLevelDifficulty::Of(0);
 		TestTrue(TEXT("Level 1 is as it was made"), Easiest.EnemyHealth == 1.0f && Easiest.ShotRate == 1.0f && Easiest.TrapRate == 1.0f && Easiest.ExtraEnemies == 0);
 
+		const AEnemyAI* AsMade = GetDefault<AEnemyAI>();
+
 		// Built several times, because the rooms and enemies are drawn at random
 		for (int32 Index : { 10, 24, 38, 49 })
 		{
@@ -417,15 +427,19 @@ bool FKaveriDifficultyTest::RunTest(const FString& Parameters)
 				Generator->LevelIndex = Index;
 				Generator->GenerateLevel();
 				TestEqual(Level + TEXT("is as long as it should be"), Generator->Chunks, D.Rooms + (Generator->IsBossLevel() ? 2 : 0));
-				int32 Shooters = 0;
+				TArray<AEnemyAI*> Enemies;
 				for (TActorIterator<AEnemyAI> It(FPlay::World()); It; ++It)
 				{
-					++Shooters;
-					const AEnemyAI* AsMade = GetDefault<AEnemyAI>(It->GetClass());
-					TestTrue(Level + TEXT("has quicker enemies"), It->ShootInterval < AsMade->ShootInterval && It->BulletSpeed > AsMade->BulletSpeed);
+					Enemies.Add(*It);
+				}
+				for (const AEnemyAI* It : Enemies)
+				{
+					TestTrue(Level + TEXT("has tougher enemies"), It->MaxHp > AsMade->MaxHp);
+					TestEqual(Level + TEXT("has enemies that attack sooner"), It->ShootInterval, AsMade->ShootInterval / D.ShotRate, 0.001f);
+					TestEqual(Level + TEXT("has quicker shots"), It->BulletSpeed, AsMade->BulletSpeed * D.ShotSpeed, 0.1f);
 					TestTrue(Level + TEXT("keeps them out of her starting place"), It->GetActorLocation().X > 700.0);
 				}
-				TestTrue(Level + TEXT("has its extra enemies"), Shooters >= D.ExtraEnemies);
+				TestTrue(Level + TEXT("has its extra enemies"), Enemies.Num() >= D.ExtraEnemies);
 				for (TActorIterator<AKaveriBoss> It(FPlay::World()); It; ++It)
 				{
 					TestTrue(Level + TEXT("has a tougher boss"), It->CurrentHealth > GetDefault<AKaveriBoss>(It->GetClass())->MaxHealth);
