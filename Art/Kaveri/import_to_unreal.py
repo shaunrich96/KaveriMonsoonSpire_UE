@@ -29,9 +29,9 @@ def import_sheet():
     if EAL.does_asset_exist(ROOT + '/Textures/Kaveri_Sheet'):
         # Unreal's sheet importer refuses a sheet it has seen before, so the picture and its sprites are updated here
         import_file('Kaveri_Sheet.png', ROOT + '/Textures')
-        kaveri_art.update_sprites(json.load(open(os.path.join(HERE, sheet))), ROOT + '/Frames')
     else:
         import_file(sheet, ROOT)
+    kaveri_art.update_sprites(json.load(open(os.path.join(HERE, sheet))), ROOT + '/Frames')
 
 
 def assets_of(cls):
@@ -78,9 +78,7 @@ def main():
     if missing:
         raise RuntimeError('%d of %d sprites were not imported, first: %s' % (len(missing), len(wanted), missing[0]))
 
-    size = json.load(open(os.path.join(HERE, 'Kaveri_Sheet.paper2dsprites')))['meta'].get('pixels_per_unit', 1.0)
-    for name in wanted:     # the character scales her too
-        sprites[name].set_editor_property('pixels_per_unreal_unit', size)
+    for name in wanted:
         EAL.save_loaded_asset(sprites[name])
     for texture in assets_of(unreal.Texture2D).values():
         sharpen(texture)

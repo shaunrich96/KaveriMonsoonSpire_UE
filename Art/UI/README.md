@@ -16,3 +16,5 @@ The look is South Indian temple jewellery: red kemp stones set in gold, brass fi
 Pickups are one pixel to an Unreal unit. Screen pieces are made for a window 720 pixels high and stored at twice that size.
 
 `source/build_ui.py` rebuilds the display and pickup sheets (needs numpy, scipy, pillow), `source/draw_title.py` the title sheet (numpy, pillow), and `source/build_font.py` the lettering, `Content/Slate/Fonts/KaveriPixel.ttf` (needs fonttools). `../import_to_unreal.py` imports the sheets; the font is read as it is.
+
+`../pixels/match_pixels.py` comes last: it gives the pickups the levels' flat tones and violet outline. After a rebuild with the scripts above, run it with `FINE=folder`, see `../pixels/README.md`.

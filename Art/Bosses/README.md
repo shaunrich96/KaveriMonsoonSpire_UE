@@ -35,3 +35,5 @@ Strike, Slam and Cast land on frame 9, which is 0.6 seconds in. `AttackWindupTim
 - `source/cut_yaksha.py`: cuts the Yaksha into parts, `source/yaksha_layers.png`
 - `source/build_bosses.py`: bends the parts into moves and rebuilds the sheets (needs numpy, scipy, pillow). Name one or more bosses to rebuild only those
 - `source/folklore_bosses.py`: rebuilds the bosses of levels 15 to 50. Name one or more to rebuild only those
+
+`../pixels/match_pixels.py` comes last: it gives the bosses the levels' flat tones and violet outline. After a rebuild with the scripts above, run it with `FINE=folder`, see `../pixels/README.md`.

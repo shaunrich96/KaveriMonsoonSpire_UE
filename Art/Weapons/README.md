@@ -23,3 +23,5 @@ The moment an attack lands and the place the shot leaves from are in `Source/Kav
 - `Previews/`: every move as a GIF
 - `source/weapon_art.py`: draws the blade, gourd, bell and lotus. The bow comes from Kaveri's own art
 - `source/build_weapons.py`: poses Kaveri with them and rebuilds everything here in about 4 minutes (needs numpy, scipy, pillow). Name one or more moves to make only their previews
+
+`../pixels/match_pixels.py` comes last: it gives these pictures the levels' flat tones and violet outline. After a rebuild with the scripts above, run it with `FINE=folder`, see `../pixels/README.md`.
