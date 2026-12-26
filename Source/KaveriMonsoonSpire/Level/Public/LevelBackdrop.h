@@ -26,12 +26,19 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Backdrop")
 	TSoftObjectPtr<UPaperSprite> NearPicture;
 
+	// A row between the two, for the regions that have one. It repeats too
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Backdrop")
+	TSoftObjectPtr<UPaperSprite> MidPicture;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Backdrop")
 	TSoftObjectPtr<UPaperSprite> StonePicture;
 
 	// How much the pillars move with the camera, 0 to 1
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Backdrop")
 	float NearParallax = 0.12f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Backdrop")
+	float MidParallax = 0.5f;
 
 	// Drifts through the air, in front of her and behind
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Backdrop")
@@ -50,12 +57,16 @@ private:
 	TObjectPtr<USceneComponent> Pillars;
 
 	UPROPERTY(Transient)
+	TObjectPtr<USceneComponent> Middle;
+
+	UPROPERTY(Transient)
 	TArray<TObjectPtr<UPaperSpriteComponent>> Motes;
 
 	FVector2D MoteSpeed = FVector2D::ZeroVector;
 	float Length = 0.0f;
 
 	UPaperSpriteComponent* AddPicture(UPaperSprite* Picture, USceneComponent* Parent, const FVector& Location, bool bSeeThrough);
+	void AddRow(const TSoftObjectPtr<UPaperSprite>& Picture, FName Region, USceneComponent* Parent, float Y, float Parallax, int32 Order);
 	void FollowCamera();
 	void DriftMotes(float DeltaSeconds);
 };

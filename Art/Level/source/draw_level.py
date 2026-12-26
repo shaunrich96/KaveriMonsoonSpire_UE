@@ -1,0 +1,35 @@
+"""Draws the pictures of a level and packs its sheet: python3 draw_level.py [Bazaar ...]. Takes a few seconds, needs numpy and pillow."""
+import importlib, json, os, sys
+import numpy as np
+from PIL import Image
+from draw_blocks import blocks, MIDDLE
+from pixel_kit import PIXEL
+
+FAR_W, FAR_H = 2400, 1400
+PLACES = ['Temple', 'Bazaar', 'Jungle', 'Aqueduct', 'Grove', 'Library', 'Mine', 'Palace', 'Spire', 'Core']
+MID_BASE = 16                                                              # how many pixels the middle row stands above the bottom of the near row
+
+def pictures(place):
+    m = importlib.import_module('draw_' + place.lower()); mid = m.mid()
+    out = {'Far': (m.far(), MIDDLE), 'Mid': (mid, (.5, 1 + MID_BASE / mid.h)), 'Near': (m.near(), (.5, 1))}; out.update(blocks(m.STYLE))
+    if place == 'Temple': out.update(importlib.import_module('draw_props').props())
+    return {n: (a.big(), at) for n, (a, at) in out.items()}
+
+def pack(name, pics, folder):
+    """Places the pictures on one sheet, each with its edge repeated round it so that no seams show"""
+    M = 2; frames = {}; left = FAR_W + 4; W = left + pics['Near'][0].shape[1] + 8; places = {'Far': (0, 0), 'Near': (left, 0), 'Mass': (0, FAR_H + 4)}; x, y, row = left, pics['Near'][0].shape[0] + 8, 0
+    for n, (a, _) in sorted(pics.items(), key=lambda p: -p[1][0].shape[0]):
+        if n in places: continue
+        h, w = a.shape[0] + 2 * M, a.shape[1] + 2 * M
+        if x + w > W: x, y, row = left, y + row, 0
+        places[n] = (x, y); x += w; row = max(row, h)
+    H = max(places[n][1] + pics[n][0].shape[0] + 2 * M for n in places); sheet = np.zeros((H, W, 4), np.uint8)
+    for n, (a, piv) in pics.items():
+        h, w = a.shape[:2]; px, py = places[n]; sheet[py:py + h + 2 * M, px:px + w + 2 * M] = np.pad(np.clip(a, 0, 255).astype(np.uint8), ((M, M), (M, M), (0, 0)), 'edge'); size = {'w': w, 'h': h}
+        frames[name + '_' + n] = {'frame': {'x': px + M, 'y': py + M, **size}, 'rotated': False, 'trimmed': False, 'spriteSourceSize': {'x': 0, 'y': 0, **size}, 'sourceSize': size, 'pivot': {'x': piv[0], 'y': piv[1]}}
+    file = name + '_Sheet.png'; Image.fromarray(sheet).save(os.path.join(folder, file), compress_level=9)
+    json.dump({'frames': frames, 'meta': {'app': 'draw_level.py', 'image': file, 'format': 'RGBA8888', 'size': {'w': W, 'h': H}, 'scale': '1', 'target': 'paper2d'}}, open(os.path.join(folder, name + '_Sheet.paper2dsprites'), 'w'), indent=1)
+    print('%s: %d pictures, %d x %d' % (name, len(frames), W, H))
+
+if __name__ == '__main__':
+    for place in sys.argv[1:] or PLACES: pack(place, pictures(place), os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

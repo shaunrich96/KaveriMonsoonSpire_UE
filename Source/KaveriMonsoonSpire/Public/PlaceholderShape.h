@@ -18,7 +18,7 @@ namespace PlaceholderShape
 
 	void SetColor(UStaticMeshComponent* Shape, const FLinearColor& Color);
 
-	// A picture of the temple by its name in Art/Level/source/build_level.py, such as Floor1
+	// A picture of the temple by its name in Art/Level/source/draw_level.py, such as Floor1
 	TSoftObjectPtr<UPaperSprite> LevelPicture(const TCHAR* Name);
 
 	// The same picture as drawn for another region of the game, or the temple's if that one isn't imported. Null without any art.

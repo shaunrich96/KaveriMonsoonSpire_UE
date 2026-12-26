@@ -24,11 +24,35 @@
     "y": 0.5
    }
   },
+  "Palace_Mid": {
+   "frame": {
+    "x": 2406,
+    "y": 1110,
+    "w": 1584,
+    "h": 624
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1584,
+    "h": 624
+   },
+   "sourceSize": {
+    "w": 1584,
+    "h": 624
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1.1025641025641026
+   }
+  },
   "Palace_Near": {
    "frame": {
     "x": 2406,
     "y": 2,
-    "w": 1648,
+    "w": 3300,
     "h": 1100
    },
    "rotated": false,
@@ -36,232 +60,16 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 1648,
+    "w": 3300,
     "h": 1100
    },
    "sourceSize": {
-    "w": 1648,
+    "w": 3300,
     "h": 1100
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.9545454545454546
-   }
-  },
-  "Palace_Floor1": {
-   "frame": {
-    "x": 3586,
-    "y": 1110,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Palace_Wall1": {
-   "frame": {
-    "x": 3690,
-    "y": 1110,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Palace_Ground1": {
-   "frame": {
-    "x": 2510,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "Palace_Floor2": {
-   "frame": {
-    "x": 3794,
-    "y": 1110,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Palace_Wall2": {
-   "frame": {
-    "x": 3898,
-    "y": 1110,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Palace_Ground2": {
-   "frame": {
-    "x": 2614,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "Palace_Floor3": {
-   "frame": {
-    "x": 2406,
-    "y": 1714,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Palace_Wall3": {
-   "frame": {
-    "x": 2510,
-    "y": 1714,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Palace_Ground3": {
-   "frame": {
-    "x": 2718,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
+    "y": 1
    }
   },
   "Palace_Mass": {
@@ -269,7 +77,7 @@
     "x": 2,
     "y": 1406,
     "w": 800,
-    "h": 750
+    "h": 752
    },
    "rotated": false,
    "trimmed": false,
@@ -277,59 +85,11 @@
     "x": 0,
     "y": 0,
     "w": 800,
-    "h": 750
+    "h": 752
    },
    "sourceSize": {
     "w": 800,
-    "h": 750
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Palace_Ledge1": {
-   "frame": {
-    "x": 2614,
-    "y": 1714,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Palace_Ledge2": {
-   "frame": {
-    "x": 2718,
-    "y": 1714,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
+    "h": 752
    },
    "pivot": {
     "x": 0.5,
@@ -338,10 +98,10 @@
   },
   "Palace_Pit": {
    "frame": {
-    "x": 2406,
+    "x": 3994,
     "y": 1110,
     "w": 100,
-    "h": 600
+    "h": 624
    },
    "rotated": false,
    "trimmed": false,
@@ -349,20 +109,20 @@
     "x": 0,
     "y": 0,
     "w": 100,
-    "h": 600
+    "h": 624
    },
    "sourceSize": {
     "w": 100,
-    "h": 600
+    "h": 624
    },
    "pivot": {
     "x": 0.5,
-    "y": 0
+    "y": 0.03205128205128205
    }
   },
   "Palace_Spikes": {
    "frame": {
-    "x": 3482,
+    "x": 5594,
     "y": 1110,
     "w": 100,
     "h": 112
@@ -384,24 +144,48 @@
     "y": 1
    }
   },
-  "Palace_Blade": {
+  "Palace_Crusher": {
    "frame": {
-    "x": 3174,
+    "x": 4918,
     "y": 1110,
-    "w": 150,
-    "h": 150
+    "w": 152,
+    "h": 132
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 150,
-    "h": 150
+    "w": 152,
+    "h": 132
    },
    "sourceSize": {
-    "w": 150,
-    "h": 150
+    "w": 152,
+    "h": 132
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Palace_Blade": {
+   "frame": {
+    "x": 4762,
+    "y": 1110,
+    "w": 152,
+    "h": 152
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 152,
+    "h": 152
+   },
+   "sourceSize": {
+    "w": 152,
+    "h": 152
    },
    "pivot": {
     "x": 0.5,
@@ -410,9 +194,9 @@
   },
   "Palace_Chain": {
    "frame": {
-    "x": 3130,
-    "y": 1714,
-    "w": 14,
+    "x": 3026,
+    "y": 1738,
+    "w": 16,
     "h": 48
    },
    "rotated": false,
@@ -420,11 +204,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 14,
+    "w": 16,
     "h": 48
    },
    "sourceSize": {
-    "w": 14,
+    "w": 16,
     "h": 48
    },
    "pivot": {
@@ -432,36 +216,12 @@
     "y": 0
    }
   },
-  "Palace_Crusher": {
-   "frame": {
-    "x": 3328,
-    "y": 1110,
-    "w": 150,
-    "h": 130
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 150,
-    "h": 130
-   },
-   "sourceSize": {
-    "w": 150,
-    "h": 130
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
   "Palace_Jet": {
    "frame": {
-    "x": 3148,
-    "y": 1714,
+    "x": 3046,
+    "y": 1738,
     "w": 84,
-    "h": 46
+    "h": 48
    },
    "rotated": false,
    "trimmed": false,
@@ -469,11 +229,11 @@
     "x": 0,
     "y": 0,
     "w": 84,
-    "h": 46
+    "h": 48
    },
    "sourceSize": {
     "w": 84,
-    "h": 46
+    "h": 48
    },
    "pivot": {
     "x": 0.5,
@@ -482,10 +242,10 @@
   },
   "Palace_Raft": {
    "frame": {
-    "x": 2822,
-    "y": 1714,
+    "x": 2718,
+    "y": 1738,
     "w": 200,
-    "h": 76
+    "h": 88
    },
    "rotated": false,
    "trimmed": false,
@@ -493,23 +253,23 @@
     "x": 0,
     "y": 0,
     "w": 200,
-    "h": 76
+    "h": 88
    },
    "sourceSize": {
     "w": 200,
-    "h": 76
+    "h": 88
    },
    "pivot": {
     "x": 0.5,
-    "y": 0
+    "y": 0.11363636363636363
    }
   },
   "Palace_Crumble": {
    "frame": {
-    "x": 3026,
-    "y": 1714,
+    "x": 2922,
+    "y": 1738,
     "w": 100,
-    "h": 56
+    "h": 68
    },
    "rotated": false,
    "trimmed": false,
@@ -517,22 +277,22 @@
     "x": 0,
     "y": 0,
     "w": 100,
-    "h": 56
+    "h": 68
    },
    "sourceSize": {
     "w": 100,
-    "h": 56
+    "h": 68
    },
    "pivot": {
     "x": 0.5,
-    "y": 0
+    "y": 0.14705882352941177
    }
   },
   "Palace_Mote": {
    "frame": {
-    "x": 3236,
-    "y": 1714,
-    "w": 16,
+    "x": 3134,
+    "y": 1738,
+    "w": 12,
     "h": 12
    },
    "rotated": false,
@@ -540,11 +300,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 16,
+    "w": 12,
     "h": 12
    },
    "sourceSize": {
-    "w": 16,
+    "w": 12,
     "h": 12
    },
    "pivot": {
@@ -552,12 +312,276 @@
     "y": 0.5
    }
   },
+  "Palace_Floor1": {
+   "frame": {
+    "x": 5074,
+    "y": 1110,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Palace_Ground1": {
+   "frame": {
+    "x": 4098,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Palace_Wall1": {
+   "frame": {
+    "x": 2406,
+    "y": 1738,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Palace_Floor2": {
+   "frame": {
+    "x": 5178,
+    "y": 1110,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Palace_Ground2": {
+   "frame": {
+    "x": 4202,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Palace_Wall2": {
+   "frame": {
+    "x": 2510,
+    "y": 1738,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Palace_Floor3": {
+   "frame": {
+    "x": 5282,
+    "y": 1110,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Palace_Ground3": {
+   "frame": {
+    "x": 4306,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Palace_Wall3": {
+   "frame": {
+    "x": 2614,
+    "y": 1738,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Palace_Ledge1": {
+   "frame": {
+    "x": 5386,
+    "y": 1110,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Palace_Ledge2": {
+   "frame": {
+    "x": 5490,
+    "y": 1110,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
   "Palace_Flame1": {
    "frame": {
-    "x": 2822,
+    "x": 4410,
     "y": 1110,
     "w": 84,
-    "h": 270
+    "h": 272
    },
    "rotated": false,
    "trimmed": false,
@@ -565,11 +589,11 @@
     "x": 0,
     "y": 0,
     "w": 84,
-    "h": 270
+    "h": 272
    },
    "sourceSize": {
     "w": 84,
-    "h": 270
+    "h": 272
    },
    "pivot": {
     "x": 0.5,
@@ -578,10 +602,10 @@
   },
   "Palace_Flame2": {
    "frame": {
-    "x": 2910,
+    "x": 4498,
     "y": 1110,
     "w": 84,
-    "h": 270
+    "h": 272
    },
    "rotated": false,
    "trimmed": false,
@@ -589,11 +613,11 @@
     "x": 0,
     "y": 0,
     "w": 84,
-    "h": 270
+    "h": 272
    },
    "sourceSize": {
     "w": 84,
-    "h": 270
+    "h": 272
    },
    "pivot": {
     "x": 0.5,
@@ -602,10 +626,10 @@
   },
   "Palace_Flame3": {
    "frame": {
-    "x": 2998,
+    "x": 4586,
     "y": 1110,
     "w": 84,
-    "h": 270
+    "h": 272
    },
    "rotated": false,
    "trimmed": false,
@@ -613,11 +637,11 @@
     "x": 0,
     "y": 0,
     "w": 84,
-    "h": 270
+    "h": 272
    },
    "sourceSize": {
     "w": 84,
-    "h": 270
+    "h": 272
    },
    "pivot": {
     "x": 0.5,
@@ -626,10 +650,10 @@
   },
   "Palace_Flame4": {
    "frame": {
-    "x": 3086,
+    "x": 4674,
     "y": 1110,
     "w": 84,
-    "h": 270
+    "h": 272
    },
    "rotated": false,
    "trimmed": false,
@@ -637,11 +661,11 @@
     "x": 0,
     "y": 0,
     "w": 84,
-    "h": 270
+    "h": 272
    },
    "sourceSize": {
     "w": 84,
-    "h": 270
+    "h": 272
    },
    "pivot": {
     "x": 0.5,
@@ -650,12 +674,12 @@
   }
  },
  "meta": {
-  "app": "build_regions.py",
+  "app": "draw_level.py",
   "image": "Palace_Sheet.png",
   "format": "RGBA8888",
   "size": {
-   "w": 4060,
-   "h": 2158
+   "w": 5712,
+   "h": 2160
   },
   "scale": "1",
   "target": "paper2d"
