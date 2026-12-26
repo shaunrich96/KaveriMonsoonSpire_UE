@@ -1,4 +1,4 @@
-"""Kaveri: each pixel is hair, skin, blue silk, gold, ink or white, in a flat tone of that material"""
+"""Kaveri: each pixel is hair, skin, blue silk, gold, ink, white or steel, in a flat tone of that material"""
 import json
 import os
 
@@ -28,7 +28,8 @@ MATERIALS = [
     fine(ramp('1c1c4c 24387c 2a5aa4 2f7ccc 50a0e4 8cccf8'), (40, 62, 84, 106, 136), 8),                 # silk
     fine(ramp('6e3820 a8641e dc9028 ffc040 ffe27c fff6c4'), (88, 116, 146, 176, 206), 7),               # gold
     (ramp('2c123a 3e1a44'), (26,)),                                                                     # ink
-    (ramp('d8c8d0 fffaf0'), (215,))]                                                                    # white
+    (ramp('d8c8d0 fffaf0'), (215,)),                                                                    # white
+    (ramp('34305a 565c84 8494b4 b4c4d8 e8f2fa'), (70, 110, 150, 195))]                                  # steel
 
 
 def paint(classes, count, L, body, W, H, ox, oy, materials, cover=.5):
@@ -61,7 +62,7 @@ def draw(f, head, W, H, ox, oy, light='Bow', echo=False):
     L = lum(c)
     mean = lambda x: cells(x * 1., ox, oy, W, H)[..., 0]
     _, _, hx, hy = head
-    upright = head[0] > .38 and abs(head[1]) <= 30
+    upright = head[0] > .45 and abs(head[1]) <= 30
     y, x = np.mgrid[0:a.shape[0], 0:a.shape[1]]
     d = np.hypot(x - hx, y - hy)
 
@@ -82,22 +83,36 @@ def draw(f, head, W, H, ox, oy, light='Bow', echo=False):
     bright = (a & ~ink) * 1.
     around = ni.uniform_filter(bright, 25) + 1e-6
     in_hair, in_blue = (ni.uniform_filter(bright * q, 25) / around for q in (hair, blue))
-    face = (y > hy - 24) & (np.abs(x - hx + 2) < 22) & (y < hy + 40)
-    shine = warm & (in_hair > .62) & ~face
-    shine |= warm & face & (((y < hy - 20) & (in_hair > .4)) | ((y < hy - 14) & (x < hx - 1)))
-    shine |= warm & (y < hy - 19) & (y > hy - 50) & (x < hx + 3)
-    gold &= ~((d < 17) & (x > hx - 13)) & ~((y > hy + 16) & (y < hy + 32) & (x > hx - 13) & (x < hx + 4) & (v < .95))
+    if upright:
+        face = (y > hy - 24) & (np.abs(x - hx + 2) < 22) & (y < hy + 40)
+        shine = warm & (in_hair > .62) & ~face
+        shine |= warm & face & (((y < hy - 20) & (in_hair > .4)) | ((y < hy - 14) & (x < hx - 1)))
+        over = warm & a & ~ink & (y < hy - 19) & (y > hy - 50) & (x < hx + 3)
+        parts, _ = ni.label(over)       # small glints on her hair, but not a raised arm or what it holds
+        shine |= over & (np.bincount(parts.ravel())[parts] < 160)
+        gold &= ~((d < 17) & (x > hx - 13)) & ~((y > hy + 16) & (y < hy + 32) & (x > hx - 13) & (x < hx + 4) & (v < .95))
+    else:                   # falling or lying down, a hand or a foot can be anywhere, so only small glints are shine
+        parts, _ = ni.label(warm & a & ~ink)
+        shine = warm & (in_hair > .62) & (np.bincount(parts.ravel())[parts] < 60)
     hair |= shine
     gold = gold & ~shine | (warm & ~gold & ~shine & (in_blue > .5))
-    skin = warm & ~shine & ~gold
+    # her sword: grey, and in one piece bigger than the glints of her eyes and jewels
+    steel = body & (s < .3) & (v > .3) & ~white & (light == 'Blade')
+    parts, _ = ni.label(ni.binary_closing(steel, np.ones((3, 3))))
+    steel &= np.bincount(parts.ravel())[parts] > 90
+    hair, blue, gold, ink = (q & ~steel for q in (hair, blue, gold, ink))
+    skin = warm & ~shine & ~gold & ~steel
     ink &= ~white
     lit = ~ink & ~white
-    o, on = paint([hair & lit, skin & lit, blue & lit, gold & lit, ink, white], [1, 1.05, 1, 1.25, .85, 1.5], L, body, W, H, ox, oy, MATERIALS)
+    o, on = paint([hair & lit, skin & lit, blue & lit, gold & lit, ink, white, steel], [1, 1.05, 1, 1.25, .85, 1.5, 1.2], L, body, W, H, ox, oy, MATERIALS)
 
-    if head[0] > .38:       # the red of her lips
+    if upright:             # the red of her lips
         lips = body & (v > .18) & ((h > 300) | (h < 8)) & (y > hy + 8) & (y < hy + 18) & (x > hx) & (x < hx + 11)
         o[(mean(lips) > .4) & on, :3] = (150, 44, 72)
-    o[on & ~ni.binary_erosion(on), :3] = LINE
+    edge = on & ~ni.binary_erosion(on)
+    if not upright:         # the sparks of a somersault keep their colour
+        edge &= ni.convolve(on * 1, np.ones((3, 3), int), mode='constant') > 4
+    o[edge, :3] = LINE
 
     much = mean(glow)
     bright = mean(np.where(glow, L, 0)) / (much + 1e-6)
