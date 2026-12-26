@@ -147,12 +147,13 @@ def cart(S):
     return a
 def crumble(S):
     a = Art(25, 17); C = S['body'][0]; T = S['top']; I = S['ink']; a.rect(0, 0, 25, 10, I); a.rect(0, 0, 25, 3, T[1]); a.rect(0, 3, 25, 4, T[3]); a.rect(0, 3, 25, 1, T[4]); a.poly([(0, 8), (24, 8), (21, 13), (16, 11), (12, 16), (7, 12), (3, 14)], I); a.poly([(1, 7), (23, 7), (20, 11), (16, 9), (12, 14), (7, 10), (3, 12)], C[1]); a.rect(1, 7, 23, 1, C[0]); a.line([(8, 1), (10, 4), (8, 7), (11, 12)], I); a.line([(18, 2), (16, 5), (19, 8)], I); return a
+def raindrop(c): a = Art(3, 9); a.line([(2, 0), (0, 8)], c); a.dot(0, 7, STEEL[4]); a.dot(0, 8, STEEL[4]); return a
 def mote(c): a = Art(3, 3); a.stamp(0, 0, ('.0.', '010', '.0.'), [c, FIRE[4]]); return a
 
 MIDDLE, FOOT = (.5, .5), (.5, 1)
 def blocks(S):
     """Every block and trap, each with the point it is held at"""
-    o = {'Mass': (mass(S), MIDDLE), 'Pit': (pit(S), (.5, 5 / 156)), 'Spikes': (spikes(S), FOOT), 'Crusher': (S.get('crusher', crusher)(S), MIDDLE), 'Blade': (blade(S), MIDDLE), 'Chain': (chain(S), (.5, 0)), 'Jet': (jet(S), FOOT), 'Raft': (cart(S), (.5, 2.5 / 22)), 'Crumble': (crumble(S), (.5, 2.5 / 17)), 'Mote': (mote(S['mote']), MIDDLE)}
+    o = {'Mass': (mass(S), MIDDLE), 'Pit': (pit(S), (.5, 5 / 156)), 'Spikes': (spikes(S), FOOT), 'Crusher': (S.get('crusher', crusher)(S), MIDDLE), 'Blade': (blade(S), MIDDLE), 'Chain': (chain(S), (.5, 0)), 'Jet': (jet(S), FOOT), 'Raft': (cart(S), (.5, 2.5 / 22)), 'Crumble': (crumble(S), (.5, 2.5 / 17)), 'Mote': ((raindrop if S.get('rain') else mote)(S['mote']), MIDDLE)}
     for i in range(3): o['Floor%d' % (i + 1)] = (block(S, i), (.5, 17.5 / 30)); o['Ground%d' % (i + 1)] = (ground(S, i), (.5, 0)); o['Relic%d' % (i + 1)] = (buried(S, i), (.5, 0)); o['Wall%d' % (i + 1)] = (wall(S, i), MIDDLE)
     for i in range(2): o['Ledge%d' % (i + 1)] = (ledge(S, i), (.5, 17.5 / 30))
     for k in range(4): o['Flame%d' % (k + 1)] = (flame(k), FOOT)

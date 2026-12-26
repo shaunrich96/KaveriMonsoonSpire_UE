@@ -11,7 +11,8 @@ LEVELS = ['Temple', 'Bazaar', 'Jungle', 'Aqueduct', 'Grove', 'Library', 'Mine', 
           'Weavers', 'BazaarNight', 'Carver', 'Fort', 'Festival', 'PalaceNight', 'Drums', 'TempleNight', 'LibraryDusk', 'Foundry',
           'PaddyEclipse', 'HarbourEclipse', 'JungleEclipse', 'TankEclipse', 'Puppet', 'Riverbed', 'PalaceEclipse', 'FallsEclipse', 'SpireEclipse', 'Crown']
 GATES = (10, 15, 20, 25, 30, 35, 40, 45, 50)                               # the levels that end at one of the nine gates
-def number(place): return LEVELS.index(place) + 1
+BESIDE = ['Courtyard', 'SanctumSpring', 'SanctumFalls', 'SanctumMist', 'SanctumLamps', 'SanctumLast']      # places that are not one of the fifty levels: where she starts from, and the hidden ones
+def number(place): return LEVELS.index(place) + 1 if place in LEVELS else 0
 def opened(place): return sum(g < number(place) for g in GATES)            # how many gates she has opened before she comes here
 
 RAIN = ramp('1c4c9c 2c84d4 58c4f0 a8f0fc ffffff')
@@ -221,7 +222,7 @@ def gate(C, open_, big=True):
 
 # ------------------------------------------------------------ the Spire in the distance
 INDOORS = {'Library', 'Mine', 'Spire', 'Core', 'MineEmber', 'Drums', 'LibraryDusk', 'Puppet', 'SpireEclipse', 'Crown', 'Carver', 'Banyan', 'Bamboo'}   # no open sky, or the Spire itself
-WHERE = {'Temple': 330, 'Bazaar': 330, 'Harbour': 340}
+WHERE = {'Courtyard': 250, 'Temple': 330, 'Bazaar': 330, 'Harbour': 340}
 def spire(h, gates, C):
     """The Spire of Nine Skies: nine storeys with a gate in each, red while shut and bright once she has opened it"""
     w = round(h * .52); a = Art(w + 16, h + 14); c = a.w // 2; y = a.h; sh = h * .93 / sum(1.12 - i * .055 for i in range(9))
@@ -236,7 +237,7 @@ def spire(h, gates, C):
 def in_the_sky(far, place):
     """Puts the Spire into a far picture. It stands on the clouds, and is higher the closer she has come"""
     n = number(place)
-    if place in INDOORS: return far
+    if place in INDOORS or place.startswith('Sanctum'): return far
     p = np.asarray(far.im)[..., :3].astype(float); sky_ = p[150:172].reshape(-1, 3); air = np.median(sky_, 0); dark = air.mean() < 120; h = round(94 + n * .4); x = WHERE.get(place, 300); foot = 207
     B = ramp('5c3474 84508c b47c9c e8b4b0') if not dark else ramp('4c3478 6c4c98 9470b4 d0a4d0'); C = [tuple(int(v) for v in np.array(c) * .66 + air * .34) for c in B]; s = spire(h, opened(place), C); top = foot - h
     K = [tuple(int(min(255, v)) for v in air * k + np.array(b) * (1 - k)) for k, b in ((.62, STORM[1]), (.60, STORM[2]), (.55, STORM[3]), (.5, STORM[4]))]
@@ -253,7 +254,7 @@ def pictures_for(place, S, light=None):
     """The story pieces of a place, in its own stone and, for a place at another hour, in its light; and the gates"""
     T, B = S['top'], S['body']; C = [B[1][0], *[tuple(int(v) for v in np.array(q) * .92) for q in ((B[0][1]), T[2], T[3], T[4])]] if 'grass' not in S else ramp('4c3450 7c5868 ac8478 d8b494 f8e4bc'); out = {}
     lit = light or (lambda c: c); calm = lambda a: a.recoloured(lambda c: tuple(int(v * .86 + w * .12) for v, w in zip(lit(c), B[0][1])))
-    for i, name in enumerate(STORIES[place].split()): out['Story%d' % (i + 1)] = (calm(PIECES[name](C)), (.5, 1))
+    for i, name in enumerate(STORIES.get(place, '').split()): out['Story%d' % (i + 1)] = (calm(PIECES[name](C)), (.5, 1))
     if number(place) in GATES: out['Door'] = (gate(C, False), (.5, 1))
     if number(place) - 1 in GATES: out['OpenGate'] = (calm(gate(C, True)), (.5, 1))
     return out

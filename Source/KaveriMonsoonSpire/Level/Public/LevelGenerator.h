@@ -2,11 +2,13 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "LevelPlace.h"
 #include "LevelGenerator.generated.h"
 
 class ACharacter;
 class AEnemyBase;
 class UBoxComponent;
+struct FLevelRegion;
 struct FLevelRoom;
 
 UCLASS()
@@ -19,6 +21,10 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Level")
 	int32 LevelIndex = 0;
+
+	// Builds the courtyard or a Sanctum instead of the level itself
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Level")
+	EClimbPlace Place = EClimbPlace::Level;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Grid")
 	int32 ChunkWidth = 20; // as long as a room's drawing
@@ -112,9 +118,12 @@ private:
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<AActor>> SpawnedTiles;
 
+	const FLevelRegion& GetRegion() const;
+	void ChooseRooms(TArray<const FLevelRoom*>& Rooms) const;
 	void BorrowRooms(TArray<const FLevelRoom*>& Rooms, int32 Wanted) const;
 	void AddEnemies(TConstArrayView<const FLevelRoom*> Rooms, int32 Count);
 	TArray<float> FindStoryPlaces(TConstArrayView<const FLevelRoom*> Rooms) const;
+	int32 GateLamps = 0; // how many the rooms built so far have
 	void BuildRoom(const FLevelRoom& Room, int32 StartX);
 
 	template <typename T>

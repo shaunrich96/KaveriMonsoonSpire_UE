@@ -15,6 +15,7 @@
 #include "LevelGenerator.h"
 #include "LevelLoader.h"
 #include "LevelRegions.h"
+#include "LevelShrines.h"
 #include "LevelTiles.h"
 #include "LevelTraps.h"
 #include "PowerUp.h"
@@ -428,7 +429,7 @@ bool FKaveriDifficultyTest::RunTest(const FString& Parameters)
 			{
 				Generator->LevelIndex = Index;
 				Generator->GenerateLevel();
-				TestEqual(Level + TEXT("is as long as it should be"), Generator->Chunks, D.Rooms + (Generator->IsBossLevel() ? 2 : 0));
+				TestEqual(Level + TEXT("is as long as it should be"), Generator->Chunks, D.Rooms + (Generator->IsBossLevel() ? 2 : 0) + (FPlay::Game()->HidesSanctum(Index) ? 1 : 0));
 				TArray<AEnemyAI*> Enemies;
 				for (TActorIterator<AEnemyAI> It(FPlay::World()); It; ++It)
 				{
@@ -1039,15 +1040,16 @@ bool FKaveriBossLevelTest::RunTest(const FString& Parameters)
 		}
 	}
 
-	// After the last boss, jump starts the climb again
+	// After the last boss, jump takes her home
 	P->ExpectNewMap();
 	P->Tap(EKeys::SpaceBar);
 	P->UntilNewMap();
 	P->Do([this]()
 	{
-		TestTrue(TEXT("A new climb starts"), FPlay::Game()->CurrentGameState == EGameState::Playing);
-		TestEqual(TEXT("It starts at level 1"), FPlay::Game()->CurrentLevelIndex, 0);
-		TestEqual(TEXT("The level is built once"), Count<AExitDoor>(), 1);
+		TestTrue(TEXT("She is in the courtyard"), FPlay::Game()->CurrentGameState == EGameState::Hub && FPlay::Game()->Place == EClimbPlace::Courtyard);
+		TestTrue(TEXT("The lamp of the last gate burns"), FPlay::Game()->HasOpenedGate(9));
+		TestEqual(TEXT("The next climb starts at level 1"), FPlay::Game()->CurrentLevelIndex, 0);
+		TestEqual(TEXT("The place is built once"), Count<AExitDoor>(), 1);
 		TestEqual(TEXT("She has full health"), FPlay::Kaveri()->GetCurrentHp(), FPlay::Kaveri()->GetMaxHp());
 	});
 	P->Finish();
@@ -1106,6 +1108,246 @@ bool FKaveriLevelResetTest::RunTest(const FString& Parameters)
 		TestEqual(TEXT("The level is built once"), Count<AExitDoor>(), 1);
 		TestTrue(TEXT("She is at its start"), FPlay::Kaveri()->GetActorLocation().X < 400.0f);
 	});
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriQuietPlacesTest, "Kaveri.Play.QuietPlacesAreWellFormed", KaveriPlayTests::Flags)
+bool FKaveriQuietPlacesTest::RunTest(const FString& Parameters)
+{
+	TSet<FName> Names;
+	TSet<FString> Stories;
+	const auto Check = [this, &Names, &Stories](EClimbPlace Place, int32 Index)
+	{
+		const FLevelRegion& Region = LevelRegions::In(Place, Index);
+		const FString Name = Region.Name.ToString();
+		const FString Story = LevelRegions::GetStoryIn(Place, Index);
+		Names.Add(Region.Name);
+		Stories.Add(Story);
+		TestTrue(Name + TEXT(" has a line that fits on the screen"), Story.Len() > 20 && Story.Len() <= 76);
+		int32 Raindrops = 0;
+		int32 Lamps = 0;
+		for (const FLevelRoom& Room : Region.Rooms)
+		{
+			for (int32 Z = 0; Z < Room.Rows.Num(); ++Z)
+			{
+				TestEqual(Name + TEXT(": each row is as long as a room"), Room.Rows[Z].Len(), LevelRegions::RoomWidth);
+				for (int32 X = 0; X < LevelRegions::RoomWidth; ++X)
+				{
+					const TCHAR Mark = Room.At(X, Z);
+					TestTrue(Name + TEXT(" has no pit"), Z > 0 || Mark == TEXT('#'));
+					TestFalse(Name + TEXT(" has no danger"), FString(TEXT("^tfoke")).Contains(FString::Chr(Mark)));
+					Raindrops += Mark == TEXT('r');
+					Lamps += Mark == TEXT('g');
+				}
+			}
+		}
+		TestTrue(Name + TEXT(" has what belongs in it"), Place == EClimbPlace::Courtyard ? Lamps == 9 && Raindrops == 0 : Raindrops == 6);
+	};
+	Check(EClimbPlace::Courtyard, 0);
+	for (int32 Index = 0; Index < 50; Index += 10)
+	{
+		Check(EClimbPlace::Sanctum, Index);
+	}
+	TestEqual(TEXT("Each Sanctum has its own look"), Names.Num(), 6);
+	TestEqual(TEXT("Each place has its own line"), Stories.Num(), 6);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriCourtyardTest, "Kaveri.Play.CourtyardLeadsToTheClimb", KaveriPlayTests::Flags)
+bool FKaveriCourtyardTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	const auto LitLamps = []()
+	{
+		int32 Lit = 0;
+		for (TActorIterator<AGateLamp> It(FPlay::World()); It; ++It)
+		{
+			Lit += It->IsLit() ? 1 : 0;
+		}
+		return Lit;
+	};
+	P->Start(); // an empty save
+
+	// After a defeat, the skill tree key takes her home instead
+	P->Do([this]()
+	{
+		FPlay::Game()->PurchaseSkill(TEXT("blade"), 0);
+		FPlay::Game()->MaxLevelUnlocked = 16; // past the gates of levels 10 and 15
+		FPlay::Kaveri()->TakeKaveriDamage(100);
+	});
+	P->Tap(EKeys::T);
+	P->Do([this]() { TestTrue(TEXT("Not before the game over screen has been seen"), FPlay::Game()->CurrentGameState == EGameState::GameOver); });
+	P->Wait(1.2f);
+	P->ExpectNewMap();
+	P->Tap(EKeys::T);
+	P->UntilNewMap();
+	P->Until(TEXT("she stands in the courtyard"), 2.0f, []() { return FPlay::OnGround(); });
+	P->Do([this, LitLamps]()
+	{
+		TestTrue(TEXT("The courtyard is the hub"), FPlay::Game()->CurrentGameState == EGameState::Hub && FPlay::Game()->Place == EClimbPlace::Courtyard);
+		TestEqual(TEXT("Nobody attacks her here"), Count<AEnemyBase>(), 0);
+		TestEqual(TEXT("There are no traps"), Count<ALevelTrap>(), 0);
+		TestEqual(TEXT("There is a lamp for each gate"), Count<AGateLamp>(), 9);
+		TestEqual(TEXT("Those of the gates she has passed burn"), LitLamps(), 2);
+		TestEqual(TEXT("Her raindrops are gone"), FPlay::Game()->Raindrops, 0);
+		TestTrue(TEXT("Her skills are not"), FPlay::Game()->IsSkillOwned(TEXT("blade")));
+	});
+
+	// Pausing and the skill tree come back to the courtyard
+	for (const FKey& Key : { EKeys::T, EKeys::Escape })
+	{
+		P->Tap(Key);
+		P->Do([this]() { TestTrue(TEXT("The game stops"), FPlay::World()->IsPaused()); });
+		P->Tap(Key);
+		P->Do([this]() { TestTrue(TEXT("She is still in the courtyard"), FPlay::Game()->CurrentGameState == EGameState::Hub); });
+	}
+
+	// The gate is at the end
+	P->Press(EKeys::D);
+	P->Until(TEXT("she walks through the gate into level 1"), 20.0f, []() { return FPlay::Game()->Place == EClimbPlace::Level; });
+	P->Release(EKeys::D);
+	P->Wait(0.3f);
+	P->Do([this]()
+	{
+		TestTrue(TEXT("The climb is on"), FPlay::Game()->CurrentGameState == EGameState::Playing);
+		TestEqual(TEXT("It starts at level 1"), FPlay::Game()->CurrentLevelIndex, 0);
+		TestEqual(TEXT("The courtyard is gone"), Count<AGateLamp>(), 0);
+		TestTrue(TEXT("There are enemies"), Count<AEnemyBase>() > 0);
+		TestTrue(TEXT("She is at the start"), FPlay::Kaveri()->GetActorLocation().X < 600.0);
+	});
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriSanctumTest, "Kaveri.Play.HiddenSpringOpensASanctum", KaveriPlayTests::Flags)
+bool FKaveriSanctumTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	TSharedRef<int32> Hidden = MakeShared<int32>(INDEX_NONE);
+	P->Start();
+	OpenGame(P);
+	P->Do([this, Hidden]()
+	{
+		for (int32 First = 0; First < 50; First += 5)
+		{
+			int32 Springs = 0;
+			for (int32 Index = First; Index < First + 5; ++Index)
+			{
+				Springs += FPlay::Game()->HidesSanctum(Index) ? 1 : 0;
+			}
+			TestEqual(FString::Printf(TEXT("Levels %d to %d hide one spring"), First + 1, First + 5), Springs, 1);
+		}
+		TestFalse(TEXT("The last level hides none"), FPlay::Game()->HidesSanctum(49));
+
+		*Hidden = 0;
+		while (!FPlay::Game()->HidesSanctum(*Hidden))
+		{
+			++*Hidden;
+		}
+		First<ALevelLoader>()->LoadLevel(*Hidden);
+
+		TestEqual(TEXT("The level has one spring"), Count<AHiddenSpring>(), 1);
+		for (TActorIterator<AEnemyBase> It(FPlay::World()); It; ++It)
+		{
+			It->Destroy();
+		}
+		// In front of the weak wall, on whichever side it is
+		const FVector Spring = First<AHiddenSpring>()->GetActorLocation();
+		double Side = 0.0;
+		for (TActorIterator<ABreakableWall> It(FPlay::World()); It; ++It)
+		{
+			const FVector Away = It->GetActorLocation() - Spring;
+			Side = FMath::Abs(Away.X) < 250.0 && FMath::Abs(Away.Z) < 50.0 ? FMath::Sign(Away.X) : Side;
+		}
+		TestTrue(TEXT("The chamber has a weak wall"), Side != 0.0);
+		FPlay::Kaveri()->StartLevelAt(Spring + FVector(300.0 * Side, 0.0, 60.0));
+		FPlay::Kaveri()->InvulnTimer = 1000.0f;
+	});
+	P->Until(TEXT("she stands on the ledge"), 2.0f, []() { return FPlay::OnGround(); });
+	P->Do([this]()
+	{
+		const FVector Spring = First<AHiddenSpring>()->GetActorLocation();
+		TestTrue(TEXT("The ledge is as high as the chamber"), FMath::Abs(FPlay::Kaveri()->GetActorLocation().Z - Spring.Z) < 100.0);
+		TestFalse(TEXT("Standing outside finds nothing"), FPlay::Game()->HasFoundSanctum());
+		FPlay::SendKey(Spring.X > FPlay::Kaveri()->GetActorLocation().X ? EKeys::D : EKeys::A, IE_Pressed);
+	});
+	P->Wait(0.6f);
+	P->Do([this]() { TestFalse(TEXT("The wall keeps her out"), FPlay::Game()->HasFoundSanctum()); });
+	P->Tap(EKeys::Z);
+	P->Until(TEXT("she breaks in and touches the spring"), 4.0f, []()
+	{
+		if (GFrameCounter % 30 == 0)
+		{
+			FPlay::SendKey(EKeys::Z, IE_Pressed);
+			FPlay::SendKey(EKeys::Z, IE_Released);
+		}
+		return FPlay::Game()->HasFoundSanctum();
+	});
+	P->Release(EKeys::D);
+	P->Release(EKeys::A);
+	P->Do([this]() { TestFalse(TEXT("The chamber shows itself"), First<AHiddenSpring>()->IsVeiled()); });
+
+	// It opens once the level is won
+	P->Do([]() { FPlay::Game()->SetBossAlive(false); FPlay::Kaveri()->StartLevelAt(First<ALevelGenerator>()->GetExitPosition()); });
+	P->Until(TEXT("the level is won"), 1.0f, []() { return FPlay::Game()->CurrentGameState == EGameState::LevelEnd; });
+	P->Wait(1.1f);
+	P->Do([]() { FPlay::Kaveri()->Stats->CurrentHp = 1; });
+	P->Tap(EKeys::SpaceBar);
+	P->Until(TEXT("she lands in the Sanctum"), 2.0f, []() { return FPlay::Game()->Place == EClimbPlace::Sanctum && FPlay::OnGround(); });
+	TSharedRef<int32> Drops = MakeShared<int32>(0);
+	P->Do([this, Hidden, Drops]()
+	{
+		TestTrue(TEXT("She can move"), FPlay::Game()->CurrentGameState == EGameState::Playing);
+		TestEqual(TEXT("It counts as no level of its own"), FPlay::Game()->CurrentLevelIndex, *Hidden);
+		TestEqual(TEXT("Nobody attacks her here"), Count<AEnemyBase>(), 0);
+		TestEqual(TEXT("There are no traps"), Count<ALevelTrap>(), 0);
+		TestEqual(TEXT("There are raindrops to collect"), Count<APowerUp>(), 6);
+		*Drops = FPlay::Game()->Raindrops;
+		TActorIterator<APowerUp> Raindrop(FPlay::World());
+		FPlay::Kaveri()->StartLevelAt(Raindrop->GetActorLocation());
+	});
+	P->Until(TEXT("she catches one"), 1.0f, [Drops]() { return FPlay::Game()->Raindrops >= *Drops + 10; });
+	P->Do([]() { FPlay::Kaveri()->StartLevelAt(First<ARainBowl>()->GetActorLocation() + FVector(0.0, 0.0, 50.0)); });
+	P->Until(TEXT("the rain bowl gives back all her health"), 1.0f, []() { return FPlay::Kaveri()->GetCurrentHp() == FPlay::Kaveri()->GetMaxHp(); });
+	P->Press(EKeys::D);
+	P->Until(TEXT("the door leads to the next level"), 20.0f, [Hidden]() { return FPlay::Game()->Place == EClimbPlace::Level && FPlay::Game()->CurrentLevelIndex == *Hidden + 1; });
+	P->Release(EKeys::D);
+	P->Do([this]() { TestFalse(TEXT("The next level's Sanctum has to be found again"), FPlay::Game()->HasFoundSanctum()); });
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriSanctumCrossingTest, "Kaveri.Play.EverySanctumCanBeCrossed", KaveriPlayTests::Flags)
+bool FKaveriSanctumCrossingTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	OpenGame(P);
+	for (int32 Index = 4; Index < 50; Index += 10)
+	{
+		P->Do([Index]()
+		{
+			FPlay::Game()->CurrentLevelIndex = Index;
+			First<ALevelLoader>()->LoadSanctum();
+		});
+		P->Until(TEXT("she lands in the Sanctum"), 2.0f, []() { return FPlay::OnGround(); });
+		TSharedRef<FRunner> Runner = MakeShared<FRunner>();
+		P->Until(*FString::Printf(TEXT("she gets through the Sanctum of level %d"), Index + 1), 40.0f, [Runner]()
+		{
+			if (FPlay::Game()->Place != EClimbPlace::Sanctum)
+			{
+				return true;
+			}
+			Runner->Step();
+			return false;
+		});
+		P->Do([this, Runner, Index]()
+		{
+			Runner->Stop();
+			TestEqual(TEXT("She never falls"), Runner->Falls, 0);
+			TestEqual(TEXT("She goes on to the next level"), FPlay::Game()->CurrentLevelIndex, Index + 1);
+		});
+	}
 	P->Finish();
 	return true;
 }

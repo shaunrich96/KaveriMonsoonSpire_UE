@@ -217,12 +217,16 @@ void AKaveriHUD::DrawHUD()
 	case EGameState::GameOver:
 		// Darkens slowly, so her defeat animation (3 seconds) can be seen
 		DrawScreen(TEXT("GAME OVER"), TEXT("Press jump to climb again from level 1"), GM->CanRetry(), FMath::Clamp(GM->GetGameOverSeconds() / 3.0f, 0.0f, 1.0f));
+		if (GM->CanRetry())
+		{
+			DrawLetters(TEXT("T or Y / Triangle to wake in the temple courtyard"), KaveriUIArt::Cream, GetScreenWidth() * 0.5f, 292.0f, 2.0f, 0.5f);
+		}
 		break;
 	case EGameState::LevelEnd:
-		DrawScreen(TEXT("LEVEL CLEAR"), TEXT("Press jump to continue"), GM->CanContinue());
+		DrawScreen(TEXT("LEVEL CLEAR"), GM->HasFoundSanctum() ? TEXT("Press jump to follow the sound of rain") : TEXT("Press jump to continue"), GM->CanContinue());
 		break;
 	case EGameState::Victory:
-		DrawScreen(TEXT("VICTORY"), TEXT("Press jump to play again"), GM->CanContinue());
+		DrawScreen(TEXT("VICTORY"), TEXT("Press jump to go home"), GM->CanContinue());
 		break;
 	case EGameState::Paused:
 		DrawScreen(TEXT("PAUSED"), TEXT("Press Esc or Start to continue"), true);
@@ -242,7 +246,8 @@ void AKaveriHUD::DrawHUD()
 	default:
 		if (GetWorld()->GetTimeSeconds() < MessageEndTime)
 		{
-			DrawLetters(Message, KaveriUIArt::Cream, GetScreenWidth() * 0.5f, 118.0f, 3.0f, 0.5f);
+			// Below the name of the place while that is up
+			DrawLetters(Message, KaveriUIArt::Cream, GetScreenWidth() * 0.5f, bShowsPlace ? 236.0f : 118.0f, 3.0f, 0.5f);
 		}
 		break;
 	}
@@ -262,7 +267,9 @@ void AKaveriHUD::DrawStatus(const AKaveriGameMode& GM)
 	DrawRaindrops(GM);
 	DrawPowerUps(*Kaveri);
 
-	const FString Level = FString::Printf(TEXT("LEVEL %d/%d"), GM.CurrentLevelIndex + 1, GM.TotalLevels);
+	const FString Level = GM.Place == EClimbPlace::Level
+		? FString::Printf(TEXT("LEVEL %d/%d"), GM.CurrentLevelIndex + 1, GM.TotalLevels)
+		: LevelRegions::In(GM.Place, GM.CurrentLevelIndex).Title.ToUpper();
 	const float Width = MeasureLetters(Level, 2.0f) + 36.0f;
 	const float Middle = GetScreenWidth() * 0.5f;
 	DrawFrame(TEXT("Plaque"), Middle - Width * 0.5f, 12.0f, Width, 34.0f, 14.0f);
@@ -273,24 +280,29 @@ void AKaveriHUD::DrawStatus(const AKaveriGameMode& GM)
 void AKaveriHUD::DrawPlace(const AKaveriGameMode& GM)
 {
 	const float Now = GetWorld()->GetTimeSeconds();
-	if (PlaceShown != GM.CurrentLevelIndex)
+	if (LevelShown != GM.CurrentLevelIndex || PlaceShown != GM.Place)
 	{
-		PlaceShown = GM.CurrentLevelIndex;
+		LevelShown = GM.CurrentLevelIndex;
+		PlaceShown = GM.Place;
 		PlaceTime = Now;
 	}
 
 	// The name of the place and its part of the tale, for as long as it takes to read them
-	const FString Story = LevelRegions::GetStory(PlaceShown);
+	const FString Story = LevelRegions::GetStoryIn(PlaceShown, LevelShown);
 	const float Seconds = 3.0f + 0.05f * Story.Len();
 	const float Since = Now - PlaceTime;
-	if (GM.CurrentGameState != EGameState::Playing || Since > Seconds)
+	if ((GM.CurrentGameState != EGameState::Playing && GM.CurrentGameState != EGameState::Hub) || Since > Seconds)
+	{
+		bShowsPlace = false;
 		return;
+	}
+	bShowsPlace = true;
 
 	const float Light = FMath::Clamp(FMath::Min(Since * 2.0f, (Seconds - Since) * 1.5f), 0.0f, 1.0f);
 	const float Middle = GetScreenWidth() * 0.5f;
 	const float Width = MeasureLetters(Story, 2.0f) + 60.0f;
 	DrawBlock(KaveriUIArt::Night.CopyWithNewOpacity(0.72f * Light), Middle - Width * 0.5f, 142.0f, Width, 78.0f);
-	DrawLetters(LevelRegions::Get(PlaceShown).Title, KaveriUIArt::Gold.CopyWithNewOpacity(Light), Middle, 152.0f, 4.0f, 0.5f);
+	DrawLetters(LevelRegions::In(PlaceShown, LevelShown).Title, KaveriUIArt::Gold.CopyWithNewOpacity(Light), Middle, 152.0f, 4.0f, 0.5f);
 	DrawLetters(Story, KaveriUIArt::Cream.CopyWithNewOpacity(Light), Middle, 194.0f, 2.0f, 0.5f);
 }
 

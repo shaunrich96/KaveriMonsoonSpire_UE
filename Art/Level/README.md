@@ -1,6 +1,6 @@
 # Level art
 
-A block is 100 x 100 units and 25 x 25 drawn pixels: every pixel is drawn as a square of 4 x 4 units. Each of the fifty places has a sheet, `<Place>_Sheet.png` + `.paper2dsprites`, imported by `../import_to_unreal.py`. The places and their order are in `Level/Private/LevelRegions*.cpp`. A sheet has the same pictures for each place, named `<Place>_<Picture>`:
+A block is 100 x 100 units and 25 x 25 drawn pixels: every pixel is drawn as a square of 4 x 4 units. Each of the fifty places, the courtyard and the five Sanctums has a sheet, `<Place>_Sheet.png` + `.paper2dsprites`, imported by `../import_to_unreal.py`. The places and their order are in `Level/Private/LevelRegions*.cpp`. A sheet has the same pictures for each place, named `<Place>_<Picture>`:
 
 | Picture | Use |
 |---|---|
@@ -20,6 +20,8 @@ A block is 100 x 100 units and 25 x 25 drawn pixels: every pixel is drawn as a s
 | Jet, Flame1-4 | The nozzle of a fire jet and its flame |
 | Raft, Crumble | Moving platforms and crumbling ledges |
 | Mote | The speck that drifts through the air: rain, petals, dust, sparks |
+| Spring, SpringOpen, RainBowl, RainBowlEmpty | The hidden lotus and the bowl of a Sanctum. Only on the temple's sheet |
+| GateLamp, GateLampLit, DanceStone | Only on the courtyard's sheet |
 | BreakableWall, Pot, Chest, Door | Only on the temple's sheet; every place uses them. The places with one of the nine gates have a Door of their own, the sealed gate |
 
 A picture that a sheet lacks is taken from the temple.
@@ -39,11 +41,13 @@ The style is a South Indian take on the bright pixel art of games like Iconoclas
 | File in `source/` | What is in it |
 |---|---|
 | `draw_<place>.py` | A place: its ramps, `near`, `mid` and `far`, and `STYLE`: what its blocks and traps are made of |
+| `draw_courtyard.py` | The temple courtyard, with its lamps and the dance stone |
+| `draw_sanctum.py` | The five Monsoon Sanctums: one scene of rock, falls and a shrine, with the colours, plants and shrine of each in `SANCTUMS` |
 | `draw_moods.py` | The same place at another hour. `MOODS` turns 17 places into levels of their own at night, in a storm, on fire or under the eclipse: other colours, another sky, and lamps, lanterns, fires or water added |
 | `draw_lore.py` | The story: the order of the levels, the Spire in the sky, the nine gates and the pieces that stand in each place |
 | `draw_detail.py` | Chips, cracks, worn bricks and small leaves on flat faces |
 | `draw_blocks.py` | The blocks and the traps. `kind` in a `STYLE` is brick, earth or rock; `grass` gives a floor of grass |
-| `draw_props.py` | The pot, the chest, the door and the weak wall |
+| `draw_props.py` | The pot, the chest, the door, the weak wall, the hidden spring and the rain bowl |
 | `draw_parts.py` | Things that more than one place uses: roofs, pillars, shrines, trees, lamps, water, rocks, clouds |
 | `pixel_kit.py` | Drawing with whole pixels, ramps, outlines |
 | `draw_level.py` | Puts the pictures of a place on its sheet |

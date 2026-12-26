@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "Engine/World.h"
 #include "GameFramework/GameModeBase.h"
+#include "LevelPlace.h"
 #include "KaveriGameMode.generated.h"
 
 UENUM(BlueprintType)
@@ -89,7 +90,7 @@ public:
 	// Goes straight into level 1 instead of the title screen. The automatic tests set it, and so does -SkipTitle on the command line
 	static bool bSkipTitle;
 
-	// Leaves the title screen for level 1, by way of the story if this player has never seen it
+	// Leaves the title screen for the temple courtyard, by way of the story if this player has never seen it
 	UFUNCTION(BlueprintCallable, Category = "Game")
 	void BeginClimb();
 
@@ -129,6 +130,36 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Game")
 	void RetryLevel();
 
+	// The same, but she wakes in the temple courtyard and sets out from there when she likes
+	UFUNCTION(BlueprintCallable, Category = "Game")
+	void RestInCourtyard();
+
+	// The level, the courtyard or a hidden Sanctum
+	UPROPERTY(BlueprintReadOnly, Category = "Game")
+	EClimbPlace Place = EClimbPlace::Level;
+
+	// Called by the level loader when it builds a place
+	void EnterPlace(EClimbPlace NewPlace);
+
+	// Each stretch of five levels hides one spring, in another level every climb. The last level never has it
+	UFUNCTION(BlueprintPure, Category = "Game")
+	bool HidesSanctum(int32 LevelIndex) const;
+
+	// In this climb or an earlier one. The nine gates count from 1
+	UFUNCTION(BlueprintPure, Category = "Game")
+	bool HasOpenedGate(int32 Gate) const;
+
+	// She has touched the hidden spring: a Sanctum comes after this level
+	UFUNCTION(BlueprintCallable, Category = "Game")
+	void FindSanctum() { bSanctumFound = true; }
+
+	UFUNCTION(BlueprintPure, Category = "Game")
+	bool HasFoundSanctum() const { return bSanctumFound; }
+
+	// She is at the door at the end: wins a level, starts the climb from the courtyard, or goes on from a Sanctum
+	UFUNCTION(BlueprintCallable, Category = "Game")
+	void ReachExit();
+
 	// Wait before a level clear is skipped, for the same reason
 	UPROPERTY(EditDefaultsOnly, Category = "Game")
 	float ContinueDelay = 1.0f;
@@ -144,7 +175,7 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Game")
 	bool CanContinue() const;
 
-	// Goes to the next level after a win, or starts over after the last one
+	// Goes on after a win: to a Sanctum she has found, to the next level, or back to the courtyard after the last one
 	UFUNCTION(BlueprintCallable, Category = "Game")
 	void ContinueAfterWin();
 
@@ -178,7 +209,15 @@ private:
 	// Adds what a map needs before levels can be built in it
 	void FurnishBlankMap();
 
-	void ReloadMap(int32 LevelIndex);
+	static constexpr int32 LevelsPerSanctum = 5;
+	TArray<int32> SanctumLevels; // which level of each stretch hides the spring
+	bool bSanctumFound = false;
+	bool bWakesInCourtyard = false;
+
+	void ReloadMap(int32 LevelIndex, bool bCourtyard = false);
+	void OpenCourtyard();
+	void LeaveQuietPlace();
+	class ALevelLoader* GetLoader() const;
 	void OpenTitle();
 	void StartLevel();
 };

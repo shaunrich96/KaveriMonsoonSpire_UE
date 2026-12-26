@@ -119,7 +119,8 @@ void UUIManager::OnNewRun()
 
 void UUIManager::OnHub()
 {
-	ShowMainMenu();
+	if (ALevelLoader* Loader = Cast<ALevelLoader>(UGameplayStatics::GetActorOfClass(GetWorld(), ALevelLoader::StaticClass())))
+		Loader->LoadHub();
 }
 
 void UUIManager::OnSkillTree()

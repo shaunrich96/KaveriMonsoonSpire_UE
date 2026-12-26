@@ -495,8 +495,8 @@ void AKaveriMusicManager::FollowGameState()
 		break;
 	case EGameState::Playing:
 		// The level tracks are listed in level order. Every ten levels they start over
-		Wanted = GM->bIsBossAlive
-			? EMusicState::Boss_Phase1
+		Wanted = GM->Place == EClimbPlace::Sanctum ? EMusicState::Hub // as calm as the courtyard
+			: GM->bIsBossAlive ? EMusicState::Boss_Phase1
 			: static_cast<EMusicState>(static_cast<int32>(EMusicState::Level_Temple) + FMath::Max(GM->CurrentLevelIndex, 0) % 10);
 		break;
 	case EGameState::LevelEnd:

@@ -129,13 +129,13 @@ bool FKaveriTitleTest::RunTest(const FString& Parameters)
 	// Seen once, so the climb starts at once
 	P->Tap(EKeys::W);
 	P->Tap(EKeys::SpaceBar);
-	P->Until(TEXT("the climb begins"), 0.5f, Is(EGameState::Playing));
+	P->Until(TEXT("she comes to the temple courtyard"), 0.5f, Is(EGameState::Hub));
 	P->Do([this]()
 	{
 		TestFalse(TEXT("The game runs"), FPlay::World()->IsPaused());
 		TestEqual(TEXT("It begins at level 1"), FPlay::Game()->CurrentLevelIndex, 0);
 	});
-	P->Until(TEXT("Kaveri stands in the level"), 3.0f, []() { return FPlay::OnGround(); });
+	P->Until(TEXT("Kaveri stands in the courtyard"), 3.0f, []() { return FPlay::OnGround(); });
 	P->Tap(EKeys::SpaceBar);
 	P->Until(TEXT("the keys are hers again"), 0.5f, []() { return !FPlay::OnGround(); });
 
@@ -151,7 +151,7 @@ bool FKaveriTitleTest::RunTest(const FString& Parameters)
 		const float Length = Cast<AKaveriHUD>(FPlay::Controller()->GetHUD())->GetStoryLength();
 		TestTrue(FString::Printf(TEXT("The story takes one to two minutes (%.0f seconds)"), Length), Length > 60.0f && Length < 120.0f);
 	});
-	P->Until(TEXT("it ends by itself in level 1"), 125.0f, Is(EGameState::Playing));
+	P->Until(TEXT("it ends by itself in the courtyard"), 125.0f, Is(EGameState::Hub));
 	P->Do([]() { AKaveriGameMode::bSkipTitle = true; });
 	P->Finish();
 	return true;
