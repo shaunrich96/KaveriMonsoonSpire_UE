@@ -284,3 +284,8 @@ def rows(a, x0, x1, y0, y1, C, w=14, h=7, seed=1, much=.35):
         for x in range(x0 - (j % 2) * (w // 2), x1, w):
             if x >= x0: a.rect(x, y, 1, min(h, y1 - y), C[0])
             if r.random() < much and x >= x0 and x + w <= x1: a.rect(x + 1, y, w - 1, min(h - 1, y1 - y), C[2]); a.rect(x + 1, y, w - 1, 1, C[3])
+def black_sun(a, x, y, r, C=ramp('7c2c4c b84c4c e88850 fcc874 fff4c8')):
+    """The eclipse: a black disc with a ring of light and long rays"""
+    for k in range(28): t = k * math.pi / 14; L = r * (2.3 if k % 2 == 0 else 1.7); a.poly([(x + r * math.cos(t - .06), y + r * math.sin(t - .06)), (x + L * math.cos(t), y + L * math.sin(t)), (x + r * math.cos(t + .06), y + r * math.sin(t + .06))], C[1])
+    for d, c in ((r * .42, 1), (r * .26, 2), (r * .15, 3), (r * .07, 4)): a.disc(x, y, r + d, C[c])
+    a.disc(x, y, r, rgb('0c0620')); a.disc(x + r * .1, y + r * .1, r * .84, rgb('180c30'))

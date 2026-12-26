@@ -62,6 +62,10 @@ private:
 	FString Message;
 	float MessageEndTime = 0.0f;
 
+	// The level whose name is on the screen, and since when
+	int32 PlaceShown = INDEX_NONE;
+	float PlaceTime = 0.0f;
+
 	// Screen pixels to one pixel of the art. 1 in a window 720 pixels high
 	float UiScale = 1.0f;
 
@@ -116,6 +120,7 @@ private:
 	void WatchBoss(float DeltaSeconds);
 
 	void DrawStatus(const AKaveriGameMode& GM);
+	void DrawPlace(const AKaveriGameMode& GM);
 	void DrawHealth(const AKaveriCharacter& Kaveri);
 	// The five weapons under her health, with the charge of a held attack
 	void DrawWeapons(const AKaveriCharacter& Kaveri);

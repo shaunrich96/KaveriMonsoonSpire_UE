@@ -44,8 +44,19 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Backdrop")
 	TSoftObjectPtr<UPaperSprite> MotePicture;
 
+	// Things on the floor behind her that tell the story of the place, such as a dry well or a chained cloud
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Backdrop")
+	TArray<TSoftObjectPtr<UPaperSprite>> StoryPictures;
+
+	// The gate she has just come through, on the levels that follow one
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Backdrop")
+	TSoftObjectPtr<UPaperSprite> OpenGatePicture;
+
 	// Covers a level whose floor starts at X = 0 and is this long
 	void Build(const FLevelRegion& Region, float LevelLength, float TileSize);
+
+	// Stands the story pictures at these places along the floor, in turn, and the open gate where she comes in
+	void AddStory(const FLevelRegion& Region, TConstArrayView<float> Places, float FloorZ, bool bFollowsGate);
 
 	virtual void Tick(float DeltaSeconds) override;
 
