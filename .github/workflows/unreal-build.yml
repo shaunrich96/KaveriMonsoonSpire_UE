@@ -144,7 +144,7 @@ jobs:
         run: |
           # Sprites brought back from an earlier run belong to the runner's user, folder included
           mkdir -p Content && sudo chmod -R a+rwX Content
-          timeout 1200 docker run --rm -v "$PWD:/project" "$IMAGE" \
+          timeout 2700 docker run --rm -v "$PWD:/project" "$IMAGE" \
             "$ENGINE/Binaries/Linux/UnrealEditor" /project/KaveriMonsoonSpire.uproject \
             -ExecutePythonScript=/project/Art/import_to_unreal.py \
             -unattended -nullrhi -RenderOffscreen -nosplash -stdout -FullStdOutLogOutput | tee import.log

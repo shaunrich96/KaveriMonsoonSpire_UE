@@ -11,6 +11,7 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 | Feature | Description |
 |---------|-------------|
 | **Title screen and story** | The game opens on Kaveri before the Spire, with a menu for keys, controller and mouse. Before the first climb the story scrolls away into an eclipse. Jump skips it, and the menu shows it again. |
+| **Temple Courtyard** | Every game starts in the courtyard where Kaveri learned to dance. Nothing can hurt her there. A round stone reminds the player of the skill tree, nine lamps show which gates of the Spire she has ever been past, and the door at the end starts the climb at level 1. After a defeat, jump starts a new climb at once and the skill tree key wakes her in the courtyard. |
 | **50 levels** | Five groups of ten: the way up the spire, the water country, the hills, the festival town and the lands under the eclipse. Every level is a place with its own look and rooms, put in a new order each time. Later levels also borrow rooms from the six places before them, so no two runs are the same. |
 | **A story in the scenery** | The Spire stands in the sky of every open level, grows as she comes closer, and lights up gate by gate. The nine gates are at the ends of level 10 and of every fifth level after it. Along the way stand sealed urns of stolen water, chained rain clouds, dry wells, eclipse altars and carvings of the dancers before her, and each level opens with its name and a line of its story. |
 | **Rising difficulty** | Each level is a step harder than the last: more rooms, more and tougher enemies, quicker shots and traps, stronger bosses, and more raindrops to spend. The numbers are in `Level/Private/LevelDifficulty.cpp`. |
@@ -20,10 +21,11 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 | **Weapon arsenal (5)** | Veena Blade, Thunder Bow, Monsoon Gourd, Temple Bell, Lotus Shuriken. Each has its own ground, air and held attack, see [Art/Weapons](Art/Weapons/README.md). Skills unlock all but the first. |
 | **Switch strike** | The first attack within a second of switching weapons is faster and does 1 more damage. Switching also cuts the old attack short. |
 | **Power-ups** | From chests and sometimes from beaten enemies: heal, rapid fire, spread shot, damage, shield, speed. Pots drop raindrops. |
+| **Hidden Monsoon Sanctums** | Every stretch of five levels hides a stone lotus behind a weak wall high up, in another level each climb. Touching it opens a Sanctum once the level is won: a short, peaceful place where it still rains, with raindrops to collect, a chest and a bowl that gives back all her health. There are five, one for each ten levels. |
 | **Persistent skill tree** | 12 skills, bought with raindrops and kept for good. Dying sends her back to level 1 without the raindrops she hasn't spent. |
 | **Controller support** | Xbox and PlayStation controllers. |
 
-Not made yet: sounds and music (the code is there, the files aren't), the hub and the hidden Monsoon Sanctum levels.
+Not made yet: sounds and music (the code is there, the files aren't).
 
 ## Controls
 
@@ -127,7 +129,7 @@ To check it:
 - Turn **Shuffle Rooms** off on the generator to get the rooms in the order they are drawn in.
 - Walk into the door. LEVEL CLEAR should appear, and jump should load the next level after a second.
 - On level 3 the last stretch should be flat, without pits or traps, and the door should do nothing until the boss is dead.
-- Win level 10. VICTORY should appear, and jump should start again from level 1 with full health.
+- Win level 50. VICTORY should appear, and jump should lead to the temple courtyard with full health.
 
 ## Extending the Game
 
@@ -136,6 +138,9 @@ The text is at the top of `Source/KaveriMonsoonSpire/UI/Private/KaveriHUDTitle.c
 
 ### Change a Level's Layout
 The rooms are drawn in text in `Source/KaveriMonsoonSpire/Level/Private/LevelRegions.cpp`, and `LevelRegions.h` lists the marks. The test `Kaveri.Play.EveryLevelCanBeCrossed` plays every level with the real keys, without sprinting, and fails if one can't be crossed.
+
+### Change the Courtyard or a Sanctum
+Their rooms and lines are in `Source/KaveriMonsoonSpire/Level/Private/LevelRegionsBeside.cpp`, drawn with the same marks. What the stone, the lamps, the spring and the bowl do is in `LevelShrines.cpp`. How many levels share one spring is `LevelsPerSanctum` in `KaveriGameMode.h`.
 
 ### Change a Level's Story
 The line under each level's name is in `Source/KaveriMonsoonSpire/Level/Private/LevelStories.cpp`, at most 76 letters. Which three story pieces stand in a level is in `STORIES` in `Art/Level/source/draw_lore.py`.

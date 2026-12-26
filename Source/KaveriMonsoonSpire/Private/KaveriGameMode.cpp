@@ -4,6 +4,7 @@
 #include "KaveriSaveGame.h"
 #include "LevelGenerator.h"
 #include "LevelLoader.h"
+#include "LevelRegions.h"
 #include "Components/LightComponent.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/World.h"
@@ -33,6 +34,12 @@ void AKaveriGameMode::BeginPlay()
 {
 	Super::BeginPlay();
 
+	for (int32 First = 0; First < TotalLevels; First += LevelsPerSanctum)
+	{
+		const int32 Last = FMath::Min(First + LevelsPerSanctum, TotalLevels - 1) - 1;
+		SanctumLevels.Add(FMath::RandRange(First, FMath::Max(First, Last)));
+	}
+
 	const bool bBlank = IsBlankMap();
 	if (bBlank)
 	{
@@ -42,7 +49,7 @@ void AKaveriGameMode::BeginPlay()
 	if (bIsRetry || bBlank)
 	{
 		// Next tick, once everything else in the map has started
-		GetWorldTimerManager().SetTimerForNextTick(this, bIsRetry || bSkipTitle ? &AKaveriGameMode::StartLevel : &AKaveriGameMode::OpenTitle);
+		GetWorldTimerManager().SetTimerForNextTick(this, bWakesInCourtyard ? &AKaveriGameMode::OpenCourtyard : bIsRetry || bSkipTitle ? &AKaveriGameMode::StartLevel : &AKaveriGameMode::OpenTitle);
 	}
 }
 
@@ -167,6 +174,10 @@ void AKaveriGameMode::SetGameState(EGameState NewState)
 	if (NewState == EGameState::LevelEnd && CurrentLevelIndex >= TotalLevels - 1)
 	{
 		NewState = EGameState::Victory;
+		if (SaveData)
+		{
+			SaveData->bReachedTheTop = true; // written with the rest when the map closes
+		}
 	}
 
 	if (NewState != CurrentGameState && (NewState == EGameState::LevelEnd || NewState == EGameState::Victory))
@@ -224,7 +235,7 @@ void AKaveriGameMode::BeginClimb()
 		SetGameState(EGameState::Story);
 		return;
 	}
-	StartLevel();
+	OpenCourtyard();
 }
 
 void AKaveriGameMode::ReplayStory()
@@ -249,7 +260,7 @@ void AKaveriGameMode::EndStory()
 
 	if (bClimbAfterStory)
 	{
-		StartLevel();
+		OpenCourtyard();
 	}
 	else
 	{
@@ -288,6 +299,10 @@ void AKaveriGameMode::ToggleSkillTree()
 	{
 		SetGameState(EGameState::SkillTree);
 	}
+	else if (CurrentGameState == EGameState::GameOver)
+	{
+		RestInCourtyard(); // the place to look at her skills after a defeat
+	}
 }
 
 void AKaveriGameMode::CompleteLevel()
@@ -316,13 +331,20 @@ void AKaveriGameMode::ContinueAfterWin()
 
 	if (CurrentGameState == EGameState::Victory)
 	{
-		ReloadMap(0);
+		ReloadMap(0, true);
 		return;
 	}
 
-	if (ALevelLoader* Loader = Cast<ALevelLoader>(UGameplayStatics::GetActorOfClass(GetWorld(), ALevelLoader::StaticClass())))
+	if (ALevelLoader* Loader = GetLoader())
 	{
-		Loader->NextLevel();
+		if (bSanctumFound)
+		{
+			Loader->LoadSanctum();
+		}
+		else
+		{
+			Loader->NextLevel();
+		}
 	}
 	else
 	{
@@ -353,12 +375,70 @@ void AKaveriGameMode::RetryLevel()
 	ReloadMap(0);
 }
 
-void AKaveriGameMode::ReloadMap(int32 LevelIndex)
+void AKaveriGameMode::RestInCourtyard()
+{
+	if (CanRetry())
+	{
+		ReloadMap(0, true);
+	}
+}
+
+void AKaveriGameMode::EnterPlace(EClimbPlace NewPlace)
+{
+	Place = NewPlace;
+	bSanctumFound = false;
+}
+
+bool AKaveriGameMode::HidesSanctum(int32 LevelIndex) const
+{
+	return SanctumLevels.Contains(LevelIndex);
+}
+
+bool AKaveriGameMode::HasOpenedGate(int32 Gate) const
+{
+	// The last gate has no level behind it that could be unlocked
+	const int32 GateLevel = LevelRegions::GetGateLevel(Gate);
+	return GateLevel < TotalLevels ? MaxLevelUnlocked > GateLevel : SaveData && SaveData->bReachedTheTop;
+}
+
+void AKaveriGameMode::ReachExit()
+{
+	if (Place == EClimbPlace::Level)
+	{
+		CompleteLevel();
+		return;
+	}
+	// Next tick, because the place can't be taken down while its door is being touched
+	GetWorldTimerManager().SetTimerForNextTick(this, &AKaveriGameMode::LeaveQuietPlace);
+}
+
+void AKaveriGameMode::LeaveQuietPlace()
+{
+	ALevelLoader* Loader = GetLoader();
+	if (!Loader)
+		return;
+
+	if (Place == EClimbPlace::Courtyard)
+	{
+		Loader->LoadLevel(0);
+	}
+	else if (Place == EClimbPlace::Sanctum)
+	{
+		Loader->NextLevel();
+	}
+}
+
+ALevelLoader* AKaveriGameMode::GetLoader() const
+{
+	return Cast<ALevelLoader>(UGameplayStatics::GetActorOfClass(GetWorld(), ALevelLoader::StaticClass()));
+}
+
+void AKaveriGameMode::ReloadMap(int32 LevelIndex, bool bCourtyard)
 {
 	bReloadRequested = true;
 
 	// Reloading makes a new game mode, so progress travels in the map options
-	const FString Options = FString::Printf(TEXT("Retry=1?Level=%d?MaxLevel=%d?Raindrops=%d"), LevelIndex, MaxLevelUnlocked, Raindrops);
+	const FString Options = FString::Printf(TEXT("Retry=1?Level=%d?MaxLevel=%d?Raindrops=%d?Courtyard=%d"), LevelIndex, MaxLevelUnlocked, Raindrops, bCourtyard ? 1 : 0);
 	UGameplayStatics::OpenLevel(this, FName(*UGameplayStatics::GetCurrentLevelName(this)), true, Options);
 }
 
@@ -372,10 +452,23 @@ void AKaveriGameMode::InitGame(const FString& MapName, const FString& Options, F
 	bIsRetry = UGameplayStatics::GetIntOption(Options, TEXT("Retry"), 0) != 0;
 	if (bIsRetry)
 	{
+		bWakesInCourtyard = UGameplayStatics::GetIntOption(Options, TEXT("Courtyard"), 0) != 0;
 		CurrentLevelIndex = UGameplayStatics::GetIntOption(Options, TEXT("Level"), CurrentLevelIndex);
 		MaxLevelUnlocked = UGameplayStatics::GetIntOption(Options, TEXT("MaxLevel"), MaxLevelUnlocked);
 		Raindrops = UGameplayStatics::GetIntOption(Options, TEXT("Raindrops"), Raindrops);
 	}
+}
+
+void AKaveriGameMode::OpenCourtyard()
+{
+	ALevelLoader* Loader = GetLoader();
+	if (!Loader)
+	{
+		StartLevel(); // a hand-made map has no courtyard
+		return;
+	}
+	SetGameState(EGameState::Hub);
+	Loader->LoadHub();
 }
 
 void AKaveriGameMode::StartLevel()
@@ -383,7 +476,7 @@ void AKaveriGameMode::StartLevel()
 	SetGameState(EGameState::Playing);
 
 	// Maps with a level loader build their level again; hand-made maps are already in place
-	if (ALevelLoader* Loader = Cast<ALevelLoader>(UGameplayStatics::GetActorOfClass(GetWorld(), ALevelLoader::StaticClass())))
+	if (ALevelLoader* Loader = GetLoader())
 	{
 		Loader->LoadLevel(CurrentLevelIndex);
 	}
