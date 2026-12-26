@@ -419,8 +419,6 @@ bool FKaveriDifficultyTest::RunTest(const FString& Parameters)
 		const FLevelDifficulty Easiest = FLevelDifficulty::Of(0);
 		TestTrue(TEXT("Level 1 is as it was made"), Easiest.EnemyHealth == 1.0f && Easiest.ShotRate == 1.0f && Easiest.TrapRate == 1.0f && Easiest.ExtraEnemies == 0);
 
-		const AEnemyAI* AsMade = GetDefault<AEnemyAI>();
-
 		// Built several times, because the rooms and enemies are drawn at random
 		for (int32 Index : { 10, 24, 38, 49 })
 		{
@@ -438,10 +436,13 @@ bool FKaveriDifficultyTest::RunTest(const FString& Parameters)
 				}
 				for (const AEnemyAI* It : Enemies)
 				{
+					AEnemyAI* AsMade = AEnemyAI::Summon(FPlay::World(), It->EnemyType, FVector(0.0f, 0.0f, 9000.0f)); // one of its kind that no level has changed
 					TestTrue(Level + TEXT("has tougher enemies"), It->MaxHp > AsMade->MaxHp);
 					TestEqual(Level + TEXT("has enemies that attack sooner"), It->ShootInterval, AsMade->ShootInterval / D.ShotRate, 0.001f);
 					TestEqual(Level + TEXT("has quicker shots"), It->BulletSpeed, AsMade->BulletSpeed * D.ShotSpeed, 0.1f);
 					TestTrue(Level + TEXT("keeps them out of her starting place"), It->GetActorLocation().X > 700.0);
+					TestTrue(Level + TEXT("has its own kinds of enemies"), EnemyRoster::GetEnemies(Index).Contains(It->EnemyType));
+					AsMade->Destroy();
 				}
 				TestTrue(Level + TEXT("has its extra enemies"), Enemies.Num() >= D.ExtraEnemies);
 				for (TActorIterator<AKaveriBoss> It(FPlay::World()); It; ++It)
