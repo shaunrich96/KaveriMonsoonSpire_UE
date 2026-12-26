@@ -110,8 +110,9 @@ void ALevelGenerator::GenerateLevel()
 
 	// Exit door at end
 	SpawnTile(ExitDoorPrefab, FVector((TotalWidth - 2) * TileSize, 0.0f, TileSize), FName("Exit"));
-	ExitTrigger->SetBoxExtent(FVector(0.5f, 1.0f, 1.5f) * TileSize);
-	ExitTrigger->SetWorldLocation(GetExitPosition());
+	// As tall as the level, or she could jump over the door and land behind it
+	ExitTrigger->SetBoxExtent(FVector(0.5f, 1.0f, ChunkHeight / 2.0f) * TileSize);
+	ExitTrigger->SetWorldLocation(FVector(GetExitPosition().X, 0.0f, ChunkHeight / 2.0f * TileSize));
 	ExitTrigger->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 
 	if (IsBossLevel())
