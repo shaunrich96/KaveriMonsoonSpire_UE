@@ -240,6 +240,15 @@ bool FKaveriMusicTest::RunTest(const FString& Parameters)
 		FPlay::Game()->SetGameState(EGameState::Playing);
 	});
 
+	// The quiet places share the music of the title
+	P->Do([]() { FPlay::Game()->Place = EClimbPlace::Sanctum; });
+	UntilTrack(*P, TEXT("Title"));
+	P->Do([]() { FPlay::Game()->Place = EClimbPlace::Level; });
+	UntilTrack(*P, TEXT("Eclipse"));
+	P->Do([]() { FPlay::Game()->SetGameState(EGameState::Hub); });
+	UntilTrack(*P, TEXT("Title"));
+	P->Do([]() { FPlay::Game()->SetGameState(EGameState::Playing); });
+
 	// A boss's music waits until its fight begins
 	P->Do([]() { FPlay::Game()->CurrentLevelIndex = 2; });
 	UntilTrack(*P, TEXT("DryLands"));

@@ -7,6 +7,7 @@
 #include "LevelBackdrop.h"
 #include "LevelDifficulty.h"
 #include "LevelRegions.h"
+#include "LevelShrines.h"
 #include "LevelTiles.h"
 #include "LevelTraps.h"
 #include "Components/BoxComponent.h"
@@ -48,24 +49,9 @@ void ALevelGenerator::GenerateLevel()
 	ClearLevel();
 
 	// Side-on layout: X runs along the level, Z is height, and everything sits at Y = 0 with Kaveri
-	const FLevelRegion& Region = LevelRegions::Get(LevelIndex);
-	const FLevelDifficulty Difficulty = FLevelDifficulty::Of(LevelIndex);
+	const FLevelRegion& Region = GetRegion();
 	TArray<const FLevelRoom*> Rooms;
-	for (const FLevelRoom& Room : Region.Rooms)
-	{
-		Rooms.Add(&Room);
-	}
-	if (bBorrowRooms)
-	{
-		BorrowRooms(Rooms, Difficulty.Rooms);
-	}
-	if (bShuffleRooms)
-	{
-		for (int32 i = Rooms.Num() - 1; i > 1; --i)
-		{
-			Rooms.Swap(i, FMath::RandRange(1, i));
-		}
-	}
+	ChooseRooms(Rooms);
 	const int32 Danger = Rooms.Num();
 	if (IsBossLevel())
 	{
@@ -84,11 +70,15 @@ void ALevelGenerator::GenerateLevel()
 		WorldSettings->KillZ = FMath::Max(WorldSettings->KillZ, -KillDepth);
 	}
 
+	GateLamps = 0;
 	for (int32 i = 0; i < Rooms.Num(); ++i)
 	{
 		BuildRoom(*Rooms[i], i * ChunkWidth);
 	}
-	AddEnemies(MakeArrayView(Rooms).Left(Danger), Difficulty.ExtraEnemies);
+	if (Place == EClimbPlace::Level)
+	{
+		AddEnemies(MakeArrayView(Rooms).Left(Danger), FLevelDifficulty::Of(LevelIndex).ExtraEnemies);
+	}
 
 	// Walls at both ends, so she can't walk off the level
 	for (int32 z = 0; z < ChunkHeight; ++z)
@@ -106,7 +96,10 @@ void ALevelGenerator::GenerateLevel()
 	if (ALevelBackdrop* Backdrop = Cast<ALevelBackdrop>(SpawnTile(BackdropClass, FVector::ZeroVector, FName("Backdrop"))))
 	{
 		Backdrop->Build(Region, TotalWidth * TileSize, TileSize);
-		Backdrop->AddStory(Region, FindStoryPlaces(Rooms), TileSize / 2.0f, LevelRegions::FollowsGate(LevelIndex));
+		if (Place == EClimbPlace::Level)
+		{
+			Backdrop->AddStory(Region, FindStoryPlaces(Rooms), TileSize / 2.0f, LevelRegions::FollowsGate(LevelIndex));
+		}
 	}
 
 	// Exit door at end
@@ -120,6 +113,38 @@ void ALevelGenerator::GenerateLevel()
 	{
 		SpawnBoss();
 	}
+}
+
+void ALevelGenerator::ChooseRooms(TArray<const FLevelRoom*>& Rooms) const
+{
+	for (const FLevelRoom& Room : GetRegion().Rooms)
+	{
+		Rooms.Add(&Room);
+	}
+	if (Place != EClimbPlace::Level)
+		return;
+
+	if (bBorrowRooms)
+	{
+		BorrowRooms(Rooms, FLevelDifficulty::Of(LevelIndex).Rooms);
+	}
+	const AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode());
+	if (GM && GM->HidesSanctum(LevelIndex))
+	{
+		Rooms.Add(&LevelRegions::HiddenSpring(FMath::RandRange(0, 1)));
+	}
+	if (bShuffleRooms)
+	{
+		for (int32 i = Rooms.Num() - 1; i > 1; --i)
+		{
+			Rooms.Swap(i, FMath::RandRange(1, i));
+		}
+	}
+}
+
+const FLevelRegion& ALevelGenerator::GetRegion() const
+{
+	return LevelRegions::In(Place, LevelIndex);
 }
 
 void ALevelGenerator::BorrowRooms(TArray<const FLevelRoom*>& Rooms, int32 Wanted) const
@@ -224,12 +249,12 @@ TArray<float> ALevelGenerator::FindStoryPlaces(TConstArrayView<const FLevelRoom*
 template <typename T>
 void ALevelGenerator::SpawnPart(const FVector& Position, TFunctionRef<void(T&)> SetUp)
 {
-	const FTransform Place(Position);
-	if (T* Part = GetWorld()->SpawnActorDeferred<T>(T::StaticClass(), Place, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn))
+	const FTransform Where(Position);
+	if (T* Part = GetWorld()->SpawnActorDeferred<T>(T::StaticClass(), Where, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn))
 	{
-		Part->Region = LevelRegions::Get(LevelIndex).Name;
+		Part->Region = GetRegion().Name;
 		SetUp(*Part);
-		Part->FinishSpawning(Place);
+		Part->FinishSpawning(Where);
 		SpawnedTiles.Add(Part);
 	}
 }
@@ -237,7 +262,7 @@ void ALevelGenerator::SpawnPart(const FVector& Position, TFunctionRef<void(T&)> 
 void ALevelGenerator::BuildRoom(const FLevelRoom& Room, int32 StartX)
 {
 	const float TrapRate = FLevelDifficulty::Of(LevelIndex).TrapRate;
-	const auto IsSolid = [&Room](int32 X, int32 Z) { return Room.At(X, Z) == TEXT('#'); };
+	const auto IsSolid = [&Room](int32 X, int32 Z) { return Room.At(X, Z) == TEXT('#') || Room.At(X, Z) == TEXT('='); };
 
 	// The highest block of what stands on the floor here, or of the nearest thing below a height
 	const auto TopBelow = [&IsSolid](int32 X, int32 Z)
@@ -261,15 +286,16 @@ void ALevelGenerator::BuildRoom(const FLevelRoom& Room, int32 StartX)
 
 		for (int32 Z = 0; Z < Room.Rows.Num(); ++Z)
 		{
-			const FVector Place((StartX + X) * TileSize, 0.0f, Z * TileSize);
+			const FVector Spot((StartX + X) * TileSize, 0.0f, Z * TileSize);
 			switch (Room.At(X, Z))
 			{
 			case TEXT('#'):
-				if (Z > 0 && !IsSolid(X, Z - 1))
+			case TEXT('='):
+				if (Z > 0 && Room.At(X, Z) == TEXT('#') && !IsSolid(X, Z - 1))
 				{
-					SpawnTile(LedgePrefab, Place, FName("Platform"));
+					SpawnTile(LedgePrefab, Spot, FName("Platform"));
 				}
-				else if (ALevelTile* Tile = Cast<ALevelTile>(SpawnTile(IsSolid(X, Z + 1) ? TileWallPrefab : TileFloorPrefab, Place, FName("Floor"))))
+				else if (ALevelTile* Tile = Cast<ALevelTile>(SpawnTile(IsSolid(X, Z + 1) ? TileWallPrefab : TileFloorPrefab, Spot, FName("Floor"))))
 				{
 					if (Z == 0)
 					{
@@ -278,7 +304,7 @@ void ALevelGenerator::BuildRoom(const FLevelRoom& Room, int32 StartX)
 				}
 				break;
 			case TEXT('~'):
-				SpawnPart<ACrumblingLedge>(Place, [TrapRate](ACrumblingLedge& Ledge) { Ledge.HoldTime /= TrapRate; });
+				SpawnPart<ACrumblingLedge>(Spot, [TrapRate](ACrumblingLedge& Ledge) { Ledge.HoldTime /= TrapRate; });
 				break;
 			case TEXT('M'):
 			case TEXT('L'):
@@ -291,14 +317,14 @@ void ALevelGenerator::BuildRoom(const FLevelRoom& Room, int32 StartX)
 				}
 				// It is two blocks wide, so its middle lies between them and it stops one short of the last arrow
 				const FVector Travel = bLift ? FVector(0.0f, 0.0f, Steps * TileSize) : FVector((Steps - 1) * TileSize, 0.0f, 0.0f);
-				SpawnPart<AMovingPlatform>(Place + FVector(TileSize / 2.0f, 0.0f, 0.0f), [&Travel](AMovingPlatform& Platform) { Platform.Travel = Travel; });
+				SpawnPart<AMovingPlatform>(Spot + FVector(TileSize / 2.0f, 0.0f, 0.0f), [&Travel](AMovingPlatform& Platform) { Platform.Travel = Travel; });
 				break;
 			}
 			case TEXT('^'):
 			case TEXT('t'):
 			{
 				const bool bComesAndGoes = Room.At(X, Z) == TEXT('t');
-				SpawnPart<ASpikes>(Place, [bComesAndGoes, Turn, TrapRate](ASpikes& Spikes)
+				SpawnPart<ASpikes>(Spot, [bComesAndGoes, Turn, TrapRate](ASpikes& Spikes)
 				{
 					Spikes.bComesAndGoes = bComesAndGoes;
 					Spikes.Clock = Turn;
@@ -307,7 +333,7 @@ void ALevelGenerator::BuildRoom(const FLevelRoom& Room, int32 StartX)
 				break;
 			}
 			case TEXT('f'):
-				SpawnPart<AFireJet>(Place, [Turn, TrapRate](AFireJet& Jet)
+				SpawnPart<AFireJet>(Spot, [Turn, TrapRate](AFireJet& Jet)
 				{
 					Jet.Clock = Turn;
 					Jet.RestTime /= TrapRate;
@@ -317,7 +343,7 @@ void ALevelGenerator::BuildRoom(const FLevelRoom& Room, int32 StartX)
 			{
 				// The blade's lowest point is just above the ground
 				const float Length = (Z - TopBelow(X, Z)) * TileSize - 145.0f;
-				SpawnPart<ASwingingBlade>(Place, [Length, Turn, TrapRate](ASwingingBlade& Blade)
+				SpawnPart<ASwingingBlade>(Spot, [Length, Turn, TrapRate](ASwingingBlade& Blade)
 				{
 					Blade.Length = Length;
 					Blade.Clock = Turn;
@@ -328,7 +354,7 @@ void ALevelGenerator::BuildRoom(const FLevelRoom& Room, int32 StartX)
 			case TEXT('k'):
 			{
 				const float Drop = (Z - TopBelow(X, Z)) * TileSize - 115.0f;
-				SpawnPart<AFallingWeight>(Place, [Drop, TrapRate](AFallingWeight& Weight)
+				SpawnPart<AFallingWeight>(Spot, [Drop, TrapRate](AFallingWeight& Weight)
 				{
 					Weight.Drop = Drop;
 					Weight.ShakeTime /= TrapRate;
@@ -336,16 +362,35 @@ void ALevelGenerator::BuildRoom(const FLevelRoom& Room, int32 StartX)
 				break;
 			}
 			case TEXT('b'):
-				SpawnTile(BreakableWallPrefab, Place, FName("Breakable"));
+				SpawnTile(BreakableWallPrefab, Spot, FName("Breakable"));
 				break;
 			case TEXT('c'):
-				SpawnTile(ChestPrefab, Place, FName("Chest"));
+				SpawnTile(ChestPrefab, Spot, FName("Chest"));
 				break;
 			case TEXT('p'):
-				SpawnTile(PotPrefab, Place, FName("Pot"));
+				SpawnTile(PotPrefab, Spot, FName("Pot"));
 				break;
 			case TEXT('e'):
-				SpawnEnemy(Place + FVector(0.0f, 0.0f, EnemyRise));
+				SpawnEnemy(Spot + FVector(0.0f, 0.0f, EnemyRise));
+				break;
+			case TEXT('s'):
+				SpawnPart<AHiddenSpring>(Spot, [](AHiddenSpring&) {});
+				break;
+			case TEXT('w'):
+				SpawnPart<ARainBowl>(Spot, [](ARainBowl&) {});
+				break;
+			case TEXT('d'):
+				SpawnPart<ADanceStone>(Spot, [](ADanceStone&) {});
+				break;
+			case TEXT('g'):
+				++GateLamps;
+				SpawnPart<AGateLamp>(Spot, [this](AGateLamp& Lamp) { Lamp.Gate = GateLamps; });
+				break;
+			case TEXT('r'):
+				if (AItemSpawner* Items = AItemSpawner::Get(GetWorld()))
+				{
+					Items->SpawnCoin(Spot);
+				}
 				break;
 			default:
 				break;
@@ -430,7 +475,7 @@ void ALevelGenerator::OnExitReached(UPrimitiveComponent* OverlappedComp, AActor*
 
 	if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
 	{
-		GM->CompleteLevel();
+		GM->ReachExit();
 	}
 }
 
@@ -463,15 +508,15 @@ AActor* ALevelGenerator::SpawnTile(TSubclassOf<AActor> Prefab, FVector Position,
 	if (!Prefab || !GetWorld())
 		return nullptr;
 
-	const FTransform Place(Position);
-	AActor* Tile = GetWorld()->SpawnActorDeferred<AActor>(Prefab, Place, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+	const FTransform Where(Position);
+	AActor* Tile = GetWorld()->SpawnActorDeferred<AActor>(Prefab, Where, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
 	if (ALevelTile* LevelTile = Cast<ALevelTile>(Tile))
 	{
-		LevelTile->Region = LevelRegions::Get(LevelIndex).Name; // before it picks its picture
+		LevelTile->Region = GetRegion().Name; // before it picks its picture
 	}
 	if (Tile)
 	{
-		Tile->FinishSpawning(Place);
+		Tile->FinishSpawning(Where);
 #if WITH_EDITOR
 		Tile->SetActorLabel(Tag.ToString());
 #endif
@@ -492,10 +537,10 @@ FVector ALevelGenerator::GetExitPosition() const
 
 bool ALevelGenerator::IsBossLevel() const
 {
-	return EnemyRoster::GetBoss(LevelIndex) != nullptr;
+	return Place == EClimbPlace::Level && EnemyRoster::GetBoss(LevelIndex) != nullptr;
 }
 
 FString ALevelGenerator::GetRegionTitle() const
 {
-	return LevelRegions::Get(LevelIndex).Title;
+	return GetRegion().Title;
 }

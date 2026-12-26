@@ -8,7 +8,7 @@ Each piece has its own melody, written for this game, in a raga (a South Indian 
 
 | File | Plays | Raga | Leads |
 |---|---|---|---|
-| Title | On the title screen | Amritavarshini, which is said to bring rain | Veena and flute |
+| Title | On the title screen, in the temple courtyard and in the Monsoon Sanctums | Amritavarshini, which is said to bring rain | Veena and flute |
 | Story | While the story scrolls | Amritavarshini | Veena and flute, slowly |
 | DryLands | Levels 1 to 10 | Hindolam | Veena, mridangam |
 | WaterCountry | Levels 11 to 20 | Suddha Dhanyasi | Veena and flute |

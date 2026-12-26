@@ -56,6 +56,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool bStorySeen = false;
 
+	// She has won the last level at least once
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool bReachedTheTop = false;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TArray<FSkillNodeData> Skills;
 

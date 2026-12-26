@@ -12,6 +12,24 @@ ALevelLoader::ALevelLoader()
 
 void ALevelLoader::LoadLevel(int32 Index)
 {
+	Load(EClimbPlace::Level, Index);
+}
+
+void ALevelLoader::LoadHub()
+{
+	Load(EClimbPlace::Courtyard, 0);
+}
+
+void ALevelLoader::LoadSanctum()
+{
+	if (const AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
+	{
+		Load(EClimbPlace::Sanctum, GM->CurrentLevelIndex);
+	}
+}
+
+void ALevelLoader::Load(EClimbPlace Place, int32 Index)
+{
 	if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
 	{
 		ALevelGenerator* Generator = Cast<ALevelGenerator>(UGameplayStatics::GetActorOfClass(GetWorld(), ALevelGenerator::StaticClass()));
@@ -23,7 +41,9 @@ void ALevelLoader::LoadLevel(int32 Index)
 
 		Index = FMath::Clamp(Index, 0, GM->TotalLevels - 1);
 		GM->CurrentLevelIndex = Index;
+		GM->EnterPlace(Place);
 		Generator->LevelIndex = Index;
+		Generator->Place = Place;
 
 		// Move her first: every level's exit is in the same place, and she may still be standing in it
 		AKaveriCharacter* Player = Cast<AKaveriCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0));
@@ -40,13 +60,8 @@ void ALevelLoader::LoadLevel(int32 Index)
 			Player->SetCameraBounds(Generator->GetLeftEdge(), Generator->GetRightEdge(), 0.5f * Generator->TileSize);
 		}
 
-		GM->SetGameState(EGameState::Playing);
+		GM->SetGameState(Place == EClimbPlace::Courtyard ? EGameState::Hub : EGameState::Playing);
 	}
-}
-
-void ALevelLoader::LoadHub()
-{
-	UGameplayStatics::OpenLevel(this, FName(*HubSceneName));
 }
 
 void ALevelLoader::NextLevel()

@@ -131,6 +131,9 @@ FName AKaveriMusicManager::GetWantedTrack() const
 	case EGameState::Victory:
 		return TEXT("Victory");
 	case EGameState::Playing:
+		if (GM->Place == EClimbPlace::Sanctum)
+			return TEXT("Title"); // the piece for rain, as calm as in the courtyard
+
 		for (TActorIterator<AKaveriBoss> It(GetWorld()); It; ++It)
 		{
 			if (It->IsFightActive())
