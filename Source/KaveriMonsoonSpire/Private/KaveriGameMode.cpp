@@ -9,9 +9,12 @@
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "TimerManager.h"
 
 FString AKaveriGameMode::SaveSlotName = TEXT("KaveriSave");
+bool AKaveriGameMode::bSkipTitle = FParse::Param(FCommandLine::Get(), TEXT("SkipTitle"));
 static const int32 SaveUserIndex = 0;
 
 AKaveriGameMode::AKaveriGameMode()
@@ -39,7 +42,7 @@ void AKaveriGameMode::BeginPlay()
 	if (bIsRetry || bBlank)
 	{
 		// Next tick, once everything else in the map has started
-		GetWorldTimerManager().SetTimerForNextTick(this, &AKaveriGameMode::StartLevel);
+		GetWorldTimerManager().SetTimerForNextTick(this, bIsRetry || bSkipTitle ? &AKaveriGameMode::StartLevel : &AKaveriGameMode::OpenTitle);
 	}
 }
 
@@ -190,13 +193,68 @@ void AKaveriGameMode::SetGameState(EGameState NewState)
 		if (AKaveriHUD* HUD = Cast<AKaveriHUD>(PC->GetHUD()))
 		{
 			HUD->ShowSkillTree(NewState == EGameState::SkillTree);
+			HUD->ShowTitle(NewState);
 		}
 	}
 }
 
 bool AKaveriGameMode::IsPausedState(EGameState State)
 {
-	return State == EGameState::Paused || State == EGameState::SkillTree;
+	return State == EGameState::Paused || State == EGameState::SkillTree || IsTitleState(State);
+}
+
+bool AKaveriGameMode::IsTitleState(EGameState State)
+{
+	return State == EGameState::Title || State == EGameState::Story;
+}
+
+void AKaveriGameMode::OpenTitle()
+{
+	SetGameState(EGameState::Title);
+}
+
+void AKaveriGameMode::BeginClimb()
+{
+	if (CurrentGameState != EGameState::Title)
+		return;
+
+	if (SaveData && !SaveData->bStorySeen)
+	{
+		bClimbAfterStory = true;
+		SetGameState(EGameState::Story);
+		return;
+	}
+	StartLevel();
+}
+
+void AKaveriGameMode::ReplayStory()
+{
+	if (CurrentGameState == EGameState::Title)
+	{
+		bClimbAfterStory = false;
+		SetGameState(EGameState::Story);
+	}
+}
+
+void AKaveriGameMode::EndStory()
+{
+	if (CurrentGameState != EGameState::Story)
+		return;
+
+	if (SaveData && !SaveData->bStorySeen)
+	{
+		SaveData->bStorySeen = true;
+		SaveProgress();
+	}
+
+	if (bClimbAfterStory)
+	{
+		StartLevel();
+	}
+	else
+	{
+		OpenTitle();
+	}
 }
 
 bool AKaveriGameMode::CanPause() const
@@ -207,6 +265,9 @@ bool AKaveriGameMode::CanPause() const
 
 void AKaveriGameMode::TogglePause()
 {
+	if (IsTitleState(CurrentGameState))
+		return;
+
 	if (IsPausedState(CurrentGameState))
 	{
 		SetGameState(StateBeforePause);

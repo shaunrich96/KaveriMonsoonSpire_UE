@@ -1,0 +1,111 @@
+{
+ "frames": {
+  "Title_Back": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 1920,
+    "h": 720
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1920,
+    "h": 720
+   },
+   "sourceSize": {
+    "w": 1920,
+    "h": 720
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Title_Ledge": {
+   "frame": {
+    "x": 2,
+    "y": 726,
+    "w": 1920,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1920,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 1920,
+    "h": 136
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Title_Story": {
+   "frame": {
+    "x": 2,
+    "y": 866,
+    "w": 1920,
+    "h": 720
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1920,
+    "h": 720
+   },
+   "sourceSize": {
+    "w": 1920,
+    "h": 720
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Title_Logo": {
+   "frame": {
+    "x": 2,
+    "y": 1590,
+    "w": 700,
+    "h": 264
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 700,
+    "h": 264
+   },
+   "sourceSize": {
+    "w": 700,
+    "h": 264
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  }
+ },
+ "meta": {
+  "app": "draw_title.py",
+  "image": "Title_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1924,
+   "h": 1856
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}

@@ -99,6 +99,7 @@ def main():
             books += 1
 
     sprites += len(import_sheet('UI/UI_Sheet.paper2dsprites', '/Game/UI/Screen'))
+    sprites += len(import_sheet('UI/Title_Sheet.paper2dsprites', '/Game/UI/Title'))
     found = import_sheet('UI/Pickup_Sheet.paper2dsprites', '/Game/UI/Pickups')
     sprites += len(found)
     for name, a in json.load(open(os.path.join(HERE, 'UI', 'UI_Animations.json'))).items():

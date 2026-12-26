@@ -84,6 +84,7 @@ namespace KaveriPlayTests
 	public:
 		explicit FPlay(FAutomationTestBase& InTest) : Test(InTest)
 		{
+			AKaveriGameMode::bSkipTitle = true; // only the test of the title screen wants it
 			// Unreal itself can log these when a map loads, before the new player controller has its input.
 			// Any other logged error still fails the test
 			for (const TCHAR* Message : {TEXT("[RemoveTagsFromInputMode] Null player input"), TEXT("[AppendTagsToInputMode] Null player input")})

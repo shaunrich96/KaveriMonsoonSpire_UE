@@ -15,7 +15,9 @@ enum class EGameState : uint8
 	SkillTree,
 	LevelEnd,
 	GameOver,
-	Victory
+	Victory,
+	Title, // the title screen, with the game stopped behind it
+	Story  // the scrolling story
 };
 
 class UKaveriSaveGame;
@@ -84,6 +86,24 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Game")
 	void SetGameState(EGameState NewState);
 
+	// Goes straight into level 1 instead of the title screen. The automatic tests set it, and so does -SkipTitle on the command line
+	static bool bSkipTitle;
+
+	// Leaves the title screen for level 1, by way of the story if this player has never seen it
+	UFUNCTION(BlueprintCallable, Category = "Game")
+	void BeginClimb();
+
+	// Shows the story from the title screen, and comes back to it
+	UFUNCTION(BlueprintCallable, Category = "Game")
+	void ReplayStory();
+
+	// The story has run out, or was skipped
+	UFUNCTION(BlueprintCallable, Category = "Game")
+	void EndStory();
+
+	// The title screen or the story covers the game
+	static bool IsTitleState(EGameState State);
+
 	// Pauses, or goes back to what was happening before. Also closes the skill tree
 	UFUNCTION(BlueprintCallable, Category = "Game")
 	void TogglePause();
@@ -144,6 +164,7 @@ private:
 
 	bool bIsRetry = false;
 	bool bReloadRequested = false;
+	bool bClimbAfterStory = false;
 	float GameOverTime = 0.0f;
 	float WinTime = 0.0f;
 	EGameState StateBeforePause = EGameState::Playing;
@@ -158,5 +179,6 @@ private:
 	void FurnishBlankMap();
 
 	void ReloadMap(int32 LevelIndex);
+	void OpenTitle();
 	void StartLevel();
 };

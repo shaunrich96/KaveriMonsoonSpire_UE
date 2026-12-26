@@ -93,4 +93,68 @@ bool FKaveriBossBarTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriTitleTest, "Kaveri.Play.TitleAndStory", KaveriPlayTests::Flags)
+bool FKaveriTitleTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	const auto Is = [](EGameState State) { return [State]() { return FPlay::Game()->CurrentGameState == State; }; };
+	const auto Choice = []() { return Cast<AKaveriHUD>(FPlay::Controller()->GetHUD())->GetMenuChoice(); };
+	const auto OpenGame = [P]()
+	{
+		P->ExpectNewMap();
+		P->Do([]() { UGameplayStatics::OpenLevel(FPlay::World(), TEXT("/Engine/Maps/Entry")); });
+		P->UntilNewMap();
+	};
+
+	P->Start(); // with an empty save
+	P->Do([]() { AKaveriGameMode::bSkipTitle = false; });
+	OpenGame();
+	P->Until(TEXT("the game opens on the title screen"), 1.0f, Is(EGameState::Title));
+	P->Do([this]() { TestTrue(TEXT("The game stands still behind it"), FPlay::World()->IsPaused()); });
+	P->Tap(EKeys::Escape);
+	P->Tap(EKeys::T);
+	P->Do([this, Is]() { TestTrue(TEXT("Pause and the skill tree don't open from it"), Is(EGameState::Title)()); });
+
+	// The story from the menu comes back to the menu
+	P->Tap(EKeys::W);
+	P->Do([this, Choice]() { TestEqual(TEXT("Up from the first line goes to the last"), Choice(), 2); });
+	P->Tap(EKeys::S);
+	P->Tap(EKeys::Down);
+	P->Do([this, Choice]() { TestEqual(TEXT("Down picks the story"), Choice(), 1); });
+	P->Tap(EKeys::Enter);
+	P->Until(TEXT("the story starts"), 0.5f, Is(EGameState::Story));
+	P->Tap(EKeys::SpaceBar);
+	P->Until(TEXT("jump skips it, back to the title screen"), 0.5f, Is(EGameState::Title));
+
+	// Seen once, so the climb starts at once
+	P->Tap(EKeys::W);
+	P->Tap(EKeys::SpaceBar);
+	P->Until(TEXT("the climb begins"), 0.5f, Is(EGameState::Playing));
+	P->Do([this]()
+	{
+		TestFalse(TEXT("The game runs"), FPlay::World()->IsPaused());
+		TestEqual(TEXT("It begins at level 1"), FPlay::Game()->CurrentLevelIndex, 0);
+	});
+	P->Until(TEXT("Kaveri stands in the level"), 3.0f, []() { return FPlay::OnGround(); });
+	P->Tap(EKeys::SpaceBar);
+	P->Until(TEXT("the keys are hers again"), 0.5f, []() { return !FPlay::OnGround(); });
+
+	// A new player sees the story first, to its end
+	P->Do([]() { AKaveriGameMode::bSkipTitle = true; });
+	P->Start();
+	P->Do([]() { AKaveriGameMode::bSkipTitle = false; });
+	OpenGame();
+	P->Tap(EKeys::SpaceBar);
+	P->Until(TEXT("the first climb starts with the story"), 0.5f, Is(EGameState::Story));
+	P->Do([this]()
+	{
+		const float Length = Cast<AKaveriHUD>(FPlay::Controller()->GetHUD())->GetStoryLength();
+		TestTrue(FString::Printf(TEXT("The story takes one to two minutes (%.0f seconds)"), Length), Length > 60.0f && Length < 120.0f);
+	});
+	P->Until(TEXT("it ends by itself in level 1"), 125.0f, Is(EGameState::Playing));
+	P->Do([]() { AKaveriGameMode::bSkipTitle = true; });
+	P->Finish();
+	return true;
+}
+
 #endif // WITH_DEV_AUTOMATION_TESTS

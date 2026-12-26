@@ -20,6 +20,7 @@ namespace KaveriUIArt
 	// Null until Art/import_to_unreal.py has been run. Screen pieces are "Portrait" and so on, pickups "Icon_Shield"
 	UPaperSprite* LoadPiece(const FString& Name);
 	UPaperSprite* LoadPickup(const FString& Name);
+	UPaperSprite* LoadTitle(const FString& Name); // "Back", "Ledge", "Story" and "Logo"
 
 	// For widgets. Border is how much of each side keeps its shape when the picture is stretched, from 0 to 0.5
 	FSlateBrush Brush(UPaperSprite* Sprite, const FVector2D& Size, float Border = 0.0f);
