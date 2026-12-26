@@ -10,7 +10,7 @@ MUD = ramp('6c3050 a84c4c d8785c f4a878 ffd8a4')
 WATER = ramp('2c6c94 389ca8 6cc8b0 b8e8b0 fcf8c8')
 SKY = ramp('58b8c8 7cc8c4 a4d8bc c8e4b4 e8ecac fcec a4'.replace('ec a4', 'eca4') + ' ffdc90 ffc880')
 CLOUD = ramp('e8dca4 fcf0b8 fffad8 ffffff')
-STYLE = dict(ink=INK, kind='earth', grass=ramp('2c6c54 40a048 84d040 ccf050 f8ff94'), top=STRAW, body=[ramp('8c4c50 c8845c e4ac74'), ramp('6c3c54 a0645c c0845c'), ramp('4c2c50 74485c 905c5c'), ramp('301c44 4c2c50 603c54')], trim=ramp('6c3c50 a86848 dca048 f8d068 fff4a8'), wood=TRUNK, cloths=(STRAW, [STRAW[0], STRAW[1], STRAW[1], STRAW[2]]), spike=ramp('74883c a8b448 dcdc6c fcf8a8 ffffe0'), crusher=coconuts, mote=rgb('fff8b0'))
+STYLE = dict(ink=INK, kind='earth', grass=ramp('2c6850 3c9048 70b448 acd05c dcec98'), top=STRAW, body=[ramp('8c4c50 b47858 cc9870'), ramp('6c3c54 945c58 ac7458'), ramp('4c2c50 74485c 905c5c'), ramp('301c44 4c2c50 603c54')], trim=ramp('6c3c50 a86848 dca048 f8d068 fff4a8'), wood=TRUNK, cloths=(STRAW, [STRAW[0], STRAW[1], STRAW[1], STRAW[2]]), spike=ramp('74883c a8b448 dcdc6c fcf8a8 ffffe0'), crusher=coconuts, mote=rgb('fff8b0'))
 
 def hut(w):
     """Mud walls, a verandah on round posts, and a deep roof of palm thatch"""
@@ -52,7 +52,7 @@ def near():
     for x, t in ((62, hut(108)), (590, hut(124)), (412, net())): a.put(t, x, base + 1 - t.h)
     for x, t in ((14, hibiscus(1)), (206, nuts()), (258, hibiscus(2)), (296, jar('big', CLAY)), (340, banana(44)), (500, hibiscus(3)), (548, nuts()), (764, hibiscus(5)), (736, jar('big', CLAY)), (246, fern(LEAF, 40, 22)), (478, fern(LEAF, 40, 20)), (190, jar('round', CLAY))): a.put(t, x, base + 5 - t.h, wrap=True)
     for i in range(16): t = tuft(LEAF, 5, 9, i); a.put(t, i * 52 + i * 13 % 21, base + 7 - t.h, wrap=True)
-    return behind(a, '8c7c64', .78, .17, .12)
+    return behind(a, '806c70', .72, .20, .16)
 
 def mid():
     a = Art(396, 156); water(a, 112, 30, WATER, 2)
@@ -61,7 +61,7 @@ def mid():
     b = boat(); a.put(b, 120, 134 - b.h); h = hut(104); a.put(h, 262, 116 - h.h, wrap=True)
     a.rect(0, 140, 396, 16, LEAF[1]); a.rect(0, 139, 396, 1, LEAF[3])
     for i in range(16): t = tuft(LEAF, 6, 12, i, None); a.put(t, i * 25, 132)
-    return hazy(a, 'e0cc88', .56, .42)
+    return hazy(a, 'd0bc94', .50, .44)
 
 def far():
     a = sky(SKY, (92, 118, 142, 164, 184, 202, 218)); foot = 245; a.disc(350, 196, 40, rgb('ffecac')); a.disc(350, 196, 32, rgb('fffce0'))

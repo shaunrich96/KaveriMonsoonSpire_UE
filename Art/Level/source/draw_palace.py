@@ -7,7 +7,7 @@ REDS = ramp('5c1448 98204c d03c4c f46c58 ffb48c')
 LEAF = ramp('1c4c60 208064 44b450 9ce050 f0fc88')
 SKY = ramp('2874d0 3c90dc 58ace4 7cc4e8 a4dcec ccf0ec ecfce8 fffcdc')
 CLOUD = ramp('b0dcf0 dcf4f8 fcffff ffffff')
-STYLE = dict(ink=INK, top=ramp('b06c74 dca088 f8dcb8 fff4dc ffffff'), body=[ramp('781848 b42c50 d84c58'), ramp('581444 8c2450 a83450'), ramp('3c143c 641c4c 80284c'), ramp('240c30 38143c 501c44')], trim=GOLD, wood=ramp('781848 b42c50 e8485c f88068 ffd0a0'), cloths=(RED, SPICE[1]), mote=rgb('ff90b4'))
+STYLE = dict(ink=INK, top=ramp('b06c74 dca088 f8dcb8 fff4dc ffffff'), body=[ramp('682044 983850 b45460'), ramp('501c44 78304c 90404c'), ramp('3c143c 641c4c 80284c'), ramp('240c30 38143c 501c44')], trim=GOLD, wood=ramp('781848 b42c50 e8485c f88068 ffd0a0'), cloths=(RED, SPICE[1]), mote=rgb('ff90b4'))
 
 def round_pillar(h):
     """A polished pillar that swells a little, on a black foot, with gilded bands and a lotus on top"""
@@ -45,7 +45,7 @@ def near():
     s = swing(); a.put(s, 378, base - 164)
     for x in lot: p = round_pillar(base); a.put(p, x, 0, wrap=True)
     for i, (x, t) in enumerate(((60, planter(1)), (118, planter(2, SPICE[1])), (226, standing_lamp(62)), (270, jar('big', GOLD)), (292, jar('tall', GOLD)), (560, planter(3)), (612, planter(4, SPICE[1])), (728, standing_lamp(62)), (764, planter(5, RED)))): a.put(t, x, base + 2 - t.h)
-    return behind(a, '9478b8', .80, .16, .12)
+    return behind(a, '8470a4', .75, .18, .14)
 
 def mid():
     a = Art(396, 156); w = 396                                             # the wing across the court: two storeys, deep roofs, wooden pillars

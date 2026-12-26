@@ -13,7 +13,7 @@ A block is 100 x 100 units and 25 x 25 drawn pixels: every pixel is drawn as a s
 | Ledge1-2 | Platforms in the air |
 | Pit, Spikes | The back wall of a pit, and spikes in pits and on the floor |
 | Blade, Chain | The swinging blade and a link of its chain |
-| Crusher | The weight that falls: a crate of coconuts in the grove, a book press in the library, a studded block elsewhere. Its top is flat, because she can stand on it |
+| Crusher | The weight that falls: a crate of coconuts in the grove, a studded block elsewhere. Its top is flat, because she can stand on it |
 | Jet, Flame1-4 | The nozzle of a fire jet and its flame |
 | Raft, Crumble | Moving platforms and crumbling ledges |
 | Mote | The speck that drifts through the air: rain, petals, dust, sparks |
