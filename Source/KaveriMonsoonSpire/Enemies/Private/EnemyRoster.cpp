@@ -20,10 +20,10 @@ const TArray<EEnemyType>& EnemyRoster::GetEnemies(int32 LevelIndex)
 	};
 	// Later groups, from the mildest to the toughest: a group's first levels use only the first ones
 	static const TArray<EEnemyType> LaterGroups[] = {
-		{ E::Crab, E::Naga, E::Kingfisher },
-		{ E::Cobra, E::Boar, E::Churel },
-		{ E::Drummer, E::Yali, E::Kuttichathan },
-		{ E::Moth, E::Puppet, E::Raktabija }
+		{ E::JalaPishacha, E::Naga, E::Gandabherunda },
+		{ E::Nagini, E::Mahisha, E::Churel },
+		{ E::Bhuta, E::Yali, E::Kuttichathan },
+		{ E::Nishachara, E::Maricha, E::Raktabija }
 	};
 	const int32 Group = FMath::Max(LevelIndex, 0) / LevelsPerGroup;
 	return Group == 0 ? FirstLevels[FMath::Max(LevelIndex, 0)] : LaterGroups[(Group - 1) % UE_ARRAY_COUNT(LaterGroups)];
@@ -47,9 +47,9 @@ TSubclassOf<ACharacter> EnemyRoster::GetBoss(int32 LevelIndex)
 
 	switch ((Group - 1) % 4)
 	{
-	case 0: return InGroup == 5 ? AOldMudjaw::StaticClass() : InGroup == 10 ? AMakara::StaticClass() : nullptr;
-	case 1: return InGroup == 5 ? AVetala::StaticClass() : InGroup == 10 ? ABanyanMother::StaticClass() : nullptr;
-	case 2: return InGroup == 5 ? AFestivalChariot::StaticClass() : InGroup == 10 ? ABronzeYali::StaticClass() : nullptr;
-	default: return InGroup == 5 ? APuppetMaster::StaticClass() : InGroup == 10 ? AVritra::StaticClass() : nullptr;
+	case 0: return InGroup == 5 ? ANakra::StaticClass() : InGroup == 10 ? AMakara::StaticClass() : nullptr;
+	case 1: return InGroup == 5 ? AVetala::StaticClass() : InGroup == 10 ? ABrahmarakshasa::StaticClass() : nullptr;
+	case 2: return InGroup == 5 ? AKabandha::StaticClass() : InGroup == 10 ? AMahaYali::StaticClass() : nullptr;
+	default: return InGroup == 5 ? AMayasura::StaticClass() : InGroup == 10 ? AVritra::StaticClass() : nullptr;
 	}
 }

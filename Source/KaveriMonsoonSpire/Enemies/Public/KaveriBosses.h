@@ -44,14 +44,14 @@ public:
 	ADroughtAsura();
 };
 
-// Level 15. A crocodile that runs across the arena and spits fans of bubbles
+// Level 15. The river's crocodile. Runs across the arena and spits fans of bubbles
 UCLASS()
-class KAVERIMONSOONSPIRE_API AOldMudjaw : public AKaveriBoss
+class KAVERIMONSOONSPIRE_API ANakra : public AKaveriBoss
 {
 	GENERATED_BODY()
 
 public:
-	AOldMudjaw();
+	ANakra();
 };
 
 // Level 20. The river beast. Rows of water, floor springs and a long charge
@@ -64,7 +64,7 @@ public:
 	AMakara();
 };
 
-// Level 25. A spirit that hangs upside down in burial trees, vanishes and calls ghosts
+// Level 25. A spirit that hangs upside down in burial trees. Vanishes, and calls Churels
 UCLASS()
 class KAVERIMONSOONSPIRE_API AVetala : public AKaveriBoss
 {
@@ -74,47 +74,47 @@ public:
 	AVetala();
 };
 
-// Level 30. Rooted to her place. Her roots come up under Kaveri, and figs rain down
+// Level 30. A scholar's ghost, bound to a banyan. Its roots come up under Kaveri, and figs rain down
 UCLASS()
-class KAVERIMONSOONSPIRE_API ABanyanMother : public AKaveriBoss
+class KAVERIMONSOONSPIRE_API ABrahmarakshasa : public AKaveriBoss
 {
 	GENERATED_BODY()
 
 public:
-	ABanyanMother();
+	ABrahmarakshasa();
 };
 
-// Level 35. A temple chariot that rolled away on its own. Charges, wheels and fire
+// Level 35. A headless giant with his face in his belly. Charges, waves and fire
 UCLASS()
-class KAVERIMONSOONSPIRE_API AFestivalChariot : public AKaveriBoss
+class KAVERIMONSOONSPIRE_API AKabandha : public AKaveriBoss
 {
 	GENERATED_BODY()
 
 public:
-	AFestivalChariot();
+	AKabandha();
 };
 
-// Level 40. A bronze lion that leaps and shakes the floor where it lands
+// Level 40. The greatest of the pillar lions. Leaps, and shakes the floor where it lands
 UCLASS()
-class KAVERIMONSOONSPIRE_API ABronzeYali : public AKaveriBoss
+class KAVERIMONSOONSPIRE_API AMahaYali : public AKaveriBoss
 {
 	GENERATED_BODY()
 
 public:
-	ABronzeYali();
+	AMahaYali();
 };
 
-// Level 45. Throws knives in rows, and pulls puppets out of the shadows to help
+// Level 45. The builder of illusions. Throws knives in rows, and calls Marichas
 UCLASS()
-class KAVERIMONSOONSPIRE_API APuppetMaster : public AKaveriBoss
+class KAVERIMONSOONSPIRE_API AMayasura : public AKaveriBoss
 {
 	GENERATED_BODY()
 
 public:
-	APuppetMaster();
+	AMayasura();
 };
 
-// Level 50. The last one. Uses what the others know
+// Level 50. The serpent of drought, and the last one. Uses what the others know
 UCLASS()
 class KAVERIMONSOONSPIRE_API AVritra : public AKaveriBoss
 {

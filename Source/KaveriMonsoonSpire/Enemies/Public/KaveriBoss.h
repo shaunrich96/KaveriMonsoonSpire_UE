@@ -165,7 +165,7 @@ public:
 
 	// Who comes to help in a Summon
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
-	EEnemyType SummonType = EEnemyType::Puppet;
+	EEnemyType SummonType = EEnemyType::Maricha;
 
 	// The colors of the plain shots that stand in for missing art, taken in turn
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")

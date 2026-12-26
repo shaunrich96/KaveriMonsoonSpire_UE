@@ -325,8 +325,8 @@ class Archivist(Boss, be.Spirit):
 
 ALL = {b.name: b for b in (Yaksha, Archivist, Warden, Asura)}
 
-def pack(boss, order, ims, cols=10):
-    name = boss.name; w, h = ims[0].size; rows = -(-len(ims) // cols); big = Image.new('RGBA', (w * cols, h * rows)); frames = {}
+def pack(boss, order, ims, cols=10):         # no wider than Unreal's largest texture
+    name = boss.name; w, h = ims[0].size; cols = min(cols, 8192 // w); rows = -(-len(ims) // cols); big = Image.new('RGBA', (w * cols, h * rows)); frames = {}
     piv = {'x': boss.pivot[0] / w, 'y': boss.pivot[1] / h}; size = {'w': w, 'h': h}
     for k, ((a, i), im) in enumerate(zip(order, ims)):
         x, y = k % cols * w, k // cols * h; big.paste(im, (x, y))

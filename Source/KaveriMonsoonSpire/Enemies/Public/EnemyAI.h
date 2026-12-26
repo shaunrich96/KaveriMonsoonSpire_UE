@@ -119,17 +119,17 @@ private:
 	bool HasFloorAt(float X, float Z) const;
 	void HurtOnTouch();
 
-	void CrabBehavior();
+	void JalaPishachaBehavior();
 	void NagaBehavior();
-	void KingfisherBehavior();
-	void CobraBehavior();
-	void BoarBehavior();
+	void GandabherundaBehavior();
+	void NaginiBehavior();
+	void MahishaBehavior();
 	void ChurelBehavior();
-	void DrummerBehavior();
+	void BhutaBehavior();
 	void LeaperBehavior();
 	void KuttichathanBehavior();
-	void MothBehavior();
-	void PuppetBehavior();
+	void NishacharaBehavior();
+	void MarichaBehavior();
 	void RaktabijaBehavior();
 	void LeapAtHer();
 	void Burst();

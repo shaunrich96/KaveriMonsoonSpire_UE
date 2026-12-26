@@ -175,59 +175,17 @@
    }
   }
  },
- "Vritra": {
+ "Nakra": {
   "cell": [
-   740,
-   535
+   983,
+   327
   ],
   "pivot_px": [
-   343,
-   508
+   482,
+   287
   ],
-  "height": 470,
+  "height": 235,
   "hover": 0,
-  "animations": {
-   "Idle": {
-    "frames": 12,
-    "fps": 15,
-    "loop": true
-   },
-   "Strike": {
-    "frames": 14,
-    "fps": 15,
-    "loop": false
-   },
-   "Slam": {
-    "frames": 14,
-    "fps": 15,
-    "loop": false
-   },
-   "Cast": {
-    "frames": 14,
-    "fps": 15,
-    "loop": false
-   },
-   "Rage": {
-    "frames": 8,
-    "fps": 15,
-    "loop": true
-   },
-   "Defeat": {
-    "frames": 12,
-    "fps": 15,
-    "loop": false
-   }
-  }
- },
- "Crocodile": {
-  "cell": [
-   732,
-   363
-  ],
-  "pivot_px": [
-   366,
-   333
-  ],
   "animations": {
    "Idle": {
     "frames": 12,
@@ -263,13 +221,15 @@
  },
  "Makara": {
   "cell": [
-   621,
-   495
+   883,
+   494
   ],
   "pivot_px": [
-   315,
-   474
+   422,
+   462
   ],
+  "height": 400,
+  "hover": 0,
   "animations": {
    "Idle": {
     "frames": 12,
@@ -305,13 +265,15 @@
  },
  "Vetala": {
   "cell": [
-   453,
-   552
+   801,
+   648
   ],
   "pivot_px": [
-   237,
-   546
+   336,
+   608
   ],
+  "height": 330,
+  "hover": 20,
   "animations": {
    "Idle": {
     "frames": 12,
@@ -345,15 +307,17 @@
    }
   }
  },
- "Banyan": {
+ "Brahmarakshasa": {
   "cell": [
-   690,
-   603
+   894,
+   683
   ],
   "pivot_px": [
-   345,
-   576
+   457,
+   642
   ],
+  "height": 440,
+  "hover": 0,
   "animations": {
    "Idle": {
     "frames": 12,
@@ -387,15 +351,17 @@
    }
   }
  },
- "Chariot": {
+ "Kabandha": {
   "cell": [
-   507,
-   594
+   739,
+   621
   ],
   "pivot_px": [
-   276,
-   564
+   404,
+   535
   ],
+  "height": 400,
+  "hover": 0,
   "animations": {
    "Idle": {
     "frames": 12,
@@ -429,15 +395,17 @@
    }
   }
  },
- "BronzeYali": {
+ "MahaYali": {
   "cell": [
-   579,
-   411
+   623,
+   468
   ],
   "pivot_px": [
-   276,
-   402
+   340,
+   435
   ],
+  "height": 330,
+  "hover": 0,
   "animations": {
    "Idle": {
     "frames": 12,
@@ -471,15 +439,61 @@
    }
   }
  },
- "Puppeteer": {
+ "Mayasura": {
   "cell": [
-   717,
-   507
+   537,
+   584
   ],
   "pivot_px": [
-   357,
-   477
+   299,
+   553
   ],
+  "height": 400,
+  "hover": 30,
+  "animations": {
+   "Idle": {
+    "frames": 12,
+    "fps": 15,
+    "loop": true
+   },
+   "Strike": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Slam": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Cast": {
+    "frames": 14,
+    "fps": 15,
+    "loop": false
+   },
+   "Rage": {
+    "frames": 8,
+    "fps": 15,
+    "loop": true
+   },
+   "Defeat": {
+    "frames": 12,
+    "fps": 15,
+    "loop": false
+   }
+  }
+ },
+ "Vritra": {
+  "cell": [
+   808,
+   536
+  ],
+  "pivot_px": [
+   330,
+   508
+  ],
+  "height": 470,
+  "hover": 0,
   "animations": {
    "Idle": {
     "frames": 12,

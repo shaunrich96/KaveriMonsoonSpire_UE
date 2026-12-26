@@ -1,0 +1,1359 @@
+{
+ "frames": {
+  "Mahisha_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Idle_01": {
+   "frame": {
+    "x": 495,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Idle_02": {
+   "frame": {
+    "x": 990,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Idle_03": {
+   "frame": {
+    "x": 1485,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Idle_04": {
+   "frame": {
+    "x": 1980,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Idle_05": {
+   "frame": {
+    "x": 2475,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Idle_06": {
+   "frame": {
+    "x": 2970,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Idle_07": {
+   "frame": {
+    "x": 3465,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Idle_08": {
+   "frame": {
+    "x": 3960,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Idle_09": {
+   "frame": {
+    "x": 4455,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Idle_10": {
+   "frame": {
+    "x": 0,
+    "y": 510,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Idle_11": {
+   "frame": {
+    "x": 495,
+    "y": 510,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Move_00": {
+   "frame": {
+    "x": 990,
+    "y": 510,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Move_01": {
+   "frame": {
+    "x": 1485,
+    "y": 510,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Move_02": {
+   "frame": {
+    "x": 1980,
+    "y": 510,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Move_03": {
+   "frame": {
+    "x": 2475,
+    "y": 510,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Move_04": {
+   "frame": {
+    "x": 2970,
+    "y": 510,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Move_05": {
+   "frame": {
+    "x": 3465,
+    "y": 510,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Move_06": {
+   "frame": {
+    "x": 3960,
+    "y": 510,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Move_07": {
+   "frame": {
+    "x": 4455,
+    "y": 510,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Move_08": {
+   "frame": {
+    "x": 0,
+    "y": 1020,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Move_09": {
+   "frame": {
+    "x": 495,
+    "y": 1020,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Move_10": {
+   "frame": {
+    "x": 990,
+    "y": 1020,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Move_11": {
+   "frame": {
+    "x": 1485,
+    "y": 1020,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Move_12": {
+   "frame": {
+    "x": 1980,
+    "y": 1020,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Move_13": {
+   "frame": {
+    "x": 2475,
+    "y": 1020,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Attack_00": {
+   "frame": {
+    "x": 2970,
+    "y": 1020,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Attack_01": {
+   "frame": {
+    "x": 3465,
+    "y": 1020,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Attack_02": {
+   "frame": {
+    "x": 3960,
+    "y": 1020,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Attack_03": {
+   "frame": {
+    "x": 4455,
+    "y": 1020,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Attack_04": {
+   "frame": {
+    "x": 0,
+    "y": 1530,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Attack_05": {
+   "frame": {
+    "x": 495,
+    "y": 1530,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Attack_06": {
+   "frame": {
+    "x": 990,
+    "y": 1530,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Attack_07": {
+   "frame": {
+    "x": 1485,
+    "y": 1530,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Attack_08": {
+   "frame": {
+    "x": 1980,
+    "y": 1530,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Attack_09": {
+   "frame": {
+    "x": 2475,
+    "y": 1530,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Attack_10": {
+   "frame": {
+    "x": 2970,
+    "y": 1530,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Attack_11": {
+   "frame": {
+    "x": 3465,
+    "y": 1530,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Attack_12": {
+   "frame": {
+    "x": 3960,
+    "y": 1530,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Attack_13": {
+   "frame": {
+    "x": 4455,
+    "y": 1530,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Hit_00": {
+   "frame": {
+    "x": 0,
+    "y": 2040,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Hit_01": {
+   "frame": {
+    "x": 495,
+    "y": 2040,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Hit_02": {
+   "frame": {
+    "x": 990,
+    "y": 2040,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Hit_03": {
+   "frame": {
+    "x": 1485,
+    "y": 2040,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Hit_04": {
+   "frame": {
+    "x": 1980,
+    "y": 2040,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Defeat_00": {
+   "frame": {
+    "x": 2475,
+    "y": 2040,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Defeat_01": {
+   "frame": {
+    "x": 2970,
+    "y": 2040,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Defeat_02": {
+   "frame": {
+    "x": 3465,
+    "y": 2040,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Defeat_03": {
+   "frame": {
+    "x": 3960,
+    "y": 2040,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Defeat_04": {
+   "frame": {
+    "x": 4455,
+    "y": 2040,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Defeat_05": {
+   "frame": {
+    "x": 0,
+    "y": 2550,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Defeat_06": {
+   "frame": {
+    "x": 495,
+    "y": 2550,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Defeat_07": {
+   "frame": {
+    "x": 990,
+    "y": 2550,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Defeat_08": {
+   "frame": {
+    "x": 1485,
+    "y": 2550,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Defeat_09": {
+   "frame": {
+    "x": 1980,
+    "y": 2550,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  },
+  "Mahisha_Defeat_10": {
+   "frame": {
+    "x": 2475,
+    "y": 2550,
+    "w": 495,
+    "h": 510
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 495,
+    "h": 510
+   },
+   "sourceSize": {
+    "w": 495,
+    "h": 510
+   },
+   "pivot": {
+    "x": 0.6212121212121212,
+    "y": 0.9647058823529412
+   }
+  }
+ },
+ "meta": {
+  "app": "build_enemies.py",
+  "image": "Mahisha_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 4950,
+   "h": 3060
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}

@@ -1,0 +1,927 @@
+{
+ "frames": {
+  "Nishachara_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Idle_01": {
+   "frame": {
+    "x": 510,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Idle_02": {
+   "frame": {
+    "x": 1020,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Idle_03": {
+   "frame": {
+    "x": 1530,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Idle_04": {
+   "frame": {
+    "x": 2040,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Idle_05": {
+   "frame": {
+    "x": 2550,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Idle_06": {
+   "frame": {
+    "x": 3060,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Idle_07": {
+   "frame": {
+    "x": 3570,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Idle_08": {
+   "frame": {
+    "x": 4080,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Idle_09": {
+   "frame": {
+    "x": 4590,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Attack_00": {
+   "frame": {
+    "x": 0,
+    "y": 450,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Attack_01": {
+   "frame": {
+    "x": 510,
+    "y": 450,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Attack_02": {
+   "frame": {
+    "x": 1020,
+    "y": 450,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Attack_03": {
+   "frame": {
+    "x": 1530,
+    "y": 450,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Attack_04": {
+   "frame": {
+    "x": 2040,
+    "y": 450,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Attack_05": {
+   "frame": {
+    "x": 2550,
+    "y": 450,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Attack_06": {
+   "frame": {
+    "x": 3060,
+    "y": 450,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Attack_07": {
+   "frame": {
+    "x": 3570,
+    "y": 450,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Attack_08": {
+   "frame": {
+    "x": 4080,
+    "y": 450,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Attack_09": {
+   "frame": {
+    "x": 4590,
+    "y": 450,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Attack_10": {
+   "frame": {
+    "x": 0,
+    "y": 900,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Attack_11": {
+   "frame": {
+    "x": 510,
+    "y": 900,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Attack_12": {
+   "frame": {
+    "x": 1020,
+    "y": 900,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Attack_13": {
+   "frame": {
+    "x": 1530,
+    "y": 900,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Hit_00": {
+   "frame": {
+    "x": 2040,
+    "y": 900,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Hit_01": {
+   "frame": {
+    "x": 2550,
+    "y": 900,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Hit_02": {
+   "frame": {
+    "x": 3060,
+    "y": 900,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Hit_03": {
+   "frame": {
+    "x": 3570,
+    "y": 900,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Hit_04": {
+   "frame": {
+    "x": 4080,
+    "y": 900,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Defeat_00": {
+   "frame": {
+    "x": 4590,
+    "y": 900,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Defeat_01": {
+   "frame": {
+    "x": 0,
+    "y": 1350,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Defeat_02": {
+   "frame": {
+    "x": 510,
+    "y": 1350,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Defeat_03": {
+   "frame": {
+    "x": 1020,
+    "y": 1350,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Defeat_04": {
+   "frame": {
+    "x": 1530,
+    "y": 1350,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Defeat_05": {
+   "frame": {
+    "x": 2040,
+    "y": 1350,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Defeat_06": {
+   "frame": {
+    "x": 2550,
+    "y": 1350,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Defeat_07": {
+   "frame": {
+    "x": 3060,
+    "y": 1350,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  },
+  "Nishachara_Defeat_08": {
+   "frame": {
+    "x": 3570,
+    "y": 1350,
+    "w": 510,
+    "h": 450
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 510,
+    "h": 450
+   },
+   "sourceSize": {
+    "w": 510,
+    "h": 450
+   },
+   "pivot": {
+    "x": 0.38235294117647056,
+    "y": 0.7166666666666667
+   }
+  }
+ },
+ "meta": {
+  "app": "build_enemies.py",
+  "image": "Nishachara_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 5100,
+   "h": 1800
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}

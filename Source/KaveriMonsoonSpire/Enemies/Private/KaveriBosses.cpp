@@ -124,16 +124,15 @@ ADroughtAsura::ADroughtAsura()
 	EnragedAttacks = { Shots(TEXT("Wheel"), 2.1f, 14, 420.0f, 8, 0.26f, -8.0f), Hit(TEXT("TeleportStrike"), 1.3f, 360.0f), Shots(TEXT("MeteorRain"), 1.8f, 11, 580.0f, 3, 0.6f), Hit(TEXT("GroundSlam"), 1.3f, 520.0f), Shots(TEXT("GroundWave"), 1.8f, 1, 700.0f, 5, 0.6f) };
 }
 
-// ---- Levels 11 to 50. Their drawings are at their real size
+// ---- Levels 11 to 50
 
-AOldMudjaw::AOldMudjaw()
+ANakra::ANakra()
 {
-	ArtName = TEXT("Crocodile");
-	SpritePixelScale = 1.0f;
-	BossName = TEXT("Old Mudjaw");
+	ArtName = TEXT("Nakra");
+	BossName = TEXT("Nakra");
 	BossTitle = TEXT("Who Drank the Ferry Landing");
 	BossLevel = 15;
-	SetBody(this, 80.0f, 80.0f);
+	SetBody(this, 84.0f, 84.0f);
 	MaxHealth = CurrentHealth = 200;
 	bCanTeleport = false;
 	MoveSpeed = 210.0f;
@@ -149,11 +148,10 @@ AOldMudjaw::AOldMudjaw()
 AMakara::AMakara()
 {
 	ArtName = TEXT("Makara");
-	SpritePixelScale = 1.0f;
 	BossName = TEXT("Makara");
 	BossTitle = TEXT("The River That Turned Back");
 	BossLevel = 20;
-	SetBody(this, 90.0f, 190.0f);
+	SetBody(this, 100.0f, 180.0f);
 	MaxHealth = CurrentHealth = 240;
 	bCanTeleport = false;
 	MoveSpeed = 190.0f;
@@ -170,7 +168,6 @@ AMakara::AMakara()
 AVetala::AVetala()
 {
 	ArtName = TEXT("Vetala");
-	SpritePixelScale = 1.0f;
 	BossName = TEXT("Vetala");
 	BossTitle = TEXT("Asker of the Last Riddle");
 	BossLevel = 25;
@@ -187,17 +184,16 @@ AVetala::AVetala()
 	EnragedAttacks = { Hit(TEXT("TeleportStrike"), 1.2f, 310.0f), Shots(TEXT("Wheel"), 1.8f, 12, 420.0f, 5, 0.28f, -12.0f), Hit(TEXT("GroundSlam"), 1.3f, 480.0f) };
 }
 
-ABanyanMother::ABanyanMother()
+ABrahmarakshasa::ABrahmarakshasa()
 {
-	ArtName = TEXT("Banyan");
-	SpritePixelScale = 1.0f;
-	BossName = TEXT("Banyan Mother");
-	BossTitle = TEXT("Roots Without Rain");
+	ArtName = TEXT("Brahmarakshasa");
+	BossName = TEXT("Brahmarakshasa");
+	BossTitle = TEXT("Scholar of the Dry Roots");
 	BossLevel = 30;
-	SetBody(this, 85.0f, 230.0f);
+	SetBody(this, 90.0f, 250.0f);
 	MaxHealth = CurrentHealth = 240;
 	bCanTeleport = false;
-	MoveSpeed = 0.0f; // rooted, so everything she does has to reach far
+	MoveSpeed = 0.0f; // rooted, so everything he does has to reach far
 	AttackRange = 1500.0f;
 	ShotKinds = { EEnemyShot::Fig, EEnemyShot::Leaf };
 	ShotColors = { FLinearColor(0.7f, 0.2f, 0.25f), FLinearColor(0.35f, 0.7f, 0.2f) };
@@ -209,14 +205,13 @@ ABanyanMother::ABanyanMother()
 	EnragedAttacks = { Eruption(2.4f, 5, 4, 0.36f), Shots(TEXT("MeteorRain"), 1.8f, 11, 540.0f, 3, 0.6f), Hit(TEXT("GroundSlam"), 1.3f, 520.0f), Shots(TEXT("Shockwave"), 1.6f, 7, 720.0f, 2, 0.4f) };
 }
 
-AFestivalChariot::AFestivalChariot()
+AKabandha::AKabandha()
 {
-	ArtName = TEXT("Chariot");
-	SpritePixelScale = 1.0f;
-	BossName = TEXT("The Runaway Chariot");
-	BossTitle = TEXT("A Festival Nobody Stopped");
+	ArtName = TEXT("Kabandha");
+	BossName = TEXT("Kabandha");
+	BossTitle = TEXT("The Hunger With No Head");
 	BossLevel = 35;
-	SetBody(this, 110.0f, 200.0f);
+	SetBody(this, 95.0f, 185.0f);
 	MaxHealth = CurrentHealth = 210;
 	bCanTeleport = false;
 	MoveSpeed = 170.0f;
@@ -230,14 +225,13 @@ AFestivalChariot::AFestivalChariot()
 	EnragedAttacks = { Rush(TEXT("Charge"), 1.3f, 1120.0f), Shots(TEXT("GroundWave"), 1.8f, 1, 680.0f, 4, 0.65f), Shots(TEXT("MeteorRain"), 1.7f, 11, 560.0f, 3, 0.6f) };
 }
 
-ABronzeYali::ABronzeYali()
+AMahaYali::AMahaYali()
 {
-	ArtName = TEXT("BronzeYali");
-	SpritePixelScale = 1.0f;
-	BossName = TEXT("The Bronze Yali");
+	ArtName = TEXT("MahaYali");
+	BossName = TEXT("The Great Yali");
 	BossTitle = TEXT("Pillar That Learned to Hunt");
 	BossLevel = 40;
-	SetBody(this, 120.0f, 140.0f);
+	SetBody(this, 120.0f, 160.0f);
 	MaxHealth = CurrentHealth = 250;
 	bCanTeleport = false;
 	MoveSpeed = 240.0f;
@@ -252,12 +246,11 @@ ABronzeYali::ABronzeYali()
 	EnragedAttacks = { Rush(TEXT("Leap"), 1.4f, 660.0f, 1200.0f), Rush(TEXT("Charge"), 1.4f, 1180.0f), Shots(TEXT("Shockwave"), 1.5f, 7, 720.0f, 2, 0.35f), Rush(TEXT("Leap"), 1.4f, 660.0f, 1200.0f) };
 }
 
-APuppetMaster::APuppetMaster()
+AMayasura::AMayasura()
 {
-	ArtName = TEXT("Puppeteer");
-	SpritePixelScale = 1.0f;
-	BossName = TEXT("The Puppet Master");
-	BossTitle = TEXT("Hands Behind the Lamp Screen");
+	ArtName = TEXT("Mayasura");
+	BossName = TEXT("Mayasura");
+	BossTitle = TEXT("Builder of Halls That Are Not There");
 	BossLevel = 45;
 	SetBody(this, 85.0f, 200.0f);
 	MaxHealth = CurrentHealth = 220;
@@ -265,7 +258,7 @@ APuppetMaster::APuppetMaster()
 	MoveSpeed = 170.0f;
 	ShotKinds = { EEnemyShot::Knife };
 	ShotColors = { FLinearColor(1.0f, 0.7f, 0.2f) };
-	SummonType = EEnemyType::Puppet;
+	SummonType = EEnemyType::Maricha;
 
 	Phase1Attacks = { Shots(TEXT("Shockwave"), 2.6f, 5, 580.0f), Shots(TEXT("Summon"), 2.6f, 1, 0.0f), Hit(TEXT("MeleeCombo"), 2.0f, 330.0f), Shots(TEXT("MeteorRain"), 3.0f, 9, 460.0f) };
 	Phase2Attacks = { Shots(TEXT("Lanes"), 3.0f, 3, 600.0f, 6, 0.58f), Hit(TEXT("TeleportStrike"), 2.0f, 320.0f), Shots(TEXT("Summon"), 2.4f, 2, 0.0f), Shots(TEXT("MeteorRain"), 2.6f, 9, 480.0f, 2, 0.8f) };
@@ -287,7 +280,7 @@ AVritra::AVritra()
 	ShotColors = { FLinearColor(0.55f, 0.15f, 1.0f), FLinearColor(1.0f, 0.6f, 0.1f) };
 	WaveKind = EEnemyShot::Beat;
 	EruptionKind = EEnemyShot::Pillar;
-	SummonType = EEnemyType::Moth;
+	SummonType = EEnemyType::Nishachara;
 
 	Phase1Attacks = { Shots(TEXT("Wheel"), 3.0f, 14, 340.0f, 3, 0.4f, 9.0f), Rush(TEXT("Charge"), 2.8f, 900.0f), Eruption(3.0f, 4, 2, 0.55f), Hit(TEXT("MeleeCombo"), 1.9f, 340.0f) };
 	Phase2Attacks = { Shots(TEXT("MeteorRain"), 2.6f, 10, 480.0f, 2, 0.75f), Rush(TEXT("Charge"), 2.2f, 1000.0f), Shots(TEXT("Lanes"), 3.0f, 3, 600.0f, 6, 0.56f), Hit(TEXT("GroundSlam"), 1.8f, 500.0f), Shots(TEXT("Summon"), 2.4f, 1, 0.0f) };

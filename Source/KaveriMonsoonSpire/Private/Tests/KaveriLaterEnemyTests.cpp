@@ -19,7 +19,7 @@ using KaveriPlayTests::FPlay;
 namespace KaveriLaterEnemyTests
 {
 	using E = EEnemyType;
-	const E NewEnemies[] = { E::Crab, E::Naga, E::Kingfisher, E::Cobra, E::Boar, E::Churel, E::Drummer, E::Yali, E::Kuttichathan, E::Moth, E::Puppet, E::Raktabija, E::Raktabindu };
+	const E NewEnemies[] = { E::JalaPishacha, E::Naga, E::Gandabherunda, E::Nagini, E::Mahisha, E::Churel, E::Bhuta, E::Yali, E::Kuttichathan, E::Nishachara, E::Maricha, E::Raktabija, E::Raktabindu };
 
 	using FEnemy = TSharedRef<TWeakObjectPtr<AEnemyAI>>;
 
@@ -119,7 +119,7 @@ bool FKaveriLaterEnemiesTest::RunTest(const FString& Parameters)
 		P->Until(*(Name + TEXT(" hurts her")), 12.0f, [Look]() { Look(); return FPlay::Kaveri()->GetCurrentHp() < 4; });
 		P->Do([this, Enemy, Seen, Name, Type]()
 		{
-			const FString Move = TEXT("FB_") + Name + (Type == EEnemyType::Boar || Type == EEnemyType::Raktabindu || Type == EEnemyType::Yali ? TEXT("_Move") : TEXT("_Attack"));
+			const FString Move = TEXT("FB_") + Name + (Type == EEnemyType::Mahisha || Type == EEnemyType::Raktabindu || Type == EEnemyType::Yali ? TEXT("_Move") : TEXT("_Attack"));
 			TestTrue(Name + TEXT("'s attack is drawn"), Seen->Contains(Move));
 			FPlay::Kaveri()->InvulnTimer = 1000.0f;
 			if (Enemy->IsValid() && !(*Enemy)->bIsDead)
@@ -192,7 +192,7 @@ bool FKaveriRushLedgeTest::RunTest(const FString& Parameters)
 		FPlay::Kaveri()->StartLevelAt(FVector(0.0f, 0.0f, Top + 100.0f));
 	});
 	P->Wait(0.5f);
-	for (EEnemyType Type : { EEnemyType::Boar, EEnemyType::Yali, EEnemyType::Kuttichathan, EEnemyType::Raktabindu, EEnemyType::Crab, EEnemyType::Raktabija })
+	for (EEnemyType Type : { EEnemyType::Mahisha, EEnemyType::Yali, EEnemyType::Kuttichathan, EEnemyType::Raktabindu, EEnemyType::JalaPishacha, EEnemyType::Raktabija })
 	{
 		FEnemy Enemy = Spawn(*P, Type, FVector(1200.0f, 0.0f, 30.0f));
 		TSharedRef<double> Lowest = MakeShared<double>(MAX_dbl);
@@ -240,20 +240,20 @@ bool FKaveriSummonTest::RunTest(const FString& Parameters)
 	P->Wait(0.1f);
 	P->Do([this]() { TestEqual(TEXT("Clearing the level takes the shards too"), CountUpHere(EEnemyType::Raktabindu), 0); });
 
-	P->SpawnEnemy(APuppetMaster::StaticClass(), 500.0f, true);
+	P->SpawnEnemy(AMayasura::StaticClass(), 500.0f, true);
 	P->Do([P]()
 	{
 		AKaveriBoss* Boss = Cast<AKaveriBoss>(P->Enemy.Get());
 		Boss->Phase1Attacks = Boss->Phase2Attacks.FilterByPredicate([](const FBossAttackPattern& Attack) { return Attack.AttackName == TEXT("Summon"); });
 		Boss->Phase1Attacks[0].Cooldown = 1.0f;
 	});
-	P->Until(TEXT("the Puppet Master calls two puppets"), 6.0f, []() { return CountUpHere(EEnemyType::Puppet) == 2; });
+	P->Until(TEXT("Mayasura calls two Marichas"), 6.0f, []() { return CountUpHere(EEnemyType::Maricha) == 2; });
 	P->Wait(4.0f);
 	P->Do([this, P]()
 	{
-		TestEqual(TEXT("Never more than two"), CountUpHere(EEnemyType::Puppet), 2);
+		TestEqual(TEXT("Never more than two"), CountUpHere(EEnemyType::Maricha), 2);
 		P->Enemy->ApplyHit(10000, FVector::ZeroVector, 0.0f);
-		TestEqual(TEXT("They fall with their master"), CountUpHere(EEnemyType::Puppet), 0);
+		TestEqual(TEXT("They fall with their master"), CountUpHere(EEnemyType::Maricha), 0);
 	});
 	P->Finish();
 	return true;
@@ -264,7 +264,7 @@ bool FKaveriBossRushTest::RunTest(const FString& Parameters)
 {
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	struct FCase { TSubclassOf<AKaveriBoss> Boss; const TCHAR* Attack; };
-	for (const FCase& Case : { FCase{ AOldMudjaw::StaticClass(), TEXT("Charge") }, FCase{ AFestivalChariot::StaticClass(), TEXT("Charge") }, FCase{ ABronzeYali::StaticClass(), TEXT("Leap") } })
+	for (const FCase& Case : { FCase{ ANakra::StaticClass(), TEXT("Charge") }, FCase{ AKabandha::StaticClass(), TEXT("Charge") }, FCase{ AMahaYali::StaticClass(), TEXT("Leap") } })
 	{
 		const FString Name = Case.Boss->GetName() + TEXT(": ");
 		P->Start();

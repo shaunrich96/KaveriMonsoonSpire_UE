@@ -17,7 +17,7 @@ namespace
 		float Size;
 		bool bPointsAhead; // it has a front and a tail
 		bool bPassesWalls;
-		bool bPixelArt = false; // from draw_bolts.py, drawn at its real size
+		bool bLater = false; // from draw_bolts.py
 	};
 
 	// In the order of EEnemyShot
@@ -43,9 +43,9 @@ namespace
 	// The pictures are drawn at twice their size, with the enemies' pixels
 	constexpr float PictureScale = 0.45f;
 
-	UPaperFlipbook* FindArt(const TCHAR* Name, bool bPixelArt)
+	UPaperFlipbook* FindArt(const TCHAR* Name, bool bLater)
 	{
-		const FString Asset = FString::Printf(TEXT("FB_%s_%s"), bPixelArt ? TEXT("Bolt") : TEXT("Shot"), Name);
+		const FString Asset = FString::Printf(TEXT("FB_%s_%s"), bLater ? TEXT("Bolt") : TEXT("Shot"), Name);
 		const FString Path = FString::Printf(TEXT("/Game/Enemies/Flipbooks/%s.%s"), *Asset, *Asset);
 		return Cast<UPaperFlipbook>(FSoftObjectPath(Path).TryLoad());
 	}
@@ -57,12 +57,11 @@ bool FEnemyShot::Dress(ABullet* Bullet, EEnemyShot Kind)
 	Bullet->SetMotion(Look.Motion, Look.Lifetime, Look.Size);
 	Bullet->SetPointsAhead(Look.bPointsAhead);
 	Bullet->bStopsAtWalls = !Look.bPassesWalls;
-	const float Scale = Look.bPixelArt ? 1.0f : PictureScale;
-	Bullet->HitEffect = FindArt(Look.Break, Look.bPixelArt);
-	Bullet->HitEffectScale = Scale;
+	Bullet->HitEffect = FindArt(Look.Break, Look.bLater);
+	Bullet->HitEffectScale = PictureScale;
 
-	UPaperFlipbook* Picture = FindArt(Look.Art, Look.bPixelArt);
-	Bullet->SetLook(Picture, Scale);
+	UPaperFlipbook* Picture = FindArt(Look.Art, Look.bLater);
+	Bullet->SetLook(Picture, PictureScale);
 	return Picture != nullptr;
 }
 
@@ -87,7 +86,7 @@ float FEnemyShot::GetDistanceOffScreen(const UObject* Context, float X)
 
 void FEnemyShot::PlayEffect(UWorld* World, const TCHAR* Name, const FVector& Location)
 {
-	AWeaponEffect::Play(World, FindArt(Name, true), Location, 1.0f);
+	AWeaponEffect::Play(World, FindArt(Name, true), Location, PictureScale);
 }
 
 TArray<UPaperFlipbook*> FEnemyShot::LoadArt()
@@ -97,7 +96,7 @@ TArray<UPaperFlipbook*> FEnemyShot::LoadArt()
 	{
 		for (const TCHAR* Name : { Look.Art, Look.Break })
 		{
-			if (UPaperFlipbook* Flipbook = FindArt(Name, Look.bPixelArt))
+			if (UPaperFlipbook* Flipbook = FindArt(Name, Look.bLater))
 			{
 				Art.AddUnique(Flipbook);
 			}

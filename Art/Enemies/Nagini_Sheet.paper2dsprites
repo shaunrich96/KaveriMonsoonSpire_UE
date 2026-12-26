@@ -1,0 +1,999 @@
+{
+ "frames": {
+  "Nagini_Idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Idle_01": {
+   "frame": {
+    "x": 420,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Idle_02": {
+   "frame": {
+    "x": 840,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Idle_03": {
+   "frame": {
+    "x": 1260,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Idle_04": {
+   "frame": {
+    "x": 1680,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Idle_05": {
+   "frame": {
+    "x": 2100,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Idle_06": {
+   "frame": {
+    "x": 2520,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Idle_07": {
+   "frame": {
+    "x": 2940,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Idle_08": {
+   "frame": {
+    "x": 3360,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Idle_09": {
+   "frame": {
+    "x": 3780,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Idle_10": {
+   "frame": {
+    "x": 0,
+    "y": 393,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Idle_11": {
+   "frame": {
+    "x": 420,
+    "y": 393,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Attack_00": {
+   "frame": {
+    "x": 840,
+    "y": 393,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Attack_01": {
+   "frame": {
+    "x": 1260,
+    "y": 393,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Attack_02": {
+   "frame": {
+    "x": 1680,
+    "y": 393,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Attack_03": {
+   "frame": {
+    "x": 2100,
+    "y": 393,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Attack_04": {
+   "frame": {
+    "x": 2520,
+    "y": 393,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Attack_05": {
+   "frame": {
+    "x": 2940,
+    "y": 393,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Attack_06": {
+   "frame": {
+    "x": 3360,
+    "y": 393,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Attack_07": {
+   "frame": {
+    "x": 3780,
+    "y": 393,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Attack_08": {
+   "frame": {
+    "x": 0,
+    "y": 786,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Attack_09": {
+   "frame": {
+    "x": 420,
+    "y": 786,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Attack_10": {
+   "frame": {
+    "x": 840,
+    "y": 786,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Attack_11": {
+   "frame": {
+    "x": 1260,
+    "y": 786,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Attack_12": {
+   "frame": {
+    "x": 1680,
+    "y": 786,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Attack_13": {
+   "frame": {
+    "x": 2100,
+    "y": 786,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Hit_00": {
+   "frame": {
+    "x": 2520,
+    "y": 786,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Hit_01": {
+   "frame": {
+    "x": 2940,
+    "y": 786,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Hit_02": {
+   "frame": {
+    "x": 3360,
+    "y": 786,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Hit_03": {
+   "frame": {
+    "x": 3780,
+    "y": 786,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Hit_04": {
+   "frame": {
+    "x": 0,
+    "y": 1179,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Defeat_00": {
+   "frame": {
+    "x": 420,
+    "y": 1179,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Defeat_01": {
+   "frame": {
+    "x": 840,
+    "y": 1179,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Defeat_02": {
+   "frame": {
+    "x": 1260,
+    "y": 1179,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Defeat_03": {
+   "frame": {
+    "x": 1680,
+    "y": 1179,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Defeat_04": {
+   "frame": {
+    "x": 2100,
+    "y": 1179,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Defeat_05": {
+   "frame": {
+    "x": 2520,
+    "y": 1179,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Defeat_06": {
+   "frame": {
+    "x": 2940,
+    "y": 1179,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Defeat_07": {
+   "frame": {
+    "x": 3360,
+    "y": 1179,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Defeat_08": {
+   "frame": {
+    "x": 3780,
+    "y": 1179,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  },
+  "Nagini_Defeat_09": {
+   "frame": {
+    "x": 0,
+    "y": 1572,
+    "w": 420,
+    "h": 393
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 393
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 393
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.9541984732824428
+   }
+  }
+ },
+ "meta": {
+  "app": "build_enemies.py",
+  "image": "Nagini_Sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 4200,
+   "h": 1965
+  },
+  "scale": "1",
+  "target": "paper2d"
+ }
+}

@@ -14,20 +14,20 @@ enum class EEnemyType : uint8
 	Boss,
 
 	// Levels 11 to 20
-	Crab,
+	JalaPishacha,
 	Naga,
-	Kingfisher,
+	Gandabherunda,
 	// Levels 21 to 30
-	Cobra,
-	Boar,
+	Nagini,
+	Mahisha,
 	Churel,
 	// Levels 31 to 40
-	Drummer,
+	Bhuta,
 	Yali,
 	Kuttichathan,
 	// Levels 41 to 50. A broken Raktabija goes on as two Raktabindus
-	Moth,
-	Puppet,
+	Nishachara,
+	Maricha,
 	Raktabija,
 	Raktabindu
 };

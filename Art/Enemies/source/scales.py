@@ -9,6 +9,7 @@ sys.path += [HERE, os.path.join(HERE, '..', '..', 'Bosses', 'source')]
 import build_enemies as be
 from build_enemies import TAU, about, ease
 
+FINE = 1.                               # how closely bodies are filled; the bosses, whose pixels are smaller, need less than 1
 INK = np.array([22., 13, 24])
 BELLY = [(58, 34, 26), (128, 84, 44), (196, 146, 78), (238, 204, 134), (255, 240, 196)]
 
@@ -36,7 +37,7 @@ def scale_shade(s, v, size):
 def tube(pts, cols, size, side=1, belly=BELLY, bands=None, step=1.6, ink=1., light=(-.45, -.8), shade=0., phase=0., cuts=()):
     """A snake's body along points (x, y, radius), as a layer of points. side: which side of the line shows the pale belly, or 0.
     cuts: numbers of points at which to divide it, so that a coil can pass in front of itself; then a list of layers comes back."""
-    c = spline(pts); d = np.hypot(*np.diff(c[:, :2], axis=0).T); L = np.concatenate([[0], np.cumsum(d)]); n = max(4, int(L[-1] / step)); s = np.linspace(0, L[-1], n)
+    step *= FINE; c = spline(pts); d = np.hypot(*np.diff(c[:, :2], axis=0).T); L = np.concatenate([[0], np.cumsum(d)]); n = max(4, int(L[-1] / step)); s = np.linspace(0, L[-1], n)
     x, y, r = (np.interp(s, L, c[:, i]) for i in range(3)); tx, ty = (nd.gaussian_filter1d(np.gradient(q), 14 / step, mode='nearest') for q in (x, y)); k = np.maximum(np.hypot(tx, ty), 1e-6); tx, ty = tx / k, ty / k
     w = int(max(r) * 2 / step) + 3; u = np.linspace(-1, 1, w); S, U = np.meshgrid(s, u, indexing='ij'); R = r[:, None] * np.ones(w)
     X, Y = x[:, None] - ty[:, None] * U * R, y[:, None] + tx[:, None] * U * R; z = np.sqrt(np.clip(1 - U * U, 0, 1)); nx, ny = -ty[:, None] * U, tx[:, None] * U
@@ -50,7 +51,7 @@ def tube(pts, cols, size, side=1, belly=BELLY, bands=None, step=1.6, ink=1., lig
         col = np.where((np.abs(q - at) < .05)[..., None], col * .45, col)
     edge = np.clip((np.abs(U) * R - (R - 5.5 * ink)) / 2., 0, 1) if ink else 0 * U; col = col * (1 - edge[..., None]) + INK * edge[..., None]
     rimlight = np.exp(-((np.abs(U) - .8) / .09) ** 2) * (nx * .8 + ny * -.2 > .3) * .35; col = col + (np.array([150, 200, 220.]) - col) * rimlight[..., None] * .55
-    ax, ay = np.gradient(X, axis=0), np.gradient(Y, axis=0); bx, by = np.gradient(X, axis=1), np.gradient(Y, axis=1); area = np.abs(ax * by - ay * bx) + .05; m = R > .8; q = np.stack([X, Y], 2); area = area * 1.35
+    ax, ay = np.gradient(X, axis=0), np.gradient(Y, axis=0); bx, by = np.gradient(X, axis=1), np.gradient(Y, axis=1); area = np.abs(ax * by - ay * bx) + .05; m = R > .8; q = np.stack([X, Y], 2); area = area * 2.2
     if not cuts: return q[m], col[m], area[m]
     ends = [-1.] + [L[int(k * 60)] for k in cuts] + [L[-1] + 1]; return [(q[k], col[k], area[k]) for k in (m & (S >= a) & (S < b + 3) for a, b in zip(ends, ends[1:]))]
 
