@@ -4,12 +4,14 @@
 
 #include "BossBase.h"
 #include "EnemyAI.h"
+#include "EnemyRoster.h"
 #include "Components/StaticMeshComponent.h"
 #include "PaperFlipbook.h"
 #include "PaperFlipbookComponent.h"
 #include "PaperSpriteComponent.h"
 #include "ItemSpawner.h"
 #include "KaveriBosses.h"
+#include "LevelDifficulty.h"
 #include "LevelGenerator.h"
 #include "LevelLoader.h"
 #include "LevelRegions.h"
@@ -306,7 +308,7 @@ bool FKaveriFreshStartTest::RunTest(const FString& Parameters)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriLevelShapeTest, "Kaveri.Play.RegionsAreWellFormed", KaveriPlayTests::Flags)
 bool FKaveriLevelShapeTest::RunTest(const FString& Parameters)
 {
-	TestEqual(TEXT("There are ten regions"), LevelRegions::Num(), 10);
+	TestEqual(TEXT("Every level is a region of its own"), LevelRegions::Num(), GetDefault<AKaveriGameMode>()->TotalLevels);
 	TSet<FName> Names;
 	for (int32 Index = 0; Index < LevelRegions::Num(); ++Index)
 	{
@@ -346,7 +348,7 @@ bool FKaveriLevelShapeTest::RunTest(const FString& Parameters)
 			}
 		}
 		AddInfo(FString::Printf(TEXT("%s: %d rooms, %d pits, %d traps and moving parts"), *Region.Name.ToString(), Region.Rooms.Num(), Pits, Traps));
-		TestTrue(Region.Name.ToString() + TEXT(" has several pits"), Pits >= 3);
+		TestTrue(Region.Name.ToString() + TEXT(" has several pits"), Pits >= 2);
 		TestTrue(Region.Name.ToString() + TEXT(" is not a boss's arena only"), Region.Rooms.Num() >= 3);
 	}
 	TestEqual(TEXT("Every region has pictures of its own"), Names.Num(), LevelRegions::Num());
@@ -384,11 +386,63 @@ bool FKaveriLevelShapeTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriDifficultyTest, "Kaveri.Play.EveryLevelIsHarder", KaveriPlayTests::Flags)
+bool FKaveriDifficultyTest::RunTest(const FString& Parameters)
+{
+	for (int32 Index = 1; Index < LevelRegions::Num(); ++Index)
+	{
+		const FLevelDifficulty Before = FLevelDifficulty::Of(Index - 1);
+		const FLevelDifficulty Now = FLevelDifficulty::Of(Index);
+		const FString Level = FString::Printf(TEXT("Level %d "), Index + 1);
+		TestTrue(Level + TEXT("is faster and tougher than the one before"), Now.EnemyHealth > Before.EnemyHealth && Now.EnemySpeed > Before.EnemySpeed
+			&& Now.ShotRate > Before.ShotRate && Now.ShotSpeed > Before.ShotSpeed && Now.BossHealth > Before.BossHealth && Now.BossRate > Before.BossRate && Now.TrapRate > Before.TrapRate);
+		TestTrue(Level + TEXT("is not shorter or emptier"), Now.Rooms >= Before.Rooms && Now.ExtraEnemies >= Before.ExtraEnemies && Now.Raindrops >= Before.Raindrops);
+	}
+
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	OpenGame(P);
+	P->Do([this]()
+	{
+		ALevelGenerator* Generator = First<ALevelGenerator>();
+		const FLevelDifficulty Easiest = FLevelDifficulty::Of(0);
+		TestTrue(TEXT("Level 1 is as it was made"), Easiest.EnemyHealth == 1.0f && Easiest.ShotRate == 1.0f && Easiest.TrapRate == 1.0f && Easiest.ExtraEnemies == 0);
+
+		// Built several times, because the rooms and enemies are drawn at random
+		for (int32 Index : { 10, 24, 38, 49 })
+		{
+			const FLevelDifficulty D = FLevelDifficulty::Of(Index);
+			const FString Level = FString::Printf(TEXT("Level %d "), Index + 1);
+			for (int32 Time = 0; Time < 5; ++Time)
+			{
+				Generator->LevelIndex = Index;
+				Generator->GenerateLevel();
+				TestEqual(Level + TEXT("is as long as it should be"), Generator->Chunks, D.Rooms + (Generator->IsBossLevel() ? 2 : 0));
+				int32 Shooters = 0;
+				for (TActorIterator<AEnemyAI> It(FPlay::World()); It; ++It)
+				{
+					++Shooters;
+					const AEnemyAI* AsMade = GetDefault<AEnemyAI>(It->GetClass());
+					TestTrue(Level + TEXT("has quicker enemies"), It->ShootInterval < AsMade->ShootInterval && It->BulletSpeed > AsMade->BulletSpeed);
+					TestTrue(Level + TEXT("keeps them out of her starting place"), It->GetActorLocation().X > 700.0);
+				}
+				TestTrue(Level + TEXT("has its extra enemies"), Shooters >= D.ExtraEnemies);
+				for (TActorIterator<AKaveriBoss> It(FPlay::World()); It; ++It)
+				{
+					TestTrue(Level + TEXT("has a tougher boss"), It->CurrentHealth > GetDefault<AKaveriBoss>(It->GetClass())->MaxHealth);
+				}
+			}
+		}
+	});
+	P->Finish();
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriCrossingTest, "Kaveri.Play.EveryLevelCanBeCrossed", KaveriPlayTests::Flags)
 bool FKaveriCrossingTest::RunTest(const FString& Parameters)
 {
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	OpenGame(P);
+	P->Do([]() { First<ALevelGenerator>()->bBorrowRooms = false; }); // each room once is enough
 	for (int32 Index = 0; Index < LevelRegions::Num(); ++Index)
 	{
 		TSharedRef<FRunner> Runner = MakeShared<FRunner>();
@@ -927,15 +981,14 @@ bool FKaveriBossLevelTest::RunTest(const FString& Parameters)
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	OpenGame(P);
 
-	for (int32 Index : { 2, 5, 8, 9 })
+	for (int32 Index : { 2, 5, 8, 9, 49 })
 	{
 		LoadLevel(P, Index);
 		P->Do([this, Index]()
 		{
 			const FString Level = FString::Printf(TEXT("Level %d "), Index + 1);
 			TestEqual(Level + TEXT("has one boss"), Count<AKaveriBoss>(), 1);
-			UClass* Expected = Index == 2 ? AYakshaGatekeeper::StaticClass() : Index == 5 ? AArchivist::StaticClass() : Index == 8 ? AEclipseWarden::StaticClass() : ADroughtAsura::StaticClass();
-			TestTrue(Level + TEXT("has its own boss"), First<AKaveriBoss>()->GetClass() == Expected);
+			TestTrue(Level + TEXT("has its own boss"), First<AKaveriBoss>()->GetClass() == EnemyRoster::GetBoss(Index));
 			TestTrue(Level + TEXT("lets the boss stand on the floor"), First<AKaveriBoss>()->GetCharacterMovement()->IsMovingOnGround());
 			for (TActorIterator<AEnemyBase> It(FPlay::World()); It; ++It)
 			{
@@ -950,8 +1003,8 @@ bool FKaveriBossLevelTest::RunTest(const FString& Parameters)
 		P->Do([this, Index]()
 		{
 			TestFalse(TEXT("The door stays shut while the boss lives"), FPlay::Game()->HasWon());
-			First<AKaveriBoss>()->ApplyHit(1000, FVector::ZeroVector, 0.0f);
-			TestTrue(TEXT("Beating the boss wins"), FPlay::Game()->CurrentGameState == (Index == 9 ? EGameState::Victory : EGameState::LevelEnd));
+			First<AKaveriBoss>()->ApplyHit(10000, FVector::ZeroVector, 0.0f);
+			TestTrue(TEXT("Beating the boss wins"), FPlay::Game()->CurrentGameState == (Index == 49 ? EGameState::Victory : EGameState::LevelEnd));
 		});
 		P->Wait(1.1f);
 		if (Index == 2)

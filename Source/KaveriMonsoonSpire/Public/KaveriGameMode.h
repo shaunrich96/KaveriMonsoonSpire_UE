@@ -38,7 +38,7 @@ public:
 
 	// Total levels in the game
 	UPROPERTY(EditDefaultsOnly, Category = "Game")
-	int32 TotalLevels = 10;
+	int32 TotalLevels = 50;
 
 	// Raindrop currency
 	UPROPERTY(BlueprintReadWrite, Category = "Currency")

@@ -1,7 +1,6 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "EnemyBase.h"
 
 // A stretch of level 20 blocks long, drawn in text. The first row is the highest and the last one is the floor.
 // It starts and ends on clear floor, so any room can follow any other:
@@ -24,12 +23,11 @@ struct FLevelRoom
 	}
 };
 
-// One of the ten places on the way up the spire. Each has its own pictures, rooms and dangers
+// One of the fifty places on the way up the spire. Each has its own pictures, rooms and dangers. Who lives there is in EnemyRoster
 struct FLevelRegion
 {
 	FName Name; // its pictures are Art/Level/<Name>_Sheet.png
 	FString Title;
-	TArray<EEnemyType> Enemies;
 	int32 Motes = 0; // specks drifting through the air: rain, petals, sparks
 	FVector2D MoteSpeed = FVector2D::ZeroVector;
 	TArray<FLevelRoom> Rooms; // the first one is always where she starts
