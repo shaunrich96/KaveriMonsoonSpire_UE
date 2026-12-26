@@ -52,6 +52,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int32 MaxLevelUnlocked = 1;
 
+	// The first climb starts with the story, later ones don't
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool bStorySeen = false;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TArray<FSkillNodeData> Skills;
 

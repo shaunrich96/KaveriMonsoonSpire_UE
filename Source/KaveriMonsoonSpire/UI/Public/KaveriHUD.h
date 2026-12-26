@@ -2,17 +2,18 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/HUD.h"
+#include "KaveriGameMode.h"
 #include "Templates/SubclassOf.h"
 #include "KaveriHUD.generated.h"
 
 class AKaveriBoss;
 class AKaveriCharacter;
-class AKaveriGameMode;
+class UPaperFlipbook;
 class UPaperSprite;
 class USkillTreeUI;
 
 // Draws her health, level, raindrops, weapons and power-ups, the boss's health, and the game over, level clear, victory,
-// pause and skill tree screens. Needs no widget assets. Without the imported art it falls back to plain bars
+// pause and skill tree screens, and the title screen with its story. Needs no widget assets. Without the imported art it falls back to plain bars
 UCLASS()
 class KAVERIMONSOONSPIRE_API AKaveriHUD : public AHUD
 {
@@ -26,6 +27,15 @@ public:
 	TSubclassOf<USkillTreeUI> SkillTreeClass;
 
 	void ShowSkillTree(bool bShow);
+
+	// Takes the keys while the title screen or the story is up, and gives them back afterwards
+	void ShowTitle(EGameState State);
+
+	// The line of the title menu that is picked, from 0
+	int32 GetMenuChoice() const { return MenuChoice; }
+
+	// How long the story takes when nobody skips it
+	float GetStoryLength() const;
 
 	// Short note near the top of the screen, such as the name of a pickup
 	void ShowMessage(const FString& Text, float Seconds);
@@ -68,6 +78,39 @@ private:
 	float BossHitTime = -10.0f;
 	int32 SeenBossHp = 0;
 	float BossBeatenTime = 0.0f;
+
+	// The title screen, in KaveriHUDTitle.cpp
+	struct FStoryWord
+	{
+		FString Text;
+		float X = 0.0f; // from the middle of the page
+		float Y = 0.0f; // from its top
+	};
+
+	UPROPERTY(Transient)
+	UPaperFlipbook* IdlePose = nullptr;
+
+	EGameState TitleState = EGameState::Menu; // Title or Story while one of them is up
+	int32 MenuChoice = 0;
+	FVector2D SeenMouse = FVector2D::ZeroVector;
+	float TitleStart = 0.0f;
+	TArray<FStoryWord> StoryWords;
+	float StoryHeight = 0.0f;
+
+	void BindTitleKeys();
+	void LayOutStory();
+	float GetTitleSeconds() const;
+	void MoveChoice(int32 Step);
+	void ChooseUp() { MoveChoice(-1); }
+	void ChooseDown() { MoveChoice(1); }
+	void Confirm();
+	void ClickTitle();
+	void LeaveStory();
+	int32 GetChoiceUnderMouse() const;
+	void DrawTitle();
+	void DrawStory();
+	void DrawBackdrop(FName Name, float Y, float Height);
+	void DrawKaveri(float FootX, float FootY);
 
 	void WatchPlayer(const AKaveriCharacter& Kaveri, const AKaveriGameMode& GM);
 	void WatchBoss(float DeltaSeconds);
