@@ -39,6 +39,8 @@ def import_sheet(sheet, root):
 
     found = {}
     for asset_path in EAL.list_assets(root, recursive=True, include_folder=False):
+        if asset_path.rsplit('.', 1)[-1] not in wanted and asset_path.rsplit('.', 1)[-1] != os.path.basename(picture)[:-4]:
+            continue    # the other places are in folders of the temple's
         asset = EAL.load_asset(asset_path)
         if isinstance(asset, unreal.Texture2D):     # no compression or mipmaps, like Kaveri
             asset.set_editor_property('filter', unreal.TextureFilter.TF_BILINEAR)

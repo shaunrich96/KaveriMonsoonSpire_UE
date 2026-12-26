@@ -36,6 +36,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Grid")
 	bool bShuffleRooms = true;
 
+	// Later levels are longer: besides their own rooms they have some from the levels before
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Grid")
+	bool bBorrowRooms = true;
+
 	// How far below the floor a fall counts as a death. Pits have a floor of their own, so this is only for falling out of the level
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pits")
 	float KillDepth = 600.0f;
@@ -66,11 +70,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Prefabs")
 	TSubclassOf<class ALevelBackdrop> BackdropClass;
 
-	// One per boss level, in order. The last one repeats if there are too few. With none set, the exit door ends boss levels too
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Prefabs")
-	TArray<TSubclassOf<ACharacter>> BossClasses;
-
-	// Picked at random. With none set, each region has its own mix of Imps, Guards, Spirits and Cultists
+	// Picked at random. With none set, EnemyRoster says who lives on this level
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemies")
 	TArray<TSubclassOf<AEnemyBase>> EnemyClasses;
 
@@ -112,6 +112,9 @@ private:
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<AActor>> SpawnedTiles;
 
+	void BorrowRooms(TArray<const FLevelRoom*>& Rooms, int32 Wanted) const;
+	void AddEnemies(TConstArrayView<const FLevelRoom*> Rooms, int32 Count);
+	TArray<float> FindStoryPlaces(TConstArrayView<const FLevelRoom*> Rooms) const;
 	void BuildRoom(const FLevelRoom& Room, int32 StartX);
 
 	template <typename T>

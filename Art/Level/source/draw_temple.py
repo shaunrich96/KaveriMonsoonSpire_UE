@@ -1,4 +1,5 @@
-"""The temple by its tank, in the light of the morning."""
+"""The temple by its tank, in the light of the morning. The tank is dry: the monsoon did not come."""
+from draw_lore import cracked
 from draw_parts import *
 
 R = random.Random(11)
@@ -11,8 +12,8 @@ STYLE = dict(ink=INK, top=ramp('94685c c08c68 e4c08c f8e4b4 fffae0'), body=[ramp
 
 def near():
     a = Art(825, 275); base = 249
-    water(a, base - 26, 24, WATER, 3); street(a, base - 2, ramp('8c6470 b08878 d0ac8c'))                  # the tank, with its steps down
-    for x, w in ((70, 16), (128, 12), (300, 18), (372, 13), (560, 15), (610, 18), (760, 13)): pad(a, x, base - 15 + w % 5, w, MOSS); (w % 2 == 0) and lotus(a, x + w // 2, base - 15 + w % 5)
+    cracked(a, 0, base - 26, 825, ramp('6c4a5c a07860 c49c70 e4c48c'), 3); [a.oval(x, base - 16, w, 7, WATER[1]) or a.oval(x + 1, base - 15, w - 3, 4, WATER[2]) or a.rect(x + 6, base - 14, w // 3, 1, WATER[4]) for x, w in ((120, 40), (560, 54))]; street(a, base - 2, ramp('8c6470 b08878 d0ac8c'))                  # the tank, with its steps down and what is left of the water
+    for x, w in ((128, 12), (142, 10), (572, 15), (594, 12)): pad(a, x, base - 15 + w % 5, w, MOSS); (w % 2 == 0) and lotus(a, x + w // 2, base - 15 + w % 5)
     a.rect(0, base - 4, 825, 3, STONE[2]); a.rect(0, base - 4, 825, 1, STONE[4])
     lot = (0, 206, 412, 618); H = 236
     for i, x in enumerate(lot):

@@ -66,6 +66,22 @@ def ground(S, seed):
     for _ in range(2): q, v = r.randrange(2, 14), r.randrange(y + 3, 80); a.rect(q, v, 8, 1, C[3][2]); a.rect(q, v, 1, 3, C[3][2])
     return a
 
+def buried(S, seed):
+    """Ground with something in it, so that a long floor is not the same all the way: a carved panel or a lamp niche in masonry; roots, a lost pot or fish bones in soil; a vein of colour in rock"""
+    g = ground(S, seed); a = Art(25, 109); a.put(g, 0, 9); a.rect(0, 0, 25, 9, S['body'][1][1]); C = S['body']; I = S['ink']; T = S['trim']; kind = S.get('kind', 'brick'); L = [C[2][0], C[2][1], C[1][2], C[0][2]]
+    if kind == 'brick' and seed == 0: a.rect(3, 12, 19, 27, C[2][0]); a.rect(4, 13, 17, 25, C[1][1]); a.rect(4, 13, 17, 1, C[0][2]); a.rect(4, 13, 1, 25, C[0][2]); a.rect(6, 16, 13, 19, C[2][1]); a.stamp(6, 19, ('......3......', '...3..3..3...', '....33333....', '..3.32223.3..', '...3322233...', '.33322122333.', '...3322233...', '..3.32223.3..', '....33333....', '...3..3..3...', '......3......'), L)
+    elif kind == 'brick' and seed == 1: a.oval(6, 13, 13, 14, I); a.rect(6, 20, 13, 18, I); a.oval(8, 15, 9, 12, C[3][1]); a.rect(8, 21, 9, 15, C[3][1]); a.rect(5, 37, 15, 3, C[0][2]); a.rect(5, 39, 15, 1, C[2][0]); a.stamp(9, 27, ('...4...', '..343..', '..343..', '...4...', '1222221', '.12221.', '..111..'), T)
+    elif kind == 'brick': [a.rect(0, y, 25, 1, q) for y, q in ((14, C[0][2]), (15, C[1][1]), (24, C[1][1]), (25, C[2][0]))]; a.rect(0, 16, 25, 8, C[2][1]); [a.stamp(x, 17, ('..3..', '.323.', '32123', '.323.', '..3..', '..1..'), L) for x in (1, 7, 13, 19)]; a.line([(5, 30), (8, 35), (6, 40), (10, 47)], C[2][0]); a.line([(6, 30), (9, 35)], C[1][2])
+    elif kind == 'earth' and seed == 0:
+        for x, d in ((6, 2), (13, -3), (19, 1)): P = [(x, 0), (x + d, 12), (x - d, 24), (x + d * 2, 38)]; a.line(P, I, 3); a.line(P, C[0][1], 1); a.line([(x + d, 12), (x + d * 3, 20)], C[0][1])
+    elif kind == 'earth' and seed == 1: a.oval(5, 17, 15, 14, I); a.oval(6, 18, 13, 12, T[1]); a.oval(7, 19, 7, 7, T[2]); a.rect(9, 14, 7, 4, I); a.rect(10, 15, 5, 2, T[2]); [a.dot(x, 24 + x % 2, T[4]) for x in range(7, 18)]; a.line([(15, 19), (13, 23), (16, 28)], I)
+    elif kind == 'earth': B = (I, *S.get('bone', ((176, 150, 140), (232, 216, 190)))); a.stamp(3, 18, ('...00.0.0.0.......', '.00220202020...00.', '0221222222222002.0', '02222222222222220.', '.00220202020..0020', '...00.0.0.0.....0.'), [B[0], B[1], B[2]])
+    else:
+        for x, h, w in (((8, 20, 4), (16, 13, 3), (3, 10, 2)), ((13, 16, 3), (6, 11, 3), (20, 9, 2)), ((10, 11, 3), (18, 17, 3)))[seed]:
+            y = 40; a.poly([(x - w - 1, y), (x - w - 1, y - h + 4), (x, y - h - 2), (x + w + 1, y - h + 4), (x + w + 1, y)], I); a.poly([(x - w, y), (x - w, y - h + 4), (x, y - h), (x + w, y - h + 4), (x + w, y)], T[1]); a.poly([(x - w, y), (x - w, y - h + 4), (x, y - h), (x, y)], T[2]); a.line([(x - w, y - h + 4), (x, y - h)], T[4]); a.line([(x - w + 1, y - h + 6), (x - w + 1, y - 2)], T[3])
+        a.poly([(0, 40), (6, 37), (14, 39), (24, 36), (24, 43), (0, 43)], C[2][1]); a.line([(0, 40), (6, 37), (14, 39), (24, 36)], C[1][2])
+    o = Art(25, 100); o.put(a, 0, -9); return o
+
 def wall(S, seed): a = Art(25, 25); body(a, 0, 25, S, 0, seed + 9); return a
 def mass(S):
     a = Art(200, 188, S['body'][3][1]); r = random.Random(5)
@@ -137,7 +153,7 @@ MIDDLE, FOOT = (.5, .5), (.5, 1)
 def blocks(S):
     """Every block and trap, each with the point it is held at"""
     o = {'Mass': (mass(S), MIDDLE), 'Pit': (pit(S), (.5, 5 / 156)), 'Spikes': (spikes(S), FOOT), 'Crusher': (S.get('crusher', crusher)(S), MIDDLE), 'Blade': (blade(S), MIDDLE), 'Chain': (chain(S), (.5, 0)), 'Jet': (jet(S), FOOT), 'Raft': (cart(S), (.5, 2.5 / 22)), 'Crumble': (crumble(S), (.5, 2.5 / 17)), 'Mote': (mote(S['mote']), MIDDLE)}
-    for i in range(3): o['Floor%d' % (i + 1)] = (block(S, i), (.5, 17.5 / 30)); o['Ground%d' % (i + 1)] = (ground(S, i), (.5, 0)); o['Wall%d' % (i + 1)] = (wall(S, i), MIDDLE)
+    for i in range(3): o['Floor%d' % (i + 1)] = (block(S, i), (.5, 17.5 / 30)); o['Ground%d' % (i + 1)] = (ground(S, i), (.5, 0)); o['Relic%d' % (i + 1)] = (buried(S, i), (.5, 0)); o['Wall%d' % (i + 1)] = (wall(S, i), MIDDLE)
     for i in range(2): o['Ledge%d' % (i + 1)] = (ledge(S, i), (.5, 17.5 / 30))
     for k in range(4): o['Flame%d' % (k + 1)] = (flame(k), FOOT)
     return o

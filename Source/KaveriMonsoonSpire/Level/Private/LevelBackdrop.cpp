@@ -12,6 +12,7 @@
 static constexpr float FarY = -600.0f;
 static constexpr float MidY = -450.0f;
 static constexpr float NearY = -300.0f;
+static constexpr float StoryY = -200.0f;
 static constexpr float StoneY = -20.0f;
 
 // Heights of the camera while she stands on the floor, and of the far picture's middle at that moment
@@ -39,6 +40,8 @@ ALevelBackdrop::ALevelBackdrop()
 	MidPicture = PlaceholderShape::LevelPicture(TEXT("Mid"));
 	StonePicture = PlaceholderShape::LevelPicture(TEXT("Mass"));
 	MotePicture = PlaceholderShape::LevelPicture(TEXT("Mote"));
+	StoryPictures = { PlaceholderShape::LevelPicture(TEXT("Story1")), PlaceholderShape::LevelPicture(TEXT("Story2")), PlaceholderShape::LevelPicture(TEXT("Story3")) };
+	OpenGatePicture = PlaceholderShape::LevelPicture(TEXT("OpenGate"));
 }
 
 void ALevelBackdrop::Build(const FLevelRegion& Region, float LevelLength, float TileSize)
@@ -80,6 +83,21 @@ void ALevelBackdrop::Build(const FLevelRegion& Region, float LevelLength, float 
 	}
 
 	FollowCamera();
+}
+
+void ALevelBackdrop::AddStory(const FLevelRegion& Region, TConstArrayView<float> Places, float FloorZ, bool bFollowsGate)
+{
+	if (UPaperSprite* Gate = bFollowsGate ? PlaceholderShape::InRegion(OpenGatePicture, Region.Name) : nullptr)
+	{
+		AddPicture(Gate, RootComponent, FVector(120.0f, StoryY, FloorZ), true);
+	}
+	for (int32 i = 0; i < Places.Num() && StoryPictures.Num() > 0; ++i)
+	{
+		if (UPaperSprite* Picture = PlaceholderShape::InRegion(StoryPictures[i % StoryPictures.Num()], Region.Name))
+		{
+			AddPicture(Picture, RootComponent, FVector(Places[i], StoryY, FloorZ), true);
+		}
+	}
 }
 
 void ALevelBackdrop::AddRow(const TSoftObjectPtr<UPaperSprite>& Picture, FName Region, USceneComponent* Parent, float Y, float Parallax, int32 Order)

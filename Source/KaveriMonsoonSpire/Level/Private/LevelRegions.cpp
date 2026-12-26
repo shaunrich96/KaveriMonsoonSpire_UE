@@ -1,14 +1,14 @@
 #include "LevelRegions.h"
+#include "LevelRegionGroups.h"
 
 namespace
 {
 	TArray<FLevelRegion> MakeRegions()
 	{
-		using E = EEnemyType;
 		TArray<FLevelRegion> Regions;
 
 		// 1. Broad temple stairs, and the first spiked pits
-		Regions.Add({TEXT("Temple"), TEXT("Sacred Steps"), {E::Guard, E::Imp}, 10, FVector2D(-40.0, -25.0), {
+		Regions.Add({TEXT("Temple"), TEXT("Sacred Steps"), 10, FVector2D(-40.0, -25.0), {
 			{{
 				TEXT(".....###............"),
 				TEXT("...................."),
@@ -37,7 +37,7 @@ namespace
 				TEXT("#############..#####")}}}});
 
 		// 2. Rooftops and awnings over the street. The cloth gives way
-		Regions.Add({TEXT("Bazaar"), TEXT("Spice Market"), {E::Imp, E::Cultist}, 14, FVector2D(18.0, 30.0), {
+		Regions.Add({TEXT("Bazaar"), TEXT("Spice Market"), 14, FVector2D(18.0, 30.0), {
 			{{
 				TEXT("......~~~..##......."),
 				TEXT("...................."),
@@ -67,7 +67,7 @@ namespace
 				TEXT("#####..###..##..####")}}}});
 
 		// 3. Branches high up and rotten logs over a swamp
-		Regions.Add({TEXT("Jungle"), TEXT("Monsoon Canopy"), {E::Imp, E::Spirit}, 60, FVector2D(-110.0, -1150.0), {
+		Regions.Add({TEXT("Jungle"), TEXT("Monsoon Canopy"), 60, FVector2D(-110.0, -1150.0), {
 			{{
 				TEXT(".....###............"),
 				TEXT("...................."),
@@ -85,7 +85,7 @@ namespace
 				TEXT("#####~~~#..#~~~#####")}}}});
 
 		// 4. Rafts and lifts across flooded channels
-		Regions.Add({TEXT("Aqueduct"), TEXT("Flooded Ruins"), {E::Guard, E::Spirit}, 44, FVector2D(-60.0, -950.0), {
+		Regions.Add({TEXT("Aqueduct"), TEXT("Flooded Ruins"), 44, FVector2D(-60.0, -950.0), {
 			{{
 				TEXT(".....p.........e...."),
 				TEXT("#######M>>>>>>######")}},
@@ -109,7 +109,7 @@ namespace
 				TEXT("####M>>>>##M>>>>####")}}}});
 
 		// 5. From palm top to palm top above the backwater, under falling coconuts
-		Regions.Add({TEXT("Grove"), TEXT("Coconut Grove"), {E::Imp, E::Guard, E::Spirit}, 22, FVector2D(-90.0, -55.0), {
+		Regions.Add({TEXT("Grove"), TEXT("Coconut Grove"), 22, FVector2D(-90.0, -55.0), {
 			{{
 				TEXT(".....##......##....."),
 				TEXT("...................."),
@@ -138,7 +138,7 @@ namespace
 				TEXT("########..##..######")}}}});
 
 		// 6. Tall cases to climb, book presses that fall, swinging lamps
-		Regions.Add({TEXT("Library"), TEXT("Dusty Archives"), {E::Cultist, E::Spirit}, 26, FVector2D(12.0, -14.0), {
+		Regions.Add({TEXT("Library"), TEXT("Dusty Archives"), 26, FVector2D(12.0, -14.0), {
 			{{
 				TEXT(".........k...k......"),
 				TEXT("...................."),
@@ -165,7 +165,7 @@ namespace
 				TEXT("######..#####..#####")}}}});
 
 		// 7. A cart ride, falling rocks and walled-up galleries
-		Regions.Add({TEXT("Mine"), TEXT("Deep Spice Veins"), {E::Imp, E::Guard, E::Cultist}, 24, FVector2D(8.0, 22.0), {
+		Regions.Add({TEXT("Mine"), TEXT("Deep Spice Veins"), 24, FVector2D(8.0, 22.0), {
 			{{
 				TEXT(".....######........."),
 				TEXT(".....######........."),
@@ -201,7 +201,7 @@ namespace
 				TEXT("############..######")}}}});
 
 		// 8. Swinging blades, fire and grand double stairs
-		Regions.Add({TEXT("Palace"), TEXT("Monsoon Palace"), {E::Guard, E::Cultist}, 20, FVector2D(-45.0, -60.0), {
+		Regions.Add({TEXT("Palace"), TEXT("Monsoon Palace"), 20, FVector2D(-45.0, -60.0), {
 			{{
 				TEXT(".........o.........."),
 				TEXT("...................."),
@@ -236,7 +236,7 @@ namespace
 				TEXT("#######~~..~~#######")}}}});
 
 		// 9. Open sky: small islands, long gaps, a climb
-		Regions.Add({TEXT("Spire"), TEXT("Eclipse Spire"), {E::Spirit, E::Cultist}, 26, FVector2D(-240.0, 10.0), {
+		Regions.Add({TEXT("Spire"), TEXT("Eclipse Spire"), 26, FVector2D(-240.0, 10.0), {
 			{{
 				TEXT("........p........e.."),
 				TEXT("######..###..##..###")}},
@@ -258,7 +258,7 @@ namespace
 				TEXT("####.L..###M>>>>>###")}}}});
 
 		// 10. Everything at once, over cracked and burning ground
-		Regions.Add({TEXT("Core"), TEXT("Heart of Drought"), {E::Guard, E::Cultist, E::Spirit}, 34, FVector2D(25.0, 130.0), {
+		Regions.Add({TEXT("Core"), TEXT("Heart of Drought"), 34, FVector2D(25.0, 130.0), {
 			{{
 				TEXT(".......f.......f...."),
 				TEXT("#########..##..#####")}},
@@ -274,6 +274,10 @@ namespace
 				TEXT("..........f........."),
 				TEXT("#######..###..######")}}}});
 
+		AddWaterRegions(Regions);
+		AddHillRegions(Regions);
+		AddFestivalRegions(Regions);
+		AddEclipseRegions(Regions);
 		return Regions;
 	}
 

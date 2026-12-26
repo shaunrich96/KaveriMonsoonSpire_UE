@@ -1,5 +1,6 @@
-"""The coconut grove by the backwaters, in the gold of the late afternoon."""
+"""The coconut grove by the backwaters, in the gold of the late afternoon. The water has drawn back and left mud."""
 from draw_blocks import coconuts
+from draw_lore import cracked
 from draw_parts import *
 
 R = random.Random(21)
@@ -55,7 +56,7 @@ def near():
     return behind(a, '806c70', .72, .20, .16)
 
 def mid():
-    a = Art(396, 156); water(a, 112, 30, WATER, 2)
+    a = Art(396, 156); cracked(a, 0, 114, 396, ramp('7c5a50 b08860 d4b078 ecd49c'), 2); [a.oval(x, 122, w, 7, WATER[1]) or a.oval(x + 2, 123, w - 5, 4, WATER[3]) for x, w in ((70, 60), (300, 44))]
     for i in range(14): t = bush(44, 24, LEAF, i, None); a.put(t, i * 29 - 8, 112 - 18 + i * 5 % 7, wrap=True)
     for i, (h, l) in enumerate(((116, 9), (96, -8), (124, 7), (104, -10), (112, 8), (94, -7))): p = bigpalm(h, l, LEAF, TRUNK, None, 36); a.put(p, i * 66 - 30, 122 - p.h, wrap=True)
     b = boat(); a.put(b, 120, 134 - b.h); h = hut(104); a.put(h, 262, 116 - h.h, wrap=True)

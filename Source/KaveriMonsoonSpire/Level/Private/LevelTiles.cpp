@@ -28,6 +28,7 @@ ALevelTile::ALevelTile()
 
 	Pictures = { PlaceholderShape::LevelPicture(TEXT("Floor1")), PlaceholderShape::LevelPicture(TEXT("Floor2")), PlaceholderShape::LevelPicture(TEXT("Floor3")) };
 	GroundPictures = { PlaceholderShape::LevelPicture(TEXT("Ground1")), PlaceholderShape::LevelPicture(TEXT("Ground2")), PlaceholderShape::LevelPicture(TEXT("Ground3")) };
+	RelicPictures = { PlaceholderShape::LevelPicture(TEXT("Relic1")), PlaceholderShape::LevelPicture(TEXT("Relic2")), PlaceholderShape::LevelPicture(TEXT("Relic3")) };
 }
 
 void ALevelTile::BeginPlay()
@@ -58,7 +59,9 @@ void ALevelTile::PlacePictureAtFoot(float Behind)
 
 void ALevelTile::ShowGround()
 {
-	UPaperSprite* Art = PickPicture(GroundPictures);
+	constexpr int32 BlocksToARelic = 7;
+	const bool bRelic = GetTypeHash(FMath::RoundToInt(GetActorLocation().X / 100.0f) * 31) % BlocksToARelic == 0;
+	UPaperSprite* Art = PickPicture(bRelic ? RelicPictures : GroundPictures);
 	if (!Art)
 		return;
 

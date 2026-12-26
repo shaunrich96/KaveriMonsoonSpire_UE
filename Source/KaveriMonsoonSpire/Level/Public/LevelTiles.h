@@ -38,6 +38,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tile")
 	TArray<TSoftObjectPtr<UPaperSprite>> GroundPictures;
 
+	// Now and then one of these instead: ground with something buried in it
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tile")
+	TArray<TSoftObjectPtr<UPaperSprite>> RelicPictures;
+
 	void ShowGround();
 
 	// The part of the game it stands in, which decides how it looks. Set before it begins play
