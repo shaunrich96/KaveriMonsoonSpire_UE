@@ -1,6 +1,6 @@
 # Kaveri sprites
 
-400x360 cells, transparent, facing right (flip horizontally for left). She is about 293 pixels tall. Pivot: x 210, y 345 (between the feet).
+Drawn in 400x360 cells, transparent, facing right (flip horizontally for left). She is about 293 pixels tall. Pivot: x 210, y 345 (between the feet).
 
 | Animation | Frames | FPS | Loops |
 |---|---|---|---|
@@ -37,3 +37,5 @@ The jump is drawn in place; the character's movement supplies the height (the pr
 3. Press Play. The game builds its first level by itself.
 
 When the art changes, it is imported again the next time the project opens. To do it right away, use **Tools > Execute Python Script**. If you import by hand instead, set the texture's filter to Bilinear and compression to UserInterface2D so she stays sharp.
+
+`../pixels/match_pixels.py` comes last: it gives her the levels' flat tones and violet outline. After a rebuild with the scripts above, run it with `FINE=folder`, see `../pixels/README.md`.

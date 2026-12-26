@@ -67,7 +67,7 @@ def mark_imported(script):
 
 
 def update_sprites(sheet, folder):
-    """Moves the sprites to their new places on the sheet, and adds the ones that are new. `sheet` is what its .paper2dsprites file says."""
+    """Puts the sprites in their places on the sheet at their size, and adds the ones that are new. `sheet` is what its .paper2dsprites file says."""
     library = unreal.EditorAssetLibrary
     frames, whole = sheet['frames'], sheet['meta']['size']
     known = [n for n in frames if library.does_asset_exist(folder + '/' + n)]
@@ -86,6 +86,7 @@ def update_sprites(sheet, folder):
                 ('trimmed_in_source_image', frame['trimmed']),
                 ('origin_in_source_image_before_trimming', unreal.Vector2D(trim['x'], trim['y'])),
                 ('source_image_dimension_before_trimming', unreal.Vector2D(size['w'], size['h'])),
+                ('pixels_per_unreal_unit', sheet['meta'].get('pixels_per_unit', 1.0)),
                 ('pivot_mode', unreal.SpritePivotMode.CUSTOM)):
             sprite.set_editor_property(key, value, unreal.PropertyAccessChangeNotifyMode.NEVER)
         # the last one makes Unreal rebuild the sprite

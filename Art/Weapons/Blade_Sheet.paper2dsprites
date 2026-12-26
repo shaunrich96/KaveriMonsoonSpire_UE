@@ -1,2841 +1,9 @@
 {
  "frames": {
-  "Arsenal_BladeA_00": {
-   "frame": {
-    "x": 2475,
-    "y": 887,
-    "w": 241,
-    "h": 289
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 241,
-    "h": 289
-   },
-   "sourceSize": {
-    "w": 241,
-    "h": 289
-   },
-   "pivot": {
-    "x": 0.5435684647302904,
-    "y": 0.9965397923875432
-   }
-  },
-  "Arsenal_BladeA_01": {
-   "frame": {
-    "x": 0,
-    "y": 887,
-    "w": 244,
-    "h": 361
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 244,
-    "h": 361
-   },
-   "sourceSize": {
-    "w": 244,
-    "h": 361
-   },
-   "pivot": {
-    "x": 0.569672131147541,
-    "y": 0.997229916897507
-   }
-  },
-  "Arsenal_BladeA_02": {
-   "frame": {
-    "x": 246,
-    "y": 887,
-    "w": 257,
-    "h": 343
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 257,
-    "h": 343
-   },
-   "sourceSize": {
-    "w": 257,
-    "h": 343
-   },
-   "pivot": {
-    "x": 0.5875486381322957,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeA_03": {
-   "frame": {
-    "x": 3159,
-    "y": 0,
-    "w": 235,
-    "h": 412
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 235,
-    "h": 412
-   },
-   "sourceSize": {
-    "w": 235,
-    "h": 412
-   },
-   "pivot": {
-    "x": 0.5957446808510638,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeA_04": {
-   "frame": {
-    "x": 3396,
-    "y": 0,
-    "w": 372,
-    "h": 412
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 372,
-    "h": 412
-   },
-   "sourceSize": {
-    "w": 372,
-    "h": 412
-   },
-   "pivot": {
-    "x": 0.3763440860215054,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeA_05": {
-   "frame": {
-    "x": 0,
-    "y": 474,
-    "w": 348,
-    "h": 411
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 348,
-    "h": 411
-   },
-   "sourceSize": {
-    "w": 348,
-    "h": 411
-   },
-   "pivot": {
-    "x": 0.3333333333333333,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeA_06": {
-   "frame": {
-    "x": 2122,
-    "y": 887,
-    "w": 351,
-    "h": 295
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 351,
-    "h": 295
-   },
-   "sourceSize": {
-    "w": 351,
-    "h": 295
-   },
-   "pivot": {
-    "x": 0.3418803418803419,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeA_07": {
-   "frame": {
-    "x": 376,
-    "y": 1536,
-    "w": 303,
-    "h": 263
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 303,
-    "h": 263
-   },
-   "sourceSize": {
-    "w": 303,
-    "h": 263
-   },
-   "pivot": {
-    "x": 0.40924092409240925,
-    "y": 0.9809885931558935
-   }
-  },
-  "Arsenal_BladeA_08": {
-   "frame": {
-    "x": 2622,
-    "y": 1250,
-    "w": 261,
-    "h": 267
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 261,
-    "h": 267
-   },
-   "sourceSize": {
-    "w": 261,
-    "h": 267
-   },
-   "pivot": {
-    "x": 0.4827586206896552,
-    "y": 0.9662921348314607
-   }
-  },
-  "Arsenal_BladeA_09": {
-   "frame": {
-    "x": 2132,
-    "y": 1250,
-    "w": 258,
-    "h": 270
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 258,
-    "h": 270
-   },
-   "sourceSize": {
-    "w": 258,
-    "h": 270
-   },
-   "pivot": {
-    "x": 0.49612403100775193,
-    "y": 0.9555555555555556
-   }
-  },
-  "Arsenal_BladeA_10": {
-   "frame": {
-    "x": 1269,
-    "y": 1536,
-    "w": 241,
-    "h": 259
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 241,
-    "h": 259
-   },
-   "sourceSize": {
-    "w": 241,
-    "h": 259
-   },
-   "pivot": {
-    "x": 0.5352697095435685,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeA_11": {
-   "frame": {
-    "x": 3365,
-    "y": 1250,
-    "w": 221,
-    "h": 266
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 221,
-    "h": 266
-   },
-   "sourceSize": {
-    "w": 221,
-    "h": 266
-   },
-   "pivot": {
-    "x": 0.5882352941176471,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeA_12": {
-   "frame": {
-    "x": 1225,
-    "y": 1250,
-    "w": 206,
-    "h": 280
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 206,
-    "h": 280
-   },
-   "sourceSize": {
-    "w": 206,
-    "h": 280
-   },
-   "pivot": {
-    "x": 0.6310679611650486,
-    "y": 0.9964285714285714
-   }
-  },
-  "Arsenal_BladeB_00": {
-   "frame": {
-    "x": 2029,
-    "y": 1536,
-    "w": 280,
-    "h": 258
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 280,
-    "h": 258
-   },
-   "sourceSize": {
-    "w": 280,
-    "h": 258
-   },
-   "pivot": {
-    "x": 0.4607142857142857,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeB_01": {
-   "frame": {
-    "x": 202,
-    "y": 1250,
-    "w": 254,
-    "h": 282
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 254,
-    "h": 282
-   },
-   "sourceSize": {
-    "w": 254,
-    "h": 282
-   },
-   "pivot": {
-    "x": 0.5433070866141733,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeB_02": {
-   "frame": {
-    "x": 458,
-    "y": 1250,
-    "w": 275,
-    "h": 281
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 275,
-    "h": 281
-   },
-   "sourceSize": {
-    "w": 275,
-    "h": 281
-   },
-   "pivot": {
-    "x": 0.5636363636363636,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeB_03": {
-   "frame": {
-    "x": 950,
-    "y": 1536,
-    "w": 317,
-    "h": 262
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 317,
-    "h": 262
-   },
-   "sourceSize": {
-    "w": 317,
-    "h": 262
-   },
-   "pivot": {
-    "x": 0.48580441640378547,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeB_04": {
-   "frame": {
-    "x": 2718,
-    "y": 887,
-    "w": 376,
-    "h": 289
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 376,
-    "h": 289
-   },
-   "sourceSize": {
-    "w": 376,
-    "h": 289
-   },
-   "pivot": {
-    "x": 0.4095744680851064,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeB_05": {
-   "frame": {
-    "x": 2131,
-    "y": 474,
-    "w": 366,
-    "h": 391
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 366,
-    "h": 391
-   },
-   "sourceSize": {
-    "w": 366,
-    "h": 391
-   },
-   "pivot": {
-    "x": 0.39344262295081966,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeB_06": {
-   "frame": {
-    "x": 1020,
-    "y": 474,
-    "w": 365,
-    "h": 403
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 365,
-    "h": 403
-   },
-   "sourceSize": {
-    "w": 365,
-    "h": 403
-   },
-   "pivot": {
-    "x": 0.39452054794520547,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeB_07": {
-   "frame": {
-    "x": 1387,
-    "y": 474,
-    "w": 268,
-    "h": 401
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 268,
-    "h": 401
-   },
-   "sourceSize": {
-    "w": 268,
-    "h": 401
-   },
-   "pivot": {
-    "x": 0.5335820895522388,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeB_08": {
-   "frame": {
-    "x": 1657,
-    "y": 474,
-    "w": 237,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 237,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 237,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5949367088607594,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeB_09": {
-   "frame": {
-    "x": 1896,
-    "y": 474,
-    "w": 233,
-    "h": 399
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 233,
-    "h": 399
-   },
-   "sourceSize": {
-    "w": 233,
-    "h": 399
-   },
-   "pivot": {
-    "x": 0.5879828326180258,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeB_10": {
-   "frame": {
-    "x": 3805,
-    "y": 474,
-    "w": 230,
-    "h": 372
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 230,
-    "h": 372
-   },
-   "sourceSize": {
-    "w": 230,
-    "h": 372
-   },
-   "pivot": {
-    "x": 0.5826086956521739,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeB_11": {
-   "frame": {
-    "x": 505,
-    "y": 887,
-    "w": 222,
-    "h": 327
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 222,
-    "h": 327
-   },
-   "sourceSize": {
-    "w": 222,
-    "h": 327
-   },
-   "pivot": {
-    "x": 0.5900900900900901,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeB_12": {
-   "frame": {
-    "x": 735,
-    "y": 1250,
-    "w": 232,
-    "h": 281
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 232,
-    "h": 281
-   },
-   "sourceSize": {
-    "w": 232,
-    "h": 281
-   },
-   "pivot": {
-    "x": 0.5646551724137931,
-    "y": 0.99644128113879
-   }
-  },
-  "Arsenal_BladeC_00": {
-   "frame": {
-    "x": 2951,
-    "y": 0,
-    "w": 206,
-    "h": 415
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 206,
-    "h": 415
-   },
-   "sourceSize": {
-    "w": 206,
-    "h": 415
-   },
-   "pivot": {
-    "x": 0.6407766990291263,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeC_01": {
-   "frame": {
-    "x": 1336,
-    "y": 887,
-    "w": 246,
-    "h": 302
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 246,
-    "h": 302
-   },
-   "sourceSize": {
-    "w": 246,
-    "h": 302
-   },
-   "pivot": {
-    "x": 0.5609756097560976,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeC_02": {
-   "frame": {
-    "x": 3553,
-    "y": 887,
-    "w": 263,
-    "h": 286
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 263,
-    "h": 286
-   },
-   "sourceSize": {
-    "w": 263,
-    "h": 286
-   },
-   "pivot": {
-    "x": 0.532319391634981,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeC_03": {
-   "frame": {
-    "x": 3818,
-    "y": 887,
-    "w": 269,
-    "h": 286
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 269,
-    "h": 286
-   },
-   "sourceSize": {
-    "w": 269,
-    "h": 286
-   },
-   "pivot": {
-    "x": 0.5204460966542751,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeC_04": {
-   "frame": {
-    "x": 2027,
-    "y": 1802,
-    "w": 390,
-    "h": 244
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 390,
-    "h": 244
-   },
-   "sourceSize": {
-    "w": 390,
-    "h": 244
-   },
-   "pivot": {
-    "x": 0.34102564102564104,
-    "y": 1.0040983606557377
-   }
-  },
-  "Arsenal_BladeC_05": {
-   "frame": {
-    "x": 2847,
-    "y": 1802,
-    "w": 424,
-    "h": 238
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 424,
-    "h": 238
-   },
-   "sourceSize": {
-    "w": 424,
-    "h": 238
-   },
-   "pivot": {
-    "x": 0.3231132075471698,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeC_06": {
-   "frame": {
-    "x": 3273,
-    "y": 1802,
-    "w": 421,
-    "h": 238
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 421,
-    "h": 238
-   },
-   "sourceSize": {
-    "w": 421,
-    "h": 238
-   },
-   "pivot": {
-    "x": 0.3254156769596199,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeC_07": {
-   "frame": {
-    "x": 2419,
-    "y": 1802,
-    "w": 426,
-    "h": 240
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 426,
-    "h": 240
-   },
-   "sourceSize": {
-    "w": 426,
-    "h": 240
-   },
-   "pivot": {
-    "x": 0.3215962441314554,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeC_08": {
-   "frame": {
-    "x": 3328,
-    "y": 1536,
-    "w": 458,
-    "h": 253
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 458,
-    "h": 253
-   },
-   "sourceSize": {
-    "w": 458,
-    "h": 253
-   },
-   "pivot": {
-    "x": 0.29912663755458513,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeC_09": {
-   "frame": {
-    "x": 2885,
-    "y": 1250,
-    "w": 478,
-    "h": 267
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 478,
-    "h": 267
-   },
-   "sourceSize": {
-    "w": 478,
-    "h": 267
-   },
-   "pivot": {
-    "x": 0.28661087866108786,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeC_10": {
-   "frame": {
-    "x": 1433,
-    "y": 1250,
-    "w": 481,
-    "h": 279
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 481,
-    "h": 279
-   },
-   "sourceSize": {
-    "w": 481,
-    "h": 279
-   },
-   "pivot": {
-    "x": 0.28482328482328484,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeC_11": {
-   "frame": {
-    "x": 0,
-    "y": 1802,
-    "w": 485,
-    "h": 251
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 485,
-    "h": 251
-   },
-   "sourceSize": {
-    "w": 485,
-    "h": 251
-   },
-   "pivot": {
-    "x": 0.2824742268041237,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeC_12": {
-   "frame": {
-    "x": 2596,
-    "y": 1536,
-    "w": 483,
-    "h": 255
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 483,
-    "h": 255
-   },
-   "sourceSize": {
-    "w": 483,
-    "h": 255
-   },
-   "pivot": {
-    "x": 0.2753623188405797,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeC_13": {
-   "frame": {
-    "x": 487,
-    "y": 1802,
-    "w": 474,
-    "h": 251
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 474,
-    "h": 251
-   },
-   "sourceSize": {
-    "w": 474,
-    "h": 251
-   },
-   "pivot": {
-    "x": 0.2679324894514768,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeC_14": {
-   "frame": {
-    "x": 3588,
-    "y": 1250,
-    "w": 461,
-    "h": 266
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 461,
-    "h": 266
-   },
-   "sourceSize": {
-    "w": 461,
-    "h": 266
-   },
-   "pivot": {
-    "x": 0.27765726681127983,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeC_15": {
-   "frame": {
-    "x": 969,
-    "y": 1250,
-    "w": 254,
-    "h": 281
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 254,
-    "h": 281
-   },
-   "sourceSize": {
-    "w": 254,
-    "h": 281
-   },
-   "pivot": {
-    "x": 0.5078740157480315,
-    "y": 0.99644128113879
-   }
-  },
-  "Arsenal_BladeC_16": {
-   "frame": {
-    "x": 3096,
-    "y": 887,
-    "w": 214,
-    "h": 288
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 214,
-    "h": 288
-   },
-   "sourceSize": {
-    "w": 214,
-    "h": 288
-   },
-   "pivot": {
-    "x": 0.6074766355140186,
-    "y": 0.9965277777777778
-   }
-  },
-  "Arsenal_BladeAir_00": {
-   "frame": {
-    "x": 3081,
-    "y": 1536,
-    "w": 245,
-    "h": 254
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 245,
-    "h": 254
-   },
-   "sourceSize": {
-    "w": 245,
-    "h": 254
-   },
-   "pivot": {
-    "x": 0.5306122448979592,
-    "y": 1.110236220472441
-   }
-  },
-  "Arsenal_BladeAir_01": {
-   "frame": {
-    "x": 1089,
-    "y": 887,
-    "w": 245,
-    "h": 308
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 245,
-    "h": 308
-   },
-   "sourceSize": {
-    "w": 245,
-    "h": 308
-   },
-   "pivot": {
-    "x": 0.5510204081632653,
-    "y": 1.0909090909090908
-   }
-  },
-  "Arsenal_BladeAir_02": {
-   "frame": {
-    "x": 1512,
-    "y": 1536,
-    "w": 272,
-    "h": 259
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 272,
-    "h": 259
-   },
-   "sourceSize": {
-    "w": 272,
-    "h": 259
-   },
-   "pivot": {
-    "x": 0.5919117647058824,
-    "y": 1.1081081081081081
-   }
-  },
-  "Arsenal_BladeAir_03": {
-   "frame": {
-    "x": 2897,
-    "y": 474,
-    "w": 259,
-    "h": 382
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 259,
-    "h": 382
-   },
-   "sourceSize": {
-    "w": 259,
-    "h": 382
-   },
-   "pivot": {
-    "x": 0.6177606177606177,
-    "y": 1.0732984293193717
-   }
-  },
-  "Arsenal_BladeAir_04": {
-   "frame": {
-    "x": 3158,
-    "y": 474,
-    "w": 397,
-    "h": 382
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 397,
-    "h": 382
-   },
-   "sourceSize": {
-    "w": 397,
-    "h": 382
-   },
-   "pivot": {
-    "x": 0.40302267002518893,
-    "y": 1.0732984293193717
-   }
-  },
-  "Arsenal_BladeAir_05": {
-   "frame": {
-    "x": 2499,
-    "y": 474,
-    "w": 396,
-    "h": 389
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 396,
-    "h": 389
-   },
-   "sourceSize": {
-    "w": 396,
-    "h": 389
-   },
-   "pivot": {
-    "x": 0.40404040404040403,
-    "y": 1.051413881748072
-   }
-  },
-  "Arsenal_BladeAir_06": {
-   "frame": {
-    "x": 2297,
-    "y": 0,
-    "w": 355,
-    "h": 418
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 355,
-    "h": 418
-   },
-   "sourceSize": {
-    "w": 355,
-    "h": 418
-   },
-   "pivot": {
-    "x": 0.3352112676056338,
-    "y": 0.9808612440191388
-   }
-  },
-  "Arsenal_BladeAir_07": {
-   "frame": {
-    "x": 729,
-    "y": 887,
-    "w": 358,
-    "h": 314
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 358,
-    "h": 314
-   },
-   "sourceSize": {
-    "w": 358,
-    "h": 314
-   },
-   "pivot": {
-    "x": 0.3435754189944134,
-    "y": 0.9426751592356688
-   }
-  },
-  "Arsenal_BladeAir_08": {
-   "frame": {
-    "x": 1813,
-    "y": 887,
-    "w": 307,
-    "h": 296
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 307,
-    "h": 296
-   },
-   "sourceSize": {
-    "w": 307,
-    "h": 296
-   },
-   "pivot": {
-    "x": 0.41042345276872966,
-    "y": 0.9324324324324325
-   }
-  },
-  "Arsenal_BladeAir_09": {
-   "frame": {
-    "x": 1584,
-    "y": 887,
-    "w": 227,
-    "h": 297
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 227,
-    "h": 297
-   },
-   "sourceSize": {
-    "w": 227,
-    "h": 297
-   },
-   "pivot": {
-    "x": 0.5638766519823789,
-    "y": 0.9292929292929293
-   }
-  },
-  "Arsenal_BladeAir_10": {
-   "frame": {
-    "x": 2392,
-    "y": 1250,
-    "w": 228,
-    "h": 270
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 228,
-    "h": 270
-   },
-   "sourceSize": {
-    "w": 228,
-    "h": 270
-   },
-   "pivot": {
-    "x": 0.5657894736842105,
-    "y": 1.025925925925926
-   }
-  },
-  "Arsenal_BladeAir_11": {
-   "frame": {
-    "x": 1193,
-    "y": 1802,
-    "w": 228,
-    "h": 250
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 228,
-    "h": 250
-   },
-   "sourceSize": {
-    "w": 228,
-    "h": 250
-   },
-   "pivot": {
-    "x": 0.5657894736842105,
-    "y": 1.112
-   }
-  },
-  "Arsenal_BladeAir_12": {
-   "frame": {
-    "x": 963,
-    "y": 1802,
-    "w": 228,
-    "h": 251
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 228,
-    "h": 251
-   },
-   "sourceSize": {
-    "w": 228,
-    "h": 251
-   },
-   "pivot": {
-    "x": 0.5657894736842105,
-    "y": 1.1115537848605577
-   }
-  },
-  "Arsenal_BladeHeld_00": {
-   "frame": {
-    "x": 3312,
-    "y": 887,
-    "w": 239,
-    "h": 288
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 239,
-    "h": 288
-   },
-   "sourceSize": {
-    "w": 239,
-    "h": 288
-   },
-   "pivot": {
-    "x": 0.5439330543933054,
-    "y": 0.9965277777777778
-   }
-  },
-  "Arsenal_BladeHeld_01": {
-   "frame": {
-    "x": 3557,
-    "y": 474,
-    "w": 246,
-    "h": 379
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 246,
-    "h": 379
-   },
-   "sourceSize": {
-    "w": 246,
-    "h": 379
-   },
-   "pivot": {
-    "x": 0.540650406504065,
-    "y": 0.9973614775725593
-   }
-  },
-  "Arsenal_BladeHeld_02": {
-   "frame": {
-    "x": 248,
-    "y": 0,
-    "w": 296,
-    "h": 471
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 296,
-    "h": 471
-   },
-   "sourceSize": {
-    "w": 296,
-    "h": 471
-   },
-   "pivot": {
-    "x": 0.4560810810810811,
-    "y": 0.9978768577494692
-   }
-  },
-  "Arsenal_BladeHeld_03": {
-   "frame": {
-    "x": 0,
-    "y": 0,
-    "w": 246,
-    "h": 472
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 246,
-    "h": 472
-   },
-   "sourceSize": {
-    "w": 246,
-    "h": 472
-   },
-   "pivot": {
-    "x": 0.5528455284552846,
-    "y": 0.9978813559322034
-   }
-  },
-  "Arsenal_BladeHeld_04": {
-   "frame": {
-    "x": 769,
-    "y": 0,
-    "w": 211,
-    "h": 459
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 211,
-    "h": 459
-   },
-   "sourceSize": {
-    "w": 211,
-    "h": 459
-   },
-   "pivot": {
-    "x": 0.6492890995260664,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeHeld_05": {
-   "frame": {
-    "x": 546,
-    "y": 0,
-    "w": 221,
-    "h": 469
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 221,
-    "h": 469
-   },
-   "sourceSize": {
-    "w": 221,
-    "h": 469
-   },
-   "pivot": {
-    "x": 0.6515837104072398,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeHeld_06": {
-   "frame": {
-    "x": 1375,
-    "y": 0,
-    "w": 247,
-    "h": 440
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 247,
-    "h": 440
-   },
-   "sourceSize": {
-    "w": 247,
-    "h": 440
-   },
-   "pivot": {
-    "x": 0.6518218623481782,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeHeld_07": {
-   "frame": {
-    "x": 1624,
-    "y": 0,
-    "w": 296,
-    "h": 439
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 296,
-    "h": 439
-   },
-   "sourceSize": {
-    "w": 296,
-    "h": 439
-   },
-   "pivot": {
-    "x": 0.6722972972972973,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeHeld_08": {
-   "frame": {
-    "x": 2654,
-    "y": 0,
-    "w": 295,
-    "h": 416
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 295,
-    "h": 416
-   },
-   "sourceSize": {
-    "w": 295,
-    "h": 416
-   },
-   "pivot": {
-    "x": 0.6508474576271186,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeHeld_09": {
-   "frame": {
-    "x": 350,
-    "y": 474,
-    "w": 257,
-    "h": 411
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 257,
-    "h": 411
-   },
-   "sourceSize": {
-    "w": 257,
-    "h": 411
-   },
-   "pivot": {
-    "x": 0.5992217898832685,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeHeld_10": {
-   "frame": {
-    "x": 609,
-    "y": 474,
-    "w": 409,
-    "h": 411
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 409,
-    "h": 411
-   },
-   "sourceSize": {
-    "w": 409,
-    "h": 411
-   },
-   "pivot": {
-    "x": 0.3765281173594132,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeHeld_11": {
-   "frame": {
-    "x": 982,
-    "y": 0,
-    "w": 391,
-    "h": 441
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 391,
-    "h": 441
-   },
-   "sourceSize": {
-    "w": 391,
-    "h": 441
-   },
-   "pivot": {
-    "x": 0.3938618925831202,
-    "y": 0.9319727891156463
-   }
-  },
-  "Arsenal_BladeHeld_12": {
-   "frame": {
-    "x": 1922,
-    "y": 0,
-    "w": 373,
-    "h": 434
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 373,
-    "h": 434
-   },
-   "sourceSize": {
-    "w": 373,
-    "h": 434
-   },
-   "pivot": {
-    "x": 0.3672922252010724,
-    "y": 0.9308755760368663
-   }
-  },
-  "Arsenal_BladeHeld_13": {
-   "frame": {
-    "x": 0,
-    "y": 1536,
-    "w": 374,
-    "h": 264
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 374,
-    "h": 264
-   },
-   "sourceSize": {
-    "w": 374,
-    "h": 264
-   },
-   "pivot": {
-    "x": 0.3663101604278075,
-    "y": 0.8977272727272727
-   }
-  },
-  "Arsenal_BladeHeld_14": {
-   "frame": {
-    "x": 1723,
-    "y": 1802,
-    "w": 302,
-    "h": 247
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 302,
-    "h": 247
-   },
-   "sourceSize": {
-    "w": 302,
-    "h": 247
-   },
-   "pivot": {
-    "x": 0.45364238410596025,
-    "y": 0.9554655870445344
-   }
-  },
-  "Arsenal_BladeHeld_15": {
-   "frame": {
-    "x": 1423,
-    "y": 1802,
-    "w": 298,
-    "h": 250
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 298,
-    "h": 250
-   },
-   "sourceSize": {
-    "w": 298,
-    "h": 250
-   },
-   "pivot": {
-    "x": 0.4597315436241611,
-    "y": 0.944
-   }
-  },
-  "Arsenal_BladeHeld_16": {
-   "frame": {
-    "x": 3788,
-    "y": 1536,
-    "w": 292,
-    "h": 253
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 292,
-    "h": 253
-   },
-   "sourceSize": {
-    "w": 292,
-    "h": 253
-   },
-   "pivot": {
-    "x": 0.4691780821917808,
-    "y": 0.932806324110672
-   }
-  },
-  "Arsenal_BladeHeld_17": {
-   "frame": {
-    "x": 2311,
-    "y": 1536,
-    "w": 283,
-    "h": 258
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 283,
-    "h": 258
-   },
-   "sourceSize": {
-    "w": 283,
-    "h": 258
-   },
-   "pivot": {
-    "x": 0.47703180212014135,
-    "y": 0.9263565891472868
-   }
-  },
-  "Arsenal_BladeHeld_18": {
-   "frame": {
-    "x": 681,
-    "y": 1536,
-    "w": 267,
-    "h": 263
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 267,
-    "h": 263
-   },
-   "sourceSize": {
-    "w": 267,
-    "h": 263
-   },
-   "pivot": {
-    "x": 0.48314606741573035,
-    "y": 0.9391634980988594
-   }
-  },
-  "Arsenal_BladeHeld_19": {
-   "frame": {
-    "x": 1786,
-    "y": 1536,
-    "w": 241,
-    "h": 259
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 241,
-    "h": 259
-   },
-   "sourceSize": {
-    "w": 241,
-    "h": 259
-   },
-   "pivot": {
-    "x": 0.5352697095435685,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeHeld_20": {
-   "frame": {
-    "x": 1916,
-    "y": 1250,
-    "w": 214,
-    "h": 272
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 214,
-    "h": 272
-   },
-   "sourceSize": {
-    "w": 214,
-    "h": 272
-   },
-   "pivot": {
-    "x": 0.602803738317757,
-    "y": 1.0
-   }
-  },
-  "Arsenal_BladeHeld_21": {
-   "frame": {
-    "x": 0,
-    "y": 1250,
-    "w": 200,
-    "h": 284
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 200,
-    "h": 284
-   },
-   "sourceSize": {
-    "w": 200,
-    "h": 284
-   },
-   "pivot": {
-    "x": 0.65,
-    "y": 0.9964788732394366
-   }
-  },
-  "Arsenal_Wave_00": {
-   "frame": {
-    "x": 2110,
-    "y": 2055,
-    "w": 118,
-    "h": 179
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 118,
-    "h": 179
-   },
-   "sourceSize": {
-    "w": 118,
-    "h": 179
-   },
-   "pivot": {
-    "x": 0.7457627118644068,
-    "y": 0.4972067039106145
-   }
-  },
-  "Arsenal_Wave_01": {
-   "frame": {
-    "x": 1988,
-    "y": 2055,
-    "w": 120,
-    "h": 183
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 120,
-    "h": 183
-   },
-   "sourceSize": {
-    "w": 120,
-    "h": 183
-   },
-   "pivot": {
-    "x": 0.7333333333333333,
-    "y": 0.4972677595628415
-   }
-  },
-  "Arsenal_Wave_02": {
-   "frame": {
-    "x": 2230,
-    "y": 2055,
-    "w": 118,
-    "h": 179
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 118,
-    "h": 179
-   },
-   "sourceSize": {
-    "w": 118,
-    "h": 179
-   },
-   "pivot": {
-    "x": 0.7457627118644068,
-    "y": 0.4972067039106145
-   }
-  },
-  "Arsenal_Wave_03": {
-   "frame": {
-    "x": 2576,
-    "y": 2055,
-    "w": 116,
-    "h": 175
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 116,
-    "h": 175
-   },
-   "sourceSize": {
-    "w": 116,
-    "h": 175
-   },
-   "pivot": {
-    "x": 0.7586206896551724,
-    "y": 0.49714285714285716
-   }
-  },
-  "Arsenal_HitBlade_00": {
-   "frame": {
-    "x": 1587,
-    "y": 2282,
-    "w": 61,
-    "h": 61
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 61,
-    "h": 61
-   },
-   "sourceSize": {
-    "w": 61,
-    "h": 61
-   },
-   "pivot": {
-    "x": 0.4918032786885246,
-    "y": 0.4918032786885246
-   }
-  },
-  "Arsenal_HitBlade_01": {
-   "frame": {
-    "x": 1650,
-    "y": 2282,
-    "w": 65,
-    "h": 57
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 65,
-    "h": 57
-   },
-   "sourceSize": {
-    "w": 65,
-    "h": 57
-   },
-   "pivot": {
-    "x": 0.49230769230769234,
-    "y": 0.5087719298245614
-   }
-  },
-  "Arsenal_HitBlade_02": {
-   "frame": {
-    "x": 1496,
-    "y": 2282,
-    "w": 89,
-    "h": 79
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 89,
-    "h": 79
-   },
-   "sourceSize": {
-    "w": 89,
-    "h": 79
-   },
-   "pivot": {
-    "x": 0.4943820224719101,
-    "y": 0.5189873417721519
-   }
-  },
-  "Arsenal_HitBlade_03": {
-   "frame": {
-    "x": 1001,
-    "y": 2282,
-    "w": 114,
-    "h": 101
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 114,
-    "h": 101
-   },
-   "sourceSize": {
-    "w": 114,
-    "h": 101
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5247524752475248
-   }
-  },
-  "Arsenal_HitBlade_04": {
-   "frame": {
-    "x": 755,
-    "y": 2282,
-    "w": 138,
-    "h": 124
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 138,
-    "h": 124
-   },
-   "sourceSize": {
-    "w": 138,
-    "h": 124
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5241935483870968
-   }
-  },
-  "Arsenal_HitBlade_05": {
-   "frame": {
-    "x": 457,
-    "y": 2282,
-    "w": 163,
-    "h": 145
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 163,
-    "h": 145
-   },
-   "sourceSize": {
-    "w": 163,
-    "h": 145
-   },
-   "pivot": {
-    "x": 0.5030674846625767,
-    "y": 0.5241379310344828
-   }
-  },
-  "Arsenal_ChargeBlade_00": {
-   "frame": {
-    "x": 0,
-    "y": 2055,
-    "w": 225,
-    "h": 225
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 225,
-    "h": 225
-   },
-   "sourceSize": {
-    "w": 225,
-    "h": 225
-   },
-   "pivot": {
-    "x": 0.49777777777777776,
-    "y": 0.49777777777777776
-   }
-  },
-  "Arsenal_ChargeBlade_01": {
-   "frame": {
-    "x": 686,
-    "y": 2055,
-    "w": 222,
-    "h": 208
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 222,
-    "h": 208
-   },
-   "sourceSize": {
-    "w": 222,
-    "h": 208
-   },
-   "pivot": {
-    "x": 0.46396396396396394,
-    "y": 0.4951923076923077
-   }
-  },
-  "Arsenal_ChargeBlade_02": {
-   "frame": {
-    "x": 454,
-    "y": 2055,
-    "w": 230,
-    "h": 210
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 230,
-    "h": 210
-   },
-   "sourceSize": {
-    "w": 230,
-    "h": 210
-   },
-   "pivot": {
-    "x": 0.4826086956521739,
-    "y": 0.48095238095238096
-   }
-  },
-  "Arsenal_ChargeBlade_03": {
-   "frame": {
-    "x": 1377,
-    "y": 2055,
-    "w": 208,
-    "h": 198
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 208,
-    "h": 198
-   },
-   "sourceSize": {
-    "w": 208,
-    "h": 198
-   },
-   "pivot": {
-    "x": 0.5096153846153846,
-    "y": 0.5353535353535354
-   }
-  },
-  "Arsenal_ChargeBlade_04": {
-   "frame": {
-    "x": 2350,
-    "y": 2055,
-    "w": 224,
-    "h": 176
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 224,
-    "h": 176
-   },
-   "sourceSize": {
-    "w": 224,
-    "h": 176
-   },
-   "pivot": {
-    "x": 0.4419642857142857,
-    "y": 0.5056818181818182
-   }
-  },
-  "Arsenal_ChargeBlade_05": {
-   "frame": {
-    "x": 3803,
-    "y": 2055,
-    "w": 212,
-    "h": 154
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 212,
-    "h": 154
-   },
-   "sourceSize": {
-    "w": 212,
-    "h": 154
-   },
-   "pivot": {
-    "x": 0.42452830188679247,
-    "y": 0.461038961038961
-   }
-  },
-  "Arsenal_ChargeBlade_06": {
-   "frame": {
-    "x": 1144,
-    "y": 2055,
-    "w": 231,
-    "h": 201
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 231,
-    "h": 201
-   },
-   "sourceSize": {
-    "w": 231,
-    "h": 201
-   },
-   "pivot": {
-    "x": 0.5194805194805194,
-    "y": 0.6119402985074627
-   }
-  },
-  "Arsenal_ChargeBlade_07": {
-   "frame": {
-    "x": 3696,
-    "y": 1802,
-    "w": 209,
-    "h": 238
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 209,
-    "h": 238
-   },
-   "sourceSize": {
-    "w": 209,
-    "h": 238
-   },
-   "pivot": {
-    "x": 0.5358851674641149,
-    "y": 0.5210084033613446
-   }
-  },
-  "Arsenal_ChargeBlade_08": {
-   "frame": {
-    "x": 227,
-    "y": 2055,
-    "w": 225,
-    "h": 216
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 225,
-    "h": 216
-   },
-   "sourceSize": {
-    "w": 225,
-    "h": 216
-   },
-   "pivot": {
-    "x": 0.5466666666666666,
-    "y": 0.5046296296296297
-   }
-  },
-  "Arsenal_ChargeBlade_09": {
-   "frame": {
-    "x": 910,
-    "y": 2055,
-    "w": 232,
-    "h": 208
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 232,
-    "h": 208
-   },
-   "sourceSize": {
-    "w": 232,
-    "h": 208
-   },
-   "pivot": {
-    "x": 0.46551724137931033,
-    "y": 0.5336538461538461
-   }
-  },
-  "Arsenal_ChargeBlade_10": {
-   "frame": {
-    "x": 1778,
-    "y": 2055,
-    "w": 208,
-    "h": 196
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 208,
-    "h": 196
-   },
-   "sourceSize": {
-    "w": 208,
-    "h": 196
-   },
-   "pivot": {
-    "x": 0.44711538461538464,
-    "y": 0.5357142857142857
-   }
-  },
-  "Arsenal_ChargeBlade_11": {
-   "frame": {
-    "x": 1587,
-    "y": 2055,
-    "w": 189,
-    "h": 198
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 189,
-    "h": 198
-   },
-   "sourceSize": {
-    "w": 189,
-    "h": 198
-   },
-   "pivot": {
-    "x": 0.455026455026455,
-    "y": 0.5808080808080808
-   }
-  },
-  "Arsenal_SummonBlade_00": {
-   "frame": {
-    "x": 1785,
-    "y": 2282,
-    "w": 81,
-    "h": 53
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 81,
-    "h": 53
-   },
-   "sourceSize": {
-    "w": 81,
-    "h": 53
-   },
-   "pivot": {
-    "x": 0.5061728395061729,
-    "y": 0.5283018867924528
-   }
-  },
-  "Arsenal_SummonBlade_01": {
-   "frame": {
-    "x": 1117,
-    "y": 2282,
-    "w": 79,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 79,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 79,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.4810126582278481,
-    "y": 0.47
-   }
-  },
-  "Arsenal_SummonBlade_02": {
-   "frame": {
-    "x": 895,
-    "y": 2282,
-    "w": 104,
-    "h": 123
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 104,
-    "h": 123
-   },
-   "sourceSize": {
-    "w": 104,
-    "h": 123
-   },
-   "pivot": {
-    "x": 0.5192307692307693,
-    "y": 0.5203252032520326
-   }
-  },
-  "Arsenal_SummonBlade_03": {
-   "frame": {
-    "x": 3386,
-    "y": 2055,
-    "w": 124,
-    "h": 161
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 124,
-    "h": 161
-   },
-   "sourceSize": {
-    "w": 124,
-    "h": 161
-   },
-   "pivot": {
-    "x": 0.5564516129032258,
-    "y": 0.515527950310559
-   }
-  },
-  "Arsenal_SummonBlade_04": {
-   "frame": {
-    "x": 2694,
-    "y": 2055,
-    "w": 140,
-    "h": 171
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 140,
-    "h": 171
-   },
-   "sourceSize": {
-    "w": 140,
-    "h": 171
-   },
-   "pivot": {
-    "x": 0.5357142857142857,
-    "y": 0.5087719298245614
-   }
-  },
-  "Arsenal_SummonBlade_05": {
-   "frame": {
-    "x": 2836,
-    "y": 2055,
-    "w": 146,
-    "h": 171
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 146,
-    "h": 171
-   },
-   "sourceSize": {
-    "w": 146,
-    "h": 171
-   },
-   "pivot": {
-    "x": 0.5136986301369864,
-    "y": 0.5087719298245614
-   }
-  },
-  "Arsenal_SummonBlade_06": {
-   "frame": {
-    "x": 2984,
-    "y": 2055,
-    "w": 128,
-    "h": 170
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 128,
-    "h": 170
-   },
-   "sourceSize": {
-    "w": 128,
-    "h": 170
-   },
-   "pivot": {
-    "x": 0.5859375,
-    "y": 0.5117647058823529
-   }
-  },
-  "Arsenal_SummonBlade_07": {
-   "frame": {
-    "x": 3114,
-    "y": 2055,
-    "w": 132,
-    "h": 168
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 132,
-    "h": 168
-   },
-   "sourceSize": {
-    "w": 132,
-    "h": 168
-   },
-   "pivot": {
-    "x": 0.5833333333333334,
-    "y": 0.5119047619047619
-   }
-  },
-  "Arsenal_SummonBlade_08": {
-   "frame": {
-    "x": 3248,
-    "y": 2055,
-    "w": 136,
-    "h": 164
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 136,
-    "h": 164
-   },
-   "sourceSize": {
-    "w": 136,
-    "h": 164
-   },
-   "pivot": {
-    "x": 0.5808823529411765,
-    "y": 0.5121951219512195
-   }
-  },
-  "Arsenal_SummonBlade_09": {
-   "frame": {
-    "x": 3512,
-    "y": 2055,
-    "w": 141,
-    "h": 160
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 141,
-    "h": 160
-   },
-   "sourceSize": {
-    "w": 141,
-    "h": 160
-   },
-   "pivot": {
-    "x": 0.574468085106383,
-    "y": 0.5125
-   }
-  },
-  "Arsenal_SummonBlade_10": {
-   "frame": {
-    "x": 3655,
-    "y": 2055,
-    "w": 146,
-    "h": 157
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 146,
-    "h": 157
-   },
-   "sourceSize": {
-    "w": 146,
-    "h": 157
-   },
-   "pivot": {
-    "x": 0.5684931506849316,
-    "y": 0.5159235668789809
-   }
-  },
-  "Arsenal_SummonBlade_11": {
-   "frame": {
-    "x": 0,
-    "y": 2282,
-    "w": 149,
-    "h": 153
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 149,
-    "h": 153
-   },
-   "sourceSize": {
-    "w": 149,
-    "h": 153
-   },
-   "pivot": {
-    "x": 0.5637583892617449,
-    "y": 0.5163398692810458
-   }
-  },
-  "Arsenal_SummonBlade_12": {
-   "frame": {
-    "x": 151,
-    "y": 2282,
-    "w": 151,
-    "h": 150
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 151,
-    "h": 150
-   },
-   "sourceSize": {
-    "w": 151,
-    "h": 150
-   },
-   "pivot": {
-    "x": 0.5629139072847682,
-    "y": 0.52
-   }
-  },
-  "Arsenal_SummonBlade_13": {
-   "frame": {
-    "x": 304,
-    "y": 2282,
-    "w": 151,
-    "h": 147
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 151,
-    "h": 147
-   },
-   "sourceSize": {
-    "w": 151,
-    "h": 147
-   },
-   "pivot": {
-    "x": 0.5496688741721855,
-    "y": 0.5238095238095238
-   }
-  },
-  "Arsenal_SummonBlade_14": {
-   "frame": {
-    "x": 622,
-    "y": 2282,
-    "w": 131,
-    "h": 131
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 131,
-    "h": 131
-   },
-   "sourceSize": {
-    "w": 131,
-    "h": 131
-   },
-   "pivot": {
-    "x": 0.5267175572519084,
-    "y": 0.4961832061068702
-   }
-  },
-  "Arsenal_SummonBlade_15": {
-   "frame": {
-    "x": 1296,
-    "y": 2282,
-    "w": 112,
-    "h": 95
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 112,
-    "h": 95
-   },
-   "sourceSize": {
-    "w": 112,
-    "h": 95
-   },
-   "pivot": {
-    "x": 0.48214285714285715,
-    "y": 0.5368421052631579
-   }
-  },
-  "Arsenal_SummonBlade_16": {
-   "frame": {
-    "x": 1410,
-    "y": 2282,
-    "w": 84,
-    "h": 92
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 92
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 92
-   },
-   "pivot": {
-    "x": 0.5714285714285714,
-    "y": 0.4891304347826087
-   }
-  },
-  "Arsenal_SummonBlade_17": {
-   "frame": {
-    "x": 1717,
-    "y": 2282,
-    "w": 66,
-    "h": 57
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 66,
-    "h": 57
-   },
-   "sourceSize": {
-    "w": 66,
-    "h": 57
-   },
-   "pivot": {
-    "x": 0.42424242424242425,
-    "y": 0.47368421052631576
-   }
-  },
   "Arsenal_Icon_Blade": {
    "frame": {
-    "x": 1198,
-    "y": 2282,
+    "x": 0,
+    "y": 1846,
     "w": 96,
     "h": 96
    },
@@ -2855,16 +23,2849 @@
     "x": 0.5,
     "y": 0.5
    }
+  },
+  "Arsenal_BladeA_00": {
+   "frame": {
+    "x": 404,
+    "y": 781,
+    "w": 147,
+    "h": 175
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 147,
+    "h": 175
+   },
+   "sourceSize": {
+    "w": 147,
+    "h": 175
+   },
+   "pivot": {
+    "x": 0.54421768707483,
+    "y": 0.9942857142857143
+   }
+  },
+  "Arsenal_BladeA_01": {
+   "frame": {
+    "x": 947,
+    "y": 542,
+    "w": 148,
+    "h": 219
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 148,
+    "h": 219
+   },
+   "sourceSize": {
+    "w": 148,
+    "h": 219
+   },
+   "pivot": {
+    "x": 0.5675675675675675,
+    "y": 0.9954337899543378
+   }
+  },
+  "Arsenal_BladeA_02": {
+   "frame": {
+    "x": 1099,
+    "y": 542,
+    "w": 156,
+    "h": 208
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 156,
+    "h": 208
+   },
+   "sourceSize": {
+    "w": 156,
+    "h": 208
+   },
+   "pivot": {
+    "x": 0.5833333333333334,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeA_03": {
+   "frame": {
+    "x": 0,
+    "y": 289,
+    "w": 143,
+    "h": 249
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 143,
+    "h": 249
+   },
+   "sourceSize": {
+    "w": 143,
+    "h": 249
+   },
+   "pivot": {
+    "x": 0.5944055944055944,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeA_04": {
+   "frame": {
+    "x": 147,
+    "y": 289,
+    "w": 225,
+    "h": 249
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 249
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 249
+   },
+   "pivot": {
+    "x": 0.37777777777777777,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeA_05": {
+   "frame": {
+    "x": 376,
+    "y": 289,
+    "w": 210,
+    "h": 249
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 210,
+    "h": 249
+   },
+   "sourceSize": {
+    "w": 210,
+    "h": 249
+   },
+   "pivot": {
+    "x": 0.3333333333333333,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeA_06": {
+   "frame": {
+    "x": 0,
+    "y": 781,
+    "w": 213,
+    "h": 179
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 213,
+    "h": 179
+   },
+   "sourceSize": {
+    "w": 213,
+    "h": 179
+   },
+   "pivot": {
+    "x": 0.3427230046948357,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeA_07": {
+   "frame": {
+    "x": 139,
+    "y": 1138,
+    "w": 181,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 181,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 181,
+    "h": 160
+   },
+   "pivot": {
+    "x": 0.4143646408839779,
+    "y": 0.98125
+   }
+  },
+  "Arsenal_BladeA_08": {
+   "frame": {
+    "x": 1172,
+    "y": 964,
+    "w": 159,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 159,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 159,
+    "h": 162
+   },
+   "pivot": {
+    "x": 0.48427672955974843,
+    "y": 0.9691358024691358
+   }
+  },
+  "Arsenal_BladeA_09": {
+   "frame": {
+    "x": 869,
+    "y": 964,
+    "w": 157,
+    "h": 164
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 157,
+    "h": 164
+   },
+   "sourceSize": {
+    "w": 157,
+    "h": 164
+   },
+   "pivot": {
+    "x": 0.4968152866242038,
+    "y": 0.9573170731707317
+   }
+  },
+  "Arsenal_BladeA_10": {
+   "frame": {
+    "x": 913,
+    "y": 1138,
+    "w": 146,
+    "h": 157
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 146,
+    "h": 157
+   },
+   "sourceSize": {
+    "w": 146,
+    "h": 157
+   },
+   "pivot": {
+    "x": 0.5342465753424658,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeA_11": {
+   "frame": {
+    "x": 0,
+    "y": 1138,
+    "w": 135,
+    "h": 161
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 135,
+    "h": 161
+   },
+   "sourceSize": {
+    "w": 135,
+    "h": 161
+   },
+   "pivot": {
+    "x": 0.5851851851851851,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeA_12": {
+   "frame": {
+    "x": 452,
+    "y": 964,
+    "w": 126,
+    "h": 169
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 126,
+    "h": 169
+   },
+   "sourceSize": {
+    "w": 126,
+    "h": 169
+   },
+   "pivot": {
+    "x": 0.626984126984127,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeB_00": {
+   "frame": {
+    "x": 1063,
+    "y": 1138,
+    "w": 169,
+    "h": 157
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 169,
+    "h": 157
+   },
+   "sourceSize": {
+    "w": 169,
+    "h": 157
+   },
+   "pivot": {
+    "x": 0.46153846153846156,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeB_01": {
+   "frame": {
+    "x": 1519,
+    "y": 781,
+    "w": 155,
+    "h": 171
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 155,
+    "h": 171
+   },
+   "sourceSize": {
+    "w": 155,
+    "h": 171
+   },
+   "pivot": {
+    "x": 0.5419354838709678,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeB_02": {
+   "frame": {
+    "x": 1678,
+    "y": 781,
+    "w": 167,
+    "h": 171
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 167,
+    "h": 171
+   },
+   "sourceSize": {
+    "w": 167,
+    "h": 171
+   },
+   "pivot": {
+    "x": 0.562874251497006,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeB_03": {
+   "frame": {
+    "x": 553,
+    "y": 1138,
+    "w": 190,
+    "h": 159
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 190,
+    "h": 159
+   },
+   "sourceSize": {
+    "w": 190,
+    "h": 159
+   },
+   "pivot": {
+    "x": 0.4789473684210526,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeB_04": {
+   "frame": {
+    "x": 555,
+    "y": 781,
+    "w": 225,
+    "h": 175
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 175
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 175
+   },
+   "pivot": {
+    "x": 0.40444444444444444,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeB_05": {
+   "frame": {
+    "x": 1683,
+    "y": 289,
+    "w": 221,
+    "h": 237
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 221,
+    "h": 237
+   },
+   "sourceSize": {
+    "w": 221,
+    "h": 237
+   },
+   "pivot": {
+    "x": 0.3936651583710407,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeB_06": {
+   "frame": {
+    "x": 997,
+    "y": 289,
+    "w": 221,
+    "h": 243
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 221,
+    "h": 243
+   },
+   "sourceSize": {
+    "w": 221,
+    "h": 243
+   },
+   "pivot": {
+    "x": 0.3936651583710407,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeB_07": {
+   "frame": {
+    "x": 1222,
+    "y": 289,
+    "w": 163,
+    "h": 242
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 163,
+    "h": 242
+   },
+   "sourceSize": {
+    "w": 163,
+    "h": 242
+   },
+   "pivot": {
+    "x": 0.5337423312883436,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeB_08": {
+   "frame": {
+    "x": 1389,
+    "y": 289,
+    "w": 144,
+    "h": 242
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 144,
+    "h": 242
+   },
+   "sourceSize": {
+    "w": 144,
+    "h": 242
+   },
+   "pivot": {
+    "x": 0.5902777777777778,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeB_09": {
+   "frame": {
+    "x": 1537,
+    "y": 289,
+    "w": 142,
+    "h": 241
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 142,
+    "h": 241
+   },
+   "sourceSize": {
+    "w": 142,
+    "h": 241
+   },
+   "pivot": {
+    "x": 0.5845070422535211,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeB_10": {
+   "frame": {
+    "x": 803,
+    "y": 542,
+    "w": 140,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 225
+   },
+   "pivot": {
+    "x": 0.5785714285714286,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeB_11": {
+   "frame": {
+    "x": 1259,
+    "y": 542,
+    "w": 136,
+    "h": 198
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 198
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 198
+   },
+   "pivot": {
+    "x": 0.5882352941176471,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeB_12": {
+   "frame": {
+    "x": 1849,
+    "y": 781,
+    "w": 136,
+    "h": 170
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 170
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 170
+   },
+   "pivot": {
+    "x": 0.5882352941176471,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeC_00": {
+   "frame": {
+    "x": 1817,
+    "y": 0,
+    "w": 125,
+    "h": 251
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 125,
+    "h": 251
+   },
+   "sourceSize": {
+    "w": 125,
+    "h": 251
+   },
+   "pivot": {
+    "x": 0.64,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeC_01": {
+   "frame": {
+    "x": 1620,
+    "y": 542,
+    "w": 150,
+    "h": 183
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 150,
+    "h": 183
+   },
+   "sourceSize": {
+    "w": 150,
+    "h": 183
+   },
+   "pivot": {
+    "x": 0.56,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeC_02": {
+   "frame": {
+    "x": 1062,
+    "y": 781,
+    "w": 160,
+    "h": 174
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 174
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 174
+   },
+   "pivot": {
+    "x": 0.53125,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeC_03": {
+   "frame": {
+    "x": 1226,
+    "y": 781,
+    "w": 163,
+    "h": 174
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 163,
+    "h": 174
+   },
+   "sourceSize": {
+    "w": 163,
+    "h": 174
+   },
+   "pivot": {
+    "x": 0.5214723926380368,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeC_04": {
+   "frame": {
+    "x": 187,
+    "y": 1462,
+    "w": 236,
+    "h": 148
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 236,
+    "h": 148
+   },
+   "sourceSize": {
+    "w": 236,
+    "h": 148
+   },
+   "pivot": {
+    "x": 0.3432203389830508,
+    "y": 1.0067567567567568
+   }
+  },
+  "Arsenal_BladeC_05": {
+   "frame": {
+    "x": 688,
+    "y": 1462,
+    "w": 256,
+    "h": 145
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 145
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 145
+   },
+   "pivot": {
+    "x": 0.32421875,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeC_06": {
+   "frame": {
+    "x": 948,
+    "y": 1462,
+    "w": 254,
+    "h": 145
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 254,
+    "h": 145
+   },
+   "sourceSize": {
+    "w": 254,
+    "h": 145
+   },
+   "pivot": {
+    "x": 0.32677165354330706,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeC_07": {
+   "frame": {
+    "x": 427,
+    "y": 1462,
+    "w": 257,
+    "h": 146
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 257,
+    "h": 146
+   },
+   "sourceSize": {
+    "w": 257,
+    "h": 146
+   },
+   "pivot": {
+    "x": 0.3229571984435798,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeC_08": {
+   "frame": {
+    "x": 296,
+    "y": 1303,
+    "w": 277,
+    "h": 154
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 277,
+    "h": 154
+   },
+   "sourceSize": {
+    "w": 277,
+    "h": 154
+   },
+   "pivot": {
+    "x": 0.2996389891696751,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeC_09": {
+   "frame": {
+    "x": 1335,
+    "y": 964,
+    "w": 289,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 289,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 289,
+    "h": 162
+   },
+   "pivot": {
+    "x": 0.28719723183391005,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeC_10": {
+   "frame": {
+    "x": 0,
+    "y": 964,
+    "w": 290,
+    "h": 170
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 290,
+    "h": 170
+   },
+   "sourceSize": {
+    "w": 290,
+    "h": 170
+   },
+   "pivot": {
+    "x": 0.28620689655172415,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeC_11": {
+   "frame": {
+    "x": 911,
+    "y": 1303,
+    "w": 293,
+    "h": 153
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 293,
+    "h": 153
+   },
+   "sourceSize": {
+    "w": 293,
+    "h": 153
+   },
+   "pivot": {
+    "x": 0.2832764505119454,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeC_12": {
+   "frame": {
+    "x": 0,
+    "y": 1303,
+    "w": 292,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 292,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 292,
+    "h": 155
+   },
+   "pivot": {
+    "x": 0.2773972602739726,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeC_13": {
+   "frame": {
+    "x": 1208,
+    "y": 1303,
+    "w": 286,
+    "h": 153
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 286,
+    "h": 153
+   },
+   "sourceSize": {
+    "w": 286,
+    "h": 153
+   },
+   "pivot": {
+    "x": 0.2692307692307692,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeC_14": {
+   "frame": {
+    "x": 1628,
+    "y": 964,
+    "w": 279,
+    "h": 162
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 279,
+    "h": 162
+   },
+   "sourceSize": {
+    "w": 279,
+    "h": 162
+   },
+   "pivot": {
+    "x": 0.27956989247311825,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeC_15": {
+   "frame": {
+    "x": 294,
+    "y": 964,
+    "w": 154,
+    "h": 170
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 154,
+    "h": 170
+   },
+   "sourceSize": {
+    "w": 154,
+    "h": 170
+   },
+   "pivot": {
+    "x": 0.5064935064935064,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeC_16": {
+   "frame": {
+    "x": 784,
+    "y": 781,
+    "w": 130,
+    "h": 175
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 130,
+    "h": 175
+   },
+   "sourceSize": {
+    "w": 130,
+    "h": 175
+   },
+   "pivot": {
+    "x": 0.6076923076923076,
+    "y": 0.9942857142857143
+   }
+  },
+  "Arsenal_BladeAir_00": {
+   "frame": {
+    "x": 577,
+    "y": 1303,
+    "w": 149,
+    "h": 154
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 149,
+    "h": 154
+   },
+   "sourceSize": {
+    "w": 149,
+    "h": 154
+   },
+   "pivot": {
+    "x": 0.5302013422818792,
+    "y": 1.1103896103896105
+   }
+  },
+  "Arsenal_BladeAir_01": {
+   "frame": {
+    "x": 582,
+    "y": 964,
+    "w": 149,
+    "h": 168
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 149,
+    "h": 168
+   },
+   "sourceSize": {
+    "w": 149,
+    "h": 168
+   },
+   "pivot": {
+    "x": 0.5503355704697986,
+    "y": 1.1011904761904763
+   }
+  },
+  "Arsenal_BladeAir_02": {
+   "frame": {
+    "x": 1236,
+    "y": 1138,
+    "w": 165,
+    "h": 157
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 165,
+    "h": 157
+   },
+   "sourceSize": {
+    "w": 165,
+    "h": 157
+   },
+   "pivot": {
+    "x": 0.5878787878787879,
+    "y": 1.10828025477707
+   }
+  },
+  "Arsenal_BladeAir_03": {
+   "frame": {
+    "x": 244,
+    "y": 542,
+    "w": 157,
+    "h": 231
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 157,
+    "h": 231
+   },
+   "sourceSize": {
+    "w": 157,
+    "h": 231
+   },
+   "pivot": {
+    "x": 0.6178343949044586,
+    "y": 1.0735930735930737
+   }
+  },
+  "Arsenal_BladeAir_04": {
+   "frame": {
+    "x": 405,
+    "y": 542,
+    "w": 240,
+    "h": 231
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 231
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 231
+   },
+   "pivot": {
+    "x": 0.4041666666666667,
+    "y": 1.0735930735930737
+   }
+  },
+  "Arsenal_BladeAir_05": {
+   "frame": {
+    "x": 0,
+    "y": 542,
+    "w": 240,
+    "h": 235
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 235
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 235
+   },
+   "pivot": {
+    "x": 0.4041666666666667,
+    "y": 1.0510638297872341
+   }
+  },
+  "Arsenal_BladeAir_06": {
+   "frame": {
+    "x": 1415,
+    "y": 0,
+    "w": 215,
+    "h": 253
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 215,
+    "h": 253
+   },
+   "sourceSize": {
+    "w": 215,
+    "h": 253
+   },
+   "pivot": {
+    "x": 0.33488372093023255,
+    "y": 0.9802371541501976
+   }
+  },
+  "Arsenal_BladeAir_07": {
+   "frame": {
+    "x": 1399,
+    "y": 542,
+    "w": 217,
+    "h": 190
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 217,
+    "h": 190
+   },
+   "sourceSize": {
+    "w": 217,
+    "h": 190
+   },
+   "pivot": {
+    "x": 0.3456221198156682,
+    "y": 0.9421052631578948
+   }
+  },
+  "Arsenal_BladeAir_08": {
+   "frame": {
+    "x": 217,
+    "y": 781,
+    "w": 183,
+    "h": 179
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 183,
+    "h": 179
+   },
+   "sourceSize": {
+    "w": 183,
+    "h": 179
+   },
+   "pivot": {
+    "x": 0.4207650273224044,
+    "y": 0.9329608938547486
+   }
+  },
+  "Arsenal_BladeAir_09": {
+   "frame": {
+    "x": 1774,
+    "y": 542,
+    "w": 138,
+    "h": 181
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 181
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 181
+   },
+   "pivot": {
+    "x": 0.5652173913043478,
+    "y": 0.9281767955801105
+   }
+  },
+  "Arsenal_BladeAir_10": {
+   "frame": {
+    "x": 1030,
+    "y": 964,
+    "w": 138,
+    "h": 164
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 164
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 164
+   },
+   "pivot": {
+    "x": 0.5652173913043478,
+    "y": 1.024390243902439
+   }
+  },
+  "Arsenal_BladeAir_11": {
+   "frame": {
+    "x": 1824,
+    "y": 1303,
+    "w": 138,
+    "h": 151
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 151
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 151
+   },
+   "pivot": {
+    "x": 0.5652173913043478,
+    "y": 1.1125827814569536
+   }
+  },
+  "Arsenal_BladeAir_12": {
+   "frame": {
+    "x": 1498,
+    "y": 1303,
+    "w": 138,
+    "h": 152
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 152
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 152
+   },
+   "pivot": {
+    "x": 0.5652173913043478,
+    "y": 1.111842105263158
+   }
+  },
+  "Arsenal_BladeHeld_00": {
+   "frame": {
+    "x": 918,
+    "y": 781,
+    "w": 140,
+    "h": 175
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 175
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 175
+   },
+   "pivot": {
+    "x": 0.5642857142857143,
+    "y": 0.9942857142857143
+   }
+  },
+  "Arsenal_BladeHeld_01": {
+   "frame": {
+    "x": 649,
+    "y": 542,
+    "w": 150,
+    "h": 230
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 150,
+    "h": 230
+   },
+   "sourceSize": {
+    "w": 150,
+    "h": 230
+   },
+   "pivot": {
+    "x": 0.54,
+    "y": 0.9956521739130435
+   }
+  },
+  "Arsenal_BladeHeld_02": {
+   "frame": {
+    "x": 154,
+    "y": 0,
+    "w": 180,
+    "h": 284
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 284
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 284
+   },
+   "pivot": {
+    "x": 0.45555555555555555,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeHeld_03": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 150,
+    "h": 285
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 150,
+    "h": 285
+   },
+   "sourceSize": {
+    "w": 150,
+    "h": 285
+   },
+   "pivot": {
+    "x": 0.5533333333333333,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeHeld_04": {
+   "frame": {
+    "x": 477,
+    "y": 0,
+    "w": 128,
+    "h": 278
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 278
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 278
+   },
+   "pivot": {
+    "x": 0.6484375,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeHeld_05": {
+   "frame": {
+    "x": 338,
+    "y": 0,
+    "w": 135,
+    "h": 284
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 135,
+    "h": 284
+   },
+   "sourceSize": {
+    "w": 135,
+    "h": 284
+   },
+   "pivot": {
+    "x": 0.6518518518518519,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeHeld_06": {
+   "frame": {
+    "x": 609,
+    "y": 0,
+    "w": 150,
+    "h": 266
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 150,
+    "h": 266
+   },
+   "sourceSize": {
+    "w": 150,
+    "h": 266
+   },
+   "pivot": {
+    "x": 0.6533333333333333,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeHeld_07": {
+   "frame": {
+    "x": 763,
+    "y": 0,
+    "w": 180,
+    "h": 266
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 266
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 266
+   },
+   "pivot": {
+    "x": 0.6722222222222223,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeHeld_08": {
+   "frame": {
+    "x": 1634,
+    "y": 0,
+    "w": 179,
+    "h": 252
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 179,
+    "h": 252
+   },
+   "sourceSize": {
+    "w": 179,
+    "h": 252
+   },
+   "pivot": {
+    "x": 0.6480446927374302,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeHeld_09": {
+   "frame": {
+    "x": 590,
+    "y": 289,
+    "w": 154,
+    "h": 249
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 154,
+    "h": 249
+   },
+   "sourceSize": {
+    "w": 154,
+    "h": 249
+   },
+   "pivot": {
+    "x": 0.5909090909090909,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeHeld_10": {
+   "frame": {
+    "x": 748,
+    "y": 289,
+    "w": 245,
+    "h": 249
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 249
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 249
+   },
+   "pivot": {
+    "x": 0.37142857142857144,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeHeld_11": {
+   "frame": {
+    "x": 947,
+    "y": 0,
+    "w": 234,
+    "h": 266
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 234,
+    "h": 266
+   },
+   "sourceSize": {
+    "w": 234,
+    "h": 266
+   },
+   "pivot": {
+    "x": 0.3888888888888889,
+    "y": 0.9323308270676691
+   }
+  },
+  "Arsenal_BladeHeld_12": {
+   "frame": {
+    "x": 1185,
+    "y": 0,
+    "w": 226,
+    "h": 261
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 226,
+    "h": 261
+   },
+   "sourceSize": {
+    "w": 226,
+    "h": 261
+   },
+   "pivot": {
+    "x": 0.3672566371681416,
+    "y": 0.9310344827586207
+   }
+  },
+  "Arsenal_BladeHeld_13": {
+   "frame": {
+    "x": 324,
+    "y": 1138,
+    "w": 225,
+    "h": 160
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 160
+   },
+   "pivot": {
+    "x": 0.3688888888888889,
+    "y": 0.9
+   }
+  },
+  "Arsenal_BladeHeld_14": {
+   "frame": {
+    "x": 0,
+    "y": 1462,
+    "w": 183,
+    "h": 151
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 183,
+    "h": 151
+   },
+   "sourceSize": {
+    "w": 183,
+    "h": 151
+   },
+   "pivot": {
+    "x": 0.453551912568306,
+    "y": 0.9536423841059603
+   }
+  },
+  "Arsenal_BladeHeld_15": {
+   "frame": {
+    "x": 1640,
+    "y": 1303,
+    "w": 180,
+    "h": 152
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 152
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 152
+   },
+   "pivot": {
+    "x": 0.46111111111111114,
+    "y": 0.9473684210526315
+   }
+  },
+  "Arsenal_BladeHeld_16": {
+   "frame": {
+    "x": 730,
+    "y": 1303,
+    "w": 177,
+    "h": 154
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 177,
+    "h": 154
+   },
+   "sourceSize": {
+    "w": 177,
+    "h": 154
+   },
+   "pivot": {
+    "x": 0.4689265536723164,
+    "y": 0.935064935064935
+   }
+  },
+  "Arsenal_BladeHeld_17": {
+   "frame": {
+    "x": 1555,
+    "y": 1138,
+    "w": 172,
+    "h": 156
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 172,
+    "h": 156
+   },
+   "sourceSize": {
+    "w": 172,
+    "h": 156
+   },
+   "pivot": {
+    "x": 0.47674418604651164,
+    "y": 0.9294871794871795
+   }
+  },
+  "Arsenal_BladeHeld_18": {
+   "frame": {
+    "x": 747,
+    "y": 1138,
+    "w": 162,
+    "h": 159
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 162,
+    "h": 159
+   },
+   "sourceSize": {
+    "w": 162,
+    "h": 159
+   },
+   "pivot": {
+    "x": 0.48148148148148145,
+    "y": 0.9433962264150944
+   }
+  },
+  "Arsenal_BladeHeld_19": {
+   "frame": {
+    "x": 1405,
+    "y": 1138,
+    "w": 146,
+    "h": 157
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 146,
+    "h": 157
+   },
+   "sourceSize": {
+    "w": 146,
+    "h": 157
+   },
+   "pivot": {
+    "x": 0.5342465753424658,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeHeld_20": {
+   "frame": {
+    "x": 735,
+    "y": 964,
+    "w": 130,
+    "h": 165
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 130,
+    "h": 165
+   },
+   "sourceSize": {
+    "w": 130,
+    "h": 165
+   },
+   "pivot": {
+    "x": 0.6,
+    "y": 1.0
+   }
+  },
+  "Arsenal_BladeHeld_21": {
+   "frame": {
+    "x": 1393,
+    "y": 781,
+    "w": 122,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 122,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 122,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.6475409836065574,
+    "y": 1.0
+   }
+  },
+  "Arsenal_Wave_00": {
+   "frame": {
+    "x": 750,
+    "y": 1617,
+    "w": 73,
+    "h": 110
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 73,
+    "h": 110
+   },
+   "sourceSize": {
+    "w": 73,
+    "h": 110
+   },
+   "pivot": {
+    "x": 0.7397260273972602,
+    "y": 0.509090909090909
+   }
+  },
+  "Arsenal_Wave_01": {
+   "frame": {
+    "x": 672,
+    "y": 1617,
+    "w": 74,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 74,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 74,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.7297297297297297,
+    "y": 0.5089285714285714
+   }
+  },
+  "Arsenal_Wave_02": {
+   "frame": {
+    "x": 827,
+    "y": 1617,
+    "w": 73,
+    "h": 110
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 73,
+    "h": 110
+   },
+   "sourceSize": {
+    "w": 73,
+    "h": 110
+   },
+   "pivot": {
+    "x": 0.7397260273972602,
+    "y": 0.509090909090909
+   }
+  },
+  "Arsenal_Wave_03": {
+   "frame": {
+    "x": 904,
+    "y": 1617,
+    "w": 72,
+    "h": 107
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 107
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 107
+   },
+   "pivot": {
+    "x": 0.75,
+    "y": 0.5046728971962616
+   }
+  },
+  "Arsenal_HitBlade_00": {
+   "frame": {
+    "x": 963,
+    "y": 1748,
+    "w": 38,
+    "h": 38
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 38,
+    "h": 38
+   },
+   "sourceSize": {
+    "w": 38,
+    "h": 38
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5263157894736842
+   }
+  },
+  "Arsenal_HitBlade_01": {
+   "frame": {
+    "x": 1005,
+    "y": 1748,
+    "w": 40,
+    "h": 34
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 34
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 34
+   },
+   "pivot": {
+    "x": 0.475,
+    "y": 0.5
+   }
+  },
+  "Arsenal_HitBlade_02": {
+   "frame": {
+    "x": 848,
+    "y": 1748,
+    "w": 54,
+    "h": 50
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 54,
+    "h": 50
+   },
+   "sourceSize": {
+    "w": 54,
+    "h": 50
+   },
+   "pivot": {
+    "x": 0.48148148148148145,
+    "y": 0.54
+   }
+  },
+  "Arsenal_HitBlade_03": {
+   "frame": {
+    "x": 781,
+    "y": 1748,
+    "w": 63,
+    "h": 55
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 63,
+    "h": 55
+   },
+   "sourceSize": {
+    "w": 63,
+    "h": 55
+   },
+   "pivot": {
+    "x": 0.4444444444444444,
+    "y": 0.4727272727272727
+   }
+  },
+  "Arsenal_HitBlade_04": {
+   "frame": {
+    "x": 573,
+    "y": 1748,
+    "w": 83,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 83,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 83,
+    "h": 67
+   },
+   "pivot": {
+    "x": 0.4819277108433735,
+    "y": 0.4626865671641791
+   }
+  },
+  "Arsenal_HitBlade_05": {
+   "frame": {
+    "x": 411,
+    "y": 1748,
+    "w": 90,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 90,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 90,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.4444444444444444,
+    "y": 0.46153846153846156
+   }
+  },
+  "Arsenal_ChargeBlade_00": {
+   "frame": {
+    "x": 1337,
+    "y": 1462,
+    "w": 137,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 137,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 137,
+    "h": 137
+   },
+   "pivot": {
+    "x": 0.49635036496350365,
+    "y": 0.5036496350364964
+   }
+  },
+  "Arsenal_ChargeBlade_01": {
+   "frame": {
+    "x": 1764,
+    "y": 1462,
+    "w": 136,
+    "h": 127
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 127
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 127
+   },
+   "pivot": {
+    "x": 0.4632352941176471,
+    "y": 0.5039370078740157
+   }
+  },
+  "Arsenal_ChargeBlade_02": {
+   "frame": {
+    "x": 1619,
+    "y": 1462,
+    "w": 141,
+    "h": 129
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 141,
+    "h": 129
+   },
+   "sourceSize": {
+    "w": 141,
+    "h": 129
+   },
+   "pivot": {
+    "x": 0.48226950354609927,
+    "y": 0.4883720930232558
+   }
+  },
+  "Arsenal_ChargeBlade_03": {
+   "frame": {
+    "x": 410,
+    "y": 1617,
+    "w": 127,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 127,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 127,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5118110236220472,
+    "y": 0.5416666666666666
+   }
+  },
+  "Arsenal_ChargeBlade_04": {
+   "frame": {
+    "x": 980,
+    "y": 1617,
+    "w": 137,
+    "h": 107
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 137,
+    "h": 107
+   },
+   "sourceSize": {
+    "w": 137,
+    "h": 107
+   },
+   "pivot": {
+    "x": 0.44525547445255476,
+    "y": 0.514018691588785
+   }
+  },
+  "Arsenal_ChargeBlade_05": {
+   "frame": {
+    "x": 0,
+    "y": 1748,
+    "w": 129,
+    "h": 94
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 129,
+    "h": 94
+   },
+   "sourceSize": {
+    "w": 129,
+    "h": 94
+   },
+   "pivot": {
+    "x": 0.4263565891472868,
+    "y": 0.46808510638297873
+   }
+  },
+  "Arsenal_ChargeBlade_06": {
+   "frame": {
+    "x": 145,
+    "y": 1617,
+    "w": 141,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 141,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 141,
+    "h": 123
+   },
+   "pivot": {
+    "x": 0.5177304964539007,
+    "y": 0.6178861788617886
+   }
+  },
+  "Arsenal_ChargeBlade_07": {
+   "frame": {
+    "x": 1206,
+    "y": 1462,
+    "w": 127,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 127,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 127,
+    "h": 144
+   },
+   "pivot": {
+    "x": 0.5354330708661418,
+    "y": 0.5277777777777778
+   }
+  },
+  "Arsenal_ChargeBlade_08": {
+   "frame": {
+    "x": 1478,
+    "y": 1462,
+    "w": 137,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 137,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 137,
+    "h": 132
+   },
+   "pivot": {
+    "x": 0.5474452554744526,
+    "y": 0.5151515151515151
+   }
+  },
+  "Arsenal_ChargeBlade_09": {
+   "frame": {
+    "x": 0,
+    "y": 1617,
+    "w": 141,
+    "h": 127
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 141,
+    "h": 127
+   },
+   "sourceSize": {
+    "w": 141,
+    "h": 127
+   },
+   "pivot": {
+    "x": 0.46808510638297873,
+    "y": 0.5433070866141733
+   }
+  },
+  "Arsenal_ChargeBlade_10": {
+   "frame": {
+    "x": 541,
+    "y": 1617,
+    "w": 127,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 127,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 127,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.44881889763779526,
+    "y": 0.5416666666666666
+   }
+  },
+  "Arsenal_ChargeBlade_11": {
+   "frame": {
+    "x": 290,
+    "y": 1617,
+    "w": 116,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.45689655172413796,
+    "y": 0.5867768595041323
+   }
+  },
+  "Arsenal_SummonBlade_00": {
+   "frame": {
+    "x": 1049,
+    "y": 1748,
+    "w": 51,
+    "h": 32
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 32
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 32
+   },
+   "pivot": {
+    "x": 0.5098039215686274,
+    "y": 0.5625
+   }
+  },
+  "Arsenal_SummonBlade_01": {
+   "frame": {
+    "x": 660,
+    "y": 1748,
+    "w": 48,
+    "h": 60
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 60
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 60
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.4666666666666667
+   }
+  },
+  "Arsenal_SummonBlade_02": {
+   "frame": {
+    "x": 505,
+    "y": 1748,
+    "w": 64,
+    "h": 75
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 75
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 75
+   },
+   "pivot": {
+    "x": 0.515625,
+    "y": 0.5333333333333333
+   }
+  },
+  "Arsenal_SummonBlade_03": {
+   "frame": {
+    "x": 1560,
+    "y": 1617,
+    "w": 76,
+    "h": 99
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 76,
+    "h": 99
+   },
+   "sourceSize": {
+    "w": 76,
+    "h": 99
+   },
+   "pivot": {
+    "x": 0.5526315789473685,
+    "y": 0.5252525252525253
+   }
+  },
+  "Arsenal_SummonBlade_04": {
+   "frame": {
+    "x": 1121,
+    "y": 1617,
+    "w": 86,
+    "h": 105
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 86,
+    "h": 105
+   },
+   "sourceSize": {
+    "w": 86,
+    "h": 105
+   },
+   "pivot": {
+    "x": 0.5348837209302325,
+    "y": 0.5142857142857142
+   }
+  },
+  "Arsenal_SummonBlade_05": {
+   "frame": {
+    "x": 1211,
+    "y": 1617,
+    "w": 90,
+    "h": 105
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 90,
+    "h": 105
+   },
+   "sourceSize": {
+    "w": 90,
+    "h": 105
+   },
+   "pivot": {
+    "x": 0.5111111111111111,
+    "y": 0.5142857142857142
+   }
+  },
+  "Arsenal_SummonBlade_06": {
+   "frame": {
+    "x": 1305,
+    "y": 1617,
+    "w": 79,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 79,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 79,
+    "h": 104
+   },
+   "pivot": {
+    "x": 0.5822784810126582,
+    "y": 0.5192307692307693
+   }
+  },
+  "Arsenal_SummonBlade_07": {
+   "frame": {
+    "x": 1388,
+    "y": 1617,
+    "w": 81,
+    "h": 103
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 81,
+    "h": 103
+   },
+   "sourceSize": {
+    "w": 81,
+    "h": 103
+   },
+   "pivot": {
+    "x": 0.5802469135802469,
+    "y": 0.5242718446601942
+   }
+  },
+  "Arsenal_SummonBlade_08": {
+   "frame": {
+    "x": 1473,
+    "y": 1617,
+    "w": 83,
+    "h": 101
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 83,
+    "h": 101
+   },
+   "sourceSize": {
+    "w": 83,
+    "h": 101
+   },
+   "pivot": {
+    "x": 0.5783132530120482,
+    "y": 0.5247524752475248
+   }
+  },
+  "Arsenal_SummonBlade_09": {
+   "frame": {
+    "x": 1640,
+    "y": 1617,
+    "w": 87,
+    "h": 98
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 87,
+    "h": 98
+   },
+   "sourceSize": {
+    "w": 87,
+    "h": 98
+   },
+   "pivot": {
+    "x": 0.5747126436781609,
+    "y": 0.5204081632653061
+   }
+  },
+  "Arsenal_SummonBlade_10": {
+   "frame": {
+    "x": 1731,
+    "y": 1617,
+    "w": 90,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 90,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 90,
+    "h": 97
+   },
+   "pivot": {
+    "x": 0.5666666666666667,
+    "y": 0.5257731958762887
+   }
+  },
+  "Arsenal_SummonBlade_11": {
+   "frame": {
+    "x": 1825,
+    "y": 1617,
+    "w": 92,
+    "h": 95
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 92,
+    "h": 95
+   },
+   "sourceSize": {
+    "w": 92,
+    "h": 95
+   },
+   "pivot": {
+    "x": 0.5652173913043478,
+    "y": 0.5263157894736842
+   }
+  },
+  "Arsenal_SummonBlade_12": {
+   "frame": {
+    "x": 133,
+    "y": 1748,
+    "w": 93,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 93,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 93,
+    "h": 92
+   },
+   "pivot": {
+    "x": 0.5591397849462365,
+    "y": 0.532608695652174
+   }
+  },
+  "Arsenal_SummonBlade_13": {
+   "frame": {
+    "x": 230,
+    "y": 1748,
+    "w": 93,
+    "h": 90
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 93,
+    "h": 90
+   },
+   "sourceSize": {
+    "w": 93,
+    "h": 90
+   },
+   "pivot": {
+    "x": 0.5483870967741935,
+    "y": 0.5333333333333333
+   }
+  },
+  "Arsenal_SummonBlade_14": {
+   "frame": {
+    "x": 327,
+    "y": 1748,
+    "w": 80,
+    "h": 81
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 81
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 81
+   },
+   "pivot": {
+    "x": 0.525,
+    "y": 0.5061728395061729
+   }
+  },
+  "Arsenal_SummonBlade_15": {
+   "frame": {
+    "x": 712,
+    "y": 1748,
+    "w": 65,
+    "h": 58
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 58
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 58
+   },
+   "pivot": {
+    "x": 0.46153846153846156,
+    "y": 0.5517241379310345
+   }
+  },
+  "Arsenal_SummonBlade_16": {
+   "frame": {
+    "x": 906,
+    "y": 1748,
+    "w": 53,
+    "h": 45
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 53,
+    "h": 45
+   },
+   "sourceSize": {
+    "w": 53,
+    "h": 45
+   },
+   "pivot": {
+    "x": 0.5660377358490566,
+    "y": 0.5111111111111111
+   }
+  },
+  "Arsenal_SummonBlade_17": {
+   "frame": {
+    "x": 1104,
+    "y": 1748,
+    "w": 42,
+    "h": 27
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 42,
+    "h": 27
+   },
+   "sourceSize": {
+    "w": 42,
+    "h": 27
+   },
+   "pivot": {
+    "x": 0.42857142857142855,
+    "y": 0.5555555555555556
+   }
   }
  },
  "meta": {
-  "app": "build_weapons.py",
+  "app": "match_pixels.py",
   "image": "Blade_Sheet.png",
   "format": "RGBA8888",
   "scale": "1",
   "size": {
-   "w": 4096,
-   "h": 2435
-  }
+   "w": 2000,
+   "h": 1942
+  },
+  "pixels_per_unit": 0.6
  }
 }

@@ -65,3 +65,5 @@ Shots end just past the edge of the screen, and an ordinary enemy holds its atta
 - `source/beast_parts.py`: heads, wings, manes, feathers, paws and the drum, drawn the same way
 - `source/quads.py`: the four-legged Yali, for the enemy and the boss
 - `source/draw_bolts.py`: draws their shots, as `Bolt_Sheet`
+
+`../pixels/match_pixels.py` comes last: it gives the enemies and their shots the levels' flat tones and violet outline. After a rebuild with the scripts above, run it with `FINE=folder`, see `../pixels/README.md`.
