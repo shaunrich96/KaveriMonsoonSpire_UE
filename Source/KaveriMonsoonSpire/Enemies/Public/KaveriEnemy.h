@@ -117,6 +117,13 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Enemy")
 	bool bPatrolDirection = true;
 
+	// Two of the sounds listed in AudioManager.cpp
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemy")
+	FName HitSound = TEXT("EnemyHit");
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemy")
+	FName DefeatSound = TEXT("EnemyDie");
+
 	// Unreal damage entry point: weapons and bullets call this
 	virtual float TakeDamage(float Amount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 

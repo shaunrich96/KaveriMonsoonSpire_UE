@@ -144,7 +144,8 @@ jobs:
         run: |
           # Sprites brought back from an earlier run belong to the runner's user, folder included
           mkdir -p Content && sudo chmod -R a+rwX Content
-          timeout 2700 docker run --rm -v "$PWD:/project" "$IMAGE" \
+          # From nothing it takes about 24 minutes
+          timeout 3000 docker run --rm -v "$PWD:/project" "$IMAGE" \
             "$ENGINE/Binaries/Linux/UnrealEditor" /project/KaveriMonsoonSpire.uproject \
             -ExecutePythonScript=/project/Art/import_to_unreal.py \
             -unattended -nullrhi -RenderOffscreen -nosplash -stdout -FullStdOutLogOutput | tee import.log
@@ -165,6 +166,33 @@ jobs:
             Content/Weapons
             Content/UI
           key: ${{ steps.temple.outputs.cache-primary-key }}
+
+      - name: Look for the sounds from an earlier run
+        id: sound
+        uses: actions/cache/restore@v4
+        with:
+          path: Content/Sound
+          key: sound-5.9-${{ hashFiles('Art/Sound/Effects/*', 'Art/Sound/Music/*', 'Art/Sound/import_to_unreal.py') }}
+
+      - name: Import the sounds and the music
+        if: steps.sound.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p Content && sudo chmod -R a+rwX Content
+          timeout 1200 docker run --rm -v "$PWD:/project" "$IMAGE" \
+            "$ENGINE/Binaries/Linux/UnrealEditor" /project/KaveriMonsoonSpire.uproject \
+            -ExecutePythonScript=/project/Art/Sound/import_to_unreal.py \
+            -unattended -nullrhi -RenderOffscreen -nosplash -stdout -FullStdOutLogOutput | tee import.log
+          WANTED=$(find Art/Sound/Effects Art/Sound/Music -type f | wc -l)
+          FOUND=$(find Content/Sound -name '*.uasset' | wc -l)
+          echo "Sound files: $WANTED, imported: $FOUND"
+          test "$FOUND" -eq "$WANTED"
+
+      - name: Keep the sounds for the next run
+        if: steps.sound.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: Content/Sound
+          key: ${{ steps.sound.outputs.cache-primary-key }}
 
       - name: Play the game
         run: |

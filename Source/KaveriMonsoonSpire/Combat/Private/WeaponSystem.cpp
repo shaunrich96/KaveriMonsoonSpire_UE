@@ -133,7 +133,7 @@ void UWeaponSystem::Strike(const FWeaponMove& Move, float Bonus)
 	}
 
 	NextFireTime = GetWorld()->GetTimeSeconds() + Weapon.FireRate * (PlayerCharacter ? PlayerCharacter->Stats->GetFireRateMultiplier() : 1.0f);
-	AAudioManager::Play(this, bBlow ? &AAudioManager::PlayShoot2 : &AAudioManager::PlayShoot);
+	AAudioManager::Play(this, GetSound(CurrentWeapon, Move));
 
 	const FVector2D Aim = GetAim();
 	const FVector Dir = FVector(Aim.X, 0.0f, Aim.Y).GetSafeNormal(); // the level runs along X, with Z up
@@ -265,6 +265,7 @@ void UWeaponSystem::Toll(FVector2D Muzzle, int32 Damage, float Knockback, int32 
 		if (It->BulletOwner == TEXT("Enemy") && FVector::Dist(It->CollisionComponent->GetComponentLocation(), Center) < Radius)
 		{
 			AWeaponEffect::Play(GetWorld(), FindArt(TEXT("HitBell")), It->CollisionComponent->GetComponentLocation(), 0.4f);
+			AAudioManager::Play(this, TEXT("ShotBlocked"));
 			It->Destroy();
 		}
 	}
@@ -330,6 +331,24 @@ UPaperFlipbook* UWeaponSystem::FindArt(const FString& Name) const
 	return Found ? *Found : nullptr;
 }
 
+FName UWeaponSystem::GetSound(EWeaponType Type, const FWeaponMove& Move)
+{
+	switch (Move.Effect)
+	{
+	case EMoveEffect::Swing:
+		return *Move.Art ? FName(Move.Art) : FName(TEXT("BladeA")); // each stroke has its own
+	case EMoveEffect::Shots:
+		return Type == EWeaponType::ThunderBow ? TEXT("BowShot") : Type == EWeaponType::MonsoonGourd ? TEXT("GourdPour") : TEXT("LotusFling");
+	case EMoveEffect::Slam:
+	case EMoveEffect::Plunge:
+		return TEXT("BellSlam");
+	case EMoveEffect::LotusRing:
+		return TEXT("LotusRing");
+	default:
+		return FName(GetArtName(Type) + TEXT("Held"));
+	}
+}
+
 FString UWeaponSystem::GetArtName(EWeaponType Type)
 {
 	switch (Type)
@@ -378,6 +397,7 @@ void UWeaponSystem::ChangeWeapon(EWeaponType Type)
 	}
 
 	PlayEffect(TEXT("Summon") + GetArtName(Type), FVector2D(0.0f, 150.0f), 0.6f, true);
+	AAudioManager::Play(this, FName(TEXT("Switch") + GetArtName(Type)));
 	if (PlayerCharacter)
 	{
 		PlayerCharacter->OnWeaponChanged();
@@ -438,6 +458,7 @@ void UWeaponSystem::SelectWeapon(int32 Index)
 	}
 	else if (const APlayerController* PC = PlayerCharacter ? Cast<APlayerController>(PlayerCharacter->GetController()) : nullptr)
 	{
+		AAudioManager::Play(this, TEXT("MenuRefuse"));
 		if (AKaveriHUD* HUD = Cast<AKaveriHUD>(PC->GetHUD()))
 			HUD->ShowMessage(GetWeaponData(Type).WeaponName + TEXT(" is locked. The skill tree unlocks it"), 2.0f);
 	}

@@ -136,7 +136,7 @@ void AHiddenSpring::Visit(AKaveriCharacter& Kaveri)
 	bOpen = true;
 	GM->FindSanctum();
 	ShowPicture(TEXT("SpringOpen"));
-	AAudioManager::Play(this, &AAudioManager::PlayChestOpen);
+	AAudioManager::Play(this, TEXT("ChestOpen"));
 	Say(TEXT("Rain! A Sanctum opens when this level is won"), 5.0f);
 }
 
@@ -160,7 +160,7 @@ void ARainBowl::Visit(AKaveriCharacter& Kaveri)
 	bEmpty = true;
 	Kaveri.Heal(Kaveri.GetMaxHp());
 	ShowPicture(TEXT("RainBowlEmpty"));
-	AAudioManager::Play(this, &AAudioManager::PlayPowerUp);
+	AAudioManager::Play(this, TEXT("Heal"));
 	Say(TEXT("The rain heals her"), 3.0f);
 }
 

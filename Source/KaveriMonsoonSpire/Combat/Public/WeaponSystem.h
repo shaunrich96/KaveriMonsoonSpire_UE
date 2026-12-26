@@ -130,6 +130,9 @@ public:
 	// "Blade", "Bow", "Gourd", "Bell" or "Lotus", as in the names of the art
 	static FString GetArtName(EWeaponType Type);
 
+	// The sound of a move as it lands
+	static FName GetSound(EWeaponType Type, const FWeaponMove& Move);
+
 	// Shows an effect beside her. The offset is ahead of her and up
 	void PlayEffect(const FString& Name, const FVector2D& Offset, float Scale, bool bFollow) const;
 

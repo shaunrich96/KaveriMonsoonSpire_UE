@@ -104,6 +104,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Prop")
 	bool bOpensOnTouch = false;
 
+	// One of the sounds listed in AudioManager.cpp
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Prop")
+	FName OpenSound = TEXT("PotBreak");
+
 	virtual float TakeDamage(float Amount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 
 protected:

@@ -1,5 +1,6 @@
 // The title screen and the story that scrolls away into the distance
 #include "KaveriHUD.h"
+#include "AudioManager.h"
 #include "KaveriUIArt.h"
 #include "CanvasItem.h"
 #include "Components/InputComponent.h"
@@ -105,6 +106,7 @@ void AKaveriHUD::MoveChoice(int32 Step)
 	if (TitleState == EGameState::Title)
 	{
 		MenuChoice = (MenuChoice + Step + ChoiceCount) % ChoiceCount;
+		AAudioManager::Play(this, TEXT("MenuMove"));
 	}
 }
 
@@ -114,6 +116,7 @@ void AKaveriHUD::Confirm()
 	if (!GM)
 		return;
 
+	AAudioManager::Play(this, TEXT("MenuChoose"));
 	if (TitleState == EGameState::Story)
 	{
 		GM->EndStory();
@@ -235,9 +238,10 @@ void AKaveriHUD::DrawTitle()
 	if (GetOwningPlayerController()->GetMousePosition(Mouse.X, Mouse.Y) && Mouse != SeenMouse)
 	{
 		const int32 Under = GetChoiceUnderMouse();
-		if (Under != INDEX_NONE)
+		if (Under != INDEX_NONE && Under != MenuChoice)
 		{
 			MenuChoice = Under;
+			AAudioManager::Play(this, TEXT("MenuMove"));
 		}
 		SeenMouse = Mouse;
 	}

@@ -4,138 +4,30 @@
 #include "GameFramework/Actor.h"
 #include "KaveriMusicManager.generated.h"
 
-class USoundWave;
-class USoundBase;
 class UAudioComponent;
-class USoundMix;
+class USoundBase;
 
-UENUM(BlueprintType)
-enum class EMusicState : uint8
-{
-	Menu,
-	Hub,
-	Level_Temple,
-	Level_Bazaar,
-	Level_Jungle,
-	Level_Aqueduct,
-	Level_Grove,
-	Level_Library,
-	Level_Mine,
-	Level_Palace,
-	Level_Spire,
-	Level_Core,
-	Boss_Phase1,
-	Boss_Phase2,
-	Boss_Phase3,
-	Boss_Enraged,
-	Boss_Victory,
-	GameOver,
-	Victory,
-	Credits
-};
-
-UENUM(BlueprintType)
-enum class EInstrumentType : uint8
-{
-	ElectricSitar,
-	Tabla,
-	Mridangam,
-	Veena,
-	Flute,
-	Sitar,
-	Tanpura,
-	Ghatam,
-	Kanjira,
-	Morsing,
-	SynthBass,
-	SynthLead,
-	ChipTuneArp,
-	ChipTuneBass,
-	ChipTuneLead,
-	ChipTuneNoise,
-	MetalGuitar,
-	MetalBass,
-	MetalDrums,
-	OrchestralStrings,
-	OrchestralBrass,
-	Choir
-};
-
-USTRUCT(BlueprintType)
-struct FInstrumentLayer
+// A piece that is playing, or fading out after another one took over
+USTRUCT()
+struct FMusicDeck
 {
 	GENERATED_BODY()
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	EInstrumentType InstrumentType = EInstrumentType::ElectricSitar;
+	FName Track;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	USoundWave* SoundWave = nullptr;
+	UPROPERTY()
+	UAudioComponent* Calm = nullptr;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	UAudioComponent* AudioComponent = nullptr;
+	// The drums for a fight, in step with the calm part. Null for pieces that have none
+	UPROPERTY()
+	UAudioComponent* Fight = nullptr;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float Volume = 1.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float Pitch = 1.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	bool bLoop = true;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float FadeInTime = 2.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float FadeOutTime = 2.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	bool bIsActive = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float CurrentVolume = 0.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float TargetVolume = 0.0f;
+	float Volume = 0.0f;
+	float FightVolume = 0.0f;
 };
 
-USTRUCT(BlueprintType)
-struct FMusicTrack
-{
-	GENERATED_BODY()
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	EMusicState MusicState = EMusicState::Menu;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	FString TrackName;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	TArray<FInstrumentLayer> Layers;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float BaseTempo = 120.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float IntroDuration = 0.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	bool bHasIntro = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float LoopStartTime = 0.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float LoopEndTime = 0.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	bool bLoop = true;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	USoundMix* SoundMix = nullptr;
-};
-
+// Plays the music in /Game/Sound/Music. It follows the game by itself: the title, the story, each group of ten levels,
+// the bosses and the end screens have a piece of their own. The game mode places one in every map
 UCLASS()
 class KAVERIMONSOONSPIRE_API AKaveriMusicManager : public AActor
 {
@@ -144,103 +36,53 @@ class KAVERIMONSOONSPIRE_API AKaveriMusicManager : public AActor
 public:
 	AKaveriMusicManager();
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Music")
-	TArray<FMusicTrack> MusicTracks;
+	// How loud the music is beside the effects
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Music", meta = (ClampMin = "0"))
+	float MusicVolume = 0.6f;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Music")
-	EMusicState CurrentMusicState = EMusicState::Menu;
+	// Of that, while the game is paused
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Music", meta = (ClampMin = "0", ClampMax = "1"))
+	float PausedVolume = 0.45f;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Music")
-	EMusicState PreviousMusicState = EMusicState::Menu;
+	// Seconds for one piece to give way to the next
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Music", meta = (ClampMin = "0.01"))
+	float FadeTime = 1.5f;
 
+	// The drums come in when an enemy is this close, and leave some seconds after the last one is gone
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Music")
-	float MasterVolume = 1.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Music")
-	float MusicVolume = 0.8f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Music")
-	float SFXVolume = 1.0f;
+	float FightRange = 750.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Music")
-	float CrossfadeDuration = 3.0f;
+	float CalmDownTime = 3.0f;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Music")
-	bool bEnableDynamicLayers = true;
+	// The piece that is playing, such as "Title" or "DryLands". Also known without sound hardware
+	FName GetTrack() const { return Track; }
+	bool IsFighting() const { return FightTimeLeft > 0.0f; }
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Music")
-	bool bEnableAdaptiveMusic = true;
+	// The piece for a level, counted from 0, before its boss is in sight
+	static FName GetLevelTrack(int32 LevelIndex);
+	static FName GetBossTrack(int32 LevelIndex);
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Music")
-	float CombatIntensity = 0.0f;
+	// Every piece, with "_Fight" for the drums
+	static TArray<FName> GetNames();
+	static FString GetPath(FName Name);
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Music")
-	float ExplorationIntensity = 0.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Music")
-	bool bIsTransitioning = false;
-
-	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Music")
-	float TransitionProgress = 0.0f;
-
-	UFUNCTION(BlueprintCallable, Category = "Music")
-	void SetMusicState(EMusicState NewState);
-
-	UFUNCTION(BlueprintCallable, Category = "Music")
-	void SetMasterVolume(float Volume);
-
-	UFUNCTION(BlueprintCallable, Category = "Music")
-	void SetMusicVolume(float Volume);
-
-	UFUNCTION(BlueprintCallable, Category = "Music")
-	void SetSFXVolume(float Volume);
-
-	UFUNCTION(BlueprintCallable, Category = "Music")
-	void SetCombatIntensity(float Intensity);
-
-	UFUNCTION(BlueprintCallable, Category = "Music")
-	void SetExplorationIntensity(float Intensity);
-
-	UFUNCTION(BlueprintCallable, Category = "Music")
-	void PlaySoundEffect(USoundBase* Sound, FVector Location, float Volume = 1.0f, float Pitch = 1.0f);
-
-	UFUNCTION(BlueprintCallable, Category = "Music")
-	void PlaySoundEffect2D(USoundBase* Sound, float Volume = 1.0f, float Pitch = 1.0f);
-
-	UFUNCTION(BlueprintCallable, Category = "Music")
-	void StopAllMusic();
-
-	UFUNCTION(BlueprintCallable, Category = "Music")
-	void PauseMusic();
-
-	UFUNCTION(BlueprintCallable, Category = "Music")
-	void ResumeMusic();
-
-	UFUNCTION(BlueprintCallable, Category = "Music")
-	void TriggerStinger(USoundBase* Stinger);
-
-protected:
-	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 
 private:
-	// What the game last asked for, so a track set by hand is kept until the game moves on
-	EMusicState FollowedMusicState = EMusicState::Menu;
+	FName Track;
+	float FightTimeLeft = 0.0f;
+	float LookAgain = 0.0f;
+	float JingleTimeLeft = 0.0f;
+	bool bLevelWasWon = false;
 
-	void UpdateMusic(float DeltaSeconds);
-	void TransitionToState(EMusicState NewState);
-	void FollowGameState();
-	void UpdateAdaptiveMusic(float DeltaSeconds);
-	void FadeInLayer(FInstrumentLayer& Layer, float DeltaSeconds);
-	void FadeOutLayer(FInstrumentLayer& Layer, float DeltaSeconds);
-	void ActivateTrack(FMusicTrack& Track);
-	void DeactivateTrack(FMusicTrack& Track);
-	void UpdateLayerVolumes(float DeltaSeconds);
-	void ApplyCombatIntensity();
-	void ApplyExplorationIntensity();
-	void CrossfadeTracks(float DeltaSeconds);
+	UPROPERTY(Transient)
+	TArray<FMusicDeck> Decks; // the last one is the piece that is playing
 
-	FMusicTrack* GetTrack(EMusicState State);
-	void InitializeDefaultTracks();
-	void InitializeAudioComponents();
+	FName GetWantedTrack() const;
+	bool IsEnemyNear() const;
+	void ChangeTrack(FName NewTrack);
+	void PlayJingle();
+	UAudioComponent* StartPart(FName Name);
+	void UpdateVolumes(float DeltaSeconds);
 };

@@ -29,7 +29,7 @@ def _import_missing_art(_delta):
         unreal.log_error('Kaveri: the art was not imported.\n' + traceback.format_exc())
         unreal.EditorDialog.show_message(
             'Kaveri: Monsoon Spire',
-            "The game's pictures could not be imported, so characters will be missing or show as plain shapes.\n\n"
+            "The game's pictures and sounds could not be imported, so characters may be missing or show as plain shapes, and the game may be silent.\n\n"
             'Window > Output Log says why. Opening the project again tries once more.',
             unreal.AppMsgType.OK)
 

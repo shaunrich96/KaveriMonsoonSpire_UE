@@ -1,6 +1,8 @@
 #include "KaveriGameMode.h"
+#include "AudioManager.h"
 #include "KaveriCharacter.h"
 #include "KaveriHUD.h"
+#include "KaveriMusicManager.h"
 #include "KaveriSaveGame.h"
 #include "LevelGenerator.h"
 #include "LevelLoader.h"
@@ -33,6 +35,15 @@ AKaveriGameMode::AKaveriGameMode()
 void AKaveriGameMode::BeginPlay()
 {
 	Super::BeginPlay();
+
+	// A map can have its own, with other volumes
+	for (UClass* Class : { AAudioManager::StaticClass(), AKaveriMusicManager::StaticClass() })
+	{
+		if (!UGameplayStatics::GetActorOfClass(this, Class))
+		{
+			GetWorld()->SpawnActor(Class);
+		}
+	}
 
 	for (int32 First = 0; First < TotalLevels; First += LevelsPerSanctum)
 	{
@@ -287,6 +298,11 @@ void AKaveriGameMode::TogglePause()
 	{
 		SetGameState(EGameState::Paused);
 	}
+	else
+	{
+		return;
+	}
+	AAudioManager::Play(this, TEXT("Pause"));
 }
 
 void AKaveriGameMode::ToggleSkillTree()
@@ -303,6 +319,11 @@ void AKaveriGameMode::ToggleSkillTree()
 	{
 		RestInCourtyard(); // the place to look at her skills after a defeat
 	}
+	else
+	{
+		return;
+	}
+	AAudioManager::Play(this, TEXT("Pause"));
 }
 
 void AKaveriGameMode::CompleteLevel()
@@ -310,6 +331,7 @@ void AKaveriGameMode::CompleteLevel()
 	if (bIsBossAlive || HasWon() || CurrentGameState == EGameState::GameOver)
 		return;
 
+	AAudioManager::Play(this, TEXT("DoorOpen"));
 	UnlockNextLevel();
 	SetGameState(EGameState::LevelEnd);
 }
@@ -408,6 +430,7 @@ void AKaveriGameMode::ReachExit()
 		CompleteLevel();
 		return;
 	}
+	AAudioManager::Play(this, TEXT("DoorOpen"));
 	// Next tick, because the place can't be taken down while its door is being touched
 	GetWorldTimerManager().SetTimerForNextTick(this, &AKaveriGameMode::LeaveQuietPlace);
 }
