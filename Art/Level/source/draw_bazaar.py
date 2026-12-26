@@ -1,65 +1,13 @@
 """The spice market at sunset, drawn pixel by pixel. See pixel_kit.py for the rules."""
-from pixel_kit import *
+from draw_parts import *
 
 R = random.Random(7)
-INK = rgb('2c1440')                                                        # outlines are dark violet, never black
 SKY = ramp('4a3a8e 6a469e 9452a4 c25e9e e8748e fb9484 ffb888 ffd898')
 CLOUD = ramp('c0609e f08a96 ffb89a ffe2b0')
 TOWN = ramp('8e4a96 a4569c bc649e d67c9e f29c98')
-WOOD = ramp('3c1c44 64304e 964a4c c87650 eca864')
-ROOF = ramp('5c1e4c 98304e d04e4a f47c50 ffb468')
-PLASTER = ramp('8a5a8e cc8c90 f4c49c ffe8bc fff8dc')
-BLUE = ramp('343a86 3c68aa 4a9cc0 7ccccc c4f0dc')
-GREEN = ramp('1e4060 1e6a64 2c9a5c 74c850 cce868')
-GOLD = ramp('7c3444 c46434 f4a030 ffd850 fff8b8')
-CLAY = ramp('64244c a03c48 d8604a f89460 ffc888')
-RED = ramp('7a1a50 bc2850 ee4850 ff8068')
-CLOTH = ramp('8a6a9c d4b4b4 fff0d0 ffffff')
-VIOLET = ramp('40246c 6a34a0 9c54cc d08ce8')
-TEAL = ramp('1c4470 1c7c90 2cb8ac 88ecc8')
-SAND = ramp('6a3a6c a0586c d48a70 f6bc80 ffe4a4')
-DEEP = ramp('241038 341848 4a2458 683660')                                 # inside shops, and what lies under the ground
-SPICE = [ramp('8e2040 dc4038 ff7c48 ffb070'), ramp('a05030 f09828 ffd040 fff494'), ramp('2a5c50 58983c a8d048 e4f480'), ramp('702848 a84c40 d88448 f8c070'), ramp('8c2c7c d04c90 f884a4 ffc0c0')]
-
 # The floor: pale sandstone on terracotta. body: the ramps of the ground from the surface down
 STYLE = dict(ink=INK, top=ramp('8c4870 b87078 e0a884 f4d0a4 fff2dc'), body=[ramp('6c2c5c 9c4060 c45c64'), ramp('4c2458 6c305c 8a4064'), ramp('381c4c 4c2454 603058'), ramp('241038 2c1440 3c1c4c')],
              trim=GOLD, wood=WOOD, cloths=(RED, CLOTH), mote=GOLD[3])
-
-# ------------------------------------------------------------ small things
-TILE = ('233332', '223332', '122221', '.1221.', '..11..')
-def tiles(a, x0, x1, y0, y1, slope, C=ROOF):
-    """Rows of round clay tiles between y0 and y1. slope: how much wider the roof gets on each side by the bottom"""
-    rows = max(1, round((y1 - y0) / 4)); n = y1 - y0
-    for y in range(y0, y1 + 1): t = (y - y0) / n; a.rect(round(x0 - slope * t), y, round(x1 + slope * t) - round(x0 - slope * t), 1, C[1])
-    m = a.mask(); t = Art(a.w, a.h)
-    for r in range(rows + 1):
-        y = y1 - r * 4 - 3
-        for x in range(int(x0 - slope) // 6 * 6 - 6, int(x1 + slope) + 6, 6):
-            up = 1 if r >= rows - 2 else 0; t.stamp(x + (r % 2) * 3, y, [s.replace('3', '4') if up and (x // 6 + r) % 3 == 0 else s for s in TILE], C)
-    g = np.array(t.im); y, x = np.mgrid[:a.h, :a.w]; k = np.clip((y - y0) / n, 0, 1); g[~((y >= y0) & (y <= y1) & (x >= np.round(x0 - slope * k)) & (x < np.round(x1 + slope * k)))] = 0; t._set(g); a.put(t, 0, 0)
-
-def roof(a, x0, x1, y0, y1, slope, gable=True):
-    """A hipped roof with a carved gable in the middle, a ridge of round tiles and a trimmed edge"""
-    tiles(a, x0, x1, y0, y1, slope); L, Q = round(x0 - slope), round(x1 + slope)
-    a.rect(x0 - 2, y0 - 3, x1 - x0 + 4, 4, ROOF[2]); a.rect(x0 - 2, y0 - 3, x1 - x0 + 4, 1, ROOF[4]); a.rect(x0 - 2, y0, x1 - x0 + 4, 1, ROOF[0])
-    for x in range(x0, x1, 6): a.rect(x, y0 - 2, 1, 2, ROOF[1])
-    for x in (x0 - 2, x1 + 1): a.stamp(x - 2, y0 - 9, ('..3..', '.333.', '..2..', '.232.', '.121.', '22222'), GOLD)
-    a.rect(L, y1, Q - L, 3, WOOD[2]); a.rect(L, y1, Q - L, 1, WOOD[4]); a.rect(L, y1 + 2, Q - L, 1, WOOD[0])
-    for x in range(L + 2, Q - 2, 5): a.rect(x, y1 + 3, 2, 2, WOOD[1])
-    if gable:
-        c = (x0 + x1) // 2; h = min(16, y1 - y0 - 3); w = h + 3; t = y0 - 1
-        a.poly([(c, t - 3), (c - w - 3, t + h + 1), (c + w + 3, t + h + 1)], INK); a.poly([(c, t - 1), (c - w, t + h), (c + w, t + h)], WOOD[1]); a.line([(c, t - 1), (c - w, t + h)], ROOF[4], 2); a.line([(c, t - 1), (c + w, t + h)], ROOF[3], 2)
-        for i in range(-w + 6, w - 5, 3): z = t + 2 + abs(i) * h // w; a.rect(c + i, z + 2, 1, max(0, t + h - z - 2), WOOD[3])
-        a.rect(c - w, t + h, 2 * w + 1, 2, WOOD[3]); a.disc(c, t + h // 2 + 1, 2, GOLD[3]); a.dot(c - 1, t + h // 2, GOLD[4])
-
-def jar(kind, R_):
-    p = {'round': (3, 2, 2, 4, 6, 7, 7, 7, 6, 5, 4), 'tall': (3, 3, 2, 2, 3, 5, 6, 6, 6, 6, 5, 5, 4, 3), 'big': (5, 6, 4, 4, 6, 8, 9, 10, 10, 10, 10, 9, 8, 7, 5), 'small': (2, 2, 3, 4, 4, 4, 3), 'dish': (6, 7, 6, 4)}[kind]
-    a = turned(p, R_); w = a.w
-    if kind in ('big', 'tall'):
-        y = 7 if kind == 'big' else 6
-        for x in range(1, w - 1):
-            if a.im.getpixel((x, y))[3]: a.dot(x, y + (x // 2) % 2, CLOTH[2] if x < w * .6 else CLOTH[1])
-    return a.outlined(INK)
 
 def heap(k, w=13):
     """A brass dish with a cone of spice"""
@@ -87,18 +35,6 @@ def rolls(n):
     for i in range(n): C = (RED, TEAL, VIOLET, SPICE[1], CLOTH, SPICE[4])[R.randrange(6)]; a.disc(4 + i * 9, 4, 4, C[1]); a.disc(4 + i * 9 - .4, 3.6, 3, C[2]); a.disc(4 + i * 9, 4, 1, C[0]); a.dot(2 + i * 9, 2, C[3])
     return a
 
-def lamp():
-    """A hanging brass lamp with five flames"""
-    a = Art(15, 24); a.rect(7, 0, 1, 12, GOLD[1]); a.stamp(5, 9, ('..3..', '.232.', '12321', '.121.'), GOLD); a.poly([(0, 15), (14, 15), (10, 19), (4, 19)], GOLD[2]); a.rect(0, 14, 15, 2, GOLD[3]); a.rect(0, 14, 7, 1, GOLD[4]); a.rect(9, 17, 3, 2, GOLD[1]); a.stamp(6, 20, ('121', '.2.', '.1.'), GOLD); a = a.outlined(INK)
-    for x in (1, 5, 9, 14): a.stamp(x - 1, 10, ('.3.', '343', '444', '.4.'), GOLD)
-    return a
-
-def post(h):
-    """A carved pillar of dark wood"""
-    a = Art(9, h); a.rect(2, 0, 5, h, WOOD[2]); a.rect(2, 0, 2, h, WOOD[3]); a.rect(6, 0, 1, h, WOOD[1]); a.rect(0, 0, 9, 3, WOOD[3]); a.rect(0, 0, 9, 1, WOOD[4]); a.rect(1, 3, 7, 2, WOOD[1]); a.rect(0, h - 5, 9, 5, WOOD[2]); a.rect(0, h - 5, 9, 1, WOOD[4]); a.rect(6, h - 4, 3, 4, WOOD[1])
-    for y in (9, h // 2 + 2): a.oval(0, y, 9, 6, WOOD[1]); a.oval(0, y, 8, 5, WOOD[3]); a.rect(1, y + 1, 3, 1, WOOD[4]); a.rect(1, y - 2, 7, 1, GOLD[3])
-    return a.outlined(INK)
-
 def awning(w, A, B, h=17):
     """Striped cloth that comes towards you: narrow at the top, wide at the bottom, with a scalloped edge"""
     a = Art(w, h + 6); n = max(4, round(w / 10)); top = 5
@@ -114,12 +50,6 @@ def window(lit, C=WOOD):
     if lit: a.rect(3, 9, 13, 12, SPICE[1][2]); a.rect(5, 15, 9, 6, SPICE[1][3])
     for x in (6, 9, 12): a.rect(x, 3, 1, 18, C[1])
     a.rect(3, 10, 13, 1, C[1]); a.rect(0, 2, 3, 20, C[3]); a.rect(16, 2, 3, 20, C[2]); a.rect(-1, 21, 21, 3, C[3]); a.rect(0, 21, 19, 1, C[4]); return a.outlined(C[0])
-
-def flowers(a, x0, x1, y, dip):
-    """A string of marigolds and jasmine"""
-    n = max(2, round((x1 - x0) / 4))
-    for i in range(n + 1):
-        t = i / n; x, z = x0 + (x1 - x0) * t, y + dip * 4 * t * (1 - t); C = (SPICE[1], CLOTH, SPICE[0])[(i // 2) % 3]; a.disc(x, z, 2, C[1]); a.disc(x, z - .5, 1, C[2]); a.dot(x - 1, z - 1, C[3])
 
 # ------------------------------------------------------------ shops
 def shop(w, goods, cover, wall=PLASTER, upper=0, umbrella=False):
@@ -179,33 +109,6 @@ def parasol(C, D):
     for i in range(4): h = heap(i); a.put(h, 8 + i * 14, 61)
     return a
 
-def leaf(P, w, C=GREEN):
-    """A long leaf along the points P: light above the rib, dark below it"""
-    a = Art(90, 80); n = len(P) - 1; f = lambda k: w * math.sin(math.pi * min(1, .12 + .88 * k / n)) ** .6
-    up = [(x, y - f(k)) for k, (x, y) in enumerate(P)]; dn = [(x, y + f(k)) for k, (x, y) in enumerate(P)]
-    if abs(P[-1][0] - P[0][0]) < 10: up = [(x - f(k), y) for k, (x, y) in enumerate(P)]; dn = [(x + f(k), y) for k, (x, y) in enumerate(P)]
-    a.poly(up + dn[::-1], C[2]); a.poly(P + dn[::-1], C[1]); [a.line([P[k], up[k + 1]], C[3]) for k in range(2, n - 1, 3)]; a.line(P, C[4]); return a.outlined(INK)
-
-def banana(h=52):
-    """A banana plant: broad leaves with a pale rib"""
-    a = Art(92, 82); c, y0 = 45, 82 - h; a.rect(c - 4, y0 + 6, 8, h, INK); a.rect(c - 3, y0 + 6, 6, h, GREEN[1]); a.rect(c - 3, y0 + 6, 3, h, GREEN[2])
-    for y in range(y0 + 14, 82, 9): a.rect(c - 3, y, 6, 1, GREEN[0])
-    for dx, up, fall, w in ((-6, 26, 0, 5), (12, 24, 0, 5), (-30, 18, 26, 6), (32, 20, 24, 6), (-24, 4, 24, 5), (26, 6, 24, 5)):
-        P = [(c + dx * t, y0 + 8 - up * (2 * t - t * t) + fall * t ** 2.4) for t in [k / 12 for k in range(13)]]; a.put(leaf(P, w), -1, -1)
-    return a
-
-def bunting(a, x0, x1, y0, y1, dip):
-    n = int((x1 - x0) / 9)
-    for i in range(200): t = i / 199; a.dot((x0 + (x1 - x0) * t) % a.w, y0 + (y1 - y0) * t + dip * 4 * t * (1 - t), INK)
-    for i in range(n): t = (i + .5) / n; f = Art(7, 9); C = (RED, GOLD, TEAL, CLOTH, VIOLET)[i % 5]; f.poly([(0, 0), (6, 0), (3, 8)], C[2]); f.poly([(4, 0), (6, 0), (3, 8)], C[1]); f.rect(0, 0, 7, 1, C[3]); a.put(f.outlined(INK), x0 + (x1 - x0) * t - 4, y0 + (y1 - y0) * t + dip * 4 * t * (1 - t), wrap=True)
-
-def street(a, y, C, rows=((3, 22), (4, 27), (5, 33), (7, 41), (9, 50))):
-    """Paving that comes towards you: each row of slabs is deeper and wider than the one behind"""
-    for i, (h, w) in enumerate(rows):
-        a.rect(0, y, a.w, h, C[1]); a.rect(0, y, a.w, 1, C[2]); n = round(a.w / w)
-        for k in range(n): x = round((k + (i % 2) * .5) * a.w / n); a.rect(x, y, 1, h, C[0]); (k * 7 + i * 3) % 5 == 0 and a.rect(x + 4, y + 1 + h // 3, w // 3, 1, C[2])
-        y += h
-
 def near():
     a = Art(825, 275); base = 249; street(a, base - 2, ramp('5a3270 7a447e 9a5a8a'))
     lot = [(4, shop(112, 'spice', (RED, CLOTH))), (118, banana()), (155, shop(84, 'brass', None, BLUE, 40)), (252, parasol(VIOLET, SPICE[1])), (322, shop(116, 'silk', (VIOLET, SPICE[1]))), (458, shop(88, 'clay', None)), (530, banana(46)), (585, shop(114, 'spice', (TEAL, CLOTH), PLASTER, 40)), (722, shop(84, 'fruit', (SPICE[0], CLOTH)))]
@@ -213,7 +116,7 @@ def near():
     for x, y0, x1, y1 in ((112, 135, 180, 122), (245, 122, 340, 135), (440, 135, 478, 135), (560, 135, 600, 122), (705, 122, 745, 135), (800, 135, 850, 135)): bunting(a, x, x1, y0, y1, 9)
     for x, t in lot: a.put(t, x, base + 1 - t.h, wrap=True)
     for x, t in ((146, sack(1)), (330, jar('big', CLAY)), (536, jar('big', GOLD)), (560, basket(2)), (708, sack(0))): a.put(t, x, base + 5 - t.h, wrap=True)
-    air = np.array(rgb('6c3a86'), float); return a.recoloured(lambda c: tuple(int(v) for v in (np.array(c) * .78 + np.mean(c) * .22) * .66 + air * .27))      # calmer than what she stands on
+    return behind(a, '6c3a86')
 
 # ------------------------------------------------------------ further away
 def house(w, h, k, lit):
@@ -225,58 +128,18 @@ def house(w, h, k, lit):
         if f: a.rect(x0 - 3, y - 9, w + 6, 3, WOOD[3]); a.rect(x0 - 3, y - 6, w + 6, 1, W[0])
     roof(a, x0 + 8, x0 + w - 8, 18, top, 14, w > 60); return a.outlined(INK)
 
-def palm(h, lean, C, trunk):
-    a = Art(70, h + 30); x, y = 35 + lean, 22
-    for i in range(h + 8): t = i / (h + 8); q = x - lean * t * t; a.rect(round(q) - 1, y + i, 3, 1, trunk[1] if i % 5 else trunk[0]); a.dot(round(q) - 1, y + i, trunk[2])
-    for ang, L in ((-2.9, 26), (-2.4, 24), (-1.9, 18), (-1.2, 18), (-.7, 24), (-.2, 26), (.25, 20), (2.9, 20)):
-        P = [(x + math.cos(ang) * L * t, y + math.sin(ang) * L * t * .8 + 17 * t * t) for t in [k / 14 for k in range(15)]]
-        for k, (u, v) in enumerate(P[1:]): n = round(6 * math.sin(math.pi * min(1, (k + 2) / 15)) ** .6); a.rect(round(u), round(v), 2, n, C[1] if k % 2 else C[0])
-        a.line(P, C[2]); a.line([(u, v - 1) for u, v in P[2:9]], C[3])
-    [a.disc(x + d, y + 3, 2, trunk[2]) for d in (-3, 2)]; return a
-
 def mid():
     a = Art(396, 156); x = 4
     for i, (w, h) in enumerate(((58, 76), (44, 114), (72, 76), (50, 92), (62, 76), (42, 114))):
         if i % 2: a.put(palm(96 + 6 * i, (-8, 9)[i // 2 % 2], GREEN, WOOD), x - 40, 156 - 128 - 6 * i, wrap=True)
         t = house(w, h, i, 1); a.put(t, x - 8, 156 - t.h + 1, wrap=True); x += w + (5 if i % 2 else 12)
-    haze = np.array(rgb('8a4c98'), float); lift = lambda c: tuple(int(v) for v in np.array(c) * np.array((.42, .40, .46)) + haze * .52); return a.recoloured(lift)
-
-def gopuram(w, h, tiers, C):
-    """A temple gateway tower: storeys that shrink towards a barrel roof with a row of finials"""
-    a = Art(w + 8, h); c = (w + 8) // 2; y = h; bh = h * .16; a.rect(c - w // 2, int(y - bh), w, int(bh) + 1, C[2]); a.rect(c - w // 2, int(y - bh), w // 3, int(bh) + 1, C[3]); a.rect(c - 5, int(y - bh * .75), 10, int(bh), C[0]); y -= bh; th = (h * .70) / tiers
-    for i in range(tiers):
-        half = w / 2 * (1 - .56 * (i / tiers) ** .9); y1 = y - th; a.rect(round(c - half), round(y1), round(half * 2), round(y) - round(y1), C[2]); a.rect(round(c - half), round(y1), round(half * .7), round(y) - round(y1), C[3]); a.rect(round(c + half * .62), round(y1), round(half * .38), round(y) - round(y1), C[1])
-        a.rect(round(c - half) - 2, round(y1), round(half * 2) + 4, 2, C[4]); a.rect(round(c - half) - 1, round(y1) + 2, round(half * 2) + 2, 1, C[1]); n = max(3, int(half * 2 / 8))
-        for k in range(n): q = c - half + half * 2 * (k + .5) / n; a.rect(round(q) - 1, round(y1) + 5, 3, max(2, round(th) - 7), C[1] if q < c else C[0]); a.disc(q, y1 + 4, 1, C[4] if q < c else C[2])
-        y = y1
-    half = w * .24; L, W, T, B = round(c - half), round(half * 2), round(y - h * .10), round(y)     # the barrel roof lies along the tower: flat on top, round only at its ends
-    for i in range(T, B): n = max(0, 3 - (i - T)); a.rect(L + n, i, W - 2 * n, 1, C[4] if i == T else C[2]); a.rect(L + n, i, W // 3, 1, C[4] if i == T else C[3])
-    a.rect(L, B - 3, W, 1, C[1]); [a.rect(q, T + 2, 1, B - T - 5, C[1]) for q in range(L + 4, L + W - 2, 5)]
-    for k in range(5): q = round(c - half + 3 + (half * 2 - 6) * k / 4); a.rect(q, round(y - h * .10 + 5), 1, 5, C[4]); a.dot(q, round(y - h * .10 + 5) + 2, C[4]); a.dot(q - 1, round(y - h * .10 + 5) + 2, C[4]); a.dot(q + 1, round(y - h * .10 + 5) + 2, C[4])
-    return a
-
-def cloud(w, seed):
-    """Lit from below by the sun: pale at the foot, violet at the top"""
-    r = random.Random(seed); n = max(3, w // 20); h = w // 3 + 12; C = []
-    for i in range(n): t = (i + .5) / n; k = math.sin(math.pi * t) * w * .13 + 5 + r.random() * 4; C.append((10 + (w - 20) * t, h - 3 - k * .7, k))
-    a = Art(w, h); g = np.zeros((h, w), int); y, x = np.mgrid[:h, :w]
-    for t, (dx, dy) in enumerate(((0, 0), (1, 3), (3, 9), (5, 17))):
-        m = np.zeros((h, w), bool)
-        for u, v, k in C: m |= np.hypot(x - u, y - v) < k + .3
-        s = np.zeros_like(m); s[dy:, :w - dx] = m[:h - dy, dx:]; g[s & m] = t + 1 if t else 1
-    g[h - 3:] = 0; g[0] = 0
-    for t in range(4): a.tint(g == t + 1, CLOUD[t])
-    return a
+    return a.recoloured(lambda c: tuple(int(v) for v in np.array(c) * (.42, .40, .46) + np.array(rgb('8a4c98')) * .52))
 
 def far():
-    a = Art(600, 350, SKY[-1]); edge = [80, 104, 126, 146, 164, 181, 197]                                                       # flat bands of sky, joined by two broken lines each
-    y = 0
-    for i, e in enumerate(edge): a.rect(0, y, 600, e - y, SKY[i]); y = e
-    for i, e in enumerate(edge):
-        for k in range(0, 600, 24): j = (k * 7 + i * 11) % 24; a.rect(k + j - 8, e, 13, 1, SKY[i]); a.rect(k + j + 3, e - 1, 0, 0, SKY[i]); a.rect(k + (j + 12) % 24, e + 2, 5, 1, SKY[i])
+    a = sky(SKY, (80, 104, 126, 146, 164, 181, 197))
     a.disc(330, 200, 46, rgb('ffe6a4')); a.disc(330, 200, 38, rgb('fff6cc'))
     for y, w in ((192, 76), (201, 90), (211, 92)): a.rect(330 - w // 2, y, w, 2, SKY[-1])
-    for x, y, w, s in ((40, 118, 120, 1), (196, 92, 70, 2), (398, 104, 150, 3), (270, 150, 60, 5), (520, 160, 90, 6), (-20, 172, 80, 7)): a.put(cloud(w, s), x, y)
+    for x, y, w, s in ((40, 118, 120, 1), (196, 92, 70, 2), (398, 104, 150, 3), (270, 150, 60, 5), (520, 160, 90, 6), (-20, 172, 80, 7)): a.put(cloud(w, s, CLOUD), x, y)
     foot = 245; back = ramp('d8708e e47e90 f08c90 fa9e92 ffb49a')
     for x, w, h in ((-10, 90, 30), (60, 120, 40), (190, 110, 32), (380, 130, 36), (500, 120, 44)): a.disc(x + w / 2, foot + w * .55 - h, w * .55, back[0])
     r = random.Random(3)

@@ -29,7 +29,7 @@
     "x": 2406,
     "y": 1110,
     "w": 1584,
-    "h": 696
+    "h": 624
    },
    "rotated": false,
    "trimmed": false,
@@ -37,15 +37,15 @@
     "x": 0,
     "y": 0,
     "w": 1584,
-    "h": 696
+    "h": 624
    },
    "sourceSize": {
     "w": 1584,
-    "h": 696
+    "h": 624
    },
    "pivot": {
     "x": 0.5,
-    "y": 1.0948275862068966
+    "y": 1.1025641025641026
    }
   },
   "Aqueduct_Near": {
@@ -72,60 +72,156 @@
     "y": 1
    }
   },
-  "Aqueduct_Mote": {
+  "Aqueduct_Mass": {
    "frame": {
-    "x": 3044,
-    "y": 1810,
-    "w": 5,
-    "h": 46
+    "x": 2,
+    "y": 1406,
+    "w": 800,
+    "h": 752
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 5,
-    "h": 46
+    "w": 800,
+    "h": 752
    },
    "sourceSize": {
-    "w": 5,
-    "h": 46
+    "w": 800,
+    "h": 752
    },
    "pivot": {
     "x": 0.5,
     "y": 0.5
    }
   },
-  "Aqueduct_Flame1": {
+  "Aqueduct_Pit": {
    "frame": {
-    "x": 4410,
+    "x": 3994,
     "y": 1110,
-    "w": 84,
-    "h": 270
+    "w": 100,
+    "h": 624
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
-    "h": 270
+    "w": 100,
+    "h": 624
    },
    "sourceSize": {
-    "w": 84,
-    "h": 270
+    "w": 100,
+    "h": 624
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.03205128205128205
+   }
+  },
+  "Aqueduct_Spikes": {
+   "frame": {
+    "x": 5594,
+    "y": 1110,
+    "w": 100,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 112
    },
    "pivot": {
     "x": 0.5,
     "y": 1
    }
   },
-  "Aqueduct_Flame2": {
+  "Aqueduct_Crusher": {
    "frame": {
-    "x": 4498,
+    "x": 4918,
     "y": 1110,
+    "w": 152,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 152,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 152,
+    "h": 132
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Aqueduct_Blade": {
+   "frame": {
+    "x": 4762,
+    "y": 1110,
+    "w": 152,
+    "h": 152
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 152,
+    "h": 152
+   },
+   "sourceSize": {
+    "w": 152,
+    "h": 152
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Aqueduct_Chain": {
+   "frame": {
+    "x": 3026,
+    "y": 1738,
+    "w": 16,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 48
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Aqueduct_Jet": {
+   "frame": {
+    "x": 3046,
+    "y": 1738,
     "w": 84,
-    "h": 270
+    "h": 48
    },
    "rotated": false,
    "trimmed": false,
@@ -133,71 +229,95 @@
     "x": 0,
     "y": 0,
     "w": 84,
-    "h": 270
+    "h": 48
    },
    "sourceSize": {
     "w": 84,
-    "h": 270
+    "h": 48
    },
    "pivot": {
     "x": 0.5,
     "y": 1
    }
   },
-  "Aqueduct_Flame3": {
+  "Aqueduct_Raft": {
    "frame": {
-    "x": 4586,
-    "y": 1110,
-    "w": 84,
-    "h": 270
+    "x": 2718,
+    "y": 1738,
+    "w": 200,
+    "h": 88
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
-    "h": 270
+    "w": 200,
+    "h": 88
    },
    "sourceSize": {
-    "w": 84,
-    "h": 270
+    "w": 200,
+    "h": 88
    },
    "pivot": {
     "x": 0.5,
-    "y": 1
+    "y": 0.11363636363636363
    }
   },
-  "Aqueduct_Flame4": {
+  "Aqueduct_Crumble": {
    "frame": {
-    "x": 4674,
-    "y": 1110,
-    "w": 84,
-    "h": 270
+    "x": 2922,
+    "y": 1738,
+    "w": 100,
+    "h": 68
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
-    "h": 270
+    "w": 100,
+    "h": 68
    },
    "sourceSize": {
-    "w": 84,
-    "h": 270
+    "w": 100,
+    "h": 68
    },
    "pivot": {
     "x": 0.5,
-    "y": 1
+    "y": 0.14705882352941177
+   }
+  },
+  "Aqueduct_Mote": {
+   "frame": {
+    "x": 3134,
+    "y": 1738,
+    "w": 12,
+    "h": 12
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 12,
+    "h": 12
+   },
+   "sourceSize": {
+    "w": 12,
+    "h": 12
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
    }
   },
   "Aqueduct_Floor1": {
    "frame": {
-    "x": 5070,
+    "x": 5074,
     "y": 1110,
     "w": 100,
-    "h": 122
+    "h": 120
    },
    "rotated": false,
    "trimmed": false,
@@ -205,135 +325,15 @@
     "x": 0,
     "y": 0,
     "w": 100,
-    "h": 122
+    "h": 120
    },
    "sourceSize": {
     "w": 100,
-    "h": 122
+    "h": 120
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.5901639344262295
-   }
-  },
-  "Aqueduct_Floor2": {
-   "frame": {
-    "x": 5174,
-    "y": 1110,
-    "w": 100,
-    "h": 122
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 122
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 122
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5901639344262295
-   }
-  },
-  "Aqueduct_Floor3": {
-   "frame": {
-    "x": 5278,
-    "y": 1110,
-    "w": 100,
-    "h": 122
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 122
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 122
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5901639344262295
-   }
-  },
-  "Aqueduct_Wall1": {
-   "frame": {
-    "x": 2406,
-    "y": 1810,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Aqueduct_Wall2": {
-   "frame": {
-    "x": 2510,
-    "y": 1810,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Aqueduct_Wall3": {
-   "frame": {
-    "x": 2614,
-    "y": 1810,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
+    "y": 0.5833333333333334
    }
   },
   "Aqueduct_Ground1": {
@@ -360,6 +360,54 @@
     "y": 0
    }
   },
+  "Aqueduct_Wall1": {
+   "frame": {
+    "x": 2406,
+    "y": 1738,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Aqueduct_Floor2": {
+   "frame": {
+    "x": 5178,
+    "y": 1110,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
   "Aqueduct_Ground2": {
    "frame": {
     "x": 4202,
@@ -382,6 +430,54 @@
    "pivot": {
     "x": 0.5,
     "y": 0
+   }
+  },
+  "Aqueduct_Wall2": {
+   "frame": {
+    "x": 2510,
+    "y": 1738,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Aqueduct_Floor3": {
+   "frame": {
+    "x": 5282,
+    "y": 1110,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
    }
   },
   "Aqueduct_Ground3": {
@@ -408,12 +504,12 @@
     "y": 0
    }
   },
-  "Aqueduct_Ledge1": {
+  "Aqueduct_Wall3": {
    "frame": {
-    "x": 5382,
-    "y": 1110,
+    "x": 2614,
+    "y": 1738,
     "w": 100,
-    "h": 122
+    "h": 100
    },
    "rotated": false,
    "trimmed": false,
@@ -421,23 +517,47 @@
     "x": 0,
     "y": 0,
     "w": 100,
-    "h": 122
+    "h": 100
    },
    "sourceSize": {
     "w": 100,
-    "h": 122
+    "h": 100
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.5901639344262295
+    "y": 0.5
+   }
+  },
+  "Aqueduct_Ledge1": {
+   "frame": {
+    "x": 5386,
+    "y": 1110,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
    }
   },
   "Aqueduct_Ledge2": {
    "frame": {
-    "x": 5486,
+    "x": 5490,
     "y": 1110,
     "w": 100,
-    "h": 122
+    "h": 120
    },
    "rotated": false,
    "trimmed": false,
@@ -445,191 +565,47 @@
     "x": 0,
     "y": 0,
     "w": 100,
-    "h": 122
+    "h": 120
    },
    "sourceSize": {
     "w": 100,
-    "h": 122
+    "h": 120
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.5901639344262295
+    "y": 0.5833333333333334
    }
   },
-  "Aqueduct_Pit": {
+  "Aqueduct_Flame1": {
    "frame": {
-    "x": 3994,
+    "x": 4410,
     "y": 1110,
-    "w": 100,
-    "h": 622
+    "w": 84,
+    "h": 272
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 100,
-    "h": 622
+    "w": 84,
+    "h": 272
    },
    "sourceSize": {
-    "w": 100,
-    "h": 622
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.03536977491961415
-   }
-  },
-  "Aqueduct_Spikes": {
-   "frame": {
-    "x": 5590,
-    "y": 1110,
-    "w": 100,
-    "h": 112
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 112
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 112
+    "w": 84,
+    "h": 272
    },
    "pivot": {
     "x": 0.5,
     "y": 1
    }
   },
-  "Aqueduct_Crusher": {
+  "Aqueduct_Flame2": {
    "frame": {
-    "x": 4916,
+    "x": 4498,
     "y": 1110,
-    "w": 150,
-    "h": 132
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 150,
-    "h": 132
-   },
-   "sourceSize": {
-    "w": 150,
-    "h": 132
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Aqueduct_Raft": {
-   "frame": {
-    "x": 2718,
-    "y": 1810,
-    "w": 200,
-    "h": 86
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 200,
-    "h": 86
-   },
-   "sourceSize": {
-    "w": 200,
-    "h": 86
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.11627906976744187
-   }
-  },
-  "Aqueduct_Crumble": {
-   "frame": {
-    "x": 2922,
-    "y": 1810,
-    "w": 100,
-    "h": 66
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 66
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 66
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.15151515151515152
-   }
-  },
-  "Aqueduct_Blade": {
-   "frame": {
-    "x": 4762,
-    "y": 1110,
-    "w": 150,
-    "h": 150
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 150,
-    "h": 150
-   },
-   "sourceSize": {
-    "w": 150,
-    "h": 150
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Aqueduct_Chain": {
-   "frame": {
-    "x": 3026,
-    "y": 1810,
-    "w": 14,
-    "h": 48
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 14,
-    "h": 48
-   },
-   "sourceSize": {
-    "w": 14,
-    "h": 48
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "Aqueduct_Jet": {
-   "frame": {
-    "x": 3053,
-    "y": 1810,
     "w": 84,
-    "h": 46
+    "h": 272
    },
    "rotated": false,
    "trimmed": false,
@@ -637,49 +613,73 @@
     "x": 0,
     "y": 0,
     "w": 84,
-    "h": 46
+    "h": 272
    },
    "sourceSize": {
     "w": 84,
-    "h": 46
+    "h": 272
    },
    "pivot": {
     "x": 0.5,
     "y": 1
    }
   },
-  "Aqueduct_Mass": {
+  "Aqueduct_Flame3": {
    "frame": {
-    "x": 2,
-    "y": 1406,
-    "w": 800,
-    "h": 750
+    "x": 4586,
+    "y": 1110,
+    "w": 84,
+    "h": 272
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 800,
-    "h": 750
+    "w": 84,
+    "h": 272
    },
    "sourceSize": {
-    "w": 800,
-    "h": 750
+    "w": 84,
+    "h": 272
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.5
+    "y": 1
+   }
+  },
+  "Aqueduct_Flame4": {
+   "frame": {
+    "x": 4674,
+    "y": 1110,
+    "w": 84,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
    }
   }
  },
  "meta": {
-  "app": "build_regions.py",
+  "app": "draw_level.py",
   "image": "Aqueduct_Sheet.png",
   "format": "RGBA8888",
   "size": {
    "w": 5712,
-   "h": 2158
+   "h": 2160
   },
   "scale": "1",
   "target": "paper2d"

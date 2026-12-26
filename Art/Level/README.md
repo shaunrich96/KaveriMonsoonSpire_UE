@@ -1,6 +1,6 @@
 # Level art
 
-One pixel is one Unreal unit, and a block is 100 x 100. Each of the ten places has a sheet, `<Place>_Sheet.png` + `.paper2dsprites`, imported by `../import_to_unreal.py`: `Temple`, `Bazaar`, `Jungle`, `Aqueduct`, `Grove`, `Library`, `Mine`, `Palace`, `Spire` and `Core`. A sheet has the same pictures for each place, named `<Place>_<Picture>`:
+A block is 100 x 100 units and 25 x 25 drawn pixels: every pixel is drawn as a square of 4 x 4 units. Each of the ten places has a sheet, `<Place>_Sheet.png` + `.paper2dsprites`, imported by `../import_to_unreal.py`: `Temple`, `Bazaar`, `Jungle`, `Aqueduct`, `Grove`, `Library`, `Mine`, `Palace`, `Spire` and `Core`. A sheet has the same pictures for each place, named `<Place>_<Picture>`:
 
 | Picture | Use |
 |---|---|
@@ -23,16 +23,25 @@ A picture that a sheet lacks is taken from the temple.
 
 ## How they are made
 
-The scenery is modelled in 3D with Blender's Python module, rendered with light and shadow from slightly above, and then turned into pixel art: few colours, hard clusters, and dark outlines where one thing stands in front of another. `source/build_level.py [place ...]` does all of it and takes about three minutes for a place. It needs `pip install bpy numpy scipy pillow` and nothing else; Blender itself doesn't have to be installed.
+Everything is drawn in code, pixel by pixel, at its real pixel size, and enlarged at the very end. `python3 source/draw_level.py [Place ...]` does it in a few seconds for a place. It needs numpy and pillow.
+
+The style is a South Indian take on the bright pixel art of games like Iconoclasts. Its rules:
+
+- All pixels have the same size, PIXEL in `pixel_kit.py`. No blending, no blur, no noise.
+- A material is a ramp of four or five flat tones. Shadows lean to violet, lights to yellow.
+- Light comes from the upper left. Things in the near row have a dark violet outline, never black.
+- What she can stand on has the brightest edge on the screen, and what hurts is pale and sharp. The near row is a little greyer (`behind`), the middle row fades into the air (`hazy`), the far row has the fewest tones.
+- The game's camera adds light and saturation, so the pictures look calmer here than in the game.
 
 | File in `source/` | What is in it |
 |---|---|
-| `model_<place>.py` | The scenes `near`, `mid` and `far` of a place, its materials, and `STYLE`: what its blocks and traps are made of |
-| `model_blocks.py` | The blocks and the traps, in the kinds that a `STYLE` can choose |
-| `model_parts.py` | Things that more than one place uses: houses, pillars, trees, water, rocks, lamps |
-| `model_kit.py` | Materials, simple shapes, lights and the camera |
-| `pixel_art.py` | From a rendered picture to pixel art |
-| `build_level.py` | Puts the layers together. `PLACES` has the sky and the colour of the air of each place |
-| `props.py` | The few pictures that are drawn or cut from `reference.png`: weak wall, pot, chest, door, flames, specks |
+| `draw_<place>.py` | A place: its ramps, `near`, `mid` and `far`, and `STYLE`: what its blocks and traps are made of |
+| `draw_blocks.py` | The blocks and the traps. `kind` in a `STYLE` is brick, earth or rock; `grass` gives a floor of grass |
+| `draw_props.py` | The pot, the chest, the door and the weak wall |
+| `draw_parts.py` | Things that more than one place uses: roofs, pillars, shrines, trees, lamps, water, rocks, clouds |
+| `pixel_kit.py` | Drawing with whole pixels, ramps, outlines |
+| `draw_level.py` | Puts the pictures of a place on its sheet |
 
-Things at the edge of `near` and `mid` go through `around()`, so that both edges show the same and the picture can repeat.
+`reference.png` is the scene that was chosen for the look of the first temple. The bosses and the display still use pieces of it.
+
+`near` and `mid` repeat, so things at their edge are put with `wrap=True`.
