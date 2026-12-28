@@ -615,6 +615,8 @@ static bool EachBoss(FAutomationTestBase& Test, const FString& Which)
 			{
 				Test.TestTrue(Name + TEXT("move ") + StaticEnum<EBossAnim>()->GetNameStringByValue(static_cast<int64>(Anim)) + TEXT(" is drawn"), Boss->HasAnim(Anim));
 			}
+			const bool bFloats = Boss->ArtName == TEXT("Archivist") || Boss->ArtName == TEXT("Asura") || Boss->ArtName == TEXT("Vetala");
+			Test.TestEqual(Name + TEXT("it has a walk, unless it floats"), Boss->HasAnim(EBossAnim::Move), !bFloats);
 			Test.TestFalse(Name + TEXT("the plain shape is hidden"), Boss->Placeholder->IsVisible());
 			Test.TestTrue(Name + TEXT("it stands on the floor"), Boss->GetCharacterMovement()->IsMovingOnGround());
 			Test.TestTrue(Name + TEXT("the fight is on"), Boss->IsFightActive());

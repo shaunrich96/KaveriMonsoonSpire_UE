@@ -139,7 +139,7 @@ void AKaveriBoss::LoadFlipbooks()
 	if (ArtName.IsEmpty() || Sprite->GetFlipbook())
 		return;
 
-	for (const EBossAnim Anim : { EBossAnim::Idle, EBossAnim::Strike, EBossAnim::Slam, EBossAnim::Cast, EBossAnim::Rage, EBossAnim::Defeat })
+	for (const EBossAnim Anim : { EBossAnim::Idle, EBossAnim::Move, EBossAnim::Strike, EBossAnim::Slam, EBossAnim::Cast, EBossAnim::Rage, EBossAnim::Defeat })
 	{
 		const FString Name = FString::Printf(TEXT("FB_%s_%s"), *ArtName, *StaticEnum<EBossAnim>()->GetNameStringByValue(static_cast<int64>(Anim)));
 		const TSoftObjectPtr<UPaperFlipbook> Path(FSoftObjectPath(FString::Printf(TEXT("/Game/Bosses/Flipbooks/%s.%s"), *Name, *Name)));
@@ -163,10 +163,14 @@ void AKaveriBoss::PlayAnim(EBossAnim Anim)
 	Sprite->SetPlayRate(1.0f);
 
 	UPaperFlipbook* const* Found = LoadedFlipbooks.Find(Anim);
+	if (!Found && Anim == EBossAnim::Move)
+	{
+		Found = LoadedFlipbooks.Find(EBossAnim::Idle);
+	}
 	if (!Found)
 		return;
 
-	const bool bLoops = Anim == EBossAnim::Idle || Anim == EBossAnim::Rage;
+	const bool bLoops = Anim == EBossAnim::Idle || Anim == EBossAnim::Move || Anim == EBossAnim::Rage;
 	if (Sprite->GetFlipbook() != *Found || !bLoops)
 	{
 		Sprite->SetFlipbook(*Found);
@@ -194,9 +198,14 @@ void AKaveriBoss::UpdateAnim()
 	{
 		PlayAnim(EBossAnim::Rage);
 	}
-	else if (CurrentAnim == EBossAnim::Rage || !Sprite->IsPlaying())
+	else if (CurrentAnim == EBossAnim::Rage || CurrentAnim == EBossAnim::Idle || CurrentAnim == EBossAnim::Move || !Sprite->IsPlaying())
 	{
-		PlayAnim(EBossAnim::Idle);
+		const float Speed = FMath::Abs(GetVelocity().X);
+		PlayAnim(Speed > 10.0f ? EBossAnim::Move : EBossAnim::Idle);
+		if (CurrentAnim == EBossAnim::Move && LoadedFlipbooks.Contains(EBossAnim::Move))
+		{
+			Sprite->SetPlayRate(FMath::Clamp(Speed / AEnemyAI::DrawnMoveSpeed, 0.4f, 3.0f)); // its feet don't slide
+		}
 	}
 
 	if (TargetPlayer)

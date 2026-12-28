@@ -42,9 +42,11 @@ def import_sheet(sheet, root):
         if asset_path.rsplit('.', 1)[-1] not in wanted and asset_path.rsplit('.', 1)[-1] != os.path.basename(picture)[:-4]:
             continue    # the other places are in folders of the temple's
         asset = EAL.load_asset(asset_path)
-        if isinstance(asset, unreal.Texture2D):     # no compression or mipmaps, like Kaveri
+        if isinstance(asset, unreal.Texture2D):     # no compression or mipmaps, like Kaveri. The largest bosses would take 250 MB each like that
+            size = info['meta']['size']
+            large = size['w'] * size['h'] > 4096 * 4096
             asset.set_editor_property('filter', unreal.TextureFilter.TF_BILINEAR)
-            asset.set_editor_property('compression_settings', unreal.TextureCompressionSettings.TC_EDITOR_ICON)
+            asset.set_editor_property('compression_settings', unreal.TextureCompressionSettings.TC_BC7 if large else unreal.TextureCompressionSettings.TC_EDITOR_ICON)
             asset.set_editor_property('mip_gen_settings', unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
             EAL.save_loaded_asset(asset)
         elif isinstance(asset, unreal.PaperSprite) and asset.get_name() in wanted:
