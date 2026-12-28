@@ -20,6 +20,7 @@ PLACES = {
     'Bazaar': place(air='e0a088', behind='6a4468', mote='ffd070', sky=.60, sun=.94),
     'Jungle': place(air='a8c8a0', behind='3c5a58', mote='d8f090', haze=.34, tall=1000, ground=1.25),
     'Aqueduct': place(air='94c4d0', behind='34606c', mote='a8f0ff', ground=1.1, sky=.72, sun=.92, floor=.88),
+    'Grove': place(air='e8c4a0', behind='6a5468', mote='ffe08c', tall=900, sky=.72, sun=.92, floor=.92),
 }
 
 def runs(m, gap, least):
