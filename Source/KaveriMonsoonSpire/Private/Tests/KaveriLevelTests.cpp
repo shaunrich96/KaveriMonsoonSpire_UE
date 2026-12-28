@@ -1001,7 +1001,7 @@ bool FKaveriBossLevelTest::RunTest(const FString& Parameters)
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	OpenGame(P);
 
-	for (int32 Index : { 2, 5, 8, 9, 49 })
+	for (int32 Index : { 2, 5, 8, 9, 14, 19, 24, 29, 34, 39, 44, 49 })
 	{
 		LoadLevel(P, Index);
 		P->Do([this, Index]()

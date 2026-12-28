@@ -408,8 +408,9 @@ void ALevelGenerator::SpawnBoss()
 	// One chunk before the end: she meets the boss before the door, and it has room to teleport
 	const FVector Position((Chunks - 1) * ChunkWidth * TileSize, 0.0f, TileSize + 50.0f);
 
+	// It stands up on the floor by itself. Unreal's own adjusting moved the tallest one sideways, off the floor, and it fell
 	const FTransform Transform(Position);
-	ACharacter* Boss = GetWorld()->SpawnActorDeferred<ACharacter>(BossClass, Transform, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn);
+	ACharacter* Boss = GetWorld()->SpawnActorDeferred<ACharacter>(BossClass, Transform, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
 	if (!Boss)
 		return;
 

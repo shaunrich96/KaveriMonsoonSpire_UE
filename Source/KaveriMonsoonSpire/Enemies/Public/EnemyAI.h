@@ -30,6 +30,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
 	float MoveSpeed = 160.0f;
 
+	// Every walk, of enemies and bosses, is drawn for this speed, in units a second. SPEED in Art/Enemies/source/figure/speeds.py must match
+	static constexpr float DrawnMoveSpeed = 200.0f;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
 	float PatrolDistance = 300.0f;
 
@@ -67,7 +70,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Animation")
 	float SpritePixelScale = 0.6f;
 
-	// It stops and begins its attack move this long before the shot leaves. RELEASE in Art/Enemies/source/build_enemies.py must match
+	// It stops and begins its attack move this long before the shot leaves. In Art/Enemies/source/figure/moves.py it leaves on frame 7 of 20 a second
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Animation")
 	float AttackLeadTime = 0.35f;
 

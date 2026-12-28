@@ -20,7 +20,7 @@ LIGHT = art.LIGHT
 
 # ---------- poses ----------
 STAND = dict(lean=0, head=0, lift=(0,0), legN=(-14,-10,25), legF=(6,0,45), armN=(-20,-8), armF=(22,42), hair=(0,0), scarf=(0,0), tab=0, w=0, size=1, there=1)
-LUNGE = dict(legN=(-40,-46,-6), legF=(50,0,45)); DEEP = dict(legN=(-52,-60,-20), legF=(66,2,47)); COIL = dict(legN=(-4,-30,6), legF=(28,-24,22)); AIR = dict(legN=(-22,-64,-34), legF=(66,-34,14))
+LUNGE = dict(legN=(-40,-46,-6), legF=(50,0,45)); DEEP = dict(legN=(-52,-60,-20), legF=(66,2,47)); COIL = dict(legN=(-4,-30,6), legF=(28,-24,22)); AIR = dict(legN=(-18,-46,-34), legF=(46,-12,14))
 def pose(*parts, **q):
     p = dict(STAND)
     for a in parts: p.update(a)

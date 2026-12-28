@@ -103,7 +103,8 @@ bool FKaveriDoubleJumpTest::RunTest(const FString& Parameters)
 	P->Do([this]()
 	{
 		TestTrue(TEXT("There is no third jump"), FPlay::Kaveri()->GetVelocity().Z < 0.0f);
-		TestTrue(TEXT("The somersault ends in the air"), FPlay::Kaveri()->CurrentAnim != EKaveriAnim::JumpSummersaultForward);
+		TestFalse(TEXT("She still spins at the top"), FPlay::Kaveri()->IsSpinning());
+		TestTrue(TEXT("She keeps the end of the somersault"), FPlay::Kaveri()->CurrentAnim == EKaveriAnim::JumpSummersaultForward && !FPlay::Kaveri()->Sprite->IsPlaying());
 	});
 	P->Until(TEXT("she lands"), 3.0f, []() { return FPlay::OnGround(); });
 	P->Wait(0.5f);
@@ -615,6 +616,8 @@ static bool EachBoss(FAutomationTestBase& Test, const FString& Which)
 			{
 				Test.TestTrue(Name + TEXT("move ") + StaticEnum<EBossAnim>()->GetNameStringByValue(static_cast<int64>(Anim)) + TEXT(" is drawn"), Boss->HasAnim(Anim));
 			}
+			const bool bFloats = Boss->ArtName == TEXT("Archivist") || Boss->ArtName == TEXT("Asura") || Boss->ArtName == TEXT("Vetala");
+			Test.TestEqual(Name + TEXT("it has a walk, unless it floats"), Boss->HasAnim(EBossAnim::Move), !bFloats);
 			Test.TestFalse(Name + TEXT("the plain shape is hidden"), Boss->Placeholder->IsVisible());
 			Test.TestTrue(Name + TEXT("it stands on the floor"), Boss->GetCharacterMovement()->IsMovingOnGround());
 			Test.TestTrue(Name + TEXT("the fight is on"), Boss->IsFightActive());

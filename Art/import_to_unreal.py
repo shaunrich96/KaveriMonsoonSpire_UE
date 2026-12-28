@@ -6,6 +6,8 @@ Kaveri has her own script, Art/Kaveri/import_to_unreal.py.
 """
 import json
 import os
+import shutil
+import tempfile
 import unreal
 import kaveri_art
 
@@ -33,6 +35,15 @@ def import_sheet(sheet, root):
     if EAL.does_asset_exist(root + '/' + os.path.basename(picture)[:-4]):
         # Unreal's sheet importer refuses a sheet it has seen before, so the picture and its sprites are updated here
         import_file(picture, root + '/Textures')
+    elif info['meta'].get('tight'):
+        # Unreal's importer searches the whole picture five times for every sprite, minutes for a large boss. So it gets one, and update_sprites adds the others
+        first = next(iter(wanted))
+        with tempfile.TemporaryDirectory() as folder:
+            shutil.copy(picture, folder)
+            small = os.path.join(folder, os.path.basename(path))
+            with open(small, 'w') as f:
+                json.dump({'frames': {first: wanted[first]}, 'meta': info['meta']}, f)
+            import_file(small, root)
     else:
         import_file(path, root)
     kaveri_art.update_sprites(info, root + '/Frames')
@@ -42,9 +53,11 @@ def import_sheet(sheet, root):
         if asset_path.rsplit('.', 1)[-1] not in wanted and asset_path.rsplit('.', 1)[-1] != os.path.basename(picture)[:-4]:
             continue    # the other places are in folders of the temple's
         asset = EAL.load_asset(asset_path)
-        if isinstance(asset, unreal.Texture2D):     # no compression or mipmaps, like Kaveri
+        if isinstance(asset, unreal.Texture2D):     # no compression or mipmaps, like Kaveri. The largest bosses would take 250 MB each like that
+            size = info['meta']['size']
+            large = size['w'] * size['h'] > 4096 * 4096
             asset.set_editor_property('filter', unreal.TextureFilter.TF_BILINEAR)
-            asset.set_editor_property('compression_settings', unreal.TextureCompressionSettings.TC_EDITOR_ICON)
+            asset.set_editor_property('compression_settings', unreal.TextureCompressionSettings.TC_BC7 if large else unreal.TextureCompressionSettings.TC_EDITOR_ICON)
             asset.set_editor_property('mip_gen_settings', unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
             EAL.save_loaded_asset(asset)
         elif isinstance(asset, unreal.PaperSprite) and asset.get_name() in wanted:
