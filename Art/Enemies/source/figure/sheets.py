@@ -109,7 +109,10 @@ def pack(n, art):
             pivot=dict(x=r / SW, y=-t / SH),
         )
     json.dump(
-        dict(frames=fr, meta=dict(app='sheets.py', image=f'{N}_Sheet.png', format='RGBA8888', size=dict(w=W, h=H), scale='1', pixels_per_unit=1)),
+        dict(
+            frames=fr,
+            meta=dict(app='sheets.py', image=f'{N}_Sheet.png', format='RGBA8888', size=dict(w=W, h=H), scale='1', pixels_per_unit=1, tight=True),
+        ),
         open(f'{d}/{N}_Sheet.paper2dsprites', 'w'),
         indent=1,
     )

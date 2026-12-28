@@ -3274,6 +3274,7 @@
    "h": 6276
   },
   "scale": "1",
-  "pixels_per_unit": 1
+  "pixels_per_unit": 1,
+  "tight": true
  }
 }
