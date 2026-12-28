@@ -15,7 +15,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 HER = os.path.join(HERE, '..', '..')
 ARSENAL = os.path.join(HER, '..', 'Weapons')
-W, H, PIVOT = 400, 360, (210, 345)      # her own moves
+W, H, PIVOT = 400, 426, (210, 411)      # her own moves
 WIDE = 4000                             # of a sheet
 SKY, GROUND = (44, 56, 64, 255), (96, 84, 66, 255)
 
@@ -25,7 +25,8 @@ def her(job):
     name, i = job
     if name == 'Idle':
         import idle
-        return np.asarray(idle.idle(i / 36))
+        import kfig
+        return kfig.headroom(np.asarray(idle.idle(i / 36)))
     import moves
     return moves.job(job)
 

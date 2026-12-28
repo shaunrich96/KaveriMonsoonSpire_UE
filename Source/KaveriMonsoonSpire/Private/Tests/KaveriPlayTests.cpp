@@ -103,7 +103,8 @@ bool FKaveriDoubleJumpTest::RunTest(const FString& Parameters)
 	P->Do([this]()
 	{
 		TestTrue(TEXT("There is no third jump"), FPlay::Kaveri()->GetVelocity().Z < 0.0f);
-		TestTrue(TEXT("The somersault ends in the air"), FPlay::Kaveri()->CurrentAnim != EKaveriAnim::JumpSummersaultForward);
+		TestFalse(TEXT("She still spins at the top"), FPlay::Kaveri()->IsSpinning());
+		TestTrue(TEXT("She keeps the end of the somersault"), FPlay::Kaveri()->CurrentAnim == EKaveriAnim::JumpSummersaultForward && !FPlay::Kaveri()->Sprite->IsPlaying());
 	});
 	P->Until(TEXT("she lands"), 3.0f, []() { return FPlay::OnGround(); });
 	P->Wait(0.5f);
