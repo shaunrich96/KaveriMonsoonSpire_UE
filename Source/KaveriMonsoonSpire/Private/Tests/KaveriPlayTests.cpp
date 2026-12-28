@@ -434,16 +434,12 @@ bool FKaveriWeaponKeysTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("A weapon she hasn't bought stays locked"), FPlay::Kaveri()->WeaponSystem->CurrentWeapon == EWeaponType::VeenaBlade);
 	});
 	P->OwnSkill(TEXT("wbow"));
-	P->OwnSkill(TEXT("wgourd"));
-	P->OwnSkill(TEXT("wbell"));
 	P->OwnSkill(TEXT("wlotus"));
 
 	// Ends on 1, because she already holds that weapon at the start
 	const TArray<TPair<FKey, EWeaponType>> Keys = {
 		{EKeys::Two, EWeaponType::ThunderBow},
-		{EKeys::Three, EWeaponType::MonsoonGourd},
-		{EKeys::Four, EWeaponType::TempleBell},
-		{EKeys::Five, EWeaponType::LotusShuriken},
+		{EKeys::Three, EWeaponType::LotusShuriken},
 		{EKeys::One, EWeaponType::VeenaBlade},
 	};
 	for (const TPair<FKey, EWeaponType>& Pair : Keys)

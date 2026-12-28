@@ -18,11 +18,9 @@ namespace
 		// Weapons
 		{ TEXT("BladeA") }, { TEXT("BladeB") }, { TEXT("BladeC") }, { TEXT("BladeAir") }, { TEXT("BladeHeld") },
 		{ TEXT("BowShot"), 3 }, { TEXT("BowHeld") },
-		{ TEXT("GourdPour"), 3 }, { TEXT("GourdHeld") },
-		{ TEXT("BellSlam") }, { TEXT("BellHeld") },
 		{ TEXT("LotusFling"), 3 }, { TEXT("LotusRing") }, { TEXT("LotusHeld") },
 		{ TEXT("ChargeReady") },
-		{ TEXT("SwitchBlade") }, { TEXT("SwitchBow") }, { TEXT("SwitchGourd") }, { TEXT("SwitchBell") }, { TEXT("SwitchLotus") },
+		{ TEXT("SwitchBlade") }, { TEXT("SwitchBow") }, { TEXT("SwitchLotus") },
 		// Kaveri
 		{ TEXT("Step"), 4 }, { TEXT("Jump") }, { TEXT("DoubleJump") }, { TEXT("Land"), 2 }, { TEXT("Dash") },
 		{ TEXT("Hurt") }, { TEXT("Die") }, { TEXT("Impaled") },

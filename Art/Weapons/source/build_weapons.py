@@ -1,16 +1,14 @@
-"""Builds Kaveri's weapon moves, shots, effects and icons into ../Arsenal_Sheet.png and its description files.
+"""The poses of Kaveri's weapon moves, and the light, shots, effects and icons of the weapons.
 
-Kaveri herself comes from Art/Kaveri/source/build_kaveri.py: the same jointed figure, posed by the keys below. Angles are
-degrees: 0 points straight down, 90 forward, 180 up. Run: python3 build_weapons.py [moves...]; about two minutes.
+../../Kaveri/source/figure/build.py draws them all, on the figure of kfig.py. Angles are degrees: 0 points straight down, 90 forward, 180 up.
 """
-import json, math, os, sys
-from concurrent.futures import ProcessPoolExecutor
+import math, os, sys
 import numpy as np
 import scipy.ndimage as ni
 from scipy.interpolate import PchipInterpolator
 from PIL import Image, ImageDraw
 
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.dirname(HERE)
+HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'Kaveri', 'source'))
 import build_kaveri as k
 import weapon_art as art
@@ -94,10 +92,6 @@ class Glow:
         """Loose sparks between two distances, drifting with t."""
         g = np.random.default_rng(seed)
         for j in range(n): a, l = g.uniform(0, TAU)+t*g.uniform(.3, 1), g.uniform(r0, r1); s.dot((p[0]+l*math.cos(a), p[1]+l*math.sin(a)), j % 3, 1 if j % 3 == 0 else 0)
-    def drop(s, p, v, r):
-        """A drop of water flying along v, its tail behind it."""
-        v = np.array(v, float)/max(np.hypot(*v), .01); a = (s.x-p[0])*v[0]+(s.y-p[1])*v[1]; b = -(s.x-p[0])*v[1]+(s.y-p[1])*v[0]; w = np.where(a > 0, np.sqrt(np.clip(r*r-a*a, 0, None)), r*np.clip(1+a/(3.4*r), 0, 1)); m = np.abs(b) < w
-        s.put(m, 2); s.put(m & (np.abs(b) < w-1.4) & (a > -1.6*r), 1); s.put(np.hypot(a-.15*r, b+.3*r) < .42*r, 0); s.put(m & (np.abs(b) > w-1.2) & (a < .3*r), 3)
     def note(s, p, r):
         """A round note with a stem, struck off the strings."""
         s.put(((s.x-p[0])/(r*1.25))**2+((s.y-p[1])/r)**2 < 1, 1); s.line((p[0]+r, p[1]), (p[0]+r, p[1]-4.2*r), 1, 2); s.line((p[0]+r, p[1]-4.2*r), (p[0]+2.6*r, p[1]-2.9*r), 0, 2)
@@ -122,7 +116,6 @@ def frame(name, q, i, air=0, far=False, light=None, under=None, flip=1, hold=Tru
     """Her, the weapon in her fist, and the light in front of and behind them. far: the weapon is in her far hand."""
     q = {**q, 'wave': (2.6, i*.42)}; c = k.canvas(); fists = dict(k.Q); keep = k.Q; side = 'F' if far else 'N'
     fists['arm'+side] = {**keep}['fist'+side] if hold else keep['arm'+side]
-    if name == 'Bell': fists['armF'] = keep['fistF']
     k.Q = fists; at = body(c, q, air); c = k.outline(c); hand = at['h'+side]*k.K
     if hold:
         tool = formed(k.outline(art.turned(TOOLS[name], c.shape[:2], hand, q['w'], q['size'], flip)), hand, q['there'], name, i)
@@ -134,7 +127,7 @@ def frame(name, q, i, air=0, far=False, light=None, under=None, flip=1, hold=Tru
     return lay(c, light.c) if light is not None else c
 def edge(name, q, air=0, inner=.45, outer=1., reach=0, far=False):
     """Inner and outer end of the part of a weapon that leaves a streak."""
-    hand = bones(q, air)['hF' if far else 'hN']*k.K; r = reach or {'Blade': 154, 'Bell': 84, 'Gourd': 32, 'Lotus': 30}[name]*q['size']; d = k.way(q['w']); return hand+d*r*inner, hand+d*r*outer
+    hand = bones(q, air)['hF' if far else 'hN']*k.K; r = reach or {'Blade': 154, 'Lotus': 30}[name]*q['size']; d = k.way(q['w']); return hand+d*r*inner, hand+d*r*outer
 def streak(g, name, keys, i, lag, air=0, inner=.45, since=0, **more):
     """Adds the streak of the last `lag` frames, none of it from before frame `since`."""
     a = max(i-lag, since)
@@ -172,60 +165,6 @@ def blade_raga(i):
     streak(g, 'Blade', RAGA, i, 3.2, inner=.3, since=8) if i < 14 else None
     if 10 <= i < 14: g.star(edge('Blade', q)[1], 30-7*(i-10), .3)
     return frame('Blade', q, i, light=g, under=b)
-
-# ---------- Monsoon Gourd ----------
-POUR = [(0, pose(armN=(-14,16), w=60)), (2.5, pose(COIL, armN=(-62,-34), armF=(56,84), w=-22, lean=8, head=-4, hair=(-4,-8))), (4.2, pose(LUNGE, armN=(20,40), armF=(16,36), w=54, lean=8)), (5.4, pose(LUNGE, armN=(74,98), armF=(-26,0), w=104, lean=13, head=-8, hair=(-14,-22), scarf=(-14,-18))), (8, pose(LUNGE, armN=(84,110), armF=(-34,-4), w=118, lean=11, head=-6, hair=(-4,-8))), (13, pose(armN=(4,30), w=80, lean=2))]
-def splash(g, p, i, start, way, n=17, seed=2):
-    """Water thrown from the mouth of the gourd: a ribbon that breaks into drops."""
-    r = np.random.default_rng(seed)
-    for j in range(n):
-        t = i-start-j*.22; v = np.array([math.sin(way+r.uniform(-.34, .34)), math.cos(way+r.uniform(-.34, .34))])*r.uniform(11, 24); life = r.uniform(5, 9)
-        if 0 <= t < life: g.drop(p+v*t+[0, .75*t*t], v+[0, 1.5*t], (9.5-j*.35)*(1-.5*t/life))
-def pour(i, air=0):
-    K = [(f, {**p, **AIR}) for f, p in POUR] if air else POUR; g = Glow('Gourd'); q = at_time(K, i); q['there'] = there(i, 14); streak(g, 'Gourd', K, i, 2.4, air, .2, since=2.5, reach=70) if i < 7 else None
-    m = edge('Gourd', at_time(K, max(i, 5.4)), air)[1]; splash(g, edge('Gourd', at_time(K, 5.4), air)[1], i, 4.6, math.radians(98))
-    if i in (5, 6): g.star(m, 20-6*(i-5), .3)
-    return frame('Gourd', q, i, air=air, light=g)
-SKY = [(0, pose(armN=(0,40), w=80)), (4, pose(COIL, armN=(24,64), armF=(40,96), w=120, lean=10, head=2)), (7, pose(armN=(168,178), armF=(136,158), w=152, lean=-9, head=-14, legN=(-18,-14,18), legF=(12,0,40), hair=(10,16), scarf=(12,18))), (17, pose(armN=(172,181), armF=(140,160), w=150, lean=-10, head=-15, legN=(-18,-14,18), legF=(12,0,40), hair=(4,8), scarf=(6,8))), (23, pose(armN=(0,30), w=90))]
-def cloudburst(i):
-    """Held: she sends the gourd's water up; it falls ahead of her as rain."""
-    g = Glow('Gourd'); q = at_time(SKY, i); q['there'] = there(i, 24); m = edge('Gourd', q)[1]
-    if 6 <= i < 18:
-        grow = min(1, (i-5)/3)*min(1, (18-i)/3); top = max(0, m[1]-300*min(1, (i-5)/2.5)); y, x = g.y, g.x; h = np.clip((m[1]-y)/200, 0, 2); wob = 3.5*np.sin(y/13+i*1.5)*np.clip(h*4, 0, 1); w = (6+10*h)*grow+1.6*np.sin(y/5+i*2.2); on = (y < m[1]) & (y > top); d = np.abs(x-m[0]-wob)
-        g.put(on & (d < w), 2); g.put(on & (d < w) & (d > w-2.2), 3); g.put(on & (d < w*.62), 1); g.put(on & (d < w*.24) & (np.sin(y/9+i*2) > -.5), 0); g.star(m, 16+3*(i % 2), i*.4)
-        r = np.random.default_rng(i)
-        for _ in range(9): s, h = r.choice([-1, 1]), r.uniform(10, 190); g.drop((m[0]+s*(12+h*.12+r.uniform(0, 14)), m[1]-h), (s*2, -3+r.uniform(0, 5)), r.uniform(2, 4))
-    return frame('Gourd', q, i, light=g)
-
-# ---------- Temple Bell ----------
-SMITE = [(0, pose(armN=(20,60), armF=(30,70), w=90)), (3, pose(COIL, armN=(120,190), armF=(120,180), w=212, lean=-8)), (6, pose(COIL, armN=(158,226), armF=(150,206), w=246, lean=-15, head=8, size=1.12, hair=(10,14), scarf=(12,16))), (7.4, pose(DEEP, armN=(104,118), armF=(98,108), w=128, lean=10, size=1.3)), (8.6, pose(DEEP, armN=(48,40), armF=(44,40), w=30, lean=32, head=-18, size=1.35, hair=(-24,-36), scarf=(-26,-34))), (14, pose(DEEP, armN=(46,38), armF=(42,38), w=27, lean=31, head=-17, size=1.35, hair=(-2,-4), scarf=(-4,-6))), (20, pose(armN=(-6,20), armF=(20,44), w=30, lean=5))]
-def quake(g, p, t):
-    """Where the bell lands: a flat wave along the floor, dust and sparks."""
-    if not 0 <= t < 8: return
-    g.ring((p[0], FLOOR*k.K-2), 34+t*22, 11-t, max(0, t-2)/6, squash=.24, seed=4); r = np.random.default_rng(8)
-    if t < 5: g.ring(p, 22+t*17, 10-1.6*t, t/5, span=(92, 268), seed=6)
-    for j in range(18): a, v = r.uniform(-1.25, 1.25), r.uniform(9, 22); x = p[0]+v*math.sin(a)*t; y = FLOOR*k.K-4-v*math.cos(a)*t+1.7*t*t; y < FLOOR*k.K and g.dot((x, y), j % 3, 1+(j % 4 == 0))
-    if t < 2: g.star((p[0], FLOOR*k.K-10), 40-14*t, .2)
-def smite(i):
-    g = Glow('Bell'); q = at_time(SMITE, i); q['there'] = there(i, 21, 4, 5); streak(g, 'Bell', SMITE, i, 2.6, inner=.35, since=6) if i < 12 else None; quake(g, edge('Bell', at_time(SMITE, 9))[1], i-8.6 if i > 8 else -1); return frame('Bell', q, i, light=g)
-DROP = [(0, pose(AIR, armN=(60,110), armF=(60,100), w=110)), (2.5, pose(legN=(20,-60,-10), legF=(50,-50,10), armN=(130,170), armF=(130,160), w=190, lean=-6, size=1.1)), (5, pose(legN=(64,-70,-30), legF=(80,-64,-20), armN=(24,8), armF=(38,14), w=2, lean=16, head=-6, size=1.4, hair=(-34,-50), scarf=(-50,-66))), (8, pose(legN=(66,-72,-30), legF=(82,-66,-20), armN=(22,6), armF=(36,12), w=0, lean=16, head=-6, size=1.4, hair=(-38,-56), scarf=(-54,-70)))]
-def plunge(i):
-    """In the air she rides the bell down. The last two frames repeat until she lands, then smite() goes on from its landing."""
-    g, b = Glow('Bell'), Glow('Bell'); q = at_time(DROP, i); q['there'] = there(i, 99, 3); m = edge('Bell', q, 1)[1]; streak(g, 'Bell', DROP, i, 2, 1, .35, since=2.5) if i < 6 else None
-    if i >= 5:
-        r = np.random.default_rng(i)
-        for _ in range(9): x, y, l = m[0]+r.uniform(-62, 62), m[1]-r.uniform(20, 230), r.uniform(24, 70); b.line((x, y), (x, y-l), r.integers(0, 3), 2+(l > 50))
-        g.ring((m[0], m[1]-26), 46+3*(i % 2), 7, .1, span=(-72, 72), seed=i % 2)
-    return frame('Bell', q, i, air=1, light=g, under=b)
-TOLL = [(0, pose(armN=(30,80), w=60)), (4, pose(armN=(88,122), armF=(-30,10), w=-26, lean=-4, legN=(-18,-14,18), legF=(14,0,42))), *[(6+4*j, pose(armN=(90,124), armF=(-34,8), w=(34, -30, 28)[j], lean=(3,-3,2)[j], legN=(-18,-14,18), legF=(14,0,42), hair=(6-4*j,10-6*j), scarf=(6,8))) for j in range(3)], (18, pose(armN=(88,122), armF=(-28,10), w=6, lean=0, legN=(-18,-14,18), legF=(14,0,42))), (24, pose(armN=(0,30), w=20))]
-def toll(i):
-    """Held: three strokes of the bell. Each sends out a round wave that wipes enemy shots away (drawn by the game)."""
-    g = Glow('Bell'); q = at_time(TOLL, i); q['there'] = there(i, 25, 4, 5); m = edge('Bell', q, inner=.6)[0]
-    for j in range(3):
-        t = i-6-4*j
-        if 0 <= t < 5: g.ring(m, 50+t*20, 11-1.5*t, t/5, seed=j)
-        if t in (0, 1): g.star(edge('Bell', q)[1], 24-8*t, .3*j)
-    return frame('Bell', q, i, light=g)
 
 # ---------- Lotus Shuriken ----------
 FLING = [(0, pose(armN=(110,190), w=0)), (2, pose(COIL, armN=(158,246), armF=(70,86), w=80, lean=-9, hair=(6,8))), (3.4, pose(LUNGE, armN=(96,104), armF=(0,24), w=200, lean=8)), (4.6, pose(LUNGE, armN=(66,58), armF=(-36,-8), w=300, lean=15, head=-8, hair=(-14,-20), scarf=(-12,-18))), (7, pose(LUNGE, armN=(50,38), armF=(-40,-10), w=340, lean=13, head=-6)), (10, pose(armN=(0,14), w=360, lean=3))]
@@ -290,14 +229,7 @@ def fx_wave(i):
     g = Glow('Blade'); p = (C[0]-70, C[1])
     for r, w, s in ((92, 26, 74), (62, 12, 60), (40, 8, 50)): g.ring(p, r+2*math.sin(i*TAU/4), w, .0 if r > 80 else .25, span=(90-s, 90+s), seed=i)
     [g.note((C[0]-52-16*n, C[1]+(-20, 26, -4)[n]+4*math.sin(i*TAU/4+n)), 3.6) for n in range(3)]; return g.c
-def fx_drop(i): g = Glow('Gourd'); g.drop((C[0]+4, C[1]), (1, 0), 9+math.sin(i*TAU/4)); g.dot((C[0]-34-3*i, C[1]+3), 1, 1); g.dot((C[0]-28-4*((i+2) % 4), C[1]-4), 2, 1); return g.c
 def fx_lotus(i): g = Glow('Lotus'); [g.ring(C, 33, 8, .1, span=(a, a+100), seed=i) for a in np.array([0, 180])-i*7.5]; return lay(g.c, k.outline(art.turned(TOOLS['Lotus'], (k.H, k.W), C, -i*45/6., .82)))
-def fx_splash(i):
-    g = Glow('Gourd'); r = np.random.default_rng(3); g.ring((C[0], C[1]), 8+i*7, 6-.6*i, i/7, squash=.3)
-    for j in range(10): a, v = r.uniform(-1.1, 1.1), r.uniform(5, 11); i < 6 and g.drop((C[0]+v*math.sin(a)*i, C[1]-v*math.cos(a)*i+1.1*i*i), (math.sin(a)*v, -v*math.cos(a)+2.2*i), 3.4-.4*i)
-    return g.c
-def fx_toll(i): g = Glow('Bell'); g.ring(C, 40+i*25, 20-1.4*i, max(0, i-3)/6, seed=2); i < 6 and g.ring(C, 20+i*21, 9-i, .3+i/9, seed=5); return g.c
-def fx_quake(i): g = Glow('Bell'); g.ring((C[0], C[1]), 60+i*28, 22-2.2*i, i/9, squash=.22, seed=4); g.motes((C[0], C[1]-10-6*i), 20+i*24, 60+i*30, 18, 6, 0); return g.c
 def fx_hit(name):
     def f(i): g = Glow(name); g.star(C, 34-5*i, .4) if i < 5 else None; g.ring(C, 12+i*9, 8-1.1*i, i/6, seed=1); g.motes(C, 10+i*8, 20+i*13, 12, 4, 0); return g.c
     return f
@@ -315,19 +247,17 @@ def fx_summon(name):
         s = min(1, (i+1)/5, (18-i)/6); g = Glow(name); i < 6 and g.ring(C, 20+i*11, 9-1.3*i, i/6, seed=3)
         if name == 'Bow':
             im = np.zeros((k.H, k.W, 4), np.float32); b = k.BOWART; m = b[..., 3] > 127; ys, xs = np.where(m); o = np.round(np.array(C)-[k.GRIP[0]*k.K-14, k.GRIP[1]*k.K]).astype(int); im[ys+o[1], xs+o[0]] = b[ys, xs]; im = k.outline(im)
-        else: d = {'Blade': 135, 'Gourd': 120, 'Bell': 0, 'Lotus': 0}[name]; mid = {'Blade': 54, 'Gourd': -14, 'Bell': 34, 'Lotus': 0}[name]; turn = 14*math.sin(i*.5) if name == 'Bell' else 8*i if name == 'Lotus' else 5*math.sin(i*.35); im = k.outline(art.turned(TOOLS[name], (k.H, k.W), np.array(C)-k.way(d+turn)*mid, d+turn))
+        else: d = {'Blade': 135, 'Lotus': 0}[name]; mid = {'Blade': 54, 'Lotus': 0}[name]; turn = 8*i if name == 'Lotus' else 5*math.sin(i*.35); im = k.outline(art.turned(TOOLS[name], (k.H, k.W), np.array(C)-k.way(d+turn)*mid, d+turn))
         im = formed(im, C, s, name, i); i in (4, 5, 6) and g.star(np.array(C)+[24, -26], 16-4*abs(i-5), .2); return lay(im, g.c)
     return f
 
 F = FLOOR*k.K
 # name: (drawing, frames, frames a second, loops)
 MOVES = {'BladeA': (blade_a, 13, 30, False), 'BladeB': (blade_b, 13, 30, False), 'BladeC': (blade_c, 17, 30, False), 'BladeAir': (blade_air, 13, 30, False), 'BladeHeld': (blade_raga, 22, 30, False),
-         'RunLegs': (run_legs, RUN_N, 30, True), 'BowRun': (lambda i: running(lambda: bow_air(i, HIP)), 26, 30, False), 'GourdRun': (lambda i: running(lambda: pour(i)), 14, 30, False), 'LotusRunA': (lambda i: running(lambda: fling(i)), 11, 30, False), 'LotusRunB': (lambda i: running(lambda: fling(i, True)), 11, 30, False),
+         'RunLegs': (run_legs, RUN_N, 30, True), 'BowRun': (lambda i: running(lambda: bow_air(i, HIP)), 26, 30, False), 'LotusRunA': (lambda i: running(lambda: fling(i)), 11, 30, False), 'LotusRunB': (lambda i: running(lambda: fling(i, True)), 11, 30, False),
          'BowAir': (bow_air, 26, 30, False), 'BowHeld': (vajra, 23, 30, False),
-         'GourdA': (pour, 14, 30, False), 'GourdAir': (lambda i: pour(i, 1), 14, 30, False), 'GourdHeld': (cloudburst, 24, 30, False),
-         'BellA': (smite, 21, 30, False), 'BellAir': (plunge, 9, 30, False), 'BellHeld': (toll, 25, 30, False),
          'LotusA': (fling, 11, 30, False), 'LotusB': (lambda i: fling(i, True), 11, 30, False), 'LotusAir': (lambda i: fling(i, False, 1), 11, 30, False), 'LotusHeld': (wheel, 21, 30, False)}
-EFFECTS = {'Arrow': (fx_arrow, 3, 20, True), 'Vajra': (fx_vajra, 4, 20, True), 'Wave': (fx_wave, 4, 16, True), 'Drop': (fx_drop, 4, 16, True), 'Petal': (fx_lotus, 6, 30, True), 'Splash': (fx_splash, 7, 24, False), 'Toll': (fx_toll, 10, 24, False), 'Quake': (fx_quake, 9, 24, False)}
+EFFECTS = {'Arrow': (fx_arrow, 3, 20, True), 'Vajra': (fx_vajra, 4, 20, True), 'Wave': (fx_wave, 4, 16, True), 'Petal': (fx_lotus, 6, 30, True)}
 for n in LIGHT: EFFECTS['Hit'+n] = (fx_hit(n), 6, 24, False); EFFECTS['Charge'+n] = (fx_charge(n), 12, 24, True); EFFECTS['Summon'+n] = (fx_summon(n), 18, 24, False)
 
 def prepare():
@@ -343,45 +273,9 @@ def icon(name):
     o[..., :3] = np.where((r < 34)[..., None], (34,46,92), np.where(((r < 42) & ((x+y) % 2 == 0))[..., None], (28,38,78), (20,26,58))); o[edge_ < 5, :3] = (232,170,52); o[(edge_ < 5) & (x+y < n), :3] = (252,214,104); o[edge_ < 1, :3] = (60,30,14); o[edge_ == 5, :3] = (74,36,14)
     for cx, cy in ((6,6), (89,6), (6,89), (89,89)): d = np.abs(x-cx)+np.abs(y-cy); o[d < 11, :3] = (74,36,14); o[d < 9, :3] = (232,170,52); o[d < 5, :3] = np.array(LIGHT[name][1])
     if name == 'Bow': b = k.BOWART; ys, xs = np.where(b[..., 3] > 127); big = np.zeros((260, 260, 4), np.float32); big[ys-ys.min()+10, xs-xs.min()+80] = b[ys, xs]; big = Image.fromarray(k.outline(big).astype(np.uint8)).rotate(-38, Image.NEAREST); w = big.crop(big.getbbox()); w.thumbnail((74, 74), Image.BOX); w = np.asarray(w).astype(np.float32); im = np.zeros((n, n, 4), np.float32); a, c = (n-w.shape[0])//2, (n-w.shape[1])//2; im[a:a+w.shape[0], c:c+w.shape[1]] = w; im[..., 3] = (im[..., 3] > 100)*255
-    else: d, at, s = {'Blade': (135, (31, 65), .44), 'Gourd': (125, (54, 43), .72), 'Bell': (0, (48, 27), .62), 'Lotus': (0, (48, 48), 1.0)}[name]; im = k.outline(art.turned(TOOLS[name], (n, n), at, d, s))
+    else: d, at, s = {'Blade': (135, (31, 65), .44), 'Lotus': (0, (48, 48), 1.0)}[name]; im = k.outline(art.turned(TOOLS[name], (n, n), at, d, s))
     return lay(o, im).clip(0, 255).astype(np.uint8)
-
-def cut_out(job):
-    """One frame, cropped to what is drawn. Returns the picture and where its corner was."""
-    im = Image.fromarray(draw(job)); b = im.getbbox() or (int(C[0]), int(C[1]), int(C[0])+1, int(C[1])+1); return im.crop(b), b[:2]
-
-def main(only=()):
-    prepare(); every = {**MOVES, **EFFECTS}; jobs = [(n, i) for n in every if not only or n in only for i in range(every[n][1])]
-    with ProcessPoolExecutor() as pool: cells = [(f'Arsenal_{n}_{i:02d}', im, at, PIVOT if n in MOVES else C) for (n, i), (im, at) in zip(jobs, pool.map(cut_out, jobs, chunksize=4))]
-    for n in dict.fromkeys(n for n, _ in jobs): preview(n, [c for c in cells if c[0].rsplit('_', 1)[0] == 'Arsenal_'+n], every[n])
-    if only: return                                                    # the sheets need every picture
-    cells += [(f'Arsenal_Icon_{n}', Image.fromarray(icon(n)), (0, 0), (48, 48)) for n in LIGHT]
-    for weapon in LIGHT: pack(weapon, [c for c in cells if owner(c[0].split('_')[1] if '_Icon_' not in c[0] else weapon) == weapon and ('_Icon_' not in c[0] or c[0].endswith(weapon))])
-    json.dump({w: {n: dict(frames=c, fps=f, loop=l) for n, (_, c, f, l) in every.items() if owner(n) == w} for w in LIGHT}, open(f'{OUT}/Arsenal_Animations.json', 'w'), indent=1)
 
 def owner(name):
     """The weapon that a move or effect belongs to, by its name."""
-    return {'RunLegs': 'Bow', 'Arrow': 'Bow', 'Vajra': 'Bow', 'Wave': 'Blade', 'Drop': 'Gourd', 'Splash': 'Gourd', 'Toll': 'Bell', 'Quake': 'Bell', 'Petal': 'Lotus'}.get(name) or next(w for w in LIGHT if w in name)
-
-def pack(weapon, cells):
-    """One sheet for each weapon: Unreal's importer gets very slow on a large one."""
-    wide, x, y, row, spot = 4096, 0, 0, 0, {}
-    for c in sorted(cells, key=lambda c: -c[1].height):                 # tallest first, in rows
-        w, h = c[1].size
-        if x+w > wide: x, y, row = 0, y+row+2, 0
-        spot[c[0]] = (x, y); x += w+2; row = max(row, h)
-    size = (wide, y+row); sheet = Image.new('RGBA', size); frames = {}
-    for name, im, at, mid in cells:
-        (x, y), (w, h) = spot[name], im.size; sheet.paste(im, (x, y)); frames[name] = dict(frame=dict(x=x, y=y, w=w, h=h), rotated=False, trimmed=False, spriteSourceSize=dict(x=0, y=0, w=w, h=h), sourceSize=dict(w=w, h=h), pivot=dict(x=(mid[0]-at[0])/w, y=(mid[1]-at[1])/h))
-    sheet.save(f'{OUT}/{weapon}_Sheet.png'); json.dump({'frames': frames, 'meta': {'app': 'build_weapons.py', 'image': f'{weapon}_Sheet.png', 'format': 'RGBA8888', 'scale': '1', 'size': {'w': size[0], 'h': size[1]}}}, open(f'{OUT}/{weapon}_Sheet.paper2dsprites', 'w'), indent=1); print(weapon, size, len(cells), 'pictures')
-
-def preview(name, cells, move):
-    if name not in MOVES or name == 'RunLegs': return
-    os.makedirs(f'{OUT}/Previews', exist_ok=True); ims = []
-    for i, (_, im, at, _) in enumerate(cells):
-        bg = Image.new('RGBA', (W, H), (44,56,64,255)); bg.paste((96,84,66,255), (0, int(PIVOT[1])-2, W, H)); up = 0
-        if 'Run' in name: bg.alpha_composite(Image.fromarray(draw(('RunLegs', i % RUN_N)))); up = round(rise(i/RUN_N)*k.K)      # as the game puts the two together
-        bg.alpha_composite(im, (int(at[0]), int(at[1])-up)); ims.append(bg.crop((0, 40, W, H)).convert('RGB'))
-    t = [round(1000/move[2])]*len(ims); t[-1] = 400; ims[0].save(f'{OUT}/Previews/{name}.gif', save_all=True, append_images=ims[1:], duration=t, loop=0, disposal=1)
-
-if __name__ == '__main__': main(sys.argv[1:])
+    return {'RunLegs': 'Bow', 'Arrow': 'Bow', 'Vajra': 'Bow', 'Wave': 'Blade', 'Petal': 'Lotus'}.get(name) or next(w for w in LIGHT if w in name)

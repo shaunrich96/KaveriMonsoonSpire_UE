@@ -385,7 +385,6 @@ private:
 	bool bMoveLanded = false;
 	float StridePosition = 0.0f; // seconds into the running legs' flipbook
 	float StrideLift = 0.0f; // how far her hips are above their middle height
-	bool bPlunging = false; // riding the bell down
 
 	bool bAttackQueued = false; // attack was pressed before the last one was over
 	bool bAttackHeld = false;

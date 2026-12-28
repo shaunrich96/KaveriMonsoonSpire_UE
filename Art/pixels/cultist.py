@@ -1,9 +1,9 @@
-"""The cultist, by materials like Kaveri: dark, purple silk, gold, skin and the rest"""
+"""The cultist, by materials: dark, purple silk, gold, skin and the rest"""
 import numpy as np
 import scipy.ndimage as ni
 
 from common import LINE, cut, hsv, lum, ramp
-from kaveri import fine, paint
+from materials import fine, paint
 
 MATERIALS = [       # what belongs to it (the first that fits), its tones, where they begin, how much it counts for
     (lambda h, s, v: v < .24, (ramp('1c1030 2c1a3a'), (20,)), .85),

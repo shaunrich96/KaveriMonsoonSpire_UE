@@ -25,7 +25,6 @@
 namespace
 {
 	constexpr float ComboWindow = 0.45f; // seconds after an attack in which the next one carries on the row
-	constexpr float PlungeSpeed = 1900.0f;
 	constexpr float StrideTime = 24.0f / 30.0f; // two steps, in the sprint and in the running legs alike
 	constexpr float StrideAhead = 10.0f / 30.0f; // the running legs are this much further on than the same frame of the sprint
 	constexpr float PowerUpDamage = 1.0f;
@@ -355,7 +354,7 @@ void AKaveriCharacter::HandleJumpBuffer(float DeltaSeconds)
 		}
 		bLeftGroundByJump = true;
 	}
-	else if (!bDoubleJumpUsed && !bPlunging)
+	else if (!bDoubleJumpUsed)
 	{
 		bSecondJump = true;
 		DoubleJump();
@@ -753,8 +752,6 @@ void AKaveriCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 	PlayerInputComponent->BindAction<FSelectWeaponDelegate>(TEXT("Weapon1"), IE_Pressed, this, &AKaveriCharacter::SelectWeapon, 0);
 	PlayerInputComponent->BindAction<FSelectWeaponDelegate>(TEXT("Weapon2"), IE_Pressed, this, &AKaveriCharacter::SelectWeapon, 1);
 	PlayerInputComponent->BindAction<FSelectWeaponDelegate>(TEXT("Weapon3"), IE_Pressed, this, &AKaveriCharacter::SelectWeapon, 2);
-	PlayerInputComponent->BindAction<FSelectWeaponDelegate>(TEXT("Weapon4"), IE_Pressed, this, &AKaveriCharacter::SelectWeapon, 3);
-	PlayerInputComponent->BindAction<FSelectWeaponDelegate>(TEXT("Weapon5"), IE_Pressed, this, &AKaveriCharacter::SelectWeapon, 4);
 
 	// These two must also work while the game is paused, or there is no way back
 	PlayerInputComponent->BindAction(TEXT("Pause"), IE_Pressed, this, &AKaveriCharacter::OnPausePressed).bExecuteWhenPaused = true;
@@ -949,7 +946,7 @@ void AKaveriCharacter::UpdateCharge(float DeltaSeconds)
 
 	// A quick tap shows nothing
 	const float Charge = GetCharge();
-	const bool bShow = Charge > 0.35f && !bPlunging;
+	const bool bShow = Charge > 0.35f;
 	if (bShow && Before < 1.0f && Charge >= 1.0f)
 	{
 		AAudioManager::Play(this, TEXT("ChargeReady"));
@@ -985,7 +982,7 @@ bool AKaveriCharacter::CanStartMove() const
 {
 	if (Move)
 	{
-		return bMoveLanded && !bPlunging && MovePosition >= Move->Strike + Move->FollowThrough * MoveRate
+		return bMoveLanded && MovePosition >= Move->Strike + Move->FollowThrough * MoveRate
 			&& (Move->RepeatUntil > 0.0f || WeaponSystem->CanFire()); // the bow draws while it cools down, and waits at full draw
 	}
 	return WeaponSystem->CanFire();
@@ -1022,10 +1019,7 @@ void AKaveriCharacter::StartMove(bool bSpecial)
 	{
 		// No art at all: the attack still works
 		Move = nullptr;
-		if (Next.Effect == EMoveEffect::Plunge)
-			WeaponSystem->Strike(FWeaponMove::PlungeLanding(), MoveBonus);
-		else
-			WeaponSystem->Strike(Next, MoveBonus);
+		WeaponSystem->Strike(Next, MoveBonus);
 		ComboEnds = Now + ComboWindow;
 		return;
 	}
@@ -1034,7 +1028,6 @@ void AKaveriCharacter::StartMove(bool bSpecial)
 	Move = &Next;
 	MovePosition = bWeaponInHand ? Next.RepeatFrom : 0.0f;
 	bMoveLanded = false;
-	bPlunging = false;
 
 	// Rapid Fire has to speed up the animation too, or it holds the attacks back
 	MoveRate = 1.0f / FMath::Max(0.1f, Stats ? Stats->GetFireRateMultiplier() : 1.0f);
@@ -1053,7 +1046,6 @@ bool AKaveriCharacter::IsSpinning() const
 void AKaveriCharacter::EndMove()
 {
 	Move = nullptr;
-	bPlunging = false;
 }
 
 void AKaveriCharacter::OnWeaponChanged()
@@ -1141,38 +1133,7 @@ void AKaveriCharacter::UpdateMove(float DeltaSeconds)
 		}
 		bMoveLanded = true;
 		ComboEnds = GetWorld()->GetTimeSeconds() + Move->FollowThrough + ComboWindow;
-		if (Move->Effect == EMoveEffect::Plunge)
-		{
-			bPlunging = true;
-		}
-		else
-		{
-			WeaponSystem->Strike(*Move, MoveBonus);
-		}
-	}
-
-	if (bPlunging)
-	{
-		if (!MoveComp->IsFalling())
-		{
-			// She lands: go on from the moment the bell hits the floor
-			bPlunging = false;
-			WeaponSystem->Strike(*Move, MoveBonus);
-			Move = &FWeaponMove::PlungeLanding();
-			MovePosition = FWeaponMove::PlungeLandingStart;
-			ComboEnds = 0.0f;
-			return;
-		}
-		if (!bIsDashing)
-		{
-			MoveComp->Velocity.Z = -PlungeSpeed;
-		}
-		constexpr float LoopTime = 2.0f / 30.0f;
-		while (MovePosition >= FWeaponMove::PlungeLoopStart + LoopTime)
-		{
-			MovePosition -= LoopTime;
-		}
-		return;
+		WeaponSystem->Strike(*Move, MoveBonus);
 	}
 
 	// She hangs in the air for a special attack
@@ -1191,10 +1152,6 @@ void AKaveriCharacter::UpdateMove(float DeltaSeconds)
 void AKaveriCharacter::TakeKaveriDamage(int32 Amount)
 {
 	if (bIsDead || InvulnTimer > 0.0f)
-		return;
-
-	// Nothing touches her while she rides the bell down
-	if (bPlunging)
 		return;
 
 	// A stray shot must not undo a win

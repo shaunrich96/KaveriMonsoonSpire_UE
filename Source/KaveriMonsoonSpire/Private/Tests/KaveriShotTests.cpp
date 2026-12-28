@@ -75,9 +75,8 @@ bool FKaveriShotClashTest::RunTest(const FString& Parameters)
 
 	struct FCase { const TCHAR* Skill; FKey Key; EEnemyShot Kind; FVector From; FVector Velocity; };
 	const FCase Cases[] = {
-		{ TEXT("wlotus"), EKeys::Five, EEnemyShot::Eclipse, FVector(420.0f, 0.0f, 0.0f), FVector(-300.0f, 0.0f, 0.0f) },
+		{ TEXT("wlotus"), EKeys::Three, EEnemyShot::Eclipse, FVector(420.0f, 0.0f, 0.0f), FVector(-300.0f, 0.0f, 0.0f) },
 		{ TEXT("wbow"), EKeys::Two, EEnemyShot::Wheel, FVector(600.0f, 0.0f, -46.0f), FVector(-300.0f, 0.0f, 0.0f) },
-		{ TEXT("wgourd"), EKeys::Three, EEnemyShot::Wisp, FVector(330.0f, 0.0f, -10.0f), FVector(-250.0f, 0.0f, 0.0f) },
 	};
 	for (const FCase& Case : Cases)
 	{
