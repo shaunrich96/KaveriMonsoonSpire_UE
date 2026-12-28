@@ -12,9 +12,11 @@ import paint_temple as temple
 DEEP, N, W = '1c1322', 5, 3300
 # air: the colour of the distance and how much of it lies on the middle row. behind: what the near row is mixed with. dark: what the ground sinks into
 # tall, big, small: how high the first, the second and the other things stand. roof: a ceiling closes the top. hang: lamps on chains
-def place(air='7f9cc4', haze=.30, behind='5a5478', dark=DEEP, light=.80, tall=850, big=560, small=1., roof=False, hang=0, ground=1., mote='ffe282', street=.85, many=4):
-    return dict(air=air, haze=haze, behind=behind, dark=dark, light=light, tall=tall, big=big, small=small, roof=roof, hang=hang, ground=ground, mote=mote, street=street, many=many)
-PLACES = {}
+def place(air='7f9cc4', haze=.30, behind='5a5478', dark=DEEP, light=.80, tall=850, big=560, small=1., roof=False, hang=0, ground=1., mote='ffe282', street=.85, many=4, sky=.85, sun=1.):
+    return dict(air=air, haze=haze, behind=behind, dark=dark, light=light, tall=tall, big=big, small=small, roof=roof, hang=hang, ground=ground, mote=mote, street=street, many=many, sky=sky, sun=sun)
+PLACES = {
+    'Bazaar': place(air='e0a088', behind='6a4468', mote='ffd070', sky=.60, sun=.94),
+}
 
 def runs(m, gap, least):
     """Where a row of yes and no is yes, forgetting gaps and specks: [(start, end)]"""
@@ -24,17 +26,24 @@ def runs(m, gap, least):
         else: out.append([i, i + 1])
     return [(a, b) for a, b in out if b - a >= least]
 
+def clean(folder, name):
+    """A painting whose reds have lost the magenta that shone into them"""
+    a = painting(folder, name).copy(); r, g, b = (a[..., i].astype(int) for i in range(3)); m = (b > g + 30) & (r > b * 1.12) & (r > 90); a[..., 2] = np.where(m, g + (b - g) // 5, b); return a
+
 def items(folder, name='near'):
     """The separate things on a painting, from left to right"""
-    a = painting(folder, name); cols = (a[..., 3] > 0).sum(0) > 3
+    a = clean(folder, name); cols = (a[..., 3] > 0).sum(0) > 3
     return [piece(a, x0, 0, x1, a.shape[0]) for x0, x1 in runs(cols, 6, 40)]
 
+_strips = {}
 def strips(folder):
-    """Walkway, wall and ledge, without their ends"""
-    a = painting(folder, 'tiles', False); full = (a[..., 3] > 0).mean(1) > .30; out = []
-    for y0, y1 in runs(full, 6, 40)[:3]:
+    """Walkway, wall and ledge, without their ends. Two places share a painting"""
+    if folder in _strips: return _strips[folder]
+    file = next(f[:-4] for f in sorted(os.listdir(os.path.join(PAINTED, 'tiles'))) if folder in f[:-4].split('_')); second = 3 * (file.split('_')[0] != folder)
+    a = clean('tiles', file); full = (a[..., 3] > 0).mean(1) > .30; out = _strips[folder] = []
+    for y0, y1 in runs(full, 6, 40)[second:second + 3]:
         while y1 < len(a) and (a[y1, :, 3] > 0).mean() > .02 and y1 - y0 < 260: y1 += 1
-        s = a[y0:y1]; xs = np.where((s[:40, :, 3] > 0).mean(0) > .5)[0]; w = xs.max() - xs.min(); out.append(s[:, xs.min() + w // 24:xs.max() - w // 24].copy())
+        s = a[max(0, y0 - 3):y1]; xs = np.where((s[:40, :, 3] > 0).mean(0) > .5)[0]; w = xs.max() - xs.min(); out.append(s[:, xs.min() + w // 24:xs.max() - w // 24].copy())
     return out
 
 def ringed(a, period, overlap=70, give=40): return fit_loop(a, 0, min(period, a.shape[1] - overlap - give), overlap, give)
@@ -67,9 +76,9 @@ def mid(folder, P): m = strip(folder); m = sized(m, round(m.shape[1] * .72)); re
 
 def spire(height): return sized(painting('temple', 'spire')[90:1015, 240:840], None, height)
 def far(folder, P, name):
-    a = sized(painting(folder, 'far'), 2400); over = max(0, len(a) - 1400); a = a[over // 2:][:1400]; o = empty(2400, 1400); o[:len(a)] = a; o[len(a):] = np.median(a[-6:], axis=(0, 1)).astype(np.uint8)
+    a = shade(sized(painting(folder, 'far'), 2400), P['sun'], P['air'], .08, P['sky']); over = max(0, len(a) - 1400); a = a[over // 2:][:1400]; o = empty(2400, 1400); o[:len(a)] = a; o[len(a):] = np.median(a[-6:], axis=(0, 1)).astype(np.uint8)
     if name not in INDOORS and not name.startswith('Sanctum'):              # the Spire stands in every open sky, and is higher the closer she has come
-        t = spire(600 + number(name) * 4); air = '%02x%02x%02x' % tuple(int(v) for v in np.median(a[420:560, :, :3], axis=(0, 1))); put(o, shade(t, 1., air, .30), 1226 - t.shape[1] // 2, 1060 - len(t))
+        t = spire(700 + number(name)); air = '%02x%02x%02x' % tuple(int(v) for v in np.median(a[420:560, :, :3], axis=(0, 1))); put(o, shade(t, 1., air, .30), 1226 - t.shape[1] // 2, 1060 - len(t))
     return o
 
 # ------------------------------------------------------------ blocks
@@ -151,7 +160,7 @@ def mooded(name, pics):
                     x, y, s = r.randrange(4, 2390), r.randrange(260, 760), r.choice((2, 2, 3))
                     if a[y, x, :3].mean() < 120: a[y:y + s, x:x + s, :3] = (232, 236, 255)
             if kind == 'storm': a = bolts(a, M['bolt'], (640, 1760)); rainy(a, M['rain'], 900)
-        elif n in ('Near', 'Mid', 'Pit', 'Mass') or n[:5] in ('Story', 'OpenG'): a = graded(a, f)
+        elif n in ('Near', 'Mid', 'Pit', 'Mass') or n[:5] in ('Story', 'OpenG'): a = graded(a, f, 1., n != 'Mid')
         elif n != 'Mote': a = graded(a, g)
         out[n] = (a, at)
     return out

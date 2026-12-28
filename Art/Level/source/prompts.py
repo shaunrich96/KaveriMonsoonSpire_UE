@@ -1,4 +1,4 @@
-"""The words the paintings are asked for with, in Canva's image tool: python3 prompts.py [n] prints the next n that are still missing, with the picture to give as reference.
+"""The words the paintings are asked for with, in Canva's image tool: python3 prompts.py [n] [ledger] prints the next n that are still missing, with the picture to give as reference.
 
 A place needs far, mid and near, and shares its tiles with another place: six strips on one picture, tiles_<a>_<b>.jpg, the first three for a."""
 import os, sys
@@ -163,5 +163,6 @@ def wanted():
             for k, v in LORES.items(): yield 'lore/' + k, 'lore', (LORE % v) if len(v) == 4 else (LORE.replace('four', 'two') .replace('; 3 %s; 4 %s', '') % v)
     yield 'courtyard/near', 'near', NEAR % COURTYARD
 if __name__ == '__main__':
-    left = [w for w in wanted() if not os.path.exists(os.path.join(HERE, w[0] + '.jpg'))]; print(len(left), 'missing')
+    asked = open(sys.argv[2]).read().split() if len(sys.argv) > 2 else []      # a file that lists what is painted but not saved here yet
+    left = [w for w in wanted() if w[0] not in asked and not os.path.exists(os.path.join(HERE, w[0] + '.jpg'))]; print(len(left), 'missing')
     for f, k, t in left[:int(sys.argv[1]) if len(sys.argv) > 1 else 3]: print('\n%s   reference %s\n%s' % (f, REFERENCE[k], t))
