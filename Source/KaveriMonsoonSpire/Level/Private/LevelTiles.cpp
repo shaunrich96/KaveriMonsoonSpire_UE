@@ -8,6 +8,20 @@
 #include "PaperSprite.h"
 #include "PaperSpriteComponent.h"
 
+// A painted place has this many of each, which make one long floor or wall when they stand side by side in order.
+// The places drawn in code have two or three that go together in any order
+static constexpr int32 PicturesInARow = 5;
+
+static TArray<TSoftObjectPtr<UPaperSprite>> NumberedPictures(const TCHAR* Name)
+{
+	TArray<TSoftObjectPtr<UPaperSprite>> Found;
+	for (int32 i = 1; i <= PicturesInARow; ++i)
+	{
+		Found.Add(PlaceholderShape::LevelPicture(*FString::Printf(TEXT("%s%d"), Name, i)));
+	}
+	return Found;
+}
+
 ALevelTile::ALevelTile()
 {
 	PrimaryActorTick.bCanEverTick = false;
@@ -26,9 +40,9 @@ ALevelTile::ALevelTile()
 	Picture->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Picture->SetGenerateOverlapEvents(false);
 
-	Pictures = { PlaceholderShape::LevelPicture(TEXT("Floor1")), PlaceholderShape::LevelPicture(TEXT("Floor2")), PlaceholderShape::LevelPicture(TEXT("Floor3")) };
-	GroundPictures = { PlaceholderShape::LevelPicture(TEXT("Ground1")), PlaceholderShape::LevelPicture(TEXT("Ground2")), PlaceholderShape::LevelPicture(TEXT("Ground3")) };
-	RelicPictures = { PlaceholderShape::LevelPicture(TEXT("Relic1")), PlaceholderShape::LevelPicture(TEXT("Relic2")), PlaceholderShape::LevelPicture(TEXT("Relic3")) };
+	Pictures = NumberedPictures(TEXT("Floor"));
+	GroundPictures = NumberedPictures(TEXT("Ground"));
+	RelicPictures = NumberedPictures(TEXT("Relic"));
 }
 
 void ALevelTile::BeginPlay()
@@ -48,8 +62,19 @@ UPaperSprite* ALevelTile::PickPicture(const TArray<TSoftObjectPtr<UPaperSprite>>
 	if (From.Num() == 0)
 		return nullptr;
 
+	int32 Count = From.Num();
+	while (Count > 1 && !PlaceholderShape::IsDrawnFor(From[Count - 1], Region))
+	{
+		--Count;
+	}
+
 	const FIntVector Place(GetActorLocation() / 100.0f);
-	return PlaceholderShape::InRegion(From[GetTypeHash(Place) % From.Num()], Region);
+	if (Count < PicturesInARow)
+		return PlaceholderShape::InRegion(From[GetTypeHash(Place) % Count], Region);
+
+	// Each row starts elsewhere, so that the joints of a wall don't line up
+	const int32 Along = FMath::RoundToInt(GetActorLocation().X / 100.0f) + 2 * FMath::RoundToInt(GetActorLocation().Z / 100.0f);
+	return PlaceholderShape::InRegion(From[(Along % Count + Count) % Count], Region);
 }
 
 void ALevelTile::PlacePictureAtFoot(float Behind)
@@ -76,12 +101,12 @@ void ALevelTile::ShowGround()
 
 ALevelWall::ALevelWall()
 {
-	Pictures = { PlaceholderShape::LevelPicture(TEXT("Wall1")), PlaceholderShape::LevelPicture(TEXT("Wall2")), PlaceholderShape::LevelPicture(TEXT("Wall3")) };
+	Pictures = NumberedPictures(TEXT("Wall"));
 }
 
 ALevelLedge::ALevelLedge()
 {
-	Pictures = { PlaceholderShape::LevelPicture(TEXT("Ledge1")), PlaceholderShape::LevelPicture(TEXT("Ledge2")) };
+	Pictures = NumberedPictures(TEXT("Ledge"));
 }
 
 void ALevelProp::BeginPlay()

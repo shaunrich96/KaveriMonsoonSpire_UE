@@ -1,6 +1,6 @@
 # Level art
 
-A block is 100 x 100 units and 25 x 25 drawn pixels: every pixel is drawn as a square of 4 x 4 units. Each of the fifty places, the courtyard and the five Sanctums has a sheet, `<Place>_Sheet.png` + `.paper2dsprites`, imported by `../import_to_unreal.py`. The places and their order are in `Level/Private/LevelRegions*.cpp`. A sheet has the same pictures for each place, named `<Place>_<Picture>`:
+A block is 100 x 100 units. In the places drawn in code that is 25 x 25 drawn pixels, each a square of 4 x 4 units. Each of the fifty places, the courtyard and the five Sanctums has a sheet, `<Place>_Sheet.png` + `.paper2dsprites`, imported by `../import_to_unreal.py`. The places and their order are in `Level/Private/LevelRegions*.cpp`. A sheet has the same pictures for each place, named `<Place>_<Picture>`:
 
 | Picture | Use |
 |---|---|
@@ -26,9 +26,19 @@ A block is 100 x 100 units and 25 x 25 drawn pixels: every pixel is drawn as a s
 
 A picture that a sheet lacks is taken from the temple.
 
+## Painted places
+
+The temple is cut from paintings instead, so that it matches Kaveri's detail. The other places still are as described below.
+
+- `source/painted/<place>/` holds the paintings, made with Canva's image tool from `reference.png`: things stand on plain magenta, which `paint_kit.py` cuts away.
+- `source/paint_<place>.py` cuts them up, sizes them (one unit a pixel) and puts the rows together. The numbers in it are places on the paintings. `draw_level.py` uses it for the places in its list `PAINTED`.
+- Floor, Ground, Relic, Wall and Ledge have five pictures that make one strip of 500 units, and the game lays them in that order. Rows and strips repeat without a seam (`looped`).
+- No gods: a small seated figure in a painting is covered with a lotus (`covered`).
+- What is behind the walkway is darker and bluer (`shade`), so the floor and Kaveri stand out.
+
 ## How they are made
 
-Everything is drawn in code, pixel by pixel, at its real pixel size, and enlarged at the very end. `python3 source/draw_level.py [Place ...]` does it in a few seconds for a place. It needs numpy and pillow.
+Every other place is drawn in code, pixel by pixel, at its real pixel size, and enlarged at the very end. `python3 source/draw_level.py [Place ...]` does it in a few seconds for a place. It needs numpy and pillow.
 
 The style is a South Indian take on the bright pixel art of games like Iconoclasts. Its rules:
 

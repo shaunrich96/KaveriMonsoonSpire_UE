@@ -10,9 +10,11 @@ from draw_sanctum import SANCTUMS, views as sanctum_views
 from pixel_kit import PIXEL
 
 FAR_W, FAR_H = 2400, 1400
+PAINTED = ['Temple']                                                       # the places that are cut from paintings, to match Kaveri
 MID_BASE = 16                                                              # how many pixels the middle row stands above the bottom of the near row
 
 def pictures(place):
+    if place in PAINTED: return importlib.import_module('paint_' + place.lower()).pictures()
     if place in MOODS: near, mid, far, style = views(place)
     elif place in SANCTUMS: near, mid, far, style = sanctum_views(place)
     else: m = importlib.import_module('draw_' + place.lower()); mid, far, near, style = m.mid(), m.far(), m.near(), m.STYLE
