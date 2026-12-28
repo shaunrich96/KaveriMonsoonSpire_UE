@@ -79,7 +79,15 @@ def solid(a):
     m = a[..., 3] == 0; a[m] = (28, 19, 34, 255); return a
 
 # ------------------------------------------------------------ rows
-def strip(folder): a = painting(folder, 'mid'); return ringed(a, a.shape[1] - 130, 90)
+def made_up(folder):
+    """A middle row for a place that has no painting of one: its tall things as a colonnade, its great and small things between them, on a low wall of its own blocks"""
+    w, h = 1650, 700; a = empty(w, h); top, wall, _ = strips(folder); things = items(folder); wall = sized(ringed(wall, wall.shape[1]), w // 2 + 1, None, False); top = sized(ringed(top, top.shape[1]), w // 2 + 1, None, False)
+    def stand(t, x, z, flip=False): put(a, t[:, ::-1] if flip else t, x - t.shape[1] / 2, h - z - len(t), True)
+    for i in range(4): x = w * i / 4; stand(shade(sized(things[0], None, 520), .74, '3a3450', .2), x, 100, i % 2); stand(shade(sized(things[1], None, 380), .80, '3a3450', .1), x + w / 8, 100, i % 2)
+    for i in range(8): t = things[2 + (i * 3 + 1) % max(1, len(things) - 2)]; stand(shade(sized(t, max(20, round(t.shape[1] * .56))), .92), w * (i + .5) / 8 + (-34, 34)[i % 2], 96, i % 3 == 1)
+    for x in (0, w // 2): put(a, shade(wall[:130], .72), x, h - 130); put(a, shade(top[:70], .9), x, h - 150)
+    a[-1:] = a[-2:-1]; return a[(a[..., 3] > 0).any(1).argmax():]
+def strip(folder): return made_up(folder) if not os.path.exists(os.path.join(PAINTED, folder, 'mid.jpg')) else ringed(painting(folder, 'mid'), painting(folder, 'mid').shape[1] - 130, 90)
 
 def near(folder, P):
     m = strip(folder); H = m.shape[0]; road = solid(m[int(H * P['street']):]); road = sized(road, None, 138, False); k = max(1, round(W / road.shape[1])); w = k * road.shape[1]

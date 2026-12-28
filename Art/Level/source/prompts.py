@@ -164,5 +164,5 @@ def wanted():
     yield 'courtyard/near', 'near', NEAR % COURTYARD
 if __name__ == '__main__':
     asked = open(sys.argv[2]).read().split() if len(sys.argv) > 2 else []      # a file that lists what is painted but not saved here yet
-    left = [w for w in wanted() if w[0] not in asked and not os.path.exists(os.path.join(HERE, w[0] + '.jpg'))]; print(len(left), 'missing')
+    left = [w for w in wanted() if w[0] not in asked and not os.path.exists(os.path.join(HERE, w[0] + '.jpg'))]; left.sort(key=lambda w: w[1] == 'mid'); print(len(left), 'missing')      # middle rows last: paint_place.made_up can stand in for them
     for f, k, t in left[:int(sys.argv[1]) if len(sys.argv) > 1 else 3]: print('\n%s   reference %s\n%s' % (f, REFERENCE[k], t))
