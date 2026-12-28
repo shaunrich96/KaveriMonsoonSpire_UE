@@ -5,17 +5,17 @@ import build_weapons as w
 RIM=k.outline; w.widen(); k.FLOORLINE=w.FLOOR; m.FL=w.FLOOR*Z; w.TOOLS=w.art.all_weapons()
 _turned=w.art.turned; w.art.turned=lambda *a,**o: RIM(_turned(*a,**o))      # tools get their outline here; she has her own
 k.outline=lambda f: f
-RUN_HH=ANK+114; RUN_AT=(k.PX-7/Z,w.FLOOR-RUN_HH/Z)
+RUN_HH=162.4; RUN_AT=(k.PX-1,w.FLOOR-RUN_HH/Z)                                          # her hips in the run, on average
 def run_legs(i):
-    """The legs of the run itself, her hips moving by the formula the game uses for the rest of her."""
-    def f(): c=k.canvas(); q=stride(i/24); q['hh']=RUN_HH+w.rise(i/24)*Z; body(c,q,(3.4,4*math.pi*i/24)); return c
+    """The legs of the run itself, 10 frames on (StrideAhead in KaveriCharacter.cpp), her hips moving by the formula the game uses for the rest of her."""
+    def f(): c=k.canvas(); q=dict(human.frames('run')[(i-10)%24]); q['at']=(RUN_AT[0],RUN_AT[1]-w.rise(i/24)); figure(c,**q); return c
     return w.with_only(True,f)
 def running(draw):
     keep=w.body; w.body=lambda c,q,air=0,**o: k.figure(c,at=RUN_AT,**{a:b for a,b in q.items() if a not in('w','size','there')},**o)
     try: return w.with_only(False,draw)
     finally: w.body=keep
 def hanging(i,at):
-    def paint(c,q,t,**o): return figure(c,at,wave=(2.4,i*.35),legN=(30,-52,-14),legF=(74,-30,18),scarf=(-18,-24),hair=(-8,-14),armN=q['armN'],armF=q['armF'],lean=q['lean'],head=q['head'],hands=('fist' if t>.5 else 'open','fist'),**o)
+    def paint(c,q,t,**o): return figure(c,at,wave=(2.4,i*.35),legN=(2,-38,-20),legF=(44,-8,12),scarf=(-18,-24),hair=(-8,-14),armN=q['armN'],armF=q['armF'],lean=q['lean'],head=q['head'],hands=('fist' if t>.5 else 'open','fist'),**o)
     return paint
 def bow_air(i,hip=104.): return bow_shot(i,hanging(i,RUN_AT if hip==w.HIP else (k.PX+4.,w.FLOOR-hip)))
 def vajra(i):
