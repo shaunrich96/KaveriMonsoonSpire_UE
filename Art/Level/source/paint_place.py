@@ -14,8 +14,11 @@ DEEP, N, W = '1c1322', 5, 3300
 # tall, big, small: how high the first, the second and the other things stand. roof: a ceiling closes the top. hang: lamps on chains
 def place(air='7f9cc4', haze=.30, behind='5a5478', dark=DEEP, light=.80, tall=850, big=560, small=1., roof=False, hang=0, ground=1., mote='ffe282', street=.85, many=4, sky=.85, sun=1.):
     return dict(air=air, haze=haze, behind=behind, dark=dark, light=light, tall=tall, big=big, small=small, roof=roof, hang=hang, ground=ground, mote=mote, street=street, many=many, sky=sky, sun=sun)
+VIOLET = {'spire', 'core', 'crown', 'mine', 'lore'}                             # places with violet in them: there only plain magenta counts as background
+COVERED = {'jungle': [(1, 147, 196, 46, 50)]}                                       # small seated figures that get a lotus instead: (which thing, x, y, width, height)
 PLACES = {
     'Bazaar': place(air='e0a088', behind='6a4468', mote='ffd070', sky=.60, sun=.94),
+    'Jungle': place(air='a8c8a0', behind='3c5a58', mote='d8f090', haze=.34, tall=1000, ground=1.25),
 }
 
 def runs(m, gap, least):
@@ -28,12 +31,33 @@ def runs(m, gap, least):
 
 def clean(folder, name):
     """A painting whose reds have lost the magenta that shone into them"""
-    a = painting(folder, name).copy(); r, g, b = (a[..., i].astype(int) for i in range(3)); m = (b > g + 30) & (r > b * 1.12) & (r > 90); a[..., 2] = np.where(m, g + (b - g) // 5, b); return a
+    a = painting(folder, name).copy(); r, g, b = (a[..., i].astype(int) for i in range(3)); m = (b > g + 30) & (r > b * 1.12) & (r > 90); a[..., 2] = np.where(m, g + (b - g) // 5, b)
+    if folder not in VIOLET: over = np.minimum(r, b) - g; m = ~m & (over > 14) & (np.abs(r - b) < 60); a[..., 0] = np.where(m, r - over, r); a[..., 2] = np.where(m, b - over, a[..., 2])
+    return a
+
+def parts(m):
+    """Numbers the separate islands of a mask"""
+    out = np.zeros(m.shape, int); n = 0; H, W_ = m.shape
+    for y, x in zip(*np.where(m)):
+        if out[y, x]: continue
+        n += 1; out[y, x] = n; todo = [(y, x)]
+        while todo:
+            q, p = todo.pop()
+            for v, u in ((q - 1, p), (q + 1, p), (q, p - 1), (q, p + 1), (q - 1, p - 1), (q + 1, p + 1), (q - 1, p + 1), (q + 1, p - 1)):
+                if 0 <= v < H and 0 <= u < W_ and m[v, u] and not out[v, u]: out[v, u] = n; todo.append((v, u))
+    return out, n
 
 def items(folder, name='near'):
-    """The separate things on a painting, from left to right"""
-    a = clean(folder, name); cols = (a[..., 3] > 0).sum(0) > 3
-    return [piece(a, x0, 0, x1, a.shape[0]) for x0, x1 in runs(cols, 6, 40)]
+    """The separate things on a painting, from left to right. Loose roots, ropes and sparks go with what is nearest"""
+    most = {'near': 6, 'gate': 2}.get(name, 4); a = clean(folder, name); H, W_ = a.shape[0] // 4 * 4, a.shape[1] // 4 * 4; a = a[:H, :W_]; m = a[..., 3].reshape(H // 4, 4, W_ // 4, 4).max((1, 3)) > 0; mark, n = parts(m)
+    size = np.bincount(mark.ravel(), minlength=n + 1); size[0] = 0; great = [k for k in np.argsort(-size)[:most] if size[k] > 60]; where = {k: np.argwhere(mark == k) for k in great}; home = np.zeros(n + 1, int)
+    for k in range(1, n + 1):
+        if k in great: home[k] = k
+        elif size[k] > 1: c = np.argwhere(mark == k).mean(0); home[k] = min(great, key=lambda g: ((where[g] - c) ** 2).sum(1).min())
+    mark = np.repeat(np.repeat(home[mark], 4, 0), 4, 1); out = []
+    for k in sorted(great, key=lambda k: where[k][:, 1].mean()): c = a.copy(); c[mark != k] = 0; out.append(piece(c, 0, 0, W_, H))
+    for i, x, y, w, h in COVERED.get(folder if name == 'near' else name, ()): temple.covered(out[i], x, y, w, h)
+    return out
 
 _strips = {}
 def strips(folder):
