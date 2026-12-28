@@ -303,6 +303,7 @@ void AEnemyAI::LoadFlipbooks()
 void AEnemyAI::PlayAnim(EEnemyAnim Anim)
 {
 	CurrentAnim = Anim;
+	Sprite->SetPlayRate(1.0f);
 
 	UPaperFlipbook* const* Found = LoadedFlipbooks.Find(Anim);
 	if (!Found && Anim == EEnemyAnim::Move)
@@ -339,6 +340,11 @@ void AEnemyAI::UpdateAnim(float DeltaSeconds)
 	if (!bBusy)
 	{
 		PlayAnim(bWalking ? EEnemyAnim::Move : EEnemyAnim::Idle);
+		// Its feet don't slide, however fast the level makes it
+		if (bWalking && LoadedFlipbooks.Contains(EEnemyAnim::Move))
+		{
+			Sprite->SetPlayRate(FMath::Clamp(FMath::Abs(Speed) / DrawnMoveSpeed, 0.4f, 3.0f));
+		}
 	}
 
 	// Drawn facing left. It looks where it walks, and at her when it stands or attacks

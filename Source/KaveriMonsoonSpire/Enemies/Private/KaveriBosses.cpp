@@ -55,7 +55,6 @@ AYakshaGatekeeper::AYakshaGatekeeper()
 	BossTitle = TEXT("Keeper of the Canopy");
 	BossLevel = 3;
 	SetBody(this, 70.0f, 160.0f);
-	HoverHeight = 45.0f;
 	MaxHealth = CurrentHealth = 120;
 	ShotKinds = { EEnemyShot::Ember, EEnemyShot::Eclipse };
 	ShotColors = { FLinearColor(1.0f, 0.5f, 0.05f), FLinearColor(0.55f, 0.15f, 1.0f), FLinearColor(1.0f, 0.08f, 0.05f) };
@@ -73,7 +72,7 @@ AArchivist::AArchivist()
 	BossTitle = TEXT("Who Unwrites the Rain");
 	BossLevel = 6;
 	SetBody(this, 60.0f, 160.0f);
-	HoverHeight = 35.0f;
+	HoverHeight = 15.0f;
 	MaxHealth = CurrentHealth = 150;
 	TeleportCooldown = 6.0f;
 	MoveSpeed = 160.0f;
@@ -112,7 +111,7 @@ ADroughtAsura::ADroughtAsura()
 	BossTitle = TEXT("Thief of the Monsoon");
 	BossLevel = 10;
 	SetBody(this, 80.0f, 190.0f);
-	HoverHeight = 25.0f;
+	HoverHeight = 10.0f;
 	MaxHealth = CurrentHealth = 240;
 	TeleportCooldown = 7.0f;
 	ShotKinds = { EEnemyShot::Ember, EEnemyShot::Ember, EEnemyShot::Eclipse };

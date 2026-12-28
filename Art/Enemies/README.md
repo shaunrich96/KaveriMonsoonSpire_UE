@@ -1,13 +1,15 @@
 # Enemy sprites
 
-All face left; the game turns them around. The pivot is between the feet, or at the lowest wisp for the Spirit. All are shown at 0.6 scale, like Kaveri. The characters of levels 11 to 50 come from Indian folklore and myth, and are rebuilt from the first four's drawings and the Yaksha's. None of them is a god.
+All face left; the game turns them around. The pivot is between the feet, or under the body for those that float. Drawn like Kaveri, with fine pixels at 0.6 units each and moving limbs. The characters come from South Indian folklore and myth. None of them is a god.
 
-| Enemy | Height in the game | Moves |
-|---|---|---|
-| Imp, clay with a fireball | 105 | Idle, Move, Attack, Hit, Defeat |
-| Guard, stone with a mace | 198 | Idle, Move, Attack, Hit, Defeat |
-| Spirit, dust and smoke | 200 | Idle (also when it floats along), Attack, Hit, Defeat |
-| Cultist, with an eclipse mask and a brass lamp staff | 195 | Idle, Attack, Hit, Defeat |
+| Enemy | Height in the game |
+|---|---|
+| Imp, horned, in glowing clay | 110 |
+| Guard, a gatekeeper of a Chola temple in dark granite, with a mace | 195 |
+| Spirit, a figure of dust and wind | 200 |
+| Cultist, with an eclipse mask and a brass lamp staff | 195 |
+
+Their moves are Idle, Move, Attack, Hit and Defeat. Cultist, Spirit, Nagini, Churel, Nishachara, Maricha and Gandabherunda have no Move: they stand still or float along in Idle.
 
 Levels 11 to 50, three kinds for every ten levels (`Enemies/Private/EnemyRoster.cpp` says who lives where):
 
@@ -28,7 +30,7 @@ Levels 11 to 50, three kinds for every ten levels (`Enemies/Private/EnemyRoster.
 
 Their health, speed, size and shots are in the `Kinds` table in `EnemyAI.cpp`. Call `BecomeType` on one that is spawned in code, and change its numbers after that.
 
-Attack is 0.7 seconds long and the shot leaves halfway, at 0.35 seconds. `AttackLeadTime` and `AttackTime` in `AEnemyAI` must match.
+Move is drawn for 200 units a second and plays faster or slower with the enemy, so that its feet don't slide: `DrawnMoveSpeed` in `AEnemyAI` and `SPEED` in `source/figure/speeds.py` must match. Attack is 0.7 seconds long and the shot leaves halfway, at 0.35 seconds. `AttackLeadTime` and `AttackTime` in `AEnemyAI` must match.
 
 ## Shots
 
@@ -56,14 +58,27 @@ Shots end just past the edge of the screen, and an ordinary enemy holds its atta
 
 - `<Enemy>_Sheet.png` + `.paper2dsprites`: all frames, for Unreal's Paper2D importer
 - `Enemy_Animations.json`: frames, speed and looping of each move, read by `../import_to_unreal.py`
-- `source/concept_sheet.png`: the picture the Imp, Guard and Spirit are cut from. It was made with Canva's image generator
-- `source/draw_cultist.py`: draws the Cultist
-- `source/build_enemies.py`: bends the pictures into moves and rebuilds everything here (needs numpy, scipy, pillow). Name one or more enemies to rebuild only those
+- `source/figure`: draws all enemies, and the bosses in `../Bosses`, in all their moves
 - `source/draw_shots.py`: draws the shots and how they break, as `Shot_Sheet`
-- `source/folklore.py`: rebuilds the characters of levels 11 to 50. Name one or more to rebuild only those
-- `source/scales.py`: draws snake bodies, cobra hoods and ornaments, shaded like the drawings they join
-- `source/beast_parts.py`: heads, wings, manes, feathers, paws and the drum, drawn the same way
-- `source/quads.py`: the four-legged Yali, for the enemy and the boss
-- `source/draw_bolts.py`: draws their shots, as `Bolt_Sheet`
+- `source/draw_bolts.py`: draws the shots of the characters from level 11 on, as `Bolt_Sheet`
 
-`../pixels/match_pixels.py` comes last: it gives the enemies and their shots the levels' flat tones and violet outline. After a rebuild with the scripts above, run it with `FINE=folder`, see `../pixels/README.md`.
+After `draw_shots.py` or `draw_bolts.py`, run `../pixels/match_pixels.py`. It gives the shots the levels' flat tones and violet outline, see `../pixels/README.md`.
+
+## How they are drawn
+
+Canva's image generator drew each character once, with Kaveri's picture as the guide for the look. The scripts take the drawing apart at the joints, bend the limbs softly around their bones and put them together again for every frame. Walks use the same recorded human steps as Kaveri's.
+
+`cd source/figure; python3 build.py` draws everything in about ten minutes on four cores. Name one or more to redraw only those: `python3 build.py imp yaksha` (needs numpy, scipy, pillow, opencv).
+
+| File | What it does |
+|---|---|
+| `parts/` | bodies, arms, legs and weapons, cut out |
+| `drawings/` | whole drawings, of the beasts and of those that `cut.py` takes apart |
+| `cut.py` | cuts whole drawings into `parts/` |
+| `joints.py` | finds the joints of a leg or an arm |
+| `cast.py` | each character's measurements: size, shoulders, hips, neck, weapon |
+| `puppet.py` | puts a figure together in a pose |
+| `moves.py` | the poses of every move |
+| `beast.py`, `beastmoves.py` | the same for the Yalis, Nakra, Makara and the two-headed bird, whose drawing bends in one piece |
+| `speeds.py` | works out how fast each walk has to play. Run it after changing a walk |
+| `frames.py`, `sheets.py` | draw the frames, and pack them into sheets of 255 colours |

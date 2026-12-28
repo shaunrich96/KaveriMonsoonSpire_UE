@@ -28,6 +28,7 @@ UENUM(BlueprintType)
 enum class EBossAnim : uint8
 {
 	Idle,
+	Move,	// walking. Those that float have none, and use Idle
 	Strike,
 	Slam,
 	Cast,
@@ -141,7 +142,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
 	int32 ContactDamage = 1;
 
-	// Warning before each special attack, so she has time to dodge. RELEASE in Art/Bosses/source/build_bosses.py must match
+	// Warning before each special attack, so she has time to dodge. In Art/Enemies/source/figure/moves.py blows land on frame 12 of 20 a second
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss")
 	float AttackWindupTime = 0.6f;
 
@@ -175,9 +176,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Animation")
 	FString ArtName;
 
-	// Unreal units for one pixel of the drawings. SPRITE_SCALE in build_bosses.py must match
+	// Unreal units for one pixel of the drawings. The same as Kaveri's
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Animation")
-	float SpritePixelScale = 0.9f;
+	float SpritePixelScale = 0.6f;
 
 	// How high its drawing floats above the floor
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Animation")

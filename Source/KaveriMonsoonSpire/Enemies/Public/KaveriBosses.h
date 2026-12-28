@@ -4,7 +4,7 @@
 #include "KaveriBoss.h"
 #include "KaveriBosses.generated.h"
 
-// Level 3. Hovers, and throws wheels of fire from eight arms
+// Level 3. Stands at the gate, and throws wheels of fire with its six arms
 UCLASS()
 class KAVERIMONSOONSPIRE_API AYakshaGatekeeper : public AKaveriBoss
 {
