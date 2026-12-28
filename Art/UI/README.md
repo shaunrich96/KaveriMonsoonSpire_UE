@@ -1,6 +1,6 @@
 # On-screen display and pickups
 
-The look is South Indian temple jewellery: red kemp stones set in gold, brass finials, lotuses and carved borders. Kaveri's portrait is cut from `../Level/source/reference.png`, the scene chosen for the look; the rest is drawn in code.
+The look is South Indian temple jewellery: red kemp stones set in gold, brass finials, lotuses and carved borders. Kaveri's portrait is cut from `../Kaveri/source/figure/stand.png`, the picture her moves are drawn from; the rest is drawn in code.
 
 | Picture | Use |
 |---|---|

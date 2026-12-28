@@ -12,8 +12,6 @@ enum class EWeaponType : uint8
 {
 	VeenaBlade,
 	ThunderBow,
-	MonsoonGourd,
-	TempleBell,
 	LotusShuriken
 };
 ENUM_RANGE_BY_FIRST_AND_LAST(EWeaponType, EWeaponType::VeenaBlade, EWeaponType::LotusShuriken)
@@ -127,7 +125,7 @@ public:
 	// Null until Art/import_to_unreal.py has been run
 	UPaperFlipbook* FindArt(const FString& Name) const;
 
-	// "Blade", "Bow", "Gourd", "Bell" or "Lotus", as in the names of the art
+	// "Blade", "Bow" or "Lotus", as in the names of the art
 	static FString GetArtName(EWeaponType Type);
 
 	// The sound of a move as it lands
@@ -176,9 +174,7 @@ private:
 	void FireShots(const FWeaponData& Weapon, const FWeaponMove& Move);
 	class ABullet* FireBullet(const FWeaponData& Weapon, float AngleOffset, const FVector2D& OverrideAimDir, const FVector2D& Muzzle);
 	void SetPicture(class ABullet* Bullet, const TCHAR* Name, float Scale, float Lift) const;
-	void HitAround(const FVector& Center, float Radius, int32 Damage, const FVector& Push, float Knockback, float Stun, const FString& Effect);
-	void Rain(FVector From, float Way, int32 Damage, int32 Drops);
-	void Toll(FVector2D Muzzle, int32 Damage, float Knockback, int32 Strokes);
+	void HitAround(const FVector& Center, float Radius, int32 Damage, const FVector& Push, float Knockback, const FString& Effect);
 	void OpenLotusWheel(int32 Damage);
 	void ThrowLotusRing(const FWeaponData& Weapon);
 };

@@ -134,7 +134,7 @@ bool FKaveriRangedSkillsTest::RunTest(const FString& Parameters)
 	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 220.0f, false);
 	P->Do([P, Near]() { *Near = P->Enemy; });
 	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 400.0f, false);
-	P->Tap(EKeys::Five);
+	P->Tap(EKeys::Three);
 	P->Tap(EKeys::Z);
 	P->Until(TEXT("a shuriken goes through the first enemy and hurts the second"), 2.0f, [P]() { return P->Enemy->CurrentHealth < 5; });
 	P->Do([this, Near]() { TestTrue(TEXT("The first enemy is hurt too"), (*Near)->CurrentHealth < 5); });

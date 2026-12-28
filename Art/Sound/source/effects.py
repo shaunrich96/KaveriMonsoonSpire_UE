@@ -123,25 +123,6 @@ def BowHeld():
     return lay((_arrow(), .5, 0), (peak(zap), .8, .01), (I.thunder(1.8), .8, .02), (sweep(.25, 2400, 300, .5, (1, .4)), .3, 0))
 
 
-@effect(-7, .1, takes=3)
-def GourdPour(): return lay((bubbles(.16, 7, 420, 1300), 1, 0), (whoosh(.16, 800, 4000), .25, 0))
-
-
-@effect(-5, .2, 1.4)
-def GourdHeld():
-    n = seconds(1.5)
-    shower = band(noise(1.5), 1200, 8000)[:len(n)] * np.clip(n / .25, 0, 1) * np.clip((1.5 - n) / .6, 0, 1)
-    return lay((peak(shower), .35, .15), (bubbles(1.3, 45, 500, 2000), .8, .1), (I.thunder(1.6), .4, 0))
-
-
-@effect(-2, .2, 1.6)
-def BellSlam(): return lay((I.temple_bell(SA, 1.6), .7, 0), (thud(.4), .9, 0), (crash(.35, 150, 2500, 8), .25, .01))
-
-
-@effect(-3, .3, 2.4)
-def BellHeld(): return lay(*[(I.temple_bell(SA * r, 2.6), .8, k * 4 / 30) for k, r in enumerate((1, 1, 1))], (thud(.3), .3, 0))
-
-
 @effect(-5, .1, takes=3)
 def LotusFling():
     t = seconds(.26)
@@ -177,14 +158,6 @@ def SwitchBlade(): return _summon(12)
 
 @effect(-7, .2)
 def SwitchBow(): return _summon(16)
-
-
-@effect(-7, .2)
-def SwitchGourd(): return _summon(18)
-
-
-@effect(-7, .2)
-def SwitchBell(): return _summon(19)
 
 
 @effect(-7, .2)

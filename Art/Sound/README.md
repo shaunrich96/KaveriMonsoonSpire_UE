@@ -28,7 +28,7 @@ The five level pieces come in two files of the same length. The one ending in `_
 
 1. Melodies are in `source/tracks.py`, written in sargam (S R G M P D N), and effects in `source/effects.py`.
 2. Install what the code needs: `apt install fluidsynth fluid-soundfont-gm sonic-pi-samples` and `pip install numpy scipy numba mido soundfile`.
-3. Run `python3 build.py` in `source` for everything, or name what to make again: `python3 build.py Title BellSlam`.
+3. Run `python3 build.py` in `source` for everything, or name what to make again: `python3 build.py Title LotusRing`.
 4. A new effect also needs a line in the list at the top of `Source/KaveriMonsoonSpire/Audio/Private/AudioManager.cpp`. Then `AAudioManager::Play(this, TEXT("Name"))` plays it.
 
 To use a recording instead, replace the file here with one of the same name.

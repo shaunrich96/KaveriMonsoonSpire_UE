@@ -1,6 +1,5 @@
 #include "WeaponSystem.h"
 #include "Bullet.h"
-#include "BossBase.h"
 #include "EnemyBase.h"
 #include "KaveriEnemy.h"
 #include "KaveriCharacter.h"
@@ -18,10 +17,8 @@
 #include "Engine/OverlapResult.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
-#include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
 #include "PaperFlipbook.h"
-#include "TimerManager.h"
 #include "UObject/ConstructorHelpers.h"
 
 UWeaponSystem::UWeaponSystem()
@@ -37,10 +34,9 @@ UWeaponSystem::UWeaponSystem()
 	};
 	for (const TCHAR* Name : {
 		TEXT("BladeA"), TEXT("BladeB"), TEXT("BladeC"), TEXT("BladeAir"), TEXT("BladeHeld"), TEXT("BowAir"), TEXT("BowHeld"),
-		TEXT("RunLegs"), TEXT("BowRun"), TEXT("GourdRun"), TEXT("LotusRunA"), TEXT("LotusRunB"),
-		TEXT("GourdA"), TEXT("GourdAir"), TEXT("GourdHeld"), TEXT("BellA"), TEXT("BellAir"), TEXT("BellHeld"),
+		TEXT("RunLegs"), TEXT("BowRun"), TEXT("LotusRunA"), TEXT("LotusRunB"),
 		TEXT("LotusA"), TEXT("LotusB"), TEXT("LotusAir"), TEXT("LotusHeld"),
-		TEXT("Arrow"), TEXT("Vajra"), TEXT("Wave"), TEXT("Drop"), TEXT("Petal"), TEXT("Splash"), TEXT("Toll"), TEXT("Quake") })
+		TEXT("Arrow"), TEXT("Vajra"), TEXT("Wave"), TEXT("Petal") })
 	{
 		AddArt(Name);
 	}
@@ -73,7 +69,7 @@ void UWeaponSystem::BeginPlay()
 	// Default weapon loadout
 	if (Weapons.Num() == 0)
 	{
-		Weapons.SetNum(5);
+		Weapons.SetNum(3);
 
 		Weapons[0] = FWeaponData{
 			TEXT("Veena Blade"), EWeaponType::VeenaBlade, nullptr,
@@ -85,18 +81,10 @@ void UWeaponSystem::BeginPlay()
 		};
 		Weapons[1].bPierces = true;
 		Weapons[2] = FWeaponData{
-			TEXT("Monsoon Gourd"), EWeaponType::MonsoonGourd, nullptr,
-			1.0f, 0.12f, 800.0f, 3, 20.0f, false, false, 0.0f, FLinearColor(0.2f, 0.8f, 0.7f)
-		};
-		Weapons[3] = FWeaponData{
-			TEXT("Temple Bell"), EWeaponType::TempleBell, nullptr,
-			3.0f, 0.5f, 600.0f, 1, 0.0f, true, true, 170.0f, FLinearColor(1.0f, 0.7f, 0.2f)
-		};
-		Weapons[4] = FWeaponData{
 			TEXT("Lotus Shuriken"), EWeaponType::LotusShuriken, nullptr,
 			1.5f, 0.08f, 1400.0f, 2, 10.0f, false, false, 0.0f, FLinearColor(0.7f, 0.1f, 0.7f)
 		};
-		Weapons[4].Range = 330.0f; // it takes a little further to turn round
+		Weapons[2].Range = 330.0f; // it takes a little further to turn round
 	}
 }
 
@@ -149,18 +137,8 @@ void UWeaponSystem::Strike(const FWeaponMove& Move, float Bonus)
 		break;
 
 	case EMoveEffect::Swing:
-		HitAround(Here + Dir * (Weapon.MeleeRange * 0.5f), Weapon.MeleeRange * 0.6f, Damage, Dir + FVector(0.0f, 0.0f, 0.25f), Move.Knockback, 0.0f, TEXT("Hit") + ArtName);
+		HitAround(Here + Dir * (Weapon.MeleeRange * 0.5f), Weapon.MeleeRange * 0.6f, Damage, Dir + FVector(0.0f, 0.0f, 0.25f), Move.Knockback, TEXT("Hit") + ArtName);
 		break;
-
-	case EMoveEffect::Slam:
-	case EMoveEffect::Plunge:
-	{
-		// The blow lands on the floor ahead of her and spreads from there, so it throws enemies away from that spot
-		const FVector Spot = Here + FVector(Move.Muzzle.X * Way * 0.6f, 0.0f, 0.0f);
-		HitAround(Spot, Weapon.MeleeRange, Damage, FVector::ZeroVector, Move.Knockback, 0.6f, TEXT("Hit") + ArtName);
-		PlayEffect(TEXT("Quake"), Move.Muzzle, 0.6f, false);
-		break;
-	}
 
 	case EMoveEffect::SoundWave:
 	case EMoveEffect::Vajra:
@@ -177,14 +155,6 @@ void UWeaponSystem::Strike(const FWeaponMove& Move, float Bonus)
 		}
 		break;
 	}
-
-	case EMoveEffect::Rain:
-		Rain(Here + FVector(110.0f * Way, 0.0f, 420.0f), Way, Damage, 14);
-		break;
-
-	case EMoveEffect::Toll:
-		Toll(Move.Muzzle, Damage, Move.Knockback, 3);
-		break;
 
 	case EMoveEffect::LotusWheel:
 		OpenLotusWheel(Damage);
@@ -212,74 +182,12 @@ void UWeaponSystem::FireShots(const FWeaponData& Weapon, const FWeaponMove& Move
 			continue;
 
 		// It flies low enough to hit a pot. Only its picture starts as high as the weapon is drawn
-		const TCHAR* Picture = Weapon.Type == EWeaponType::ThunderBow ? TEXT("Arrow") : Weapon.Type == EWeaponType::MonsoonGourd ? TEXT("Drop") : TEXT("Petal");
-		SetPicture(Bullet, Picture, Weapon.Type == EWeaponType::MonsoonGourd ? 0.9f : 0.7f, Move.Muzzle.Y);
+		SetPicture(Bullet, Weapon.Type == EWeaponType::ThunderBow ? TEXT("Arrow") : TEXT("Petal"), 0.7f, Move.Muzzle.Y);
 
-		if (Weapon.Type == EWeaponType::MonsoonGourd)
-		{
-			Bullet->SetMotion(EBulletMotion::Arc, 1.5f, 14.0f);
-			Bullet->HitEffect = FindArt(TEXT("Splash"));
-		}
-		else if (Weapon.Type == EWeaponType::LotusShuriken)
+		if (Weapon.Type == EWeaponType::LotusShuriken)
 		{
 			Bullet->SetMotion(EBulletMotion::Return, 2.0f, 16.0f);
 		}
-	}
-}
-
-void UWeaponSystem::Rain(FVector From, float Way, int32 Damage, int32 Drops)
-{
-	FWeaponData Drop = GetWeaponData(EWeaponType::MonsoonGourd);
-	Drop.BulletSpeed = 900.0f;
-	FActorSpawnParameters Params;
-	Params.Owner = GetOwner();
-	Params.Instigator = GetOwner()->GetInstigator();
-	const FVector Down = FVector(0.12f * Way, 0.0f, -1.0f).GetSafeNormal();
-	const FVector Place = From + FVector(FMath::FRandRange(0.0f, 330.0f) * Way, 0.0f, FMath::FRandRange(-30.0f, 30.0f));
-	if (ABullet* Bullet = GetWorld()->SpawnActor<ABullet>(ABullet::StaticClass(), Place, Down.Rotation(), Params))
-	{
-		Bullet->Initialize(Down, Drop.BulletSpeed, Damage, false, Drop.BulletColor, TEXT("Player"));
-		Bullet->SetMotion(EBulletMotion::Arc, 1.2f, 18.0f);
-		Bullet->HitEffect = FindArt(TEXT("Splash"));
-		SetPicture(Bullet, TEXT("Drop"), 1.3f, 0.0f);
-	}
-
-	if (Drops > 1)
-	{
-		FTimerHandle Next;
-		GetWorld()->GetTimerManager().SetTimer(Next, FTimerDelegate::CreateUObject(this, &UWeaponSystem::Rain, From, Way, Damage, Drops - 1), 0.06f, false);
-	}
-}
-
-void UWeaponSystem::Toll(FVector2D Muzzle, int32 Damage, float Knockback, int32 Strokes)
-{
-	if (PlayerCharacter && PlayerCharacter->IsDead())
-		return;
-
-	constexpr float Radius = 320.0f;
-	const FVector Center = GetOwner()->GetActorLocation();
-	PlayEffect(TEXT("Toll"), Muzzle, 1.1f, true);
-
-	for (TActorIterator<ABullet> It(GetWorld()); It; ++It)
-	{
-		if (It->BulletOwner == TEXT("Enemy") && FVector::Dist(It->CollisionComponent->GetComponentLocation(), Center) < Radius)
-		{
-			AWeaponEffect::Play(GetWorld(), FindArt(TEXT("HitBell")), It->CollisionComponent->GetComponentLocation(), 0.4f);
-			AAudioManager::Play(this, TEXT("ShotBlocked"));
-			It->Destroy();
-		}
-	}
-
-	// Every stroke wipes away shots, but only the first one hurts
-	if (Damage > 0)
-	{
-		HitAround(Center, Radius, Damage, FVector::ZeroVector, Knockback, 1.2f, TEXT("HitBell"));
-	}
-
-	if (Strokes > 1)
-	{
-		FTimerHandle Next;
-		GetWorld()->GetTimerManager().SetTimer(Next, FTimerDelegate::CreateUObject(this, &UWeaponSystem::Toll, Muzzle, 0, 0.0f, Strokes - 1), 4.0f / 30.0f, false);
 	}
 }
 
@@ -338,10 +246,7 @@ FName UWeaponSystem::GetSound(EWeaponType Type, const FWeaponMove& Move)
 	case EMoveEffect::Swing:
 		return *Move.Art ? FName(Move.Art) : FName(TEXT("BladeA")); // each stroke has its own
 	case EMoveEffect::Shots:
-		return Type == EWeaponType::ThunderBow ? TEXT("BowShot") : Type == EWeaponType::MonsoonGourd ? TEXT("GourdPour") : TEXT("LotusFling");
-	case EMoveEffect::Slam:
-	case EMoveEffect::Plunge:
-		return TEXT("BellSlam");
+		return Type == EWeaponType::ThunderBow ? TEXT("BowShot") : TEXT("LotusFling");
 	case EMoveEffect::LotusRing:
 		return TEXT("LotusRing");
 	default:
@@ -354,8 +259,6 @@ FString UWeaponSystem::GetArtName(EWeaponType Type)
 	switch (Type)
 	{
 	case EWeaponType::ThunderBow: return TEXT("Bow");
-	case EWeaponType::MonsoonGourd: return TEXT("Gourd");
-	case EWeaponType::TempleBell: return TEXT("Bell");
 	case EWeaponType::LotusShuriken: return TEXT("Lotus");
 	default: return TEXT("Blade");
 	}
@@ -479,10 +382,6 @@ bool UWeaponSystem::CanUnlockWeapon(EWeaponType Type) const
 	{
 	case EWeaponType::ThunderBow:
 		return GM->IsSkillOwned(TEXT("wbow"));
-	case EWeaponType::MonsoonGourd:
-		return GM->IsSkillOwned(TEXT("wgourd"));
-	case EWeaponType::TempleBell:
-		return GM->IsSkillOwned(TEXT("wbell"));
 	case EWeaponType::LotusShuriken:
 		return GM->IsSkillOwned(TEXT("wlotus"));
 	default:
@@ -532,7 +431,7 @@ ABullet* UWeaponSystem::FireBullet(const FWeaponData& Weapon, float AngleOffset,
 	return Bullet;
 }
 
-void UWeaponSystem::HitAround(const FVector& Center, float Radius, int32 Damage, const FVector& Push, float Knockback, float Stun, const FString& Effect)
+void UWeaponSystem::HitAround(const FVector& Center, float Radius, int32 Damage, const FVector& Push, float Knockback, const FString& Effect)
 {
 	TArray<FOverlapResult> Overlaps;
 	GetWorld()->OverlapMultiByChannel(Overlaps, Center, FQuat::Identity, ECollisionChannel::ECC_Pawn, FCollisionShape::MakeSphere(Radius));
@@ -545,14 +444,10 @@ void UWeaponSystem::HitAround(const FVector& Center, float Radius, int32 Damage,
 		if (!Other || Other == GetOwner() || Hit.Contains(Other))
 			continue;
 
-		// Without a push of its own, the blow throws everything outwards
-		const FVector Away = Push.IsZero() ? FVector(FMath::Sign(Other->GetActorLocation().X - Center.X), 0.0f, 0.4f) : Push;
 		if (AEnemyBase* Enemy = Cast<AEnemyBase>(Other))
 		{
 			Enemy->TakeDamage(Damage, FDamageEvent(), nullptr, GetOwner());
-			Enemy->ApplyKnockback(Away * FMath::Max(Knockback, 600.0f));
-			if (Stun > 0.0f && !Enemy->IsA<ABossBase>())
-				Enemy->Stun(Stun);
+			Enemy->ApplyKnockback(Push * FMath::Max(Knockback, 600.0f));
 		}
 		else if (AKaveriEnemy* KaveriEnemy = Cast<AKaveriEnemy>(Other))
 		{
@@ -560,11 +455,9 @@ void UWeaponSystem::HitAround(const FVector& Center, float Radius, int32 Damage,
 			if (Overlap.GetComponent() != KaveriEnemy->GetCapsuleComponent())
 				continue;
 
-			// Bosses are too heavy to be moved or stunned
+			// Bosses are too heavy to be moved
 			const bool bHeavy = KaveriEnemy->IsA<AKaveriBoss>();
-			if (Stun > 0.0f && !bHeavy && !KaveriEnemy->IsDead())
-				KaveriEnemy->Stun(Stun);
-			KaveriEnemy->ApplyHit(Damage, Away, bHeavy ? 0.0f : Knockback * (1.0f - KaveriEnemy->KnockbackResistance));
+			KaveriEnemy->ApplyHit(Damage, Push, bHeavy ? 0.0f : Knockback * (1.0f - KaveriEnemy->KnockbackResistance));
 		}
 		else if (ALevelProp* Prop = Cast<ALevelProp>(Other))
 		{

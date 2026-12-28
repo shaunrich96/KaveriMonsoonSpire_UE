@@ -102,125 +102,12 @@ bool FKaveriBowHeldTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriGourdTest, "Kaveri.Play.MonsoonGourd", KaveriPlayTests::Flags)
-bool FKaveriGourdTest::RunTest(const FString& Parameters)
-{
-	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
-	P->Start();
-	TakeWeapon(*P, TEXT("wgourd"), EKeys::Three);
-	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 220.0f, false);
-	P->Do([P]() { P->Enemy->CurrentHealth = 50; });
-	P->Tap(EKeys::Z);
-	P->Until(TEXT("the water reaches an enemy close by"), 1.0f, [P]() { return P->Enemy->CurrentHealth < 50; });
-	P->Until(TEXT("the drops splash on the floor or the enemy"), 1.0f, []() { return CountShots() == 0; });
-	P->Do([P]() { P->Enemy->CurrentHealth = 50; });
-	HoldAttack(*P);
-	P->Until(TEXT("rain is falling"), 1.0f, []() { return CountShots() >= 5; });
-	P->Wait(1.6f);
-	P->Do([this, P]()
-	{
-		TestTrue(TEXT("The rain hits what stands under it"), P->Enemy->CurrentHealth < 47);
-		TestEqual(TEXT("The rain ends"), CountShots(), 0);
-	});
-	P->Finish();
-	return true;
-}
-
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriBellTest, "Kaveri.Play.TempleBell", KaveriPlayTests::Flags)
-bool FKaveriBellTest::RunTest(const FString& Parameters)
-{
-	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
-	P->Start();
-	TakeWeapon(*P, TEXT("wbell"), EKeys::Four);
-	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 150.0f, false);
-	P->Do([P]()
-	{
-		P->Enemy->CurrentHealth = 50;
-		P->Enemy->SpawnDefaultController(); // without one it can't be moved
-	});
-	P->Tap(EKeys::Z);
-	P->Until(TEXT("the bell lands on the enemy"), 1.0f, [P]() { return P->Enemy->CurrentHealth < 50; });
-	P->Do([this, P]()
-	{
-		TestEqual(TEXT("It does 3 damage"), P->Enemy->CurrentHealth, 47);
-		TestTrue(TEXT("It stuns"), P->Enemy->bIsStunned);
-	});
-	P->Wait(0.3f);
-	P->Do([this, P]() { TestTrue(TEXT("It throws the enemy back"), P->Enemy->GetActorLocation().X > 170.0f); });
-	P->Wait(0.8f);
-
-	// Three shots that hang in the air around her. The level has shots of its own, far below
-	TSharedRef<TArray<TWeakObjectPtr<ABullet>>> Shots = MakeShared<TArray<TWeakObjectPtr<ABullet>>>();
-	P->Do([Shots]()
-	{
-		FPlay::Kaveri()->InvulnTimer = 100.0f;
-		for (float X : {-200.0f, 150.0f, 250.0f})
-		{
-			ABullet* Shot = FPlay::World()->SpawnActor<ABullet>(FPlay::Kaveri()->GetActorLocation() + FVector(X, 0.0f, 60.0f), FRotator::ZeroRotator);
-			Shot->Initialize(FVector::ForwardVector, 0.0f, 1.0f, false, FLinearColor::Red, TEXT("Enemy"));
-			Shot->SetMotion(EBulletMotion::Straight, 10.0f);
-			Shots->Add(Shot);
-		}
-	});
-	HoldAttack(*P);
-	P->Until(TEXT("ringing the bell wipes out enemy shots"), 1.0f, [Shots]()
-	{
-		return !Shots->ContainsByPredicate([](const TWeakObjectPtr<ABullet>& Shot) { return Shot.IsValid(); });
-	});
-	P->Finish();
-	return true;
-}
-
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriBellStunTest, "Kaveri.Play.BellStunsLevelEnemies", KaveriPlayTests::Flags)
-bool FKaveriBellStunTest::RunTest(const FString& Parameters)
-{
-	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
-	P->Start();
-	TakeWeapon(*P, TEXT("wbell"), EKeys::Four);
-	TSharedRef<TWeakObjectPtr<AEnemyAI>> Guard = MakeShared<TWeakObjectPtr<AEnemyAI>>();
-	P->Do([Guard]()
-	{
-		const FTransform Place(FPlay::Kaveri()->GetActorLocation() + FVector(150.0f, 0.0f, 5.0f));
-		AEnemyAI* Spawned = FPlay::World()->SpawnActorDeferred<AEnemyAI>(AEnemyAI::StaticClass(), Place);
-		Spawned->EnemyType = EEnemyType::Guard;
-		Spawned->FinishSpawning(Place);
-		Spawned->CurrentHp = 50;
-		Spawned->SpawnDefaultController();
-		*Guard = Spawned;
-		FPlay::Kaveri()->InvulnTimer = 1000.0f;
-	});
-	P->Tap(EKeys::Z);
-	P->Until(TEXT("the bell stuns a guard"), 1.0f, [Guard]() { return (*Guard)->IsStunned(); });
-	P->Until(TEXT("the guard comes round"), 1.0f, [Guard]() { return !(*Guard)->IsStunned(); });
-	P->Finish();
-	return true;
-}
-
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriBellPlungeTest, "Kaveri.Play.BellPlunge", KaveriPlayTests::Flags)
-bool FKaveriBellPlungeTest::RunTest(const FString& Parameters)
-{
-	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
-	P->Start();
-	TakeWeapon(*P, TEXT("wbell"), EKeys::Four);
-	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 130.0f, false);
-	P->Tap(EKeys::SpaceBar);
-	P->Wait(0.25f);
-	P->Tap(EKeys::Z);
-	P->Until(TEXT("the bell pulls her down fast"), 0.5f, []() { return FPlay::Kaveri()->GetVelocity().Z < -1500.0f; });
-	P->Until(TEXT("she lands"), 1.0f, []() { return FPlay::OnGround(); });
-	P->Wait(0.1f);
-	P->Do([this, P]() { TestEqual(TEXT("The landing hits the enemy beside her for 3"), P->Enemy->CurrentHealth, 2); });
-	P->Until(TEXT("she gets up again"), 1.0f, []() { return FPlay::Kaveri()->GetCurrentMove() == nullptr; });
-	P->Finish();
-	return true;
-}
-
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriLotusTest, "Kaveri.Play.LotusShuriken", KaveriPlayTests::Flags)
 bool FKaveriLotusTest::RunTest(const FString& Parameters)
 {
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	P->Start();
-	TakeWeapon(*P, TEXT("wlotus"), EKeys::Five);
+	TakeWeapon(*P, TEXT("wlotus"), EKeys::Three);
 	P->SpawnEnemy(AKaveriEnemy::StaticClass(), 250.0f, false);
 	P->Do([P]() { P->Enemy->CurrentHealth = 50; });
 	P->Tap(EKeys::Z);
@@ -324,7 +211,7 @@ bool FKaveriShotsBreakWallsTest::RunTest(const FString& Parameters)
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	P->Start();
 	TSharedRef<TWeakObjectPtr<AActor>> Wall = MakeShared<TWeakObjectPtr<AActor>>();
-	const TPair<const TCHAR*, FKey> Shooters[] = {{TEXT("wbow"), EKeys::Two}, {TEXT("wgourd"), EKeys::Three}, {TEXT("wlotus"), EKeys::Five}};
+	const TPair<const TCHAR*, FKey> Shooters[] = {{TEXT("wbow"), EKeys::Two}, {TEXT("wlotus"), EKeys::Three}};
 	for (const TPair<const TCHAR*, FKey>& Shooter : Shooters)
 	{
 		TakeWeapon(*P, Shooter.Key, Shooter.Value);
@@ -345,7 +232,7 @@ bool FKaveriLotusSpinTest::RunTest(const FString& Parameters)
 {
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	P->Start();
-	TakeWeapon(*P, TEXT("wlotus"), EKeys::Five);
+	TakeWeapon(*P, TEXT("wlotus"), EKeys::Three);
 	P->Tap(EKeys::SpaceBar);
 	P->Wait(0.1f);
 	P->Tap(EKeys::SpaceBar);

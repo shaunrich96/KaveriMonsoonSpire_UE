@@ -41,11 +41,9 @@ const TArray<FSkillNodeEntry>& USkillTreeUI::GetDefaultSkills()
 		FSkillNodeEntry{ TEXT("iron"), TEXT("Iron Skin"), TEXT("Max HP +2"), 20, {} },
 		FSkillNodeEntry{ TEXT("step"), TEXT("Monsoon Step"), TEXT("Move speed +20%"), 15, {} },
 		FSkillNodeEntry{ TEXT("pierce"), TEXT("Piercing Shot"), TEXT("Bullets pierce enemies"), 25, {1} },
-		FSkillNodeEntry{ TEXT("spread"), TEXT("Spread Shot"), TEXT("Extra projectile for gourd and lotus"), 25, {1} },
+		FSkillNodeEntry{ TEXT("spread"), TEXT("Spread Shot"), TEXT("Extra projectile for lotus"), 25, {1} },
 		FSkillNodeEntry{ TEXT("shield"), TEXT("Shield of Ganesha"), TEXT("Start runs with 1-hit shield"), 30, {2} },
 		FSkillNodeEntry{ TEXT("wbow"), TEXT("Unlock: Thunder Bow"), TEXT("Sniper playstyle"), 40, {1} },
-		FSkillNodeEntry{ TEXT("wgourd"), TEXT("Unlock: Monsoon Gourd"), TEXT("Crowd control"), 40, {5} },
-		FSkillNodeEntry{ TEXT("wbell"), TEXT("Unlock: Temple Bell"), TEXT("Heavy knockback"), 45, {2} },
 		FSkillNodeEntry{ TEXT("wlotus"), TEXT("Unlock: Lotus Shuriken"), TEXT("Fast dual throws"), 45, {4} },
 		FSkillNodeEntry{ TEXT("arch"), TEXT("Archmage"), TEXT("All damage +30%"), 60, {0, 1, 2} },
 	};

@@ -8,7 +8,7 @@ import math
 import os
 import sys
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image
 from pixels import *
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -45,10 +45,11 @@ def frame(size, colors, corner=6, fill=NAVY, alpha=255, light=0.75):
 
 
 def portrait():
-    """Her face from the picture the game's look was chosen from."""
-    im = Image.open(os.path.join(HERE, '..', '..', 'Level', 'source', 'reference.png')).convert('RGB')
-    face = im.crop((82, 88, 242, 248)).filter(ImageFilter.GaussianBlur(1.2))   # takes out the screen lines
-    face = face.resize((72, 72), Image.BOX).quantize(40, dither=Image.Dither.NONE).convert('RGB')
+    """Her face from the picture that all of her moves are drawn from."""
+    im = np.array(Image.open(os.path.join(HERE, '..', '..', 'Kaveri', 'source', 'figure', 'stand.png')).convert('RGB'))
+    grey, _ = ni.label(np.abs(im.astype(int)-im[0, 0]).max(-1) < 40)
+    im[grey == grey[0, 0]] = (38, 104, 112)
+    face = Image.fromarray(im).crop((466, 24, 754, 312)).resize((72, 72), Image.BOX).quantize(48, dither=Image.Dither.NONE).convert('RGB')
     a = frame(92, RUBY, 7)
     a.im[10:82, 10:82, :3] = np.array(face)
     a.im[10:82, 10:82, 3] = 255

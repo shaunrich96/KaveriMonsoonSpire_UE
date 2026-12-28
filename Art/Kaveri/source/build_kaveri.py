@@ -1,17 +1,17 @@
-"""Builds every Kaveri sprite from the hand-drawn poses in moves_light.png and bow_shot.png.
+"""The older drawings of Kaveri, from moves_light.png and bow_shot.png. figure/ draws her now: it takes the poses, the timing,
+the string and arrow of the bow and the swirl of the flips from here, and puts its own figure() in the place of this one.
 
 Each drawing is cut out, dyed to the portrait's colours, enlarged with crisp clusters and fine strands, and given joints.
 In-between frames bend one drawing towards the next, so her body changes shape instead of swinging on hinges.
-Joints and drawings are in sheet pixels; everything is drawn K times larger. Run: python3 build_kaveri.py [out folder] [moves...]
+Joints and drawings are in sheet pixels; everything is drawn K times larger.
 """
-import cmath, json, math, os, sys
+import cmath, math, os
 from concurrent.futures import ProcessPoolExecutor
-from scipy.spatial import cKDTree
 import numpy as np
 import scipy.ndimage as ni
 from PIL import Image, ImageDraw
 
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.dirname(HERE)
+HERE = os.path.dirname(os.path.abspath(__file__))
 K, W, H, PX, GROUND = 1.5, 400, 360, 140, 230                          # scale, cell, and in sheet pixels: pivot x, floor y
 TAU = 2*math.pi
 G = ni.gaussian_filter
@@ -634,7 +634,6 @@ MOVES = {'Idle': (idle, 36, 18, True), 'Sprint': (sprint, 24, 30, True), 'Jump':
          'Walk': (walk, 24, 24, True), 'Crouch': (crouch, 24, 12, True), 'CrouchWalk': (crouch_walk, 20, 18, True), 'CrouchAttack': (crouch_shot, 26, 30, False), 'Combo': (lambda i: shoot(i, 3), 44, 30, False), 'Hit': (hit, 10, 24, False),      # Walk to Hit: art only, the game has no such moves yet
          'Impaled': (impaled, 26, 24, False)}
 JUMP_PARTS = {'JumpStart': [0,5], 'JumpRise': [6,13], 'JumpApex': [14,19], 'JumpFall': [20,25], 'JumpLand': [26,35]}   # first, last
-COLS = 20
 LIGHT = {'Attack', 'CrouchAttack', 'Combo', 'Dash'}
 
 # How bright a hair pixel is in the drawings, and its colour in the game: wine shadows, magenta locks, hot pink shine
@@ -659,41 +658,3 @@ def draw(job):
     f = outline(f)
     if 'Summersault' in name: f = swirl(f, i, 1 if 'Forward' in name else -1)
     return f.clip(0, 255).astype(np.uint8)
-
-# ---------- files ----------
-def main(only=()):
-    prepare(); names = [k for k in MOVES if not only or k in only]; jobs = [(k, i) for k in names for i in range(MOVES[k][1])]
-    with ProcessPoolExecutor() as pool:
-        frames = iter(pool.map(draw, jobs, chunksize=4)); out = {k: [next(frames) for _ in range(MOVES[k][1])] for k in names}
-        # one shared palette, so colours never flicker between frames
-        px = np.concatenate([f[f[..., 3] > 0][::23, :3] for k, v in out.items() if only or k != 'Impaled' for f in v])      # the later move borrows the palette, so the older frames keep their colours
-        pal = Image.fromarray(px.reshape(1, -1, 3)).quantize(240, method=Image.Quantize.MEDIANCUT, dither=0).getpalette()[:720]
-        pal = np.vstack([np.array(pal, np.uint8).reshape(-1, 3), CYAN, [(250,246,238)]]).astype(np.float32)
-        size = (W*COLS, H*math.ceil(len(jobs)/COLS)); sheet = Image.new('RGBA', size); n = 0
-        meta = {'frames': {}, 'meta': {'app': 'build_kaveri.py', 'image': 'Kaveri_Sheet.png', 'format': 'RGBA8888', 'scale': '1', 'size': {'w': size[0], 'h': size[1]}}}
-        for name, ims in zip(out, pool.map(save, out, out.values(), [pal]*len(out))):
-            for i, im in enumerate(ims):
-                x, y = n % COLS*W, n//COLS*H; n += 1; sheet.paste(im, (x, y))
-                meta['frames'][f'Kaveri_{name}_{i:02d}'] = dict(frame=dict(x=x,y=y,w=W,h=H), rotated=False, trimmed=False, spriteSourceSize=dict(x=0,y=0,w=W,h=H), sourceSize=dict(w=W,h=H), pivot=dict(x=PX*K/W, y=GROUND*K/H))
-    if only: return                                                    # the sheet needs every move
-    sheet.save(f'{OUT}/Kaveri_Sheet.png'); json.dump(meta, open(f'{OUT}/Kaveri_Sheet.paper2dsprites', 'w'), indent=1)
-    json.dump({'cell': [W, H], 'pivot_px': [PX*K, GROUND*K], 'animations': {k: dict(frames=c, fps=f, loop=l) for k, (_, c, f, l) in MOVES.items()}, 'jump_parts_first_last': JUMP_PARTS}, open(f'{OUT}/Kaveri_Animations.json', 'w'), indent=1)
-
-def save(name, frames, pal):
-    """Single frames, a strip and a preview for one move."""
-    _, _, fps, loop = MOVES[name]; d = f'{OUT}/Frames/{name}'; os.makedirs(d, exist_ok=True); ims, prev = [], []; strip = Image.new('RGBA', (W*len(frames), H)); up = 60; table = cKDTree(pal)
-    for old in os.listdir(d):
-        if old.startswith(f'Kaveri_{name}_') and old.endswith('.png'): os.remove(f'{d}/{old}')
-    for i, f in enumerate(frames):
-        m = f[..., 3] > 0; im = np.zeros_like(f); im[m, :3] = pal[table.query(f[m, :3])[1]]; im[m, 3] = 255; im = Image.fromarray(im); ims.append(im)
-        im.save(f'{d}/Kaveri_{name}_{i:02d}.png'); strip.paste(im, (i*W, 0)); lift = 0
-        if name == 'Jump' and 5 < i < 26: q = (i-5)/21; lift = round(225*q*(1-q))      # preview only: show the arc
-        if 'Summersault' in name and i > 5: q = (i-5)/(len(frames)-5); lift = round(225*q*(1-q))
-        bg = Image.new('RGBA', (W, H+up), (44,56,64,255)); bg.paste((96,84,66,255), (0, int(GROUND*K)+up-2, W, H+up)); bg.alpha_composite(im, (0, max(0, up-lift)), (0, max(0, lift-up))); prev.append(bg.convert('RGB'))
-    strip.save(f'{OUT}/Kaveri_{name}.png'); t = [round(1000/fps)]*len(prev)
-    if not loop: t[-1] = 500
-    prev[0].save(f'{OUT}/Preview_{name}.gif', save_all=True, append_images=prev[1:], duration=t, loop=0, disposal=1); return ims
-
-if __name__ == '__main__':
-    if len(sys.argv) > 1: OUT = sys.argv[1]
-    main(sys.argv[2:])

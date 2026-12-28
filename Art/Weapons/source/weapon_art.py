@@ -11,8 +11,6 @@ TAU = 2*math.pi
 # Four tones of light for each weapon, brightest first. Weapons form and fade in their own light
 LIGHT = {'Blade': [(255,253,232), (255,226,128), (242,168,50), (150,84,22)],
          'Bow':   [(236,255,255), (150,236,244), (74,184,212), (34,104,140)],
-         'Gourd': [(232,255,250), (128,240,224), (36,186,180), (14,100,118)],
-         'Bell':  [(255,247,222), (255,200,110), (238,128,44), (142,56,22)],
          'Lotus': [(255,240,250), (255,170,222), (226,80,170), (126,30,108)]}
 # Ramps from shadow to shine
 GOLD  = [(74,36,14), (132,74,20), (190,120,30), (232,170,52), (252,214,104), (255,246,190)]
@@ -20,9 +18,7 @@ STEEL = [(38,48,84), (70,92,140), (112,144,188), (160,194,224), (208,232,246), (
 INDIGO = [(20,20,52), (28,34,82), (38,52,116), (52,76,150), (76,108,184), (120,156,214)]
 WOOD  = [(52,22,18), (88,40,26), (128,62,34), (166,90,46), (200,124,68), (234,172,110)]
 BRONZE = [(58,28,18), (102,54,24), (150,86,32), (196,124,46), (230,170,78), (255,226,150)]
-TEAL  = [(10,34,48), (14,58,74), (20,88,100), (30,122,128), (62,162,158), (150,222,208)]
 PETAL = [(92,20,72), (150,34,98), (204,58,128), (238,102,160), (252,160,196), (255,222,236)]
-CORD  = [(96,20,40), (150,32,54), (204,58,76), (238,110,112)]
 
 class Sheet:
     def __init__(s, x0, x1, y):
@@ -65,30 +61,6 @@ def veena_blade():
     for k in range(8): a = k*TAU/8+.2; s.put(np.hypot(u+26-3.6*math.cos(a), v-3.6*math.sin(a)) < 1.1, WOOD, .1)
     s.ball(-26, 0, 1.8, GOLD); s.lathe([-14, -12, -10], [6, 6.6, 5], GOLD); return s
 
-def gourd():
-    s = Sheet(-66, 48, 50); u, v = s.u, s.v
-    m, q = s.lathe([-58, -56, -50, -42, -32, -22, -14, -8, -2, 4, 10, 16, 20], [2, 9, 18, 23.5, 25.5, 22, 14, 8, 6.5, 7.6, 9.5, 8.6, 6], TEAL)
-    bend = u+4*q*q                                                                      # bands follow the round of the shape
-    for a, b in ((-50, -46.5), (-19, -15.5)): s.put(m & (bend > a) & (bend < b), GOLD, .66-.42*q)
-    wave = np.abs(bend+32-4.0*np.sin(q*8.5)); s.put(m & (wave < 1.25) & (np.abs(q) < .95), GOLD, .70-.4*q); wave = np.abs(bend+39-3.0*np.sin(q*8.5+1)); s.put(m & (wave < .8) & (np.abs(q) < .9), TEAL, .93)
-    s.lathe([17, 20, 24, 28, 30], [6.5, 6, 6.5, 10, 10.5], GOLD); s.put(((u-30)/3)**2+(v/9)**2 < 1, LIGHT['Gourd'][::-1], .55+.5*np.exp(-(v/5)**2))      # the mouth glows
-    s.lathe([-4, -2, 0, 2], [7.6, 8.4, 8.4, 7.6], CORD)                                  # red cord and tassel
-    for k in range(26): p = k/25; s.ball(-2-7*p-3*math.sin(p*5), 7+20*p, 1.7, CORD)
-    s.ball(-10, 29, 3.2, GOLD); s.put((v > 31) & (v < 41) & (np.abs(u+10) < 1.5+.32*(v-31)), CORD, .75-.45*((np.floor(u*1.0)) % 2)); return s
-
-def bell():
-    s = Sheet(-34, 104, 48); u, v = s.u, s.v
-    s.ball(84, 0, 7, BRONZE); s.lathe([70, 84], [2.4, 2.4], BRONZE, lift=-.2)            # clapper
-    m, q = s.lathe([16, 18, 22, 28, 38, 50, 62, 70, 75, 79, 80], [6, 13, 18.5, 21.5, 23.5, 25, 28, 32, 36, 37.5, 36], BRONZE); bend = u+3.5*q*q
-    s.put(m & (bend > 80.2), BRONZE, .08)
-    for p in (30, 34, 60, 64): s.ink(m & (np.abs(bend-p) < .6), BRONZE[0]); s.put(m & (np.abs(bend-p-1.2) < .6), BRONZE, .86-.35*q)
-    a = np.arcsin(np.clip(q, -1, 1)); k = (a/(math.pi/7)+.5) % 1-.5                       # lotus petals engraved round the waist
-    leaf = np.abs(k)-.46*np.sqrt(np.clip(1-((bend-46)/10.5)**2, 0, 1)); s.ink(m & (np.abs(leaf) < .055) & (np.abs(bend-46) < 11), BRONZE[0]); s.put(m & (leaf < -.10) & (np.abs(bend-46) < 9), BRONZE, .78-.45*q); s.put(m & (np.abs(k) < .06) & (np.abs(bend-46) < 6), BRONZE, .2)
-    for j in range(-3, 4): r = 33*math.sin(j*.42); s.ball(72.5-2.5*math.sin(j*.42)**2, r, 1.7, GOLD)
-    s.lathe([-16, -10, 0, 10, 16], [4.2, 3.8, 4.4, 3.8, 5], WOOD)
-    for p in (-13, -4, 4, 12): s.lathe([p-1.4, p, p+1.4], [5, 5.8, 5], GOLD)
-    s.lathe([13, 16, 19], [7, 9.5, 7], GOLD); s.ball(-21, 0, 7, GOLD); s.put(np.hypot(u+21, v) < 3, BRONZE, .1); s.ball(-29, 0, 2.6, GOLD); return s
-
 def lotus():
     s = Sheet(-36, 36, 36); u, v = s.u, s.v
     for ring, (n, far, wide, off) in enumerate(((8, 31, 8.2, 0), (8, 21, 6.4, .5))):
@@ -100,7 +72,7 @@ def lotus():
     for k in range(7): a = k*TAU/6; r = 0 if k == 6 else 3.9; s.put(np.hypot(u-r*math.cos(a), v-r*math.sin(a)) < 1.1, BRONZE, .15)
     return s
 
-def all_weapons(): return {'Blade': veena_blade(), 'Gourd': gourd(), 'Bell': bell(), 'Lotus': lotus()}
+def all_weapons(): return {'Blade': veena_blade(), 'Lotus': lotus()}
 
 def turned(s, shape, at, deg, scale=1., flip=1):
     """The weapon on an empty picture, its grip at `at` and pointing `deg` (0 down, 90 forward, 180 up). Returns colours and how far each pixel is from the grip along it."""
