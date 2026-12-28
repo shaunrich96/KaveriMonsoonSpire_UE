@@ -11,14 +11,15 @@ import paint_temple as temple
 
 DEEP, N, W = '1c1322', 5, 3300
 # air: the colour of the distance and how much of it lies on the middle row. behind: what the near row is mixed with. dark: what the ground sinks into
-# tall, big, small: how high the first, the second and the other things stand. roof: a ceiling closes the top. hang: lamps on chains
-def place(air='7f9cc4', haze=.30, behind='5a5478', dark=DEEP, light=.80, tall=850, big=560, small=1., roof=False, hang=0, ground=1., mote='ffe282', street=.85, many=4, sky=.85, sun=1.):
-    return dict(air=air, haze=haze, behind=behind, dark=dark, light=light, tall=tall, big=big, small=small, roof=roof, hang=hang, ground=ground, mote=mote, street=street, many=many, sky=sky, sun=sun)
+# floor: how light the walkway and the ledges are. tall, big, small: how high the first, the second and the other things stand. roof: a ceiling closes the top. hang: lamps on chains
+def place(air='7f9cc4', haze=.30, behind='5a5478', dark=DEEP, light=.80, tall=850, big=560, small=1., roof=False, hang=0, ground=1., mote='ffe282', street=.85, many=4, sky=.85, sun=1., floor=1.04):
+    return dict(air=air, haze=haze, behind=behind, dark=dark, light=light, tall=tall, big=big, small=small, roof=roof, hang=hang, ground=ground, mote=mote, street=street, many=many, sky=sky, sun=sun, floor=floor)
 VIOLET = {'spire', 'core', 'crown', 'mine', 'lore'}                             # places with violet in them: there only plain magenta counts as background
 COVERED = {'jungle': [(1, 147, 196, 46, 50)]}                                       # small seated figures that get a lotus instead: (which thing, x, y, width, height)
 PLACES = {
     'Bazaar': place(air='e0a088', behind='6a4468', mote='ffd070', sky=.60, sun=.94),
     'Jungle': place(air='a8c8a0', behind='3c5a58', mote='d8f090', haze=.34, tall=1000, ground=1.25),
+    'Aqueduct': place(air='94c4d0', behind='34606c', mote='a8f0ff', ground=1.1, sky=.72, sun=.92, floor=.88),
 }
 
 def runs(m, gap, least):
@@ -116,7 +117,7 @@ def blocks(folder, P):
     top, wall, led = strips(folder); o = {}; body = solid(fit(wall, 500, .85)); H = len(body)
     while len(body) < 640: body = np.concatenate([body, np.roll(body[:H], 230, 1)])
     t = fit(top, 500, min(1., 118 / len(top))); floor = empty(500, 120); put(floor, shade(body[:50], .5), 0, 70); put(floor, t[:120], 0, 0); m = floor[..., 3] == 0; floor[m] = np.roll(floor, 1, 0)[m]; floor = solid(floor); floor[..., 3] = 255
-    f = shade(floor, 1.04, 'ffe8dc', .10, .72); g = sink(shade(body[:400], .64 * P['ground'], '70485c', .16, .78), P['dark'], 20, 300); row = shade(body[H // 2 - 50:H // 2 + 50], .80 * P['ground'], '70485c', .14, .8); l = shade(fit(led, 500, 120 / len(led)), 1.04, 'ffe8dc', .06, .78)
+    f = shade(floor, P['floor'], 'ffe8dc', .10, .72); g = sink(shade(body[:400], .64 * P['ground'], '70485c', .16, .78), P['dark'], 20, 300); row = shade(body[H // 2 - 50:H // 2 + 50], .80 * P['ground'], '70485c', .14, .8); l = shade(fit(led, 500, 120 / len(led)), P['floor'], 'ffe8dc', .06, .78)
     lotus = temple.lotus_panel(74); tint = tuple(int(v) for v in body[..., :3].mean((0, 1)))
     for i in range(N):
         n = str(i + 1); s = slice(i * 100, i * 100 + 100); o['Floor' + n] = (f[:, s], (.5, 70 / 120)); o['Ground' + n] = (g[:, s], (.5, 0)); o['Wall' + n] = (row[:, s], (.5, .5)); led_ = empty(100, 120); put(led_, l[:120, s], 0, 0); o['Ledge' + n] = (led_, (.5, 70 / 120))
@@ -125,9 +126,9 @@ def blocks(folder, P):
     o['Mass'] = (shade(np.concatenate([np.concatenate([body, body[:, :300]], 1)] * 2)[:752], .16, P['dark'], .82), (.5, .5)); return o
 
 # ------------------------------------------------------------ the story
-def stone(a, tint, much=.55):
+def stone(a, tint, much=.62):
     """Carved stone in the colour of the place. Flames, gold, water and red keep theirs"""
-    o = a.copy(); f = a[..., :3].astype(np.float32); hi, lo = f.max(2), f.min(2); grey = f @ np.array([.3, .59, .11], np.float32); t = np.array(tint, np.float32); t = t / max(1, t @ np.array([.3, .59, .11])); k = np.where((hi - lo) / np.maximum(hi, 1) < .56, much, much * .15)[..., None]
+    o = a.copy(); f = a[..., :3].astype(np.float32); hi, lo = f.max(2), f.min(2); grey = f @ np.array([.3, .59, .11], np.float32); t = np.array(tint, np.float32); t = t / max(1, t @ np.array([.3, .59, .11])); own = (f[..., 2] > f[..., 0]) | (f[..., 1] < f[..., 0] * .42) | (hi > 232); k = np.where(own & ((hi - lo) > hi * .3), much * .1, much)[..., None]
     o[..., :3] = np.clip(f * (1 - k) + grey[..., None] * t * k, 0, 255); return o
 
 # picture, which thing on it from the left, width in the game
@@ -138,7 +139,7 @@ def lore(name):
     return sized(a, w)
 
 def story(name, tint, P):
-    o = {}; calm = lambda a: shade(stone(a, tint), .86, P['behind'], .1, .86)
+    o = {}; calm = lambda a: shade(stone(a, tint), .84, P['behind'], .1, .80)
     for i, p in enumerate(STORIES.get(name, '').split()): o['Story%d' % (i + 1)] = (calm(lore(p)), (.5, 1))
     if number(name) in GATES: o['Door'] = (stone(sized(items('lore', 'gate')[0], 330), tint, .4), (.5, 1))
     if number(name) - 1 in GATES: o['OpenGate'] = (calm(sized(items('lore', 'gate')[1], 330)), (.5, 1))
