@@ -9,13 +9,21 @@ ys,xs=np.where(m); y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1; sc=295/(
 im=np.dstack([a*m[...,None],m*255])[y0:y1,x0:x1].astype(np.float32); im=cv2.copyMakeBorder(im,30,30,30,30,cv2.BORDER_CONSTANT)
 im=cv2.resize(im,None,fx=sc*K,fy=sc*K,interpolation=cv2.INTER_AREA); PAD=30*sc
 OX=210-128; OY=345-295
+def longer(x,y):
+    """Her arms and fists are as large as in her other moves. x, y: units of the picture, 295 high."""
+    dx=dy=0
+    for side,top,end,more,edge,(wx,wy) in((-1,54,162,12,(120,102),(91,150)),(1,92,160,9,(163,172),(181,150))):
+        on=ss(((x-np.interp(y,(top,end),edge))*side+5)/8)*(1-ss(((x-np.interp(y,(top,end),edge))*side-34)/40)); fade=1-ss((y-end-2)/62)
+        dy=dy+more*np.clip((y-top)/(end-top),0,1)*on*fade
+        r=1-ss((np.hypot((x-wx)*1.2,y-wy)-13)/22); dx=dx+(x-wx)*.16*r*on; dy=dy+(y-wy)*.13*r*on
+    return dx,dy
 def idle(p):
     w=2*np.pi; b=.5-.5*np.cos(w*p); sway=np.sin(w*p)
     def f(X,Y):
         x,y=X-PAD,Y-PAD
         up=ss((128-y)/62); arms=np.maximum(ss((104-x)/8),ss((x-160)/8))*ss((190-y)/50); wt=np.maximum(up,arms*.85)
-        dy=-2.2*b*wt; dx=1.3*b*ss(1-abs(y-82)/34)*(x-135)/30*ss(1-abs(x-135)/70)
-        dx=dx+.8*sway*np.clip((250-y)/250,0,1)
+        lx,ly=longer(x,y); dy=ly-2.2*b*wt; dx=lx+1.3*b*ss(1-abs(y-82)/34)*(x-135)/30*ss(1-abs(x-135)/70)
+        dx=dx+sway*(2.6*np.exp(-((y-150)/62)**2)-.9*ss((90-y)/70))          # her weight goes from one leg to the other
         rh=np.clip((106-x)/80,0,1)*ss((104-y)/8); rs=np.clip((82-x)/82,0,1)*(1-ss((104-y)/8))
         e=rh**1.5; dy=dy+e*(5.5*np.sin(w*p-rh*3.6-y*.03)+1.6*np.sin(2*w*p-rh*6)); dx=dx+e*2.2*np.cos(w*p-rh*3)
         e=rs**1.3; dy=dy+e*(6*np.sin(w*p-rs*3.8-1)+1.3*np.sin(2*w*p-rs*6)); dx=dx+e*2*np.cos(w*p-rs*3-1)

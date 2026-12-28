@@ -498,14 +498,15 @@ void AKaveriCharacter::UpdateAnimation()
 		const float JumpSpeed = GetCharacterMovement()->JumpZVelocity;
 		const float ApexSpeed = JumpSpeed * 0.3f;
 
-		if (bIsSummersaulting)
+		if (bDoubleJumpUsed)
 		{
+			// The flip's last frame is held until she lands; the jump's own phases would throw her arms up again
 			const bool bStarts = CurrentAnim != EKaveriAnim::JumpSummersaultForward && CurrentAnim != EKaveriAnim::JumpSummersaultBackward;
 			PlayAnim(bSummersaultForward ? EKaveriAnim::JumpSummersaultForward : EKaveriAnim::JumpSummersaultBackward);
 			PlayRate = Sprite->GetFlipbookLength() / FMath::Max(0.01f, SummersaultTime);
 			if (bStarts)
 			{
-				Sprite->SetPlaybackPosition(SummersaultSeconds * PlayRate, false); // an attack may have hidden the start
+				Sprite->SetPlaybackPosition(FMath::Min(SummersaultSeconds, SummersaultTime) * PlayRate, false); // an attack may have hidden the start
 			}
 		}
 		else
