@@ -43,7 +43,7 @@ MOODS = {
     'TempleStorm': mood('Temple', 'storm', '28284c 383864 4c5078 64708c 8090a0 a0acac c0c4b4 dcd8bc', .42, (.60, .68, .86), (8, 14, 30), bolt='7878b4 d0d0fc ffffff', rain='a8bccc'),
     'HillsStorm': mood('Hills', 'storm', '30204c 442c60 5c3c70 7c5480 a07088 c8948c e4b88c f4d898', .30, (.62, .60, .74), (18, 8, 34), bolt='a868c4 f0c0fc ffffff', rain='c0a0bc'),
     'AqueductNight': mood('Aqueduct', 'night', '0c1c4c 142c60 1c3c74 285088 38689c 5084ac 74a4bc a0c4cc', .35, (.42, .60, .82), (8, 14, 44)),
-    'JungleNight': mood('Jungle', 'night', '04203c 082c44 0c3c50 144c58 1c6060 2c7868 48946c 74b474', .20, (.36, .56, .72), (4, 12, 34)),
+    'JungleNight': mood('Jungle', 'night', '04203c 082c44 0c3c50 144c58 1c6060 2c7868 48946c 74b474', .20, (.36, .56, .72), (4, 12, 34), lit='fireflies'),
     'BazaarNight': mood('Bazaar', 'night', '1c1048 28185c 382070 502c84 6c3c94 90509c b86ca0 dc94a0', .15, (.58, .46, .80), (10, 4, 36), lit='lamps'),
     'PalaceNight': mood('Palace', 'night', '08185c 0c2470 143488 20489c 3460ac 4c80bc 74a4c8 a8c8d0', .15, (.48, .52, .82), (6, 6, 40), lit='lamps'),
     'TempleNight': mood('Temple', 'night', '200c40 301454 441c64 602874 803878 a44c74 cc6c70 f09870', .20, (.70, .48, .66), (12, 2, 32), lit='lamps'),

@@ -247,15 +247,20 @@ def mooded(M, pics):
     return out
 
 def alight(a, what):
-    """Puts burning things into the near row, which keep their light: fires on the ground, broad and dull so that nobody takes them for the jets that hurt, or lamps on their stands and on chains"""
+    """Puts burning things into the near row, which keep their light: fireflies, fires on the ground, broad and dull so that nobody takes them for the jets that hurt, or lamps on their stands and on chains"""
     a = a.copy(); W_ = a.shape[1]; r = random.Random(4)
     if what == 'lamps':
         lamp = piece(painting('temple', 'near'), 650, 400, 795, 866)
         for i in range(9): t = sized(lamp, None, r.randrange(250, 300)); put(a, t, W_ * (i + .5) / 9 + r.randrange(-60, 60) - t.shape[1] / 2, 1100 - 108 - len(t), True)
         for i in range(6): put(a, temple.hanging_lamp(r.randrange(330, 520)), W_ * (i + .1) / 6 + r.randrange(-50, 50), 100, True)
         return a
+    if what == 'fireflies':
+        for _ in range(90):
+            x, y, n = r.randrange(20, W_ - 20), r.randrange(330, 960), r.choice((2, 3, 3, 4)); Y, X = np.mgrid[-14:15, -14:15]; glow = np.clip(1 - np.hypot(X, Y) / (4 * n), 0, 1)[..., None] * .45; q = a[y - 14:y + 15, x - 14:x + 15]; q[..., :3] = q[..., :3] * (1 - glow) + np.array((196, 240, 90)) * glow
+            a[y - n // 2:y - n // 2 + n, x - n // 2:x - n // 2 + n] = (236, 255, 150, 255)
+        return a
     flames = [temple.traps()['Flame%d' % i][0] for i in (1, 2, 3, 4)]
-    for i in range(17): t = flames[i % 4]; t = t[(t[..., 3] > 0).any(1).argmax():]; h = r.randrange(60, 150); t = shade(sized(t, h * 3 // 4, h, False), .72, 'a03828', .22); put(a, t[:, ::-1] if i % 2 else t, W_ * (i + .5) / 17 + r.randrange(-90, 90), 1100 - 106 - len(t), True)
+    for i in range(20): t = flames[i % 4]; t = t[(t[..., 3] > 0).any(1).argmax():]; h = r.choice((34, 44, 56, 90)); t = shade(sized(t, h * 3 // 4, h, False), .62, '8c2c28', .34); put(a, t[:, ::-1] if i % 2 else t, W_ * (i // 3 + .5) / 7 + r.randrange(-130, 130), 1100 - 106 - len(t), True)
     return a
 
 def mote(c): a = empty(8, 8); a[2:6, 1:7] = a[1:7, 2:6] = [int(c[i:i + 2], 16) for i in (0, 2, 4)] + [255]; a[3:5, 3:5] = 255; return a
