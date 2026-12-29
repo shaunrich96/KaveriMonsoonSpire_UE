@@ -44,7 +44,7 @@ def pack(name, pics, folder):
         h, w = a.shape[:2]; px, py = places[n]; sheet[py:py + h + 2 * M, px:px + w + 2 * M] = np.pad(np.clip(a, 0, 255).astype(np.uint8), ((M, M), (M, M), (0, 0)), 'edge'); size = {'w': w, 'h': h}
         frames[name + '_' + n] = {'frame': {'x': px + M, 'y': py + M, **size}, 'rotated': False, 'trimmed': False, 'spriteSourceSize': {'x': 0, 'y': 0, **size}, 'sourceSize': size, 'pivot': {'x': piv[0], 'y': piv[1]}}
     file = name + '_Sheet.png'; file_ = os.path.join(folder, file); thrifty(sheet, file_) if painted(name) else Image.fromarray(sheet).save(file_, compress_level=9)
-    json.dump({'frames': frames, 'meta': {'app': 'draw_level.py', 'image': file, 'format': 'RGBA8888', 'size': {'w': W, 'h': H}, 'scale': '1', 'target': 'paper2d'}}, open(os.path.join(folder, name + '_Sheet.paper2dsprites'), 'w'), indent=1)
+    json.dump({'frames': frames, 'meta': {'app': 'draw_level.py', 'image': file, 'format': 'RGBA8888', 'size': {'w': W, 'h': H}, 'scale': '1', 'target': 'paper2d', **({'tight': True} if painted(name) else {})}}, open(os.path.join(folder, name + '_Sheet.paper2dsprites'), 'w'), indent=1)
     print('%s: %d pictures, %d x %d' % (name, len(frames), W, H))
 
 if __name__ == '__main__':
