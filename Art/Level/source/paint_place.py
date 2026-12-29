@@ -30,7 +30,37 @@ PLACES = {
     'Harbour': place(air='9cc4dc', behind='4a5c80', mote='e8f8ff', sky=.70, sun=.92, floor=.92),
     'Mangrove': place(air='7ca890', behind='2c4c50', mote='c8f08c', haze=.34, tall=960, ground=1.25, sky=.86, sun=1.05),
     'Tank': place(air='a8c8dc', behind='6a5a70', mote='ffe8a0', sky=.68, sun=.88, floor=.90),
+    'Falls': place(air='a4d0dc', behind='34607c', mote='d8f8ff', haze=.34, tall=960, sky=.70, sun=.90, floor=.92),
+    'Reef': place(air='70b8d0', behind='285a80', mote='c8f8ff', haze=.34, sky=.80, sun=.94, floor=.92),
+    'Hills': place(air='b8ccd0', behind='4c6470', mote='f0f8d0', sky=.70, sun=.90),
+    'Bamboo': place(air='a8c890', behind='3c5c50', mote='e0f090', haze=.34, tall=1000, sky=.80, sun=.94),
+    'Boulder': place(air='e0c0a0', behind='6c5468', mote='ffe0a0', sky=.70, sun=.90, floor=.94),
+    'Ember': place(air='b86050', behind='542c40', mote='ffa050', haze=.32, sky=.74, sun=.84),
+    'Gorge': place(air='a0bcd0', behind='4c5470', mote='e0f0ff', haze=.32, tall=940, sky=.72, sun=.90),
+    'Jasmine': place(air='d8c0d0', behind='5c5470', mote='fff8f0', sky=.72, sun=.90),
+    'Banyan': place(air='88b098', behind='34504c', mote='e0f0a0', haze=.36, tall=1000, sky=.80, sun=.92, hang=2),
+    'Weavers': place(air='e0c0a0', behind='6a4a60', mote='ffe0a0', sky=.70, sun=.92),
+    'Carver': place(air='c8a080', behind='5c4048', mote='ffe0b0', haze=.36, roof=True, hang=3, tall=960, sky=.78, sun=.86, floor=.92),
+    'Fort': place(air='c0ccd4', behind='5c5870', mote='fff0c0', sky=.70, sun=.90, floor=.94),
+    'Festival': place(air='8898cc', behind='4c4070', mote='ffd880', sky=.76, sun=.92, hang=4),
+    'Drums': place(air='9c4c3c', behind='501c34', mote='ffc870', haze=.36, roof=True, hang=3, tall=960, sky=.80, sun=.86),
+    'Foundry': place(air='b85c38', behind='54283c', mote='ffa848', haze=.34, tall=940, sky=.74, sun=.80),
+    'Puppet': place(air='e0a860', behind='5c2c40', mote='ffe8a0', haze=.30, roof=True, hang=2, tall=900, sky=.74, sun=.84),
+    'Riverbed': place(air='a88c94', behind='544460', mote='e8d0b8', haze=.34, sky=.84, sun=.96),
+    'Crown': place(air='5c4c94', behind='2c2458', mote='b8c8ff', haze=.32, tall=940, sky=.84, sun=1.),
+    'Sanctum': place(air='8cc4c8', behind='34586c', mote='c8f8e8', haze=.34, tall=1000, big=500, ground=1.1, sky=.86, sun=.92, floor=.96),
     'Saltpan': place(air='d0b8dc', behind='605c8c', mote='fff0f8', sky=.72, sun=.88, floor=.84, ground=.92),
+}
+
+def light(kind, sky, grey, tint, add): return dict(kind=kind, sky=sky, grey=grey, tint=tint, add=add, base='')
+# the places beside the fifty levels: whose paintings they take, and in what light
+OTHERS = {
+    'Courtyard': ('Temple', light('dusk', '5c4c9c 8058a0 a8649c d07894 f09088 fcb080 ffd08c ffe8ac', .06, (1.04, .84, .84), (12, 2, 16))),
+    'SanctumSpring': ('Sanctum', light('fire', '', .0, (1.0, 1.04, .90), (6, 6, 0))),                   # a spring under the dry lands
+    'SanctumFalls': ('Sanctum', light('fire', '', .15, (.72, .92, 1.22), (0, 8, 22))),                  # behind a fall in the water country
+    'SanctumMist': ('Sanctum', light('fire', '', .40, (1.08, .92, 1.10), (26, 16, 34))),                # among the clouds of the hills
+    'SanctumLamps': ('Sanctum', light('night', '180c40 24104c 341858 4c2064 682c6c 883c70 ac5074 d47078', .35, (.98, .62, .82), (14, 2, 26))),      # a lamp-lit tank in the festival town
+    'SanctumLast': ('Sanctum', light('night', '080820 0c0c2c 14143c 20204c 2c2c5c 3c3c70 505488 6c74a4', .55, (.58, .64, .92), (4, 6, 30))),       # the last clear pool under the eclipse
 }
 
 def runs(m, gap, least):
@@ -121,7 +151,8 @@ def mid(folder, P): m = strip(folder); m = sized(m, round(m.shape[1] * .72)); re
 
 def spire(height): return sized(painting('temple', 'spire')[90:1015, 240:840], None, height)
 def far(folder, P, name):
-    a = shade(sized(painting(folder, 'far'), 2400), P['sun'], P['air'], .08, P['sky']); over = max(0, len(a) - 1400); a = a[over // 2:][:1400]; o = empty(2400, 1400); o[:len(a)] = a; o[len(a):] = np.median(a[-6:], axis=(0, 1)).astype(np.uint8)
+    whole = painting(folder, 'far'); whole = whole[262:752, 382:1222] if folder == 'puppet' else whole      # only the lit cloth, for one stands behind it
+    a = shade(sized(whole, 2400), P['sun'], P['air'], .08, P['sky']); over = max(0, len(a) - 1400); a = a[over // 2:][:1400]; o = empty(2400, 1400); o[:len(a)] = a; o[len(a):] = np.median(a[-6:], axis=(0, 1)).astype(np.uint8)
     if name not in INDOORS and not name.startswith('Sanctum'):              # the Spire stands in every open sky, and is higher the closer she has come
         t = spire(700 + number(name)); air = '%02x%02x%02x' % tuple(int(v) for v in np.median(a[420:560, :, :3], axis=(0, 1))); put(o, shade(t, 1., air, .30), 1226 - t.shape[1] // 2, 1060 - len(t))
     return o
@@ -195,8 +226,8 @@ def bolts(a, colours, xs):
         for c, w in zip(colours.split(), (9, 5, 2)): d.line(p, '#' + c, w, 'curve'); d.line(side, '#' + c, max(2, w // 2), 'curve')
     return np.array(im)
 
-def mooded(name, pics):
-    M = MOODS[name]; f = tone(M, 1., .9); g = tone(M, .55, .7); kind = M['kind']; out = {}
+def mooded(M, pics):
+    f = tone(M, 1., .9); g = tone(M, .55, .7); kind = M['kind']; out = {}
     for n, (a, at) in pics.items():
         if n == 'Far':
             a = graded(a, f) if kind == 'fire' else heaven(a, M, f); r = random.Random(M['base'])
@@ -212,9 +243,47 @@ def mooded(name, pics):
 
 def mote(c): a = empty(8, 8); a[2:6, 1:7] = a[1:7, 2:6] = [int(c[i:i + 2], 16) for i in (0, 2, 4)] + [255]; a[3:5, 3:5] = 255; return a
 
+# ------------------------------------------------------------ the courtyard
+def yard():
+    """The near row where she learned to dance: the stage, the neem tree, a swing, and what a house's court has"""
+    road = temple.street(); w = 2 * road.shape[1]; a = empty(w, 1100); y = lambda z: 1100 - z; [put(a, road, x, y(138)) for x in (0, w // 2)]; a[y(138) + 125:] = a[y(138) + 124]
+    tree, stage, tulsi, drum, pots, swing = items('courtyard'); whole = empty(tree.shape[1] + 84, len(tree)); put(whole, tree[:510, :150:-1], 0, 8); put(whole, tree, 84, 0); tree = whole      # its crown is cut off on the painting
+    lamp = piece(painting('temple', 'near'), 650, 400, 795, 866); fern = piece(painting('temple', 'near'), 1125, 520, 1440, 866)
+    def stand(t, h, x, z=112, flip=False): t = sized(t, None, h); put(a, t[:, ::-1] if flip else t, x - t.shape[1] / 2, y(z) - h, True)
+    for x, h in ((160, 190), (1420, 170), (2240, 200), (2950, 170)): stand(fern, h, x, 128)
+    stand(tree, 960, 1690, 116); stand(tree, 820, 3190, 116, True); stand(stage, 740, 760, 118); stand(swing, 430, 2120, 114); stand(stage, 560, 2690, 118)
+    for x in (300, 1225, 2370, 3010): stand(lamp, 270, x)
+    for t, h, x in ((tulsi, 280, 1350), (tulsi, 250, 60), (drum, 130, 1500), (pots, 160, 1880), (pots, 140, 2450), (drum, 120, 3060)): stand(t, h, x, 106)
+    return shade(a, .84, '5a5478', .10, .90)
+
+def shrines():
+    """The nine lamps for the nine gates, which burn once she has been past their gate, and the stone where she took her first steps"""
+    lit = sized(piece(painting('temple', 'near'), 650, 400, 795, 866), None, 200); cold = lit.copy(); r, g, b = (cold[..., i].astype(int) for i in range(3)); fire = np.zeros(cold.shape[:2], bool); top = round(len(cold) * .25)
+    f = (r > 225) & (g > 60); f[top:] = False; c = cold.shape[1] // 2; f[:, c - 9:c + 9] = False; fire[:] = grown(f, 3); fire[top:] = False; fire[:, c - 9:c + 9] = False; cold[fire] = 0; cold = shade(cold, .62, '4c4470', .22, .35)
+    leaf = lotus_ring(); return {'GateLamp': (cold, (.5, 1)), 'GateLampLit': (lit, (.5, 1)), 'DanceStone': (leaf, (.5, 1))}
+
+def lotus_ring():
+    """A round stone seen flat, with the temple's lotus cut into it"""
+    from PIL import ImageDraw
+    w, h, k = 256, 68, 4; im = Image.new('RGBA', (w * k, h * k)); d = ImageDraw.Draw(im); oval = lambda cy, rx, ry, c: d.ellipse([(w / 2 - rx) * k, (cy - ry) * k, (w / 2 + rx) * k, (cy + ry) * k], fill=c)
+    oval(39, 127, 27.5, '#2c1c30'); oval(38, 125, 26, '#7c5850'); oval(29, 127, 28, '#2c1c30'); oval(29, 125, 26.5, '#f0c890'); oval(29.5, 118, 24.5, '#8c6050'); oval(30, 115, 23, '#c4946c')
+    for n, far_, wide, back, front in ((16, 1., .17, '#6c4040', '#e0a478'), (10, .72, .24, '#6c4040', '#f0bc88'), (7, .44, .32, '#6c4040', '#fcd8a0')):
+        for grow, c in ((1.07, back), (.88, front)):
+            for i in range(n):
+                t = 2 * np.pi * (i + .5) / n; f = [(q * far_ * grow, side * wide * np.sin(np.pi * min(1, q * 1.02)) ** .8 * grow) for side in (1, -1) for q in (np.linspace(.1, 1, 14) if side == 1 else np.linspace(1, .1, 14))]
+                d.polygon([((w / 2 + 108 * (q * np.cos(t) - v * np.sin(t))) * k, (30 + 21.5 * (q * np.sin(t) + v * np.cos(t))) * k) for q, v in f], fill=c)
+    oval(30, 15, 3.6, '#6c4040'); oval(29.6, 13, 2.8, '#ffd45c'); return sized(np.array(im), w, h)
+
+def beside(name):
+    base, M = OTHERS[name]
+    if base == 'Temple': o = {n: p for n, p in temple.pictures().items() if n[:5] != 'Story'}; o['Near'] = (yard(), (.5, 1))
+    else: o = pictures(base)
+    o = mooded(M, o); return {**o, **shrines()} if name == 'Courtyard' else o
+
 def pictures(name):
+    if name in OTHERS: return beside(name)
     base = MOODS[name]['base'] if name in MOODS else name
     if base == 'Temple': o = {n: p for n, p in temple.pictures().items() if n[:4] in ('Far', 'Mid', 'Near', 'Pit', 'Mass', 'Mote') or n[:5] in ('Floor', 'Groun', 'Wall1', 'Wall2', 'Wall3', 'Wall4', 'Wall5', 'Ledge', 'Relic')}; P = place(); tint = (150, 118, 80)
     else:
         P = PLACES[base]; F = base.lower(); m = mid(F, P); o = {'Far': (far(F, P, name), (.5, .5)), 'Mid': (m, (.5, 1 + 64 / len(m))), 'Near': (near(F, P), (.5, 1)), 'Mote': (mote(P['mote']), (.5, .5)), **blocks(F, P)}; tint = P['tint'] or tuple(int(v) for v in strips(F)[1][..., :3].mean((0, 1)))
-    o.update(story(name, tint, P)); return mooded(name, o) if name in MOODS else o
+    o.update(story(name, tint, P)); return mooded(MOODS[name], o) if name in MOODS else o

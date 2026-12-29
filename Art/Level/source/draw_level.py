@@ -10,7 +10,7 @@ from draw_sanctum import SANCTUMS, views as sanctum_views
 from pixel_kit import PIXEL
 
 FAR_W, FAR_H = 2400, 1400
-def painted(place): return place == 'Temple' or MOODS.get(place, {}).get('base') == 'Temple' or MOODS.get(place, {}).get('base', place) in importlib.import_module('paint_place').PLACES      # cut from paintings, to match Kaveri
+def painted(place): return place in BESIDE or place == 'Temple' or MOODS.get(place, {}).get('base') == 'Temple' or MOODS.get(place, {}).get('base', place) in importlib.import_module('paint_place').PLACES      # cut from paintings, to match Kaveri
 MID_BASE = 16                                                              # how many pixels the middle row stands above the bottom of the near row
 
 def pictures(place):
