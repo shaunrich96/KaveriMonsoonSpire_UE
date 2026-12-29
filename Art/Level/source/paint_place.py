@@ -11,16 +11,18 @@ import paint_temple as temple
 
 DEEP, N, W = '1c1322', 5, 3300
 # air: the colour of the distance and how much of it lies on the middle row. behind: what the near row is mixed with. dark: what the ground sinks into
-# floor: how light the walkway and the ledges are. tall, big, small: how high the first, the second and the other things stand. roof: a ceiling closes the top. hang: lamps on chains
-def place(air='7f9cc4', haze=.30, behind='5a5478', dark=DEEP, light=.80, tall=850, big=560, small=1., roof=False, hang=0, ground=1., mote='ffe282', street=.85, many=4, sky=.85, sun=1., floor=1.04):
-    return dict(air=air, haze=haze, behind=behind, dark=dark, light=light, tall=tall, big=big, small=small, roof=roof, hang=hang, ground=ground, mote=mote, street=street, many=many, sky=sky, sun=sun, floor=floor)
+# tint: the colour of its carved stone, if not that of its wall. floor: how light the walkway and the ledges are. tall, big, small: how high the first, the second and the other things stand. roof: a ceiling closes the top. hang: lamps on chains
+def place(air='7f9cc4', haze=.30, behind='5a5478', dark=DEEP, light=.80, tall=850, big=560, small=1., roof=False, hang=0, ground=1., mote='ffe282', street=.85, many=4, sky=.85, sun=1., floor=1.04, tint=None):
+    return dict(air=air, haze=haze, behind=behind, dark=dark, light=light, tall=tall, big=big, small=small, roof=roof, hang=hang, ground=ground, mote=mote, street=street, many=many, sky=sky, sun=sun, floor=floor, tint=tint)
 VIOLET = {'spire', 'core', 'crown', 'mine', 'lore'}                             # places with violet in them: there only plain magenta counts as background
-COVERED = {'jungle': [(1, 147, 196, 46, 50)]}                                       # small seated figures that get a lotus instead: (which thing, x, y, width, height)
+COVERED = {'jungle': [(1, 147, 196, 46, 50)], 'spire': [(1, 147, 101, 44, 46)]}                                       # small seated figures that get a lotus instead: (which thing, x, y, width, height)
 PLACES = {
     'Bazaar': place(air='e0a088', behind='6a4468', mote='ffd070', sky=.60, sun=.94),
     'Jungle': place(air='a8c8a0', behind='3c5a58', mote='d8f090', haze=.34, tall=1000, ground=1.25),
     'Aqueduct': place(air='94c4d0', behind='34606c', mote='a8f0ff', ground=1.1, sky=.72, sun=.92, floor=.88),
     'Grove': place(air='e8c4a0', behind='6a5468', mote='ffe08c', tall=900, sky=.72, sun=.92, floor=.92),
+    'Library': place(air='b88858', behind='5c3a38', mote='ffd890', haze=.36, roof=True, hang=3, tall=960, sky=.8, sun=.86, floor=.86),
+    'Mine': place(air='5c5a94', behind='34305c', mote='ffb060', haze=.34, roof=True, hang=2, tall=900, big=600, ground=1.2, sky=.6, sun=.66, floor=.95, tint=(104, 100, 128)),
 }
 
 def runs(m, gap, least):
@@ -127,7 +129,7 @@ def blocks(folder, P):
     while len(body) < 640: body = np.concatenate([body, np.roll(body[:H], 230, 1)])
     t = fit(top, 500, min(1., 118 / len(top))); floor = empty(500, 120); put(floor, shade(body[:50], .5), 0, 70); put(floor, t[:120], 0, 0); m = floor[..., 3] == 0; floor[m] = np.roll(floor, 1, 0)[m]; floor = solid(floor); floor[..., 3] = 255
     f = shade(floor, P['floor'], 'ffe8dc', .10, .72); g = sink(shade(body[:400], .64 * P['ground'], '70485c', .16, .78), P['dark'], 20, 300); row = shade(body[H // 2 - 50:H // 2 + 50], .80 * P['ground'], '70485c', .14, .8); l = shade(fit(led, 500, 120 / len(led)), P['floor'], 'ffe8dc', .06, .78)
-    lotus = temple.lotus_panel(74); tint = tuple(int(v) for v in body[..., :3].mean((0, 1)))
+    lotus = temple.lotus_panel(74); tint = P['tint'] or tuple(int(v) for v in body[..., :3].mean((0, 1)))
     for i in range(N):
         n = str(i + 1); s = slice(i * 100, i * 100 + 100); o['Floor' + n] = (f[:, s], (.5, 70 / 120)); o['Ground' + n] = (g[:, s], (.5, 0)); o['Wall' + n] = (row[:, s], (.5, .5)); led_ = empty(100, 120); put(led_, l[:120, s], 0, 0); o['Ledge' + n] = (led_, (.5, 70 / 120))
         q = g[:, s].copy(); put(q, shade(stone(lotus, tint), .8), 13, 34); o['Relic' + n] = (q, (.5, 0))
@@ -205,5 +207,5 @@ def pictures(name):
     base = MOODS[name]['base'] if name in MOODS else name
     if base == 'Temple': o = {n: p for n, p in temple.pictures().items() if n[:4] in ('Far', 'Mid', 'Near', 'Pit', 'Mass', 'Mote') or n[:5] in ('Floor', 'Groun', 'Wall1', 'Wall2', 'Wall3', 'Wall4', 'Wall5', 'Ledge', 'Relic')}; P = place(); tint = (150, 118, 80)
     else:
-        P = PLACES[base]; F = base.lower(); m = mid(F, P); o = {'Far': (far(F, P, name), (.5, .5)), 'Mid': (m, (.5, 1 + 64 / len(m))), 'Near': (near(F, P), (.5, 1)), 'Mote': (mote(P['mote']), (.5, .5)), **blocks(F, P)}; tint = tuple(int(v) for v in strips(F)[1][..., :3].mean((0, 1)))
+        P = PLACES[base]; F = base.lower(); m = mid(F, P); o = {'Far': (far(F, P, name), (.5, .5)), 'Mid': (m, (.5, 1 + 64 / len(m))), 'Near': (near(F, P), (.5, 1)), 'Mote': (mote(P['mote']), (.5, .5)), **blocks(F, P)}; tint = P['tint'] or tuple(int(v) for v in strips(F)[1][..., :3].mean((0, 1)))
     o.update(story(name, tint, P)); return mooded(name, o) if name in MOODS else o
