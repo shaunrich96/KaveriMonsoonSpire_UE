@@ -15,7 +15,7 @@ DEEP, N, W = '1c1322', 5, 3300
 def place(air='7f9cc4', haze=.30, behind='5a5478', dark=DEEP, light=.80, tall=850, big=560, small=1., roof=False, hang=0, ground=1., mote='ffe282', street=.85, many=4, sky=.85, sun=1., floor=1.04, tint=None):
     return dict(air=air, haze=haze, behind=behind, dark=dark, light=light, tall=tall, big=big, small=small, roof=roof, hang=hang, ground=ground, mote=mote, street=street, many=many, sky=sky, sun=sun, floor=floor, tint=tint)
 VIOLET = {'spire', 'core', 'crown', 'mine', 'lore'}                             # places with violet in them: there only plain magenta counts as background
-COVERED = {'jungle': [(1, 147, 196, 46, 50)], 'spire': [(1, 147, 101, 44, 46)]}                                       # small seated figures that get a lotus instead: (which thing, x, y, width, height)
+COVERED = {'jungle': [(1, 147, 196, 46, 50)], 'spire': [(1, 144, 212, 46, 48)], 'ember': [(1, 140, 212, 46, 48), (1, 134, 368, 58, 62)]}                                       # small seated figures that get a lotus instead: (which thing, x, y, width, height)
 PLACES = {
     'Bazaar': place(air='e0a088', behind='6a4468', mote='ffd070', sky=.60, sun=.94),
     'Jungle': place(air='a8c8a0', behind='3c5a58', mote='d8f090', haze=.34, tall=1000, ground=1.25),
@@ -98,7 +98,7 @@ def items(folder, name='near'):
         elif size[k] > 1: c = np.argwhere(mark == k).mean(0); home[k] = min(great, key=lambda g: ((where[g] - c) ** 2).sum(1).min())
     mark = np.repeat(np.repeat(home[mark], 4, 0), 4, 1); out = []
     for k in sorted(great, key=lambda k: where[k][:, 1].mean()): c = a.copy(); c[mark != k] = 0; out.append(piece(c, 0, 0, W_, H))
-    for i, x, y, w, h in COVERED.get(folder if name == 'near' else name, ()): temple.covered(out[i], x, y, w, h)
+    for i, x, y, w, h in COVERED.get(folder if name == 'near' else name, ()): f = temple.lotus_panel(w); f = f[:h] if len(f) > h else f; t = out[i]; near_ = t[max(0, y - 20):y + h + 20, max(0, x - 40):x + w + 40]; near_ = near_[near_[..., 3] > 0][:, :3]; c = np.median(near_, 0); f = stone(f, c); k = min(1.2, np.percentile(near_.mean(1), 70) / f[..., :3].mean()); put(t, shade(f, k), x, y + (h - len(f)) // 2)
     return out
 
 _strips = {}
