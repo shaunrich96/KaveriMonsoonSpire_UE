@@ -2,11 +2,10 @@
 
 A place has four paintings in painted/<place>/: far.jpg, the whole background; mid.jpg, one strip that stands on the bottom edge, with its ground;
 near.jpg, separate things in a row, the tallest first; tiles.jpg, three strips one under the other: walkway, wall and ledge. All but far stand on plain magenta.
-PLACES says how each place uses them. A place at another hour (draw_moods.MOODS) has no paintings of its own: it takes those of its base and changes the light."""
+PLACES says how each place uses them. A place at another hour (places.MOODS) has no paintings of its own: it takes those of its base and changes the light."""
 import random, zlib
 from paint_kit import *
-from draw_lore import GATES, INDOORS, LEVELS, STORIES, number
-from draw_moods import MOODS, tone
+from places import GATES, INDOORS, MOODS, STORIES, number, opened, tone
 import paint_temple as temple
 
 DEEP, N, W = '1c1322', 5, 3300
@@ -149,12 +148,17 @@ def near(folder, P):
 
 def mid(folder, P): m = strip(folder); m = sized(m, round(m.shape[1] * .72)); return shade(m, .98, P['air'], P['haze'], .9)
 
-def spire(height): return sized(painting('temple', 'spire')[90:1015, 240:840], None, height)
+def spire(height, free=0):
+    """The Spire. The gates she has opened, from the lowest up, shine blue with the freed water; the others are red"""
+    a = sized(painting('temple', 'spire')[90:1015, 240:840], None, height); k = height / 740; x = round(239 * k); w = max(3, round(4 * k))
+    for y in (522, 483, 415, 385, 352, 318, 282, 248, 188)[:free]:
+        y = round(y * k); h = round(9 * k); a[y - h - 3:y + h + 2, x - w - 2:x + w + 3] = (34, 44, 110, 255); a[y - h:y + h, x - w:x + w + 1] = (70, 190, 250, 255); a[y - h // 2:y + h, x - w // 2:x + w // 2 + 1] = (225, 252, 255, 255)
+    return a
 def far(folder, P, name):
     whole = painting(folder, 'far'); whole = whole[262:752, 382:1222] if folder == 'puppet' else whole      # only the lit cloth, for one stands behind it
     a = shade(sized(whole, 2400), P['sun'], P['air'], .08, P['sky']); over = max(0, len(a) - 1400); a = a[over // 2:][:1400]; o = empty(2400, 1400); o[:len(a)] = a; o[len(a):] = np.median(a[-6:], axis=(0, 1)).astype(np.uint8)
     if name not in INDOORS and not name.startswith('Sanctum'):              # the Spire stands in every open sky, and is higher the closer she has come
-        t = spire(700 + number(name)); air = '%02x%02x%02x' % tuple(int(v) for v in np.median(a[420:560, :, :3], axis=(0, 1))); put(o, shade(t, 1., air, .30), 1226 - t.shape[1] // 2, 1060 - len(t))
+        t = spire(700 + number(name), opened(name)); air = '%02x%02x%02x' % tuple(int(v) for v in np.median(a[420:560, :, :3], axis=(0, 1))); put(o, shade(t, 1., air, .30), 1226 - t.shape[1] // 2, 1060 - len(t))
     return o
 
 # ------------------------------------------------------------ blocks
@@ -239,7 +243,20 @@ def mooded(M, pics):
         elif n in ('Near', 'Mid', 'Pit', 'Mass') or n[:5] in ('Story', 'OpenG'): a = graded(a, f, 1., n != 'Mid')
         elif n != 'Mote': a = graded(a, g)
         out[n] = (a, at)
+    if 'lit' in M: out['Near'] = (alight(out['Near'][0], M['lit']), out['Near'][1])
     return out
+
+def alight(a, what):
+    """Puts burning things into the near row, which keep their light: fires on the ground, broad and dull so that nobody takes them for the jets that hurt, or lamps on their stands and on chains"""
+    a = a.copy(); W_ = a.shape[1]; r = random.Random(4)
+    if what == 'lamps':
+        lamp = piece(painting('temple', 'near'), 650, 400, 795, 866)
+        for i in range(9): t = sized(lamp, None, r.randrange(250, 300)); put(a, t, W_ * (i + .5) / 9 + r.randrange(-60, 60) - t.shape[1] / 2, 1100 - 108 - len(t), True)
+        for i in range(6): put(a, temple.hanging_lamp(r.randrange(330, 520)), W_ * (i + .1) / 6 + r.randrange(-50, 50), 100, True)
+        return a
+    flames = [temple.traps()['Flame%d' % i][0] for i in (1, 2, 3, 4)]
+    for i in range(17): t = flames[i % 4]; t = t[(t[..., 3] > 0).any(1).argmax():]; h = r.randrange(60, 150); t = shade(sized(t, h * 3 // 4, h, False), .72, 'a03828', .22); put(a, t[:, ::-1] if i % 2 else t, W_ * (i + .5) / 17 + r.randrange(-90, 90), 1100 - 106 - len(t), True)
+    return a
 
 def mote(c): a = empty(8, 8); a[2:6, 1:7] = a[1:7, 2:6] = [int(c[i:i + 2], 16) for i in (0, 2, 4)] + [255]; a[3:5, 3:5] = 255; return a
 

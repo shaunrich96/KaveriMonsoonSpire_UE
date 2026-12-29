@@ -141,7 +141,7 @@ The rooms are drawn in text in `Source/KaveriMonsoonSpire/Level/Private/LevelReg
 Their rooms and lines are in `Source/KaveriMonsoonSpire/Level/Private/LevelRegionsBeside.cpp`, drawn with the same marks. What the stone, the lamps, the spring and the bowl do is in `LevelShrines.cpp`. How many levels share one spring is `LevelsPerSanctum` in `KaveriGameMode.h`.
 
 ### Change a Level's Story
-The line under each level's name is in `Source/KaveriMonsoonSpire/Level/Private/LevelStories.cpp`, at most 76 letters. Which three story pieces stand in a level is in `STORIES` in `Art/Level/source/draw_lore.py`.
+The line under each level's name is in `Source/KaveriMonsoonSpire/Level/Private/LevelStories.cpp`, at most 76 letters. Which three story pieces stand in a level is in `STORIES` in `Art/Level/source/places.py`.
 
 ### Add More Levels
 Raise **Total Levels** on `AKaveriGameMode`. Every 3rd level and the last one are boss levels, see `ALevelGenerator::IsBossLevel()`.
