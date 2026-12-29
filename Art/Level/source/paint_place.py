@@ -231,7 +231,7 @@ def bolts(a, colours, xs):
     return np.array(im)
 
 def mooded(M, pics):
-    f = tone(M, 1., .9); g = tone(M, .55, .7); kind = M['kind']; out = {}
+    kind = M['kind']; f = tone(M, 1., 0 if kind == 'storm' else .9); g = tone(M, .55, .7); out = {}
     for n, (a, at) in pics.items():
         if n == 'Far':
             a = graded(a, f) if kind == 'fire' else heaven(a, M, f); r = random.Random(M['base'])
