@@ -23,6 +23,14 @@ PLACES = {
     'Grove': place(air='e8c4a0', behind='6a5468', mote='ffe08c', tall=900, sky=.72, sun=.92, floor=.92),
     'Library': place(air='b88858', behind='5c3a38', mote='ffd890', haze=.36, roof=True, hang=3, tall=960, sky=.8, sun=.86, floor=.86),
     'Mine': place(air='5c5a94', behind='34305c', mote='ffb060', haze=.34, roof=True, hang=2, tall=900, big=600, ground=1.2, sky=.6, sun=.66, floor=.95, tint=(104, 100, 128)),
+    'Palace': place(air='e8c8a8', behind='6a4a68', mote='ffe08c', sky=.72, sun=.90, floor=.90, ground=.92, hang=2),
+    'Spire': place(air='a8b0dc', behind='4a4a84', mote='c8e0ff', haze=.34, sky=.72, sun=.90, floor=.92),
+    'Core': place(air='7c3440', behind='3c1c34', mote='ff9048', haze=.30, ground=1.3, sky=.66, sun=.74, floor=1.1, tint=(96, 78, 92)),
+    'Paddy': place(air='a4c4d4', behind='4c6070', mote='f0f0a0', sky=.70, sun=.92, ground=1.1),
+    'Harbour': place(air='9cc4dc', behind='4a5c80', mote='e8f8ff', sky=.70, sun=.92, floor=.92),
+    'Mangrove': place(air='7ca890', behind='2c4c50', mote='c8f08c', haze=.34, tall=960, ground=1.25, sky=.86, sun=1.05),
+    'Tank': place(air='a8c8dc', behind='6a5a70', mote='ffe8a0', sky=.68, sun=.88, floor=.90),
+    'Saltpan': place(air='d0b8dc', behind='605c8c', mote='fff0f8', sky=.72, sun=.88, floor=.84, ground=.92),
 }
 
 def runs(m, gap, least):
@@ -69,6 +77,7 @@ def strips(folder):
     if folder in _strips: return _strips[folder]
     file = next(f[:-4] for f in sorted(os.listdir(os.path.join(PAINTED, 'tiles'))) if folder in f[:-4].split('_')); second = 3 * (file.split('_')[0] != folder)
     a = clean('tiles', file); full = (a[..., 3] > 0).mean(1) > .30; out = _strips[folder] = []
+    if folder == 'harbour': g = a[..., 1].astype(int); a[..., 1] = np.maximum(g, (a[..., 0].astype(int) * 11 + a[..., 2]) // 13); a[..., 2] = np.minimum(a[..., 2], a[..., 1])      # its pale planks had soaked up the magenta
     for y0, y1 in runs(full, 6, 40)[second:second + 3]:
         while y1 < len(a) and (a[y1, :, 3] > 0).mean() > .02 and y1 - y0 < 260: y1 += 1
         s = a[max(0, y0 - 3):y1]; xs = np.where((s[:40, :, 3] > 0).mean(0) > .5)[0]; w = xs.max() - xs.min(); out.append(s[:, xs.min() + w // 24:xs.max() - w // 24].copy())
