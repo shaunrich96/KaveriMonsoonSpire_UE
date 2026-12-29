@@ -42,9 +42,9 @@ PLACES = {
     'Carver': place(air='c8a080', behind='5c4048', mote='ffe0b0', haze=.36, roof=True, hang=3, tall=960, sky=.78, sun=.86, floor=.92),
     'Fort': place(air='c0ccd4', behind='5c5870', mote='fff0c0', sky=.70, sun=.90, floor=.94),
     'Festival': place(air='8898cc', behind='4c4070', mote='ffd880', sky=.76, sun=.92, hang=4),
-    'Drums': place(air='9c4c3c', behind='501c34', mote='ffc870', haze=.36, roof=True, hang=3, tall=960, sky=.80, sun=.86),
+    'Drums': place(air='9c4c3c', behind='501c34', mote='ffc870', haze=.36, roof=True, hang=3, tall=960, sky=.80, sun=.86, tint=(150, 104, 80)),
     'Foundry': place(air='b85c38', behind='54283c', mote='ffa848', haze=.34, tall=940, sky=.74, sun=.80),
-    'Puppet': place(air='e0a860', behind='5c2c40', mote='ffe8a0', haze=.30, roof=True, hang=2, tall=900, sky=.74, sun=.84),
+    'Puppet': place(air='e0a860', behind='5c2c40', mote='ffe8a0', haze=.30, roof=True, hang=2, tall=900, sky=.74, sun=.84, tint=(156, 112, 78)),
     'Riverbed': place(air='a88c94', behind='544460', mote='e8d0b8', haze=.34, sky=.84, sun=.96),
     'Crown': place(air='5c4c94', behind='2c2458', mote='b8c8ff', haze=.32, tall=940, sky=.84, sun=1.),
     'Sanctum': place(air='8cc4c8', behind='34586c', mote='c8f8e8', haze=.34, tall=1000, big=500, ground=1.1, sky=.86, sun=.92, floor=.96),
@@ -230,7 +230,12 @@ def bolts(a, colours, xs):
         for c, w in zip(colours.split(), (9, 5, 2)): d.line(p, '#' + c, w, 'curve'); d.line(side, '#' + c, max(2, w // 2), 'curve')
     return np.array(im)
 
-def mooded(M, pics):
+def burning_ring(a, height):
+    """The ring round the black sun keeps its fire, with a glow round it, when everything else is dimmed"""
+    t = sized(painting('temple', 'spire')[90:1015, 240:840], None, height)[:round(height * .16)]; f = t.astype(int); m = (t[..., 3] > 0) & (f[..., 0] > 170) & (f[..., 0] > f[..., 2] + 60); x0, y0 = 1226 - t.shape[1] // 2, 1060 - height; ys, xs = np.where(m); cy, cx = y0 + (ys.min() + xs.max() - xs.min() + ys.min()) / 2, x0 + (xs.min() + xs.max()) / 2; R = (xs.max() - xs.min()) / 2
+    Y, X = np.mgrid[:len(a), :a.shape[1]]; d = np.hypot(X - cx, Y - cy) - R; k = (np.clip(1 - d / 90, 0, 1) ** 2 * (d > 0) * .55)[..., None]; a[..., :3] = a[..., :3] * (1 - k) + np.array((255, 150, 60)) * k; w = a[y0:y0 + len(t), x0:x0 + t.shape[1]]; w[m] = t[m]
+
+def mooded(M, pics, name=''):
     kind = M['kind']; f = tone(M, 1., 0 if kind == 'storm' else .9); g = tone(M, .55, .7); out = {}
     for n, (a, at) in pics.items():
         if n == 'Far':
@@ -239,6 +244,7 @@ def mooded(M, pics):
                 for _ in range(260 if kind == 'night' else 110):
                     x, y, s = r.randrange(4, 2390), r.randrange(260, 760), r.choice((2, 2, 3))
                     if a[y, x, :3].mean() < 120: a[y:y + s, x:x + s, :3] = (232, 236, 255)
+            if kind == 'eclipse' and name not in INDOORS: burning_ring(a, 700 + number(name))
             if kind == 'storm': a = bolts(a, M['bolt'], (640, 1760)); rainy(a, M['rain'], 900)
         elif n in ('Near', 'Mid', 'Pit', 'Mass') or n[:5] in ('Story', 'OpenG'): a = graded(a, f, 1., n != 'Mid')
         elif n != 'Mote': a = graded(a, g)
@@ -250,9 +256,10 @@ def alight(a, what):
     """Puts burning things into the near row, which keep their light: fireflies, fires on the ground, broad and dull so that nobody takes them for the jets that hurt, or lamps on their stands and on chains"""
     a = a.copy(); W_ = a.shape[1]; r = random.Random(4)
     if what == 'lamps':
-        lamp = piece(painting('temple', 'near'), 650, 400, 795, 866)
-        for i in range(9): t = sized(lamp, None, r.randrange(250, 300)); put(a, t, W_ * (i + .5) / 9 + r.randrange(-60, 60) - t.shape[1] / 2, 1100 - 108 - len(t), True)
-        for i in range(6): put(a, temple.hanging_lamp(r.randrange(330, 520)), W_ * (i + .1) / 6 + r.randrange(-50, 50), 100, True)
+        def dim(t): f = t[..., :3].astype(int); lit = ((f[..., 0] > 225) & (f[..., 1] > 120))[..., None]; o = shade(t, .66, '4c2c5c', .24); o[..., :3] = np.where(lit, t[..., :3], o[..., :3]); return o      # only the flames are bright: golden lions prowl here
+        lamp = dim(piece(painting('temple', 'near'), 650, 400, 795, 866))
+        for i in range(6): t = sized(lamp, None, r.randrange(250, 300)); put(a, t, W_ * (i + .5) / 6 + r.randrange(-60, 60) - t.shape[1] / 2, 1100 - 108 - len(t), True)
+        for i in range(5): put(a, dim(temple.hanging_lamp(r.randrange(330, 520))), W_ * (i + .1) / 5 + r.randrange(-50, 50), 100, True)
         return a
     if what == 'fireflies':
         for _ in range(90):
@@ -299,7 +306,7 @@ def lotus_ring():
 def beside(name):
     base, M = OTHERS[name]
     if base == 'Temple': o = {n: p for n, p in temple.pictures().items() if n[:5] != 'Story'}; o['Near'] = (yard(), (.5, 1))
-    else: o = pictures(base)
+    else: o = {**pictures(base), **(blocks('deep', PLACES[base]) if name in ('SanctumFalls', 'SanctumLast') else {})}      # these two have the slate floor
     o = mooded(M, o); return {**o, **shrines()} if name == 'Courtyard' else o
 
 def pictures(name):
@@ -308,4 +315,4 @@ def pictures(name):
     if base == 'Temple': o = {n: p for n, p in temple.pictures().items() if n[:4] in ('Far', 'Mid', 'Near', 'Pit', 'Mass', 'Mote') or n[:5] in ('Floor', 'Groun', 'Wall1', 'Wall2', 'Wall3', 'Wall4', 'Wall5', 'Ledge', 'Relic')}; P = place(); tint = (150, 118, 80)
     else:
         P = PLACES[base]; F = base.lower(); m = mid(F, P); o = {'Far': (far(F, P, name), (.5, .5)), 'Mid': (m, (.5, 1 + 64 / len(m))), 'Near': (near(F, P), (.5, 1)), 'Mote': (mote(P['mote']), (.5, .5)), **blocks(F, P)}; tint = P['tint'] or tuple(int(v) for v in strips(F)[1][..., :3].mean((0, 1)))
-    o.update(story(name, tint, P)); return mooded(MOODS[name], o) if name in MOODS else o
+    o.update(story(name, tint, P)); return mooded(MOODS[name], o, name) if name in MOODS else o

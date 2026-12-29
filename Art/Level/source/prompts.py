@@ -43,7 +43,7 @@ P = {
   'pale moonlit stone terraces of a tower above the clouds: small stepped shrines, lamp pillars, carved balustrades, clouds drifting between them', 'pale stone paving',
   ('pale stone pillar of lamps with many small flames', 'pale stone shrine with a stepped roof and a blue light inside', 'a stone lantern', 'a carved balustrade piece with a lotus', 'a bronze bell in a stone frame', 'a swirl of white cloud over broken stone'),
   ('pale blue-grey carved stone with a lotus border', 'pale blue-violet stone blocks with carved bands', 'pale stone slab with small hanging bells and wisps of cloud')),
- 'Core': ('the inside of a black eclipse: a burning golden ring in a dark red sky, black floating rocks with pieces of broken temples, a sea of lava along the lower third',
+ 'Core': ('the inside of a black eclipse: a burning golden ring in a dark red sky, black floating rocks with broken South Indian temple towers on them, stepped, in many carved tiers with a barrel roof, no round columns, nothing Greek, a sea of lava along the lower third',
   'black jagged rock with glowing lava cracks and broken dark temple pillars, chains hanging between them, lava falls', 'black basalt with glowing cracks',
   ('broken black stone pillar with glowing red cracks', 'ruined black temple gateway with fire glowing inside', 'an iron brazier with a high flame', 'black spiky rocks with lava cracks', 'a heap of broken black carved stones', 'a thick iron chain rising from a cracked stone'),
   ('black basalt slabs with a glowing red carved border', 'black basalt with glowing lava cracks', 'black stone slab with iron chains and embers below')),
@@ -144,6 +144,7 @@ P = {
   ('column of mossy rock with a waterfall', 'small stone shrine with a blue light in a lotus pool', 'a stone lamp', 'big ferns', 'lotus leaves with white flowers', 'mossy rocks'),
   ('smooth wet teal stone with moss and a lotus border', 'teal rock blocks with moss', 'stone slab with hanging ferns and drops of water')),
 }
+DEEP = ('old dark blue slate with small ferns', 'dark blue slate with thin streams of water', 'a mossy log with hanging roots')      # the other floor of the Sanctums
 COURTYARD = ('neem tree with a wide crown', 'dance stage: open pillared hall with carved steps, a tiled roof and marigold garlands', 'a tulsi stand with a small lamp', 'a mridangam drum on a red cushion', 'brass water pots', 'a wooden swing on ropes')
 LORES = {'lore1': ('a carved stone wall panel in a frame: a dark giant shadow pulls rain clouds from the sky with ropes', 'a carved stone wall panel in a frame: a tower with nine gates one above the other, clouds at its top', 'a carved stone wall panel in a frame: a small dancing woman with long hair climbs a stair towards the sun', 'a wooden rack of palm-leaf manuscripts tied with red thread, a small clay jar beside it'),
  'lore2': ('a great sealed bronze urn on a stone base, bound with chains, blue water glowing through its seams', 'the same great bronze urn cracked and empty, its chains broken', 'a small dark blue storm cloud held down by golden chains between two stone posts, rain falling from it', 'a big net on two wooden poles with small white clouds caught in it'),
@@ -157,7 +158,7 @@ def wanted():
         far, mid, ground, near, _ = P[n]; f = n.lower()
         yield f + '/near', 'near', NEAR % near
         yield f + '/mid', 'mid', MID % (mid, ground)
-        if i % 2 == 0: two = (names + ['Temple'])[i + 1] if i + 1 < len(names) else n; yield 'tiles/' + (n + '_' + two).lower(), 'tiles', TILES % (P[n][4] + P[two][4])
+        if i % 2 == 0: two = names[i + 1] if i + 1 < len(names) else 'Deep'; yield 'tiles/' + (n + '_' + two).lower(), 'tiles', TILES % (P[n][4] + (P[two][4] if two in P else DEEP))
         yield f + '/far', 'far', FAR % far
         if n == 'Jungle':
             for k, v in LORES.items(): yield 'lore/' + k, 'lore', (LORE % v) if len(v) == 4 else (LORE.replace('four', 'two') .replace('; 3 %s; 4 %s', '') % v)
