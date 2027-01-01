@@ -24,7 +24,7 @@ PLACES = {
     'Mine': place(air='5c5a94', behind='34305c', mote='ffb060', haze=.34, roof=True, hang=2, tall=900, big=600, ground=1.2, sky=.6, sun=.66, floor=.95, tint=(104, 100, 128)),
     'Palace': place(air='e8c8a8', behind='6a4a68', mote='ffe08c', sky=.72, sun=.90, floor=.90, ground=.92, hang=2),
     'Spire': place(air='a8b0dc', behind='4a4a84', mote='c8e0ff', haze=.34, sky=.72, sun=.90, floor=.92),
-    'Core': place(air='7c3440', behind='3c1c34', mote='ff9048', haze=.30, ground=1.3, sky=.66, sun=.74, floor=1.1, tint=(96, 78, 92)),
+    'Core': place(air='7c3440', behind='3c1c34', mote='ff9048', haze=.30, ground=1.3, sky=.62, sun=.74, floor=1.1, tint=(96, 78, 92)),
     'Paddy': place(air='a4c4d4', behind='4c6070', mote='f0f0a0', sky=.70, sun=.92, ground=1.1),
     'Harbour': place(air='9cc4dc', behind='4a5c80', mote='e8f8ff', sky=.70, sun=.92, floor=.92),
     'Mangrove': place(air='7ca890', behind='2c4c50', mote='c8f08c', haze=.34, tall=960, ground=1.25, sky=.86, sun=1.05),
