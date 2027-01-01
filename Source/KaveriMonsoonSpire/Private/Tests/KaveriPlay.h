@@ -161,6 +161,15 @@ namespace KaveriPlayTests
 			Wait(0.05f);
 		}
 
+		// For the next game. The one that is closing still writes to its own, so two take turns
+		static void UseEmptySave()
+		{
+			static bool bSecondSlot = false;
+			bSecondSlot = !bSecondSlot;
+			AKaveriGameMode::SaveSlotName = bSecondSlot ? TEXT("KaveriTestB") : TEXT("KaveriTestA");
+			UGameplayStatics::DeleteGameInSlot(AKaveriGameMode::SaveSlotName, 0);
+		}
+
 		// A fresh game with Kaveri standing still at X = 0 on a long flat floor
 		void Start()
 		{
@@ -170,11 +179,7 @@ namespace KaveriPlayTests
 				// The same steps on every machine, as fast as it can run them
 				FApp::SetFixedDeltaTime(FrameTime);
 				FApp::SetUseFixedTimeStep(true);
-				// An empty save. The game that is closing still writes to its own, so two take turns
-				static bool bSecondSlot = false;
-				bSecondSlot = !bSecondSlot;
-				AKaveriGameMode::SaveSlotName = bSecondSlot ? TEXT("KaveriTestB") : TEXT("KaveriTestA");
-				UGameplayStatics::DeleteGameInSlot(AKaveriGameMode::SaveSlotName, 0);
+				UseEmptySave();
 				Self->OldWorld = World();
 				UGameplayStatics::OpenLevel(World(), TEXT("/Engine/Maps/Entry"));
 			});

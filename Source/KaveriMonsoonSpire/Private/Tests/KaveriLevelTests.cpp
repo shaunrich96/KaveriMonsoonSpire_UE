@@ -49,17 +49,30 @@ namespace
 	}
 
 	// Opens the map a fresh copy of the game starts in, and leaves everything as the game set it up
-	void OpenGame(const TSharedRef<FPlay>& P)
+	void OpenGame(const TSharedRef<FPlay>& P, bool bKeepSave = false)
 	{
 		P->ExpectNewMap();
-		P->Do([]()
+		P->Do([bKeepSave]()
 		{
+			if (!bKeepSave)
+			{
+				FPlay::UseEmptySave(); // or it would go on from another test's checkpoint
+			}
 			FApp::SetFixedDeltaTime(KaveriPlayTests::FrameTime);
 			FApp::SetUseFixedTimeStep(true);
 			UGameplayStatics::OpenLevel(FPlay::World(), TEXT("/Engine/Maps/Entry"));
 		});
 		P->UntilNewMap();
 		P->Until(TEXT("she lands on the floor of the level"), 2.0f, []() { return FPlay::OnGround(); });
+	}
+
+	void Defeat(const TSharedRef<FPlay>& P)
+	{
+		P->Do([]()
+		{
+			FPlay::Kaveri()->InvulnTimer = 0.0f;
+			FPlay::Kaveri()->TakeKaveriDamage(100);
+		});
 	}
 
 	void LoadLevel(const TSharedRef<FPlay>& P, int32 Index)
@@ -1075,7 +1088,7 @@ bool FKaveriSimpleBossTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriLevelResetTest, "Kaveri.Play.DeathStartsTheClimbAgain", KaveriPlayTests::Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriLevelResetTest, "Kaveri.Play.DeathBuildsTheLevelAgain", KaveriPlayTests::Flags)
 bool FKaveriLevelResetTest::RunTest(const FString& Parameters)
 {
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
@@ -1096,7 +1109,7 @@ bool FKaveriLevelResetTest::RunTest(const FString& Parameters)
 		}
 	});
 	LoadLevel(P, 3);
-	P->Do([]() { FPlay::Kaveri()->InvulnTimer = 0.0f; FPlay::Kaveri()->TakeKaveriDamage(100); });
+	Defeat(P);
 	P->Wait(1.2f);
 	P->ExpectNewMap();
 	P->Tap(EKeys::SpaceBar);
@@ -1107,6 +1120,95 @@ bool FKaveriLevelResetTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("Everything in it is back"), Contents() == *Before);
 		TestEqual(TEXT("The level is built once"), Count<AExitDoor>(), 1);
 		TestTrue(TEXT("She is at its start"), FPlay::Kaveri()->GetActorLocation().X < 400.0f);
+	});
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriCheckpointTest, "Kaveri.Play.CheckpointsAndLives", KaveriPlayTests::Flags)
+bool FKaveriCheckpointTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	const auto Expect = [this, P](const TCHAR* When, int32 Level, int32 Lives, int32 Raindrops)
+	{
+		P->Do([this, When = FString(When), Level, Lives, Raindrops]()
+		{
+			TestEqual(When + TEXT(": the level, from 0"), FPlay::Game()->CurrentLevelIndex, Level);
+			TestEqual(When + TEXT(": lives"), FPlay::Game()->Lives, Lives);
+			TestEqual(When + TEXT(": raindrops"), FPlay::Game()->Raindrops, Raindrops);
+			TestTrue(When + TEXT(": she keeps her skills"), FPlay::Game()->IsSkillOwned(TEXT("blade")));
+			TestTrue(When + TEXT(": she can play"), FPlay::Game()->CurrentGameState == EGameState::Playing && !FPlay::Kaveri()->IsDead());
+		});
+	};
+	const auto PressAfterDefeat = [P](const FKey& Key)
+	{
+		P->Wait(1.2f);
+		P->ExpectNewMap();
+		P->Tap(Key);
+		P->UntilNewMap();
+	};
+	P->Start(); // an empty save
+	P->OwnSkill(TEXT("blade"));
+	OpenGame(P, true);
+
+	// Winning level 10 is enough, even if the player quits on the level clear screen
+	LoadLevel(P, 8);
+	P->Do([this]()
+	{
+		FPlay::Game()->SetBossAlive(false);
+		FPlay::Game()->CompleteLevel();
+		TestEqual(TEXT("Level 10 is no checkpoint"), FPlay::Game()->CheckpointLevel, 0);
+	});
+	LoadLevel(P, 9);
+	P->Do([this]()
+	{
+		FPlay::Game()->SetBossAlive(false);
+		FPlay::Game()->CompleteLevel();
+		TestEqual(TEXT("Level 11 is a checkpoint"), FPlay::Game()->CheckpointLevel, 10);
+	});
+	OpenGame(P, true);
+	Expect(TEXT("Back after quitting"), 10, 3, 0);
+
+	// A death further on leads back to it
+	LoadLevel(P, 17);
+	P->Do([]() { FPlay::Game()->Raindrops = 12; });
+	Defeat(P);
+	PressAfterDefeat(EKeys::SpaceBar);
+	Expect(TEXT("After the first death"), 10, 2, 0);
+
+	// So does the door of the courtyard
+	P->Do([]() { FPlay::Game()->Raindrops = 5; });
+	Defeat(P);
+	PressAfterDefeat(EKeys::T);
+	P->Until(TEXT("she stands in the courtyard"), 2.0f, []() { return FPlay::Game()->Place == EClimbPlace::Courtyard && FPlay::OnGround(); });
+	P->Press(EKeys::D);
+	P->Until(TEXT("she walks through the door"), 20.0f, []() { return FPlay::Game()->Place == EClimbPlace::Level; });
+	P->Release(EKeys::D);
+	P->Wait(0.3f);
+	Expect(TEXT("After the second death"), 10, 1, 0);
+
+	// The last life. Quitting instead of pressing a key changes nothing
+	LoadLevel(P, 23);
+	P->Do([this]() { TestEqual(TEXT("Level 21 is the next checkpoint"), FPlay::Game()->CheckpointLevel, 20); });
+	Defeat(P);
+	P->Do([this]() { TestEqual(TEXT("No life is left"), FPlay::Game()->Lives, 0); });
+	OpenGame(P, true);
+	Expect(TEXT("After the last death"), 0, 3, 0);
+
+	LoadLevel(P, 30);
+	P->Do([]() { FPlay::Game()->Lives = 1; });
+	Defeat(P);
+	PressAfterDefeat(EKeys::SpaceBar);
+	Expect(TEXT("The last death, with a key"), 0, 3, 0);
+
+	// Winning the game ends the climb too
+	LoadLevel(P, 49);
+	P->Do([this]()
+	{
+		TestEqual(TEXT("Level 41 is the last checkpoint"), FPlay::Game()->CheckpointLevel, 40);
+		FPlay::Game()->SetBossAlive(false);
+		FPlay::Game()->CompleteLevel();
+		TestFalse(TEXT("After a victory the next climb is a new one"), FPlay::Game()->IsClimbUnderway());
 	});
 	P->Finish();
 	return true;
@@ -1169,11 +1271,13 @@ bool FKaveriCourtyardTest::RunTest(const FString& Parameters)
 	};
 	P->Start(); // an empty save
 
-	// After a defeat, the skill tree key takes her home instead
+	// After the last defeat, the skill tree key takes her home instead
 	P->Do([this]()
 	{
 		FPlay::Game()->PurchaseSkill(TEXT("blade"), 0);
 		FPlay::Game()->MaxLevelUnlocked = 16; // past the gates of levels 10 and 15
+		FPlay::Game()->Lives = 1;
+		FPlay::Game()->Raindrops = 5;
 		FPlay::Kaveri()->TakeKaveriDamage(100);
 	});
 	P->Tap(EKeys::T);

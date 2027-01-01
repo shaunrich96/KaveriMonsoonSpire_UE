@@ -763,7 +763,7 @@ void AKaveriCharacter::OnJumpPressed()
 {
 	if (bIsDead)
 	{
-		// On the game over screen, jump starts a new climb
+		// On the game over screen, jump takes her back to her checkpoint, or to level 1 after the last life
 		if (AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode()))
 		{
 			GM->RetryLevel();

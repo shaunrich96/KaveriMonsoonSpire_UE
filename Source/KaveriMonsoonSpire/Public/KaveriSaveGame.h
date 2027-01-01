@@ -52,6 +52,13 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int32 MaxLevelUnlocked = 1;
 
+	// The climb she is on: the level to go back to, counted from 0, and the lives left. No lives means a new climb with all of them
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int32 CheckpointLevel = 0;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int32 Lives = 0;
+
 	// The first climb starts with the story, later ones don't
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool bStorySeen = false;
