@@ -1019,6 +1019,13 @@ bool FKaveriPropsTest::RunTest(const FString& Parameters)
 	constexpr float OnFloor = -38.0f; // a tile is lower than the middle of her body
 	P->Start();
 
+	P->Do([]()
+	{
+		for (TActorIterator<APowerUp> It(FPlay::World()); It; ++It)
+		{
+			It->Destroy(); // the level's own, far below
+		}
+	});
 	P->Do([Prop]() { *Prop = SpawnBeside<ABreakableWall>(110.0f, OnFloor); });
 	P->Tap(EKeys::Z);
 	P->Until(TEXT("the blade breaks a breakable wall"), 1.5f, [Prop]() { return !Prop->IsValid(); });

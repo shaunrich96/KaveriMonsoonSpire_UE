@@ -22,6 +22,8 @@ A block is 100 x 100 units, and a pixel of a picture is one unit. Each of the fi
 | Mote | The speck that drifts through the air: rain, petals, dust, sparks |
 | Spring, SpringOpen, RainBowl, RainBowlEmpty | The hidden lotus and the bowl of a Sanctum. Only on the temple's sheet |
 | GateLamp, GateLampLit, DanceStone | Only on the courtyard's sheet |
+| PillarTop, PillarMid1, PillarFoot, Post..., TrunkMid1-4, Rope | What holds the platforms up. Each place takes the kind that suits it, in the colour of its own stone: see `Looks` in `LevelSupports.cpp`. Only on the temple's sheet |
+| Swing, Bell, Gate, Lamp | A swinging platform, a bell, the gate the bells open, and a hanging lamp. Only on the temple's sheet |
 | BreakableWall, Pot, Chest, Door | Only on the temple's sheet; every place uses them. The places with one of the nine gates have a Door of their own, the sealed gate |
 
 Blade, Chain, Crusher, Jet, Flame, Raft and Crumble are only on the temple's sheet too. A picture that a sheet lacks is taken from the temple.
@@ -38,6 +40,7 @@ Every place is cut from paintings, so that it matches Kaveri's detail and colour
 | `near.jpg` | Six separate things in a row: the tallest first (a pillar, a tree), then the greatest (a shrine, a house), then four small ones |
 | `mid.jpg` | One strip for the middle row. Few places have it: without it the row is built from `near.jpg` (`made_up`) |
 | `../tiles/<place>_<place>.jpg` | Six strips: walkway, wall and platform of two places |
+| `supports.jpg` | Only the temple has it: pillar, post, trunk, rope, swing, bell, gate and lamp |
 | `../lore/*.jpg` | The pieces of the story and the sealed gate, which every place uses in the colour of its own stone |
 
 | File in `source/` | What is in it |
