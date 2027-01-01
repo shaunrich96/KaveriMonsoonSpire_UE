@@ -215,12 +215,7 @@ void AKaveriHUD::DrawHUD()
 	switch (GM->CurrentGameState)
 	{
 	case EGameState::GameOver:
-		// Darkens slowly, so her defeat animation (3 seconds) can be seen
-		DrawScreen(TEXT("GAME OVER"), TEXT("Press jump to climb again from level 1"), GM->CanRetry(), FMath::Clamp(GM->GetGameOverSeconds() / 3.0f, 0.0f, 1.0f));
-		if (GM->CanRetry())
-		{
-			DrawLetters(TEXT("T or Y / Triangle to wake in the temple courtyard"), KaveriUIArt::Cream, GetScreenWidth() * 0.5f, 292.0f, 2.0f, 0.5f);
-		}
+		DrawDefeat(*GM);
 		break;
 	case EGameState::LevelEnd:
 		DrawScreen(TEXT("LEVEL CLEAR"), GM->HasFoundSanctum() ? TEXT("Press jump to follow the sound of rain") : TEXT("Press jump to continue"), GM->CanContinue());
@@ -265,6 +260,7 @@ void AKaveriHUD::DrawStatus(const AKaveriGameMode& GM)
 		DrawWeapons(*Kaveri);
 	}
 	DrawRaindrops(GM);
+	DrawLives(GM);
 	DrawPowerUps(*Kaveri);
 
 	const FString Level = GM.Place == EClimbPlace::Level
@@ -407,6 +403,36 @@ void AKaveriHUD::DrawRaindrops(const AKaveriGameMode& GM)
 	if (Since < 1.0f)
 	{
 		DrawLetters(FString::Printf(TEXT("+%d"), RaindropsGained), FLinearColor(1.0f, 1.0f, 1.0f, FMath::Min(1.0f, 3.0f * (1.0f - Since))), 72.0f + MeasureLetters(Count, 2.0f), 118.0f - 10.0f * Since, 2.0f);
+	}
+}
+
+void AKaveriHUD::DrawLives(const AKaveriGameMode& GM)
+{
+	// The one just lost blinks before it goes dark
+	const bool bBlink = GM.CurrentGameState == EGameState::GameOver && GM.GetGameOverSeconds() < 2.0f && FMath::Fmod(GM.GetGameOverSeconds(), 0.3f) < 0.15f;
+	for (int32 i = 0; i < GM.StartingLives; ++i)
+	{
+		const bool bLeft = i < GM.Lives || (bBlink && i == GM.Lives);
+		DrawPiece(TEXT("Portrait"), 16.0f + i * 40.0f, 152.0f, 36.0f, 36.0f, bLeft ? FLinearColor::White : FLinearColor(0.08f, 0.08f, 0.08f, 0.9f), bLeft ? KaveriUIArt::Gold : KaveriUIArt::Night);
+	}
+}
+
+void AKaveriHUD::DrawDefeat(const AKaveriGameMode& GM)
+{
+	// Darkens slowly, so her defeat animation (3 seconds) can be seen
+	const float Darkness = FMath::Clamp(GM.GetGameOverSeconds() / 3.0f, 0.0f, 1.0f);
+	if (GM.Lives > 0)
+	{
+		DrawScreen(GM.Lives == 1 ? FString(TEXT("1 LIFE LEFT")) : FString::Printf(TEXT("%d LIVES LEFT"), GM.Lives),
+			FString::Printf(TEXT("Press jump to go back to level %d"), GM.CheckpointLevel + 1), GM.CanRetry(), Darkness);
+	}
+	else
+	{
+		DrawScreen(TEXT("GAME OVER"), TEXT("Press jump to start anew from level 1"), GM.CanRetry(), Darkness);
+	}
+	if (GM.CanRetry())
+	{
+		DrawLetters(TEXT("T or Y / Triangle to wake in the temple courtyard"), KaveriUIArt::Cream, GetScreenWidth() * 0.5f, 292.0f, 2.0f, 0.5f);
 	}
 }
 
