@@ -25,6 +25,9 @@ namespace PlaceholderShape
 	// Pictures set by hand are left as they are
 	UPaperSprite* InRegion(const TSoftObjectPtr<UPaperSprite>& TemplePicture, FName Region);
 
+	// Whether that region has this picture itself, instead of borrowing the temple's
+	bool IsDrawnFor(const TSoftObjectPtr<UPaperSprite>& TemplePicture, FName Region);
+
 	// Draws a sprite's half-transparent pixels as such. Otherwise each pixel is either solid or missing
 	void MakeSeeThrough(UMeshComponent* Sprite);
 }

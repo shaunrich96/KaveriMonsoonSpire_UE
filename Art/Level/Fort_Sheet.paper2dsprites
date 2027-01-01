@@ -26,33 +26,33 @@
   },
   "Fort_Mid": {
    "frame": {
-    "x": 2406,
+    "x": 2944,
     "y": 1110,
-    "w": 1584,
-    "h": 624
+    "w": 1188,
+    "h": 446
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 1584,
-    "h": 624
+    "w": 1188,
+    "h": 446
    },
    "sourceSize": {
-    "w": 1584,
-    "h": 624
+    "w": 1188,
+    "h": 446
    },
    "pivot": {
     "x": 0.5,
-    "y": 1.1025641025641026
+    "y": 1.1434977578475336
    }
   },
   "Fort_Near": {
    "frame": {
     "x": 2406,
     "y": 2,
-    "w": 3300,
+    "w": 2448,
     "h": 1100
    },
    "rotated": false,
@@ -60,16 +60,664 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 3300,
+    "w": 2448,
     "h": 1100
    },
    "sourceSize": {
-    "w": 3300,
+    "w": 2448,
     "h": 1100
    },
    "pivot": {
     "x": 0.5,
     "y": 1
+   }
+  },
+  "Fort_Mote": {
+   "frame": {
+    "x": 2510,
+    "y": 2162,
+    "w": 8,
+    "h": 8
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 8,
+    "h": 8
+   },
+   "sourceSize": {
+    "w": 8,
+    "h": 8
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Fort_Floor1": {
+   "frame": {
+    "x": 3364,
+    "y": 1758,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Fort_Ground1": {
+   "frame": {
+    "x": 4400,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Fort_Wall1": {
+   "frame": {
+    "x": 4404,
+    "y": 1758,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Fort_Ledge1": {
+   "frame": {
+    "x": 3468,
+    "y": 1758,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Fort_Relic1": {
+   "frame": {
+    "x": 4504,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Fort_Floor2": {
+   "frame": {
+    "x": 3572,
+    "y": 1758,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Fort_Ground2": {
+   "frame": {
+    "x": 4608,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Fort_Wall2": {
+   "frame": {
+    "x": 4508,
+    "y": 1758,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Fort_Ledge2": {
+   "frame": {
+    "x": 3676,
+    "y": 1758,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Fort_Relic2": {
+   "frame": {
+    "x": 4712,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Fort_Floor3": {
+   "frame": {
+    "x": 3780,
+    "y": 1758,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Fort_Ground3": {
+   "frame": {
+    "x": 2406,
+    "y": 1758,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Fort_Wall3": {
+   "frame": {
+    "x": 4612,
+    "y": 1758,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Fort_Ledge3": {
+   "frame": {
+    "x": 3884,
+    "y": 1758,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Fort_Relic3": {
+   "frame": {
+    "x": 2510,
+    "y": 1758,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Fort_Floor4": {
+   "frame": {
+    "x": 3988,
+    "y": 1758,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Fort_Ground4": {
+   "frame": {
+    "x": 2614,
+    "y": 1758,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Fort_Wall4": {
+   "frame": {
+    "x": 4716,
+    "y": 1758,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Fort_Ledge4": {
+   "frame": {
+    "x": 4092,
+    "y": 1758,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Fort_Relic4": {
+   "frame": {
+    "x": 2718,
+    "y": 1758,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Fort_Floor5": {
+   "frame": {
+    "x": 4196,
+    "y": 1758,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Fort_Ground5": {
+   "frame": {
+    "x": 2822,
+    "y": 1758,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Fort_Wall5": {
+   "frame": {
+    "x": 2406,
+    "y": 2162,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Fort_Ledge5": {
+   "frame": {
+    "x": 4300,
+    "y": 1758,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Fort_Relic5": {
+   "frame": {
+    "x": 2926,
+    "y": 1758,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Fort_Pit": {
+   "frame": {
+    "x": 2840,
+    "y": 1110,
+    "w": 100,
+    "h": 624
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 624
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 624
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.03205128205128205
    }
   },
   "Fort_Mass": {
@@ -96,672 +744,24 @@
     "y": 0.5
    }
   },
-  "Fort_Pit": {
-   "frame": {
-    "x": 3994,
-    "y": 1110,
-    "w": 100,
-    "h": 624
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 624
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 624
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.03205128205128205
-   }
-  },
-  "Fort_Spikes": {
-   "frame": {
-    "x": 4130,
-    "y": 1738,
-    "w": 100,
-    "h": 112
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 112
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 112
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 1
-   }
-  },
-  "Fort_Crusher": {
-   "frame": {
-    "x": 3454,
-    "y": 1738,
-    "w": 152,
-    "h": 132
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 152,
-    "h": 132
-   },
-   "sourceSize": {
-    "w": 152,
-    "h": 132
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Fort_Blade": {
-   "frame": {
-    "x": 3298,
-    "y": 1738,
-    "w": 152,
-    "h": 152
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 152,
-    "h": 152
-   },
-   "sourceSize": {
-    "w": 152,
-    "h": 152
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Fort_Chain": {
-   "frame": {
-    "x": 4854,
-    "y": 1738,
-    "w": 16,
-    "h": 48
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 16,
-    "h": 48
-   },
-   "sourceSize": {
-    "w": 16,
-    "h": 48
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "Fort_Jet": {
-   "frame": {
-    "x": 4874,
-    "y": 1738,
-    "w": 84,
-    "h": 48
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 48
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 48
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 1
-   }
-  },
-  "Fort_Raft": {
-   "frame": {
-    "x": 4546,
-    "y": 1738,
-    "w": 200,
-    "h": 88
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 200,
-    "h": 88
-   },
-   "sourceSize": {
-    "w": 200,
-    "h": 88
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.11363636363636363
-   }
-  },
-  "Fort_Crumble": {
-   "frame": {
-    "x": 4750,
-    "y": 1738,
-    "w": 100,
-    "h": 68
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 68
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 68
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.14705882352941177
-   }
-  },
-  "Fort_Mote": {
-   "frame": {
-    "x": 4962,
-    "y": 1738,
-    "w": 12,
-    "h": 12
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 12,
-    "h": 12
-   },
-   "sourceSize": {
-    "w": 12,
-    "h": 12
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Fort_Floor1": {
-   "frame": {
-    "x": 3610,
-    "y": 1738,
-    "w": 100,
-    "h": 120
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 120
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 120
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5833333333333334
-   }
-  },
-  "Fort_Ground1": {
-   "frame": {
-    "x": 4970,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "Fort_Relic1": {
-   "frame": {
-    "x": 5074,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "Fort_Wall1": {
-   "frame": {
-    "x": 4234,
-    "y": 1738,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Fort_Floor2": {
-   "frame": {
-    "x": 3714,
-    "y": 1738,
-    "w": 100,
-    "h": 120
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 120
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 120
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5833333333333334
-   }
-  },
-  "Fort_Ground2": {
-   "frame": {
-    "x": 5178,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "Fort_Relic2": {
-   "frame": {
-    "x": 5282,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "Fort_Wall2": {
-   "frame": {
-    "x": 4338,
-    "y": 1738,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Fort_Floor3": {
-   "frame": {
-    "x": 3818,
-    "y": 1738,
-    "w": 100,
-    "h": 120
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 120
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 120
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5833333333333334
-   }
-  },
-  "Fort_Ground3": {
-   "frame": {
-    "x": 5386,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "Fort_Relic3": {
-   "frame": {
-    "x": 5490,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "Fort_Wall3": {
-   "frame": {
-    "x": 4442,
-    "y": 1738,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Fort_Ledge1": {
-   "frame": {
-    "x": 3922,
-    "y": 1738,
-    "w": 100,
-    "h": 120
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 120
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 120
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5833333333333334
-   }
-  },
-  "Fort_Ledge2": {
-   "frame": {
-    "x": 4026,
-    "y": 1738,
-    "w": 100,
-    "h": 120
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 120
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 120
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5833333333333334
-   }
-  },
-  "Fort_Flame1": {
-   "frame": {
-    "x": 2946,
-    "y": 1738,
-    "w": 84,
-    "h": 272
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 272
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 272
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 1
-   }
-  },
-  "Fort_Flame2": {
-   "frame": {
-    "x": 3034,
-    "y": 1738,
-    "w": 84,
-    "h": 272
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 272
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 272
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 1
-   }
-  },
-  "Fort_Flame3": {
-   "frame": {
-    "x": 3122,
-    "y": 1738,
-    "w": 84,
-    "h": 272
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 272
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 272
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 1
-   }
-  },
-  "Fort_Flame4": {
-   "frame": {
-    "x": 3210,
-    "y": 1738,
-    "w": 84,
-    "h": 272
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 272
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 272
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 1
-   }
-  },
   "Fort_Story1": {
    "frame": {
-    "x": 4542,
-    "y": 1110,
-    "w": 424,
-    "h": 456
+    "x": 3030,
+    "y": 1758,
+    "w": 330,
+    "h": 238
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 424,
-    "h": 456
+    "w": 330,
+    "h": 238
    },
    "sourceSize": {
-    "w": 424,
-    "h": 456
+    "w": 330,
+    "h": 238
    },
    "pivot": {
     "x": 0.5,
@@ -770,22 +770,22 @@
   },
   "Fort_Story2": {
    "frame": {
-    "x": 4098,
+    "x": 4136,
     "y": 1110,
-    "w": 440,
-    "h": 512
+    "w": 260,
+    "h": 409
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 440,
-    "h": 512
+    "w": 260,
+    "h": 409
    },
    "sourceSize": {
-    "w": 440,
-    "h": 512
+    "w": 260,
+    "h": 409
    },
    "pivot": {
     "x": 0.5,
@@ -795,21 +795,21 @@
   "Fort_Story3": {
    "frame": {
     "x": 2406,
-    "y": 1738,
-    "w": 536,
-    "h": 400
+    "y": 1110,
+    "w": 430,
+    "h": 644
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 536,
-    "h": 400
+    "w": 430,
+    "h": 644
    },
    "sourceSize": {
-    "w": 536,
-    "h": 400
+    "w": 430,
+    "h": 644
    },
    "pivot": {
     "x": 0.5,
@@ -822,10 +822,11 @@
   "image": "Fort_Sheet.png",
   "format": "RGBA8888",
   "size": {
-   "w": 5712,
-   "h": 2160
+   "w": 4860,
+   "h": 2264
   },
   "scale": "1",
-  "target": "paper2d"
+  "target": "paper2d",
+  "tight": true
  }
 }

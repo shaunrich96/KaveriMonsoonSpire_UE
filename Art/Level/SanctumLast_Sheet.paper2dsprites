@@ -26,33 +26,33 @@
   },
   "SanctumLast_Mid": {
    "frame": {
-    "x": 2406,
+    "x": 2510,
     "y": 1110,
-    "w": 1584,
-    "h": 624
+    "w": 1188,
+    "h": 446
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 1584,
-    "h": 624
+    "w": 1188,
+    "h": 446
    },
    "sourceSize": {
-    "w": 1584,
-    "h": 624
+    "w": 1188,
+    "h": 446
    },
    "pivot": {
     "x": 0.5,
-    "y": 1.1025641025641026
+    "y": 1.1434977578475336
    }
   },
   "SanctumLast_Near": {
    "frame": {
     "x": 2406,
     "y": 2,
-    "w": 3300,
+    "w": 2448,
     "h": 1100
    },
    "rotated": false,
@@ -60,252 +60,36 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 3300,
+    "w": 2448,
     "h": 1100
    },
    "sourceSize": {
-    "w": 3300,
+    "w": 2448,
     "h": 1100
    },
    "pivot": {
     "x": 0.5,
     "y": 1
-   }
-  },
-  "SanctumLast_Mass": {
-   "frame": {
-    "x": 2,
-    "y": 1406,
-    "w": 800,
-    "h": 752
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 800,
-    "h": 752
-   },
-   "sourceSize": {
-    "w": 800,
-    "h": 752
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "SanctumLast_Pit": {
-   "frame": {
-    "x": 3994,
-    "y": 1110,
-    "w": 100,
-    "h": 624
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 624
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 624
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.03205128205128205
-   }
-  },
-  "SanctumLast_Spikes": {
-   "frame": {
-    "x": 2614,
-    "y": 1738,
-    "w": 100,
-    "h": 112
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 112
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 112
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 1
-   }
-  },
-  "SanctumLast_Crusher": {
-   "frame": {
-    "x": 5230,
-    "y": 1110,
-    "w": 152,
-    "h": 132
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 152,
-    "h": 132
-   },
-   "sourceSize": {
-    "w": 152,
-    "h": 132
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "SanctumLast_Blade": {
-   "frame": {
-    "x": 5074,
-    "y": 1110,
-    "w": 152,
-    "h": 152
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 152,
-    "h": 152
-   },
-   "sourceSize": {
-    "w": 152,
-    "h": 152
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "SanctumLast_Chain": {
-   "frame": {
-    "x": 3338,
-    "y": 1738,
-    "w": 16,
-    "h": 48
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 16,
-    "h": 48
-   },
-   "sourceSize": {
-    "w": 16,
-    "h": 48
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "SanctumLast_Jet": {
-   "frame": {
-    "x": 3358,
-    "y": 1738,
-    "w": 84,
-    "h": 48
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 84,
-    "h": 48
-   },
-   "sourceSize": {
-    "w": 84,
-    "h": 48
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 1
-   }
-  },
-  "SanctumLast_Raft": {
-   "frame": {
-    "x": 3030,
-    "y": 1738,
-    "w": 200,
-    "h": 88
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 200,
-    "h": 88
-   },
-   "sourceSize": {
-    "w": 200,
-    "h": 88
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.11363636363636363
-   }
-  },
-  "SanctumLast_Crumble": {
-   "frame": {
-    "x": 3234,
-    "y": 1738,
-    "w": 100,
-    "h": 68
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 68
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 68
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.14705882352941177
    }
   },
   "SanctumLast_Mote": {
    "frame": {
-    "x": 3446,
+    "x": 3862,
     "y": 1738,
-    "w": 12,
-    "h": 36
+    "w": 8,
+    "h": 8
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 12,
-    "h": 36
+    "w": 8,
+    "h": 8
    },
    "sourceSize": {
-    "w": 12,
-    "h": 36
+    "w": 8,
+    "h": 8
    },
    "pivot": {
     "x": 0.5,
@@ -314,7 +98,7 @@
   },
   "SanctumLast_Floor1": {
    "frame": {
-    "x": 5386,
+    "x": 4742,
     "y": 1110,
     "w": 100,
     "h": 120
@@ -338,31 +122,7 @@
   },
   "SanctumLast_Ground1": {
    "frame": {
-    "x": 4098,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "SanctumLast_Relic1": {
-   "frame": {
-    "x": 4202,
+    "x": 3702,
     "y": 1110,
     "w": 100,
     "h": 400
@@ -386,199 +146,7 @@
   },
   "SanctumLast_Wall1": {
    "frame": {
-    "x": 2718,
-    "y": 1738,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "SanctumLast_Floor2": {
-   "frame": {
-    "x": 5490,
-    "y": 1110,
-    "w": 100,
-    "h": 120
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 120
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 120
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5833333333333334
-   }
-  },
-  "SanctumLast_Ground2": {
-   "frame": {
-    "x": 4306,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "SanctumLast_Relic2": {
-   "frame": {
-    "x": 4410,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "SanctumLast_Wall2": {
-   "frame": {
-    "x": 2822,
-    "y": 1738,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "SanctumLast_Floor3": {
-   "frame": {
-    "x": 5594,
-    "y": 1110,
-    "w": 100,
-    "h": 120
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 120
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 120
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5833333333333334
-   }
-  },
-  "SanctumLast_Ground3": {
-   "frame": {
-    "x": 4514,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "SanctumLast_Relic3": {
-   "frame": {
-    "x": 4618,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "SanctumLast_Wall3": {
-   "frame": {
-    "x": 2926,
+    "x": 3342,
     "y": 1738,
     "w": 100,
     "h": 100
@@ -624,7 +192,31 @@
     "y": 0.5833333333333334
    }
   },
-  "SanctumLast_Ledge2": {
+  "SanctumLast_Relic1": {
+   "frame": {
+    "x": 3806,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "SanctumLast_Floor2": {
    "frame": {
     "x": 2510,
     "y": 1738,
@@ -648,100 +240,508 @@
     "y": 0.5833333333333334
    }
   },
-  "SanctumLast_Flame1": {
+  "SanctumLast_Ground2": {
    "frame": {
-    "x": 4722,
+    "x": 3910,
     "y": 1110,
-    "w": 84,
-    "h": 272
+    "w": 100,
+    "h": 400
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
-    "h": 272
+    "w": 100,
+    "h": 400
    },
    "sourceSize": {
-    "w": 84,
-    "h": 272
+    "w": 100,
+    "h": 400
    },
    "pivot": {
     "x": 0.5,
-    "y": 1
+    "y": 0
    }
   },
-  "SanctumLast_Flame2": {
+  "SanctumLast_Wall2": {
    "frame": {
-    "x": 4810,
-    "y": 1110,
-    "w": 84,
-    "h": 272
+    "x": 3446,
+    "y": 1738,
+    "w": 100,
+    "h": 100
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
-    "h": 272
+    "w": 100,
+    "h": 100
    },
    "sourceSize": {
-    "w": 84,
-    "h": 272
+    "w": 100,
+    "h": 100
    },
    "pivot": {
     "x": 0.5,
-    "y": 1
+    "y": 0.5
    }
   },
-  "SanctumLast_Flame3": {
+  "SanctumLast_Ledge2": {
    "frame": {
-    "x": 4898,
-    "y": 1110,
-    "w": 84,
-    "h": 272
+    "x": 2614,
+    "y": 1738,
+    "w": 100,
+    "h": 120
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
-    "h": 272
+    "w": 100,
+    "h": 120
    },
    "sourceSize": {
-    "w": 84,
-    "h": 272
+    "w": 100,
+    "h": 120
    },
    "pivot": {
     "x": 0.5,
-    "y": 1
+    "y": 0.5833333333333334
    }
   },
-  "SanctumLast_Flame4": {
+  "SanctumLast_Relic2": {
    "frame": {
-    "x": 4986,
+    "x": 4014,
     "y": 1110,
-    "w": 84,
-    "h": 272
+    "w": 100,
+    "h": 400
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
-    "h": 272
+    "w": 100,
+    "h": 400
    },
    "sourceSize": {
-    "w": 84,
-    "h": 272
+    "w": 100,
+    "h": 400
    },
    "pivot": {
     "x": 0.5,
-    "y": 1
+    "y": 0
+   }
+  },
+  "SanctumLast_Floor3": {
+   "frame": {
+    "x": 2718,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "SanctumLast_Ground3": {
+   "frame": {
+    "x": 4118,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "SanctumLast_Wall3": {
+   "frame": {
+    "x": 3550,
+    "y": 1738,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "SanctumLast_Ledge3": {
+   "frame": {
+    "x": 2822,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "SanctumLast_Relic3": {
+   "frame": {
+    "x": 4222,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "SanctumLast_Floor4": {
+   "frame": {
+    "x": 2926,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "SanctumLast_Ground4": {
+   "frame": {
+    "x": 4326,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "SanctumLast_Wall4": {
+   "frame": {
+    "x": 3654,
+    "y": 1738,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "SanctumLast_Ledge4": {
+   "frame": {
+    "x": 3030,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "SanctumLast_Relic4": {
+   "frame": {
+    "x": 4430,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "SanctumLast_Floor5": {
+   "frame": {
+    "x": 3134,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "SanctumLast_Ground5": {
+   "frame": {
+    "x": 4534,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "SanctumLast_Wall5": {
+   "frame": {
+    "x": 3758,
+    "y": 1738,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "SanctumLast_Ledge5": {
+   "frame": {
+    "x": 3238,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "SanctumLast_Relic5": {
+   "frame": {
+    "x": 4638,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "SanctumLast_Pit": {
+   "frame": {
+    "x": 2406,
+    "y": 1110,
+    "w": 100,
+    "h": 624
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 624
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 624
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.03205128205128205
+   }
+  },
+  "SanctumLast_Mass": {
+   "frame": {
+    "x": 2,
+    "y": 1406,
+    "w": 800,
+    "h": 752
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 800,
+    "h": 752
+   },
+   "sourceSize": {
+    "w": 800,
+    "h": 752
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
    }
   }
  },
@@ -750,10 +750,11 @@
   "image": "SanctumLast_Sheet.png",
   "format": "RGBA8888",
   "size": {
-   "w": 5712,
+   "w": 4860,
    "h": 2160
   },
   "scale": "1",
-  "target": "paper2d"
+  "target": "paper2d",
+  "tight": true
  }
 }

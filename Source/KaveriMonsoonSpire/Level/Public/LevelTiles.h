@@ -30,7 +30,7 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tile")
 	UPaperSpriteComponent* Picture;
 
-	// One is picked by where the block stands, so neighbours differ. The plain shape stays if none is imported
+	// One is picked by where the block stands: in order along the floor in a painted place, mixed in the others. The plain shape stays if none is imported
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tile")
 	TArray<TSoftObjectPtr<UPaperSprite>> Pictures;
 
