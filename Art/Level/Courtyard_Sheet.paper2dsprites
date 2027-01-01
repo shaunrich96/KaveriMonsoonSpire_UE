@@ -26,33 +26,33 @@
   },
   "Courtyard_Mid": {
    "frame": {
-    "x": 2406,
+    "x": 2510,
     "y": 1110,
-    "w": 1584,
-    "h": 624
+    "w": 1215,
+    "h": 437
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 1584,
-    "h": 624
+    "w": 1215,
+    "h": 437
    },
    "sourceSize": {
-    "w": 1584,
-    "h": 624
+    "w": 1215,
+    "h": 437
    },
    "pivot": {
     "x": 0.5,
-    "y": 1.1025641025641026
+    "y": 1.1464530892448512
    }
   },
   "Courtyard_Near": {
    "frame": {
     "x": 2406,
     "y": 2,
-    "w": 3300,
+    "w": 3384,
     "h": 1100
    },
    "rotated": false,
@@ -60,16 +60,664 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 3300,
+    "w": 3384,
     "h": 1100
    },
    "sourceSize": {
-    "w": 3300,
+    "w": 3384,
     "h": 1100
    },
    "pivot": {
     "x": 0.5,
     "y": 1
+   }
+  },
+  "Courtyard_Mote": {
+   "frame": {
+    "x": 5622,
+    "y": 1738,
+    "w": 8,
+    "h": 8
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 8,
+    "h": 8
+   },
+   "sourceSize": {
+    "w": 8,
+    "h": 8
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Courtyard_Floor1": {
+   "frame": {
+    "x": 3012,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Courtyard_Ground1": {
+   "frame": {
+    "x": 3729,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Courtyard_Wall1": {
+   "frame": {
+    "x": 4156,
+    "y": 1738,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Courtyard_Ledge1": {
+   "frame": {
+    "x": 3116,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Courtyard_Relic1": {
+   "frame": {
+    "x": 3833,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Courtyard_Floor2": {
+   "frame": {
+    "x": 3220,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Courtyard_Ground2": {
+   "frame": {
+    "x": 3937,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Courtyard_Wall2": {
+   "frame": {
+    "x": 4260,
+    "y": 1738,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Courtyard_Ledge2": {
+   "frame": {
+    "x": 3324,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Courtyard_Relic2": {
+   "frame": {
+    "x": 4041,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Courtyard_Floor3": {
+   "frame": {
+    "x": 3428,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Courtyard_Ground3": {
+   "frame": {
+    "x": 4145,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Courtyard_Wall3": {
+   "frame": {
+    "x": 4364,
+    "y": 1738,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Courtyard_Ledge3": {
+   "frame": {
+    "x": 3532,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Courtyard_Relic3": {
+   "frame": {
+    "x": 4249,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Courtyard_Floor4": {
+   "frame": {
+    "x": 3636,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Courtyard_Ground4": {
+   "frame": {
+    "x": 4353,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Courtyard_Wall4": {
+   "frame": {
+    "x": 4468,
+    "y": 1738,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Courtyard_Ledge4": {
+   "frame": {
+    "x": 3740,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Courtyard_Relic4": {
+   "frame": {
+    "x": 4457,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Courtyard_Floor5": {
+   "frame": {
+    "x": 3844,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Courtyard_Ground5": {
+   "frame": {
+    "x": 4561,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Courtyard_Wall5": {
+   "frame": {
+    "x": 4572,
+    "y": 1738,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Courtyard_Ledge5": {
+   "frame": {
+    "x": 3948,
+    "y": 1738,
+    "w": 100,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5833333333333334
+   }
+  },
+  "Courtyard_Relic5": {
+   "frame": {
+    "x": 4665,
+    "y": 1110,
+    "w": 100,
+    "h": 400
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 400
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 400
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   }
+  },
+  "Courtyard_Pit": {
+   "frame": {
+    "x": 2406,
+    "y": 1110,
+    "w": 100,
+    "h": 624
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 624
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 624
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.03205128205128205
    }
   },
   "Courtyard_Mass": {
@@ -96,36 +744,12 @@
     "y": 0.5
    }
   },
-  "Courtyard_Pit": {
-   "frame": {
-    "x": 3994,
-    "y": 1110,
-    "w": 100,
-    "h": 624
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 624
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 624
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.03205128205128205
-   }
-  },
   "Courtyard_Spikes": {
    "frame": {
-    "x": 2822,
+    "x": 4052,
     "y": 1738,
     "w": 100,
-    "h": 112
+    "h": 111
    },
    "rotated": false,
    "trimmed": false,
@@ -133,11 +757,11 @@
     "x": 0,
     "y": 0,
     "w": 100,
-    "h": 112
+    "h": 111
    },
    "sourceSize": {
     "w": 100,
-    "h": 112
+    "h": 111
    },
    "pivot": {
     "x": 0.5,
@@ -146,8 +770,8 @@
   },
   "Courtyard_Crusher": {
    "frame": {
-    "x": 5406,
-    "y": 1110,
+    "x": 2856,
+    "y": 1738,
     "w": 152,
     "h": 132
    },
@@ -170,7 +794,7 @@
   },
   "Courtyard_Blade": {
    "frame": {
-    "x": 5250,
+    "x": 5449,
     "y": 1110,
     "w": 152,
     "h": 152
@@ -194,9 +818,9 @@
   },
   "Courtyard_Chain": {
    "frame": {
-    "x": 3814,
+    "x": 5530,
     "y": 1738,
-    "w": 16,
+    "w": 32,
     "h": 48
    },
    "rotated": false,
@@ -204,11 +828,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 16,
+    "w": 32,
     "h": 48
    },
    "sourceSize": {
-    "w": 16,
+    "w": 32,
     "h": 48
    },
    "pivot": {
@@ -218,9 +842,9 @@
   },
   "Courtyard_Jet": {
    "frame": {
-    "x": 3834,
+    "x": 5566,
     "y": 1738,
-    "w": 84,
+    "w": 52,
     "h": 48
    },
    "rotated": false,
@@ -228,11 +852,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
+    "w": 52,
     "h": 48
    },
    "sourceSize": {
-    "w": 84,
+    "w": 52,
     "h": 48
    },
    "pivot": {
@@ -240,417 +864,9 @@
     "y": 1
    }
   },
-  "Courtyard_Raft": {
-   "frame": {
-    "x": 3238,
-    "y": 1738,
-    "w": 200,
-    "h": 88
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 200,
-    "h": 88
-   },
-   "sourceSize": {
-    "w": 200,
-    "h": 88
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.11363636363636363
-   }
-  },
-  "Courtyard_Crumble": {
-   "frame": {
-    "x": 3710,
-    "y": 1738,
-    "w": 100,
-    "h": 68
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 68
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 68
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.14705882352941177
-   }
-  },
-  "Courtyard_Mote": {
-   "frame": {
-    "x": 3922,
-    "y": 1738,
-    "w": 12,
-    "h": 12
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 12,
-    "h": 12
-   },
-   "sourceSize": {
-    "w": 12,
-    "h": 12
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Courtyard_Floor1": {
-   "frame": {
-    "x": 5562,
-    "y": 1110,
-    "w": 100,
-    "h": 120
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 120
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 120
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5833333333333334
-   }
-  },
-  "Courtyard_Ground1": {
-   "frame": {
-    "x": 4098,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "Courtyard_Relic1": {
-   "frame": {
-    "x": 4202,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "Courtyard_Wall1": {
-   "frame": {
-    "x": 2926,
-    "y": 1738,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Courtyard_Floor2": {
-   "frame": {
-    "x": 2406,
-    "y": 1738,
-    "w": 100,
-    "h": 120
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 120
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 120
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5833333333333334
-   }
-  },
-  "Courtyard_Ground2": {
-   "frame": {
-    "x": 4306,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "Courtyard_Relic2": {
-   "frame": {
-    "x": 4410,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "Courtyard_Wall2": {
-   "frame": {
-    "x": 3030,
-    "y": 1738,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Courtyard_Floor3": {
-   "frame": {
-    "x": 2510,
-    "y": 1738,
-    "w": 100,
-    "h": 120
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 120
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 120
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5833333333333334
-   }
-  },
-  "Courtyard_Ground3": {
-   "frame": {
-    "x": 4514,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "Courtyard_Relic3": {
-   "frame": {
-    "x": 4618,
-    "y": 1110,
-    "w": 100,
-    "h": 400
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 400
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 400
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0
-   }
-  },
-  "Courtyard_Wall3": {
-   "frame": {
-    "x": 3134,
-    "y": 1738,
-    "w": 100,
-    "h": 100
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 100
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 100
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5
-   }
-  },
-  "Courtyard_Ledge1": {
-   "frame": {
-    "x": 2614,
-    "y": 1738,
-    "w": 100,
-    "h": 120
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 120
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 120
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5833333333333334
-   }
-  },
-  "Courtyard_Ledge2": {
-   "frame": {
-    "x": 2718,
-    "y": 1738,
-    "w": 100,
-    "h": 120
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 100,
-    "h": 120
-   },
-   "sourceSize": {
-    "w": 100,
-    "h": 120
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.5833333333333334
-   }
-  },
   "Courtyard_Flame1": {
    "frame": {
-    "x": 4722,
+    "x": 4769,
     "y": 1110,
     "w": 84,
     "h": 272
@@ -674,7 +890,7 @@
   },
   "Courtyard_Flame2": {
    "frame": {
-    "x": 4810,
+    "x": 4857,
     "y": 1110,
     "w": 84,
     "h": 272
@@ -698,7 +914,7 @@
   },
   "Courtyard_Flame3": {
    "frame": {
-    "x": 4898,
+    "x": 4945,
     "y": 1110,
     "w": 84,
     "h": 272
@@ -722,7 +938,7 @@
   },
   "Courtyard_Flame4": {
    "frame": {
-    "x": 4986,
+    "x": 5033,
     "y": 1110,
     "w": 84,
     "h": 272
@@ -744,24 +960,264 @@
     "y": 1
    }
   },
-  "Courtyard_GateLamp": {
+  "Courtyard_Raft": {
    "frame": {
-    "x": 5074,
-    "y": 1110,
-    "w": 84,
-    "h": 176
+    "x": 5066,
+    "y": 1738,
+    "w": 200,
+    "h": 79
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
-    "h": 176
+    "w": 200,
+    "h": 79
    },
    "sourceSize": {
-    "w": 84,
-    "h": 176
+    "w": 200,
+    "h": 79
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.16455696202531644
+   }
+  },
+  "Courtyard_Crumble": {
+   "frame": {
+    "x": 4780,
+    "y": 1738,
+    "w": 100,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 92
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.14130434782608695
+   }
+  },
+  "Courtyard_Pot": {
+   "frame": {
+    "x": 4884,
+    "y": 1738,
+    "w": 74,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 74,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 74,
+    "h": 84
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Courtyard_Chest": {
+   "frame": {
+    "x": 4962,
+    "y": 1738,
+    "w": 100,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 83
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Courtyard_Door": {
+   "frame": {
+    "x": 5121,
+    "y": 1110,
+    "w": 196,
+    "h": 249
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 196,
+    "h": 249
+   },
+   "sourceSize": {
+    "w": 196,
+    "h": 249
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Courtyard_Spring": {
+   "frame": {
+    "x": 2590,
+    "y": 1738,
+    "w": 112,
+    "h": 135
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 135
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 135
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Courtyard_SpringOpen": {
+   "frame": {
+    "x": 2706,
+    "y": 1738,
+    "w": 146,
+    "h": 134
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 146,
+    "h": 134
+   },
+   "sourceSize": {
+    "w": 146,
+    "h": 134
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Courtyard_RainBowl": {
+   "frame": {
+    "x": 5605,
+    "y": 1110,
+    "w": 180,
+    "h": 143
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 143
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 143
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Courtyard_RainBowlEmpty": {
+   "frame": {
+    "x": 2406,
+    "y": 1738,
+    "w": 180,
+    "h": 143
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 143
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 143
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "Courtyard_BreakableWall": {
+   "frame": {
+    "x": 4676,
+    "y": 1738,
+    "w": 100,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 100,
+    "h": 100
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "Courtyard_GateLamp": {
+   "frame": {
+    "x": 5321,
+    "y": 1110,
+    "w": 60,
+    "h": 200
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 200
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 200
    },
    "pivot": {
     "x": 0.5,
@@ -770,22 +1226,22 @@
   },
   "Courtyard_GateLampLit": {
    "frame": {
-    "x": 5162,
+    "x": 5385,
     "y": 1110,
-    "w": 84,
-    "h": 176
+    "w": 60,
+    "h": 200
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 84,
-    "h": 176
+    "w": 60,
+    "h": 200
    },
    "sourceSize": {
-    "w": 84,
-    "h": 176
+    "w": 60,
+    "h": 200
    },
    "pivot": {
     "x": 0.5,
@@ -794,22 +1250,22 @@
   },
   "Courtyard_DanceStone": {
    "frame": {
-    "x": 3442,
+    "x": 5270,
     "y": 1738,
-    "w": 264,
-    "h": 76
+    "w": 256,
+    "h": 68
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 264,
-    "h": 76
+    "w": 256,
+    "h": 68
    },
    "sourceSize": {
-    "w": 264,
-    "h": 76
+    "w": 256,
+    "h": 68
    },
    "pivot": {
     "x": 0.5,
@@ -822,10 +1278,11 @@
   "image": "Courtyard_Sheet.png",
   "format": "RGBA8888",
   "size": {
-   "w": 5712,
+   "w": 5796,
    "h": 2160
   },
   "scale": "1",
-  "target": "paper2d"
+  "target": "paper2d",
+  "tight": true
  }
 }
