@@ -127,6 +127,9 @@ private:
 	// The five weapons under her health, with the charge of a held attack
 	void DrawWeapons(const AKaveriCharacter& Kaveri);
 	void DrawRaindrops(const AKaveriGameMode& GM);
+	// Her face once for each life, under the raindrops. Lost ones are dark
+	void DrawLives(const AKaveriGameMode& GM);
+	void DrawDefeat(const AKaveriGameMode& GM);
 	void DrawPowerUps(const AKaveriCharacter& Kaveri);
 	void DrawBossHealth();
 	void DrawControls();

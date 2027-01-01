@@ -47,6 +47,24 @@ public:
 	UPROPERTY(BlueprintReadWrite, Category = "Currency")
 	int32 Raindrops = 0;
 
+	// How many times she can die in one climb. The last time starts the game anew
+	UPROPERTY(EditDefaultsOnly, Category = "Lives")
+	int32 StartingLives = 3;
+
+	// Lives left in this climb
+	UPROPERTY(BlueprintReadOnly, Category = "Lives")
+	int32 Lives = 3;
+
+	// Where she goes back to while she has lives (0-based): the first of every ten levels, once she has got that far in this climb
+	UPROPERTY(BlueprintReadOnly, Category = "Lives")
+	int32 CheckpointLevel = 0;
+
+	static constexpr int32 LevelsPerCheckpoint = 10;
+
+	// There is a climb to go back to, not just a new one
+	UFUNCTION(BlueprintPure, Category = "Lives")
+	bool IsClimbUnderway() const { return CheckpointLevel > 0 || Lives < StartingLives; }
+
 	// Is a boss currently alive in this level?
 	UPROPERTY(BlueprintReadWrite, Category = "Combat")
 	bool bIsBossAlive = false;
@@ -74,7 +92,7 @@ public:
 	// Where the next game loads and saves. The automatic tests use their own, so they never touch a player's progress
 	static FString SaveSlotName;
 
-	// Writes raindrops, unlocked levels and owned skills to disk
+	// Writes raindrops, unlocked levels, owned skills, the checkpoint and the lives to disk
 	UFUNCTION(BlueprintCallable, Category = "Save")
 	bool SaveProgress();
 
@@ -87,7 +105,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Game")
 	void SetGameState(EGameState NewState);
 
-	// Goes straight into level 1 instead of the title screen. The automatic tests set it, and so does -SkipTitle on the command line
+	// Goes straight into the climb instead of the title screen. The automatic tests set it, and so does -SkipTitle on the command line
 	static bool bSkipTitle;
 
 	// Leaves the title screen for the temple courtyard, by way of the story if this player has never seen it
@@ -117,6 +135,7 @@ public:
 	UPROPERTY(EditDefaultsOnly, Category = "Game")
 	float RetryDelay = 1.0f;
 
+	// Costs a life and the raindrops she hasn't spent. The last life also costs the checkpoint
 	UFUNCTION(BlueprintCallable, Category = "Game")
 	void HandlePlayerDeath();
 
@@ -126,7 +145,7 @@ public:
 	// Seconds since the game over screen came up
 	float GetGameOverSeconds() const { return GetWorld()->GetTimeSeconds() - GameOverTime; }
 
-	// Reloads the map for a new climb from level 1, with the skills she has bought
+	// Reloads the map at her checkpoint, or at level 1 if that was her last life. She keeps the skills she has bought
 	UFUNCTION(BlueprintCallable, Category = "Game")
 	void RetryLevel();
 
@@ -141,7 +160,7 @@ public:
 	// Called by the level loader when it builds a place
 	void EnterPlace(EClimbPlace NewPlace);
 
-	// Each stretch of five levels hides one spring, in another level every climb. The last level never has it
+	// Each stretch of five levels hides one spring, in another level every time the map loads. The last level never has it
 	UFUNCTION(BlueprintPure, Category = "Game")
 	bool HidesSanctum(int32 LevelIndex) const;
 
@@ -192,6 +211,12 @@ private:
 	FString LoadedSlotName; // this game keeps saving where it loaded from
 
 	void LoadProgress();
+
+	// A new climb, from level 1 with all her lives
+	void ForgetClimb();
+	// Moves the checkpoint up if this level (0-based) is in a later stretch of ten, and saves
+	void ReachCheckpointOf(int32 LevelIndex);
+	bool bTellOfCheckpoint = false; // on the next level's start
 
 	bool bIsRetry = false;
 	bool bReloadRequested = false;
