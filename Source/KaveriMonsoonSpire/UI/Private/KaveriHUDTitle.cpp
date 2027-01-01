@@ -255,7 +255,7 @@ void AKaveriHUD::DrawTitle()
 		}
 		// The door of the courtyard leads to her checkpoint
 		const AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode());
-		DrawLetters(i == 0 && GM && GM->IsClimbUnderway() ? TEXT("Continue the climb") : Choices[i], bPicked ? KaveriUIArt::Gold : KaveriUIArt::Cream, ChoiceLeft, Y, 4.0f);
+		DrawLetters(i == 0 && GM && GM->IsClimbUnderway() ? TEXT("Continue") : Choices[i], bPicked ? KaveriUIArt::Gold : KaveriUIArt::Cream, ChoiceLeft, Y, 4.0f);
 	}
 }
 
