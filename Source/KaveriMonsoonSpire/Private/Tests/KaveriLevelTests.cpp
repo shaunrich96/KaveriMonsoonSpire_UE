@@ -1,4 +1,5 @@
 #include "KaveriPlay.h"
+#include "KaveriClimber.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -16,6 +17,7 @@
 #include "LevelLoader.h"
 #include "LevelRegions.h"
 #include "LevelShrines.h"
+#include "LevelSupports.h"
 #include "LevelTiles.h"
 #include "LevelTraps.h"
 #include "PowerUp.h"
@@ -25,6 +27,7 @@
 #include "Engine/OverlapResult.h"
 #include "EngineUtils.h"
 
+using KaveriPlayTests::FClimber;
 using KaveriPlayTests::FPlay;
 
 // These play the levels the game builds by itself in an empty map
@@ -275,6 +278,35 @@ namespace
 		}
 	};
 
+	// Runs along a level of rooms, or climbs through one with a map
+	class FCrosser
+	{
+	public:
+		FRunner Runner;
+		TUniquePtr<FClimber> Climber;
+
+		void Step()
+		{
+			if (!First<ALevelGenerator>()->GetLayout().bMap)
+			{
+				Runner.Step();
+				return;
+			}
+			if (!Climber)
+			{
+				Climber = MakeUnique<FClimber>();
+			}
+			Climber->Step();
+		}
+
+		void Stop()
+		{
+			Climber ? Climber->Stop() : Runner.Stop();
+		}
+
+		int32 GetFalls() const { return Climber ? Climber->Mishaps : Runner.Falls; }
+	};
+
 	// The map has a level of its own far below, so a test has to keep hold of what it spawns
 	template <typename T>
 	T* SpawnBeside(float X, float Z = 0.0f)
@@ -359,6 +391,53 @@ bool FKaveriLevelShapeTest::RunTest(const FString& Parameters)
 	}
 	TestEqual(TEXT("Every region has pictures of its own"), Names.Num(), LevelRegions::Num());
 
+	for (int32 Index = 0; Index < LevelRegions::Num(); ++Index)
+	{
+		const FLevelMap& Map = LevelRegions::Get(Index).Map;
+		const FString Which = LevelRegions::Get(Index).Name.ToString() + TEXT(", map: ");
+		int32 Springs = 0;
+		for (const TPair<TCHAR, TArray<FLevelRoom>>& Chamber : Map.Chambers)
+		{
+			bool bSpring = false;
+			for (const FLevelRoom& Room : Chamber.Value)
+			{
+				const FString Where = Which + FString::Printf(TEXT("chamber %c, "), Chamber.Key);
+				TestEqual(Where + TEXT("it is as high as the others"), Room.Rows.Num(), LevelRegions::ChamberHeight);
+				for (const FString& Row : Room.Rows)
+				{
+					TestEqual(Where + TEXT("each row is as long as a room"), Row.Len(), LevelRegions::RoomWidth);
+					for (const TCHAR Mark : Row)
+					{
+						TestTrue(Where + TEXT("only known marks are used"), FString(TEXT("#=.~^tfokeM>L|pcbsr@XS!BGxl:")).Contains(FString::Chr(Mark), ESearchCase::CaseSensitive));
+					}
+					bSpring |= Row.Contains(TEXT("s"), ESearchCase::CaseSensitive);
+				}
+				for (int32 X = 0; X < LevelRegions::RoomWidth; ++X)
+				{
+					for (int32 Z = 1; Z < LevelRegions::ChamberHeight; ++Z)
+					{
+						const TCHAR Mark = Room.At(X, Z);
+						const TCHAR Under = Room.At(X, Z - 1);
+						if (Mark != TEXT('.') && FString(TEXT("^tfepcs@X")).Contains(FString::Chr(Mark), ESearchCase::CaseSensitive))
+						{
+							TestTrue(Where + FString::Printf(TEXT("%c in column %d stands on something"), Mark, X), Under == TEXT('#') || Under == TEXT('='));
+						}
+					}
+				}
+			}
+			Springs += bSpring ? 1 : 0;
+		}
+		TestEqual(Which + TEXT("there is one place for a hidden spring"), Springs, Map.IsEmpty() ? 0 : 1);
+		for (const FString& Row : Map.Plan)
+		{
+			TestEqual(Which + TEXT("the plan is a full grid"), Row.Len(), Map.Plan[0].Len());
+			for (const TCHAR Mark : Row)
+			{
+				TestTrue(Which + TEXT("each chamber of the plan is drawn"), Mark == TEXT('#') || Mark == TEXT('.') || Map.Chambers.Contains(Mark));
+			}
+		}
+	}
+
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	OpenGame(P);
 	P->Do([this]()
@@ -381,6 +460,7 @@ bool FKaveriLevelShapeTest::RunTest(const FString& Parameters)
 				const FOverlapResult* Hit = Hits.FindByPredicate([](const FOverlapResult& Found) { return Found.Component.IsValid() && !Found.Component->GetOwner()->IsA<APawn>() && Found.Component->GetCollisionResponseToChannel(ECC_Pawn) == ECR_Block; });
 				TestNull(Level + FString::Printf(TEXT("%s at %.0f, %.0f starts clear of everything, not in %s"), *UEnum::GetValueAsString(It->EnemyType), It->GetActorLocation().X, It->GetActorLocation().Z, Hit ? *GetNameSafe(Hit->GetActor()) : TEXT("anything")), Hit);
 			}
+			TestEqual(Level + TEXT("ledges that float in the air"), First<ALevelSupports>()->CountFloating(), 0);
 			if (Generator->IsBossLevel())
 			{
 				const float Middle = (Generator->Chunks - 1) * Generator->ChunkWidth * Generator->TileSize;
@@ -465,7 +545,7 @@ bool FKaveriCrossingTest::RunTest(const FString& Parameters)
 	P->Do([]() { First<ALevelGenerator>()->bBorrowRooms = false; }); // each room once is enough
 	for (int32 Index = 0; Index < LevelRegions::Num(); ++Index)
 	{
-		TSharedRef<FRunner> Runner = MakeShared<FRunner>();
+		TSharedRef<FCrosser> Runner = MakeShared<FCrosser>();
 		LoadLevel(P, Index);
 		P->Do([]()
 		{
@@ -486,9 +566,117 @@ bool FKaveriCrossingTest::RunTest(const FString& Parameters)
 		P->Do([this, Runner, Index]()
 		{
 			Runner->Stop();
-			AddInfo(FString::Printf(TEXT("Level %d crossed with %d falls into pits"), Index + 1, Runner->Falls));
+			AddInfo(FString::Printf(TEXT("Level %d crossed with %d mishaps"), Index + 1, Runner->GetFalls()));
 		});
 	}
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriMapsTest, "Kaveri.Play.MapsCanBeClimbed", KaveriPlayTests::Flags)
+bool FKaveriMapsTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	OpenGame(P);
+	for (int32 Index = 0; Index < LevelRegions::Num(); ++Index)
+	{
+		if (LevelRegions::Get(Index).Map.IsEmpty())
+		{
+			continue;
+		}
+		for (int32 Climb = 0; Climb < 3; ++Climb) // the chambers differ each time
+		{
+			TSharedRef<TUniquePtr<FClimber>> Climber = MakeShared<TUniquePtr<FClimber>>();
+			const FString Level = FString::Printf(TEXT("Level %d, climb %d"), Index + 1, Climb + 1);
+			LoadLevel(P, Index);
+			P->Do([this, Climber, Level]()
+			{
+				FPlay::Kaveri()->InvulnTimer = 100000.0f;
+				*Climber = MakeUnique<FClimber>();
+				for (const FIntPoint& Spot : (*Climber)->FindDeadEnds())
+				{
+					AddError(Level + TEXT(": she could never get out of ") + Spot.ToString());
+				}
+				TestTrue(Level + TEXT(" has a shut gate"), Count<ASealedGate>() > 0 && !First<ASealedGate>()->IsOpen());
+				TestTrue(Level + TEXT(" has a swing"), Count<ASwingingPlatform>() > 0 || FPlay::Game()->CurrentLevelIndex == 3);
+			});
+			P->Until(*(Level + TEXT(": she gets through")), 240.0f, [Climber]()
+			{
+				(*Climber)->Step();
+				const ALevelGenerator* Generator = First<ALevelGenerator>();
+				const int32 Rooms = Generator->Chunks - (Generator->IsBossLevel() ? 2 : 0);
+				return FPlay::Game()->HasWon() || (Generator->IsBossLevel() && FPlay::Kaveri()->GetActorLocation().X > Rooms * Generator->ChunkWidth * Generator->TileSize);
+			});
+			P->Do([this, Climber, Level]()
+			{
+				(*Climber)->Stop();
+				TestTrue(Level + TEXT(" goes up or down"), (*Climber)->Highest - (*Climber)->Lowest > 1500.0f);
+				AddInfo(FString::Printf(TEXT("%s: from %.0f to %.0f high, %d mishaps"), *Level, (*Climber)->Lowest, (*Climber)->Highest, (*Climber)->Mishaps));
+				Climber->Reset();
+			});
+		}
+	}
+	P->Finish();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriSwingTest, "Kaveri.Play.SwingsBellsAndGates", KaveriPlayTests::Flags)
+bool FKaveriSwingTest::RunTest(const FString& Parameters)
+{
+	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
+	P->Start();
+	TSharedRef<TWeakObjectPtr<ASwingingPlatform>> Swing = MakeShared<TWeakObjectPtr<ASwingingPlatform>>();
+	TSharedRef<FBox> Way = MakeShared<FBox>(ForceInit);
+	P->Do([Swing]()
+	{
+		*Swing = SpawnBeside<ASwingingPlatform>(0.0f, 800.0f);
+		FPlay::Kaveri()->StartLevelAt((*Swing)->GetActorLocation() + FVector(0.0, 0.0, 250.0));
+	});
+	P->Until(TEXT("she lands on the swing"), 2.0f, [Swing]() { return FPlay::OnGround() && FPlay::Kaveri()->GetMovementBase() && FPlay::Kaveri()->GetMovementBase()->GetOwner() == Swing->Get(); });
+	P->Until(TEXT("a whole swing goes by"), 6.0f, [Swing, Way, Frames = MakeShared<int32>(0)]()
+	{
+		*Way += FPlay::Kaveri()->GetActorLocation();
+		return ++*Frames > 4.5 * 60;
+	});
+	P->Do([this, Swing, Way]()
+	{
+		TestTrue(TEXT("It carries her from side to side"), Way->GetSize().X > 350.0);
+		TestTrue(TEXT("and a little up and down"), Way->GetSize().Z > 30.0 && Way->GetSize().Z < 120.0);
+		TestTrue(TEXT("She is still on it"), FPlay::Kaveri()->GetMovementBase() && FPlay::Kaveri()->GetMovementBase()->GetOwner() == Swing->Get());
+		TestTrue(TEXT("It stays level"), FMath::IsNearlyZero((*Swing)->GetActorRotation().Pitch));
+	});
+
+	// Two bells, and the gate opens with the second
+	P->Start();
+	TSharedRef<TWeakObjectPtr<ASealedGate>> Gate = MakeShared<TWeakObjectPtr<ASealedGate>>();
+	TSharedRef<TArray<TWeakObjectPtr<ATempleBell>>> Bells = MakeShared<TArray<TWeakObjectPtr<ATempleBell>>>();
+	P->Do([Gate, Bells]()
+	{
+		for (TActorIterator<ATempleBell> It(FPlay::World()); It; ++It)
+		{
+			It->Destroy(); // the level's own, far below
+		}
+		*Gate = SpawnBeside<ASealedGate>(500.0f, -38.0f);
+		Bells->Add(SpawnBeside<ATempleBell>(100.0f));
+		Bells->Add(SpawnBeside<ATempleBell>(-700.0f));
+	});
+	P->Press(EKeys::D);
+	P->Wait(1.5f);
+	P->Release(EKeys::D);
+	P->Do([this, Gate, Bells]()
+	{
+		const double Away = (*Gate)->GetActorLocation().X - FPlay::Kaveri()->GetActorLocation().X;
+		TestTrue(TEXT("The gate stops her, and the bell doesn't"), Away > 50.0 && Away < 150.0);
+		(*Bells)[0]->TakeDamage(5.0f, FDamageEvent(), nullptr, FPlay::Kaveri());
+		TestTrue(TEXT("The bell rings"), (*Bells)[0]->HasRung());
+		TestFalse(TEXT("One bell of two is not enough"), (*Gate)->IsOpen());
+		(*Bells)[1]->TakeDamage(5.0f, FDamageEvent(), nullptr, FPlay::Kaveri());
+		TestTrue(TEXT("Both bells open the gate"), (*Gate)->IsOpen());
+	});
+	P->Wait(2.5f);
+	P->Press(EKeys::D);
+	P->Until(TEXT("she walks through"), 3.0f, [Gate]() { return FPlay::Kaveri()->GetActorLocation().X > (*Gate)->GetActorLocation().X + 150.0; });
+	P->Release(EKeys::D);
 	P->Finish();
 	return true;
 }
@@ -782,7 +970,7 @@ bool FKaveriPlayLevelTest::RunTest(const FString& Parameters)
 {
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
 	OpenGame(P);
-	TSharedRef<FRunner> Runner = MakeShared<FRunner>();
+	TSharedRef<FCrosser> Runner = MakeShared<FCrosser>();
 	P->Do([]() { FPlay::Kaveri()->InvulnTimer = 1000.0f; });
 	P->Until(TEXT("she reaches the door with the real keys"), 240.0f, [Runner]()
 	{
@@ -1079,13 +1267,11 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FKaveriLevelResetTest, "Kaveri.Play.DeathStarts
 bool FKaveriLevelResetTest::RunTest(const FString& Parameters)
 {
 	TSharedRef<FPlay> P = MakeShared<FPlay>(*this);
-	TSharedRef<FIntVector> Before = MakeShared<FIntVector>();
 	const auto Contents = []() { return FIntVector(Count<AEnemyBase>(), Count<APot>(), Count<AChest>()); };
 	OpenGame(P);
-	P->Do([this, Before, Contents]()
+	P->Do([this, Contents]()
 	{
-		*Before = Contents();
-		TestTrue(TEXT("Level 1 has enemies, pots and a chest"), Before->X > 0 && Before->Y > 0 && Before->Z > 0);
+		TestTrue(TEXT("Level 1 has enemies, pots and a chest"), Contents().GetMin() > 0);
 		for (TActorIterator<AEnemyBase> It(FPlay::World()); It; ++It)
 		{
 			It->Destroy();
@@ -1101,10 +1287,10 @@ bool FKaveriLevelResetTest::RunTest(const FString& Parameters)
 	P->ExpectNewMap();
 	P->Tap(EKeys::SpaceBar);
 	P->UntilNewMap();
-	P->Do([this, Before, Contents]()
+	P->Do([this, Contents]()
 	{
 		TestEqual(TEXT("Dying on level 4 leads back to level 1"), FPlay::Game()->CurrentLevelIndex, 0);
-		TestTrue(TEXT("Everything in it is back"), Contents() == *Before);
+		TestTrue(TEXT("There are enemies, pots and a chest again"), Contents().GetMin() > 0); // how many depends on the chambers of this climb
 		TestEqual(TEXT("The level is built once"), Count<AExitDoor>(), 1);
 		TestTrue(TEXT("She is at its start"), FPlay::Kaveri()->GetActorLocation().X < 400.0f);
 	});

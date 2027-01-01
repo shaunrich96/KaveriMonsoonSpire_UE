@@ -27,6 +27,24 @@ struct FLevelRoom
 	}
 };
 
+// A whole level that goes up, down and back as well as along. Its plan is a grid of chambers, each 20 blocks long and 10 high.
+// Besides the marks of a room, a chamber can have:
+//   @  where she starts                X  the door that ends the level
+//   S  platform three blocks wide that swings on two ropes, as long as the ! marks under it
+//   B  bell, and  G  gate that stays shut until every bell has been rung
+//   x  opening of a pit with spikes, two blocks deep, above a floor
+//   l  hanging lamp                    :  window in the back wall
+// Nothing floats: see LevelSupports.h
+struct FLevelMap
+{
+	// The top row first. A capital is a chamber indoors, a small letter one under the open sky, # is solid rock and . empty air
+	TArray<FString> Plan;
+	int32 RowsBelow = 0; // how many rows of the plan lie under the ground
+	TMap<TCHAR, TArray<FLevelRoom>> Chambers; // where one has several drawings, each climb picks one. Their borders must match
+
+	bool IsEmpty() const { return Plan.Num() == 0; }
+};
+
 // One of the fifty places on the way up the spire. Each has its own pictures, rooms and dangers. Who lives there is in EnemyRoster
 struct FLevelRegion
 {
@@ -35,11 +53,13 @@ struct FLevelRegion
 	int32 Motes = 0; // specks drifting through the air: rain, petals, sparks
 	FVector2D MoteSpeed = FVector2D::ZeroVector;
 	TArray<FLevelRoom> Rooms; // the first one is always where she starts
+	FLevelMap Map; // with one, the rooms are only lent to later levels
 };
 
 namespace LevelRegions
 {
 	constexpr int32 RoomWidth = 20;
+	constexpr int32 ChamberHeight = 10;
 
 	int32 Num();
 

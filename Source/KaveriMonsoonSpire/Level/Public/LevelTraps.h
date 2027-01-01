@@ -36,9 +36,6 @@ public:
 protected:
 	virtual void Touch(AKaveriCharacter* Kaveri);
 
-	// A picture of its region that belongs to this trap
-	UPaperSpriteComponent* AddPicture(const TCHAR* Name, const FVector& Place);
-
 	void SetHurtBox(const FVector& Place, float HalfWidth, float HalfHeight);
 };
 
@@ -80,6 +77,10 @@ class KAVERIMONSOONSPIRE_API ASpikePit : public ALevelTrap
 
 public:
 	ASpikePit();
+
+	// Without one it lies between blocks of the level, which are its walls and its floor
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Trap")
+	bool bHasShaft = true;
 
 protected:
 	virtual void BeginPlay() override;
@@ -170,10 +171,22 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Trap")
 	float ShakeTime = 0.4f;
 
+	// From where it hangs up to what it hangs from. Its chain shows as far as that
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Trap")
+	float ChainUp = 0.0f;
+
 	virtual void Tick(float DeltaSeconds) override;
 	virtual bool IsDangerous() const override { return Phase == EPhase::Falling; }
 
+protected:
+	virtual void BeginPlay() override;
+
 private:
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UPaperSpriteComponent>> Links;
+
+	void HangChain();
+
 	enum class EPhase : uint8 { Hanging, Shaking, Falling, Lying, Rising };
 
 	EPhase Phase = EPhase::Hanging;
@@ -203,14 +216,56 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Platform")
 	float WaitTime = 0.7f;
 
+	// Where it is when this many seconds have gone by on its clock
+	virtual FVector GetPlaceAt(float Seconds) const;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Platform")
+	float Clock = 0.0f;
+
+	// Seconds until it is back where it was
+	virtual float GetRound() const;
+
+	virtual void Tick(float DeltaSeconds) override;
+
+protected:
+	virtual void BeginPlay() override;
+
+	FVector Start = FVector::ZeroVector;
+};
+
+// A plank three blocks wide on two ropes. It swings from side to side and always stays level
+UCLASS()
+class KAVERIMONSOONSPIRE_API ASwingingPlatform : public AMovingPlatform
+{
+	GENERATED_BODY()
+
+public:
+	ASwingingPlatform();
+
+	// It is placed where its ropes are tied. This is how long they are
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Platform")
+	float Length = 400.0f;
+
+	// Degrees to each side
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Platform")
+	float Swing = 32.0f;
+
+	// Seconds there and back
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Platform")
+	float Period = 4.4f;
+
+	virtual FVector GetPlaceAt(float Seconds) const override;
+	virtual float GetRound() const override { return Period; }
 	virtual void Tick(float DeltaSeconds) override;
 
 protected:
 	virtual void BeginPlay() override;
 
 private:
-	FVector Start = FVector::ZeroVector;
-	float Clock = 0.0f;
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UPaperSpriteComponent>> Links;
+
+	void Hang();
 };
 
 // Holds her for a moment, then falls. It comes back after a while
@@ -232,4 +287,63 @@ public:
 
 private:
 	float SteppedOn = -1.0f; // seconds since she first stood on it, below 0 while it waits for her
+};
+
+// Rings when she strikes or touches it. When every bell of the level has rung, the gates open
+UCLASS()
+class KAVERIMONSOONSPIRE_API ATempleBell : public ALevelProp
+{
+	GENERATED_BODY()
+
+public:
+	ATempleBell();
+
+	bool HasRung() const { return bRung; }
+
+	virtual void Tick(float DeltaSeconds) override;
+
+protected:
+	virtual void Open() override;
+
+private:
+	bool bRung = false;
+	float Ringing = 0.0f; // seconds since it was struck
+};
+
+// As wide as a wall. She can't get past until the bells have rung
+UCLASS()
+class KAVERIMONSOONSPIRE_API ASealedGate : public ALevelTile
+{
+	GENERATED_BODY()
+
+public:
+	ASealedGate();
+
+	// In blocks. It stands on the one it is placed on
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gate")
+	int32 Blocks = 4;
+
+	UFUNCTION(BlueprintCallable, Category = "Gate")
+	void Unseal();
+
+	bool IsOpen() const { return bOpen; }
+
+	virtual void Tick(float DeltaSeconds) override;
+
+protected:
+	virtual void BeginPlay() override;
+
+private:
+	bool bOpen = false;
+	float Raised = 0.0f; // 0 shut, 1 all the way up
+};
+
+// Only light and brass, for rooms indoors
+UCLASS()
+class KAVERIMONSOONSPIRE_API AHangingLamp : public ALevelTile
+{
+	GENERATED_BODY()
+
+public:
+	AHangingLamp();
 };

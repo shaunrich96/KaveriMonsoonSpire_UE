@@ -1,5 +1,6 @@
 #include "LevelRegions.h"
 #include "LevelRegionGroups.h"
+#include "LevelMaps.h"
 
 namespace
 {
@@ -35,6 +36,7 @@ namespace
 				TEXT("...................."),
 				TEXT("....p....^......p..."),
 				TEXT("#############..#####")}}}});
+		Regions.Last().Map = LevelMaps::Temple();
 
 		// 2. Rooftops and awnings over the street. The cloth gives way
 		Regions.Add({TEXT("Bazaar"), TEXT("Spice Market"), 14, FVector2D(18.0, 30.0), {
@@ -83,6 +85,7 @@ namespace
 			{{
 				TEXT("...^............^..."),
 				TEXT("#####~~~#..#~~~#####")}}}});
+		Regions.Last().Map = LevelMaps::Jungle();
 
 		// 4. Rafts and lifts across flooded channels
 		Regions.Add({TEXT("Aqueduct"), TEXT("Flooded Ruins"), 44, FVector2D(-60.0, -950.0), {
@@ -107,6 +110,7 @@ namespace
 				TEXT("#####..###..###..###")}},
 			{{
 				TEXT("####M>>>>##M>>>>####")}}}});
+		Regions.Last().Map = LevelMaps::Aqueduct();
 
 		// 5. From palm top to palm top above the backwater, under falling coconuts
 		Regions.Add({TEXT("Grove"), TEXT("Coconut Grove"), 22, FVector2D(-90.0, -55.0), {

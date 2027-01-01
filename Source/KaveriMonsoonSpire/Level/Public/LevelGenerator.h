@@ -2,14 +2,13 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "LevelLayout.h"
 #include "LevelPlace.h"
 #include "LevelGenerator.generated.h"
 
 class ACharacter;
 class AEnemyBase;
 class UBoxComponent;
-struct FLevelRegion;
-struct FLevelRoom;
 
 UCLASS()
 class KAVERIMONSOONSPIRE_API ALevelGenerator : public AActor
@@ -80,6 +79,14 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemies")
 	TArray<TSubclassOf<AEnemyBase>> EnemyClasses;
 
+	// Decides what the next level will be like, which is when its start and its exit are known
+	void LayOut();
+	const FLevelLayout& GetLayout() const { return Layout; }
+
+	// The middle of a block of the layout
+	FVector GetSpot(int32 X, int32 Z) const;
+
+	// Builds what was laid out, or something new
 	UFUNCTION(BlueprintCallable, Category = "Level")
 	void GenerateLevel();
 
@@ -93,8 +100,11 @@ public:
 	float GetLeftEdge() const { return -1.5f * TileSize; }
 	float GetRightEdge() const { return (GetLevelWidth() + 0.5f) * TileSize; }
 
+	// The top of the lowest floor
+	float GetLowestFloor() const { return GetSpot(0, 0).Z + 0.5f * TileSize; }
+
 	UFUNCTION(BlueprintCallable, Category = "Level")
-	int32 GetLevelHeight() const { return ChunkHeight; }
+	int32 GetLevelHeight() const { return FMath::Max(ChunkHeight, Layout.Height); }
 
 	UFUNCTION(BlueprintCallable, Category = "Level")
 	FVector GetPlayerStartPosition() const;
@@ -121,10 +131,15 @@ private:
 	const FLevelRegion& GetRegion() const;
 	void ChooseRooms(TArray<const FLevelRoom*>& Rooms) const;
 	void BorrowRooms(TArray<const FLevelRoom*>& Rooms, int32 Wanted) const;
-	void AddEnemies(TConstArrayView<const FLevelRoom*> Rooms, int32 Count);
-	TArray<float> FindStoryPlaces(TConstArrayView<const FLevelRoom*> Rooms) const;
+	void AddEnemies(int32 Width, int32 Count);
+	TArray<FVector> FindStoryPlaces() const;
+	FLevelLayout Layout;
+	bool bLaidOut = false; // and not built yet
 	int32 GateLamps = 0; // how many the rooms built so far have
-	void BuildRoom(const FLevelRoom& Room, int32 StartX);
+	void BuildBlocks();
+
+	template <typename T>
+	void SpawnPlain(TFunctionRef<void(T&)> SetUp);
 
 	template <typename T>
 	void SpawnPart(const FVector& Position, TFunctionRef<void(T&)> SetUp);

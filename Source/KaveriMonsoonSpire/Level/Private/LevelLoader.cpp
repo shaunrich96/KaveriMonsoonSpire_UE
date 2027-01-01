@@ -45,7 +45,8 @@ void ALevelLoader::Load(EClimbPlace Place, int32 Index)
 		Generator->LevelIndex = Index;
 		Generator->Place = Place;
 
-		// Move her first: every level's exit is in the same place, and she may still be standing in it
+		// Move her first, or she may still be standing where the new level has its exit
+		Generator->LayOut();
 		AKaveriCharacter* Player = Cast<AKaveriCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0));
 		if (Player)
 		{
@@ -57,7 +58,7 @@ void ALevelLoader::Load(EClimbPlace Place, int32 Index)
 		// Levels differ in length, so this is known only now
 		if (Player)
 		{
-			Player->SetCameraBounds(Generator->GetLeftEdge(), Generator->GetRightEdge(), 0.5f * Generator->TileSize);
+			Player->SetCameraBounds(Generator->GetLeftEdge(), Generator->GetRightEdge(), Generator->GetLowestFloor());
 		}
 
 		GM->SetGameState(Place == EClimbPlace::Courtyard ? EGameState::Hub : EGameState::Playing);

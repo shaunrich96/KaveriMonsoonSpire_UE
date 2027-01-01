@@ -85,17 +85,24 @@ void ALevelBackdrop::Build(const FLevelRegion& Region, float LevelLength, float 
 	FollowCamera();
 }
 
-void ALevelBackdrop::AddStory(const FLevelRegion& Region, TConstArrayView<float> Places, float FloorZ, bool bFollowsGate)
+void ALevelBackdrop::SetHighest(float Height)
+{
+	// The picture is this much higher than the view on its upper side, and has to last until the top of the level
+	constexpr float Spare = 300.0f;
+	RiseShare = FMath::Min(0.12f, Spare / FMath::Max(1.0f, Height));
+}
+
+void ALevelBackdrop::AddStory(const FLevelRegion& Region, TConstArrayView<FVector> Places, bool bFollowsGate)
 {
 	if (UPaperSprite* Gate = bFollowsGate ? PlaceholderShape::InRegion(OpenGatePicture, Region.Name) : nullptr)
 	{
-		AddPicture(Gate, RootComponent, FVector(120.0f, StoryY, FloorZ), true);
+		AddPicture(Gate, RootComponent, FVector(120.0f, StoryY, 50.0f), true);
 	}
 	for (int32 i = 0; i < Places.Num() && StoryPictures.Num() > 0; ++i)
 	{
 		if (UPaperSprite* Picture = PlaceholderShape::InRegion(StoryPictures[i % StoryPictures.Num()], Region.Name))
 		{
-			AddPicture(Picture, RootComponent, FVector(Places[i], StoryY, FloorZ), true);
+			AddPicture(Picture, RootComponent, Places[i] + FVector(0.0f, StoryY, 0.0f), true);
 		}
 	}
 }
@@ -172,6 +179,6 @@ void ALevelBackdrop::FollowCamera()
 		const float Spare = 380.0f;
 		const float Along = Length > 0.0f ? FMath::Clamp(View.X / Length, 0.0, 1.0) : 0.5f;
 		const float Rise = View.Z - RestingCameraZ;
-		Far->SetRelativeLocation(FVector(View.X + Spare * (1.0f - 2.0f * Along), FarY, RestingFarZ + Rise * (Rise > 0.0f ? 0.88f : 1.0f)));
+		Far->SetRelativeLocation(FVector(View.X + Spare * (1.0f - 2.0f * Along), FarY, RestingFarZ + Rise * (Rise > 0.0f ? 1.0f - RiseShare : 1.0f)));
 	}
 }

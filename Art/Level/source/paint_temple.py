@@ -94,6 +94,23 @@ def traps():
     t = sized(piece(p, 1205, 655, 1656, 840), 200); o['Raft'] = (t, (.5, 13 / len(t)))
     t = sized(w[582:870, 1414:1610], 100); c = empty(100, 92); put(c, t[96:], 0, 42); put(c, t[:46], 0, 0); o['Crumble'] = (c, (.5, 13 / 92)); return o
 
+def supports():
+    """What holds a platform up, or what it hangs from. Mid pieces repeat after 100 downwards, a Rope after 48 like a Chain. The game lays them one under the other"""
+    a = painting(P, 'supports'); o = {}; T = (.5, 0)
+    def column(name, x0, x1, top, mid, foot, w):
+        """A top, a part that repeats, and a foot, cut from one painted thing. Places are heights on the painting"""
+        k = w / (x1 - x0)
+        if top: o[name + 'Top'] = (sized(piece(a, x0, top[0], x1, top[1], False), w), T)
+        b = sized(piece(a, x0, mid[0], x1, mid[1], False), w); n = len(b) // 100 if len(b) >= 200 else 1; b = looped(b.transpose(1, 0, 2), n * 100, min(24, len(b) - n * 100)).transpose(1, 0, 2)
+        for i in range(n): o[name + 'Mid%d' % (i + 1)] = (b[i * 100:i * 100 + 100], T)
+        if foot: o[name + 'Foot'] = (sized(piece(a, x0, foot[0], x1, foot[1], False), w), (.5, 1))
+    column('Pillar', 26, 190, (99, 304), (310, 600), (612, 839), 76)
+    column('Post', 276, 354, (122, 196), (200, 760), (764, 839), 38)
+    column('Trunk', 459, 582, None, (150, 720), None, 104)
+    t = sized(piece(a, 680, 260, 722, 420), 17); o['Rope'] = (fit_loop(t.transpose(1, 0, 2), 4, 48, 8, 4).transpose(1, 0, 2), T); o['Rope'] = (sized(o['Rope'][0], 17, 48), T)
+    t = sized(piece(a, 772, 612, 1125, 709), 300); o['Swing'] = (t, (.5, 27 / len(t)))
+    o['Bell'] = (sized(piece(a, 1154, 130, 1402, 707), 118), T); o['Gate'] = (sized(piece(a, 1453, 121, 1654, 839), 100, 400), (.5, 1)); o['Lamp'] = (shade(hanging_lamp(250), .92), T); return o
+
 def things():
     p, w, s = painting(P, 'props'), painting(P, 'water'), painting(P, 'story'); F = (.5, 1); o = {}
     for n, a, x0, y0, x1, y1, size in (('Pot', p, 345, 225, 522, 425, 74), ('Chest', p, 45, 235, 262, 414, 100), ('Door', p, 612, 25, 930, 425, 196), ('Spring', w, 66, 592, 258, 822, 112), ('SpringOpen', w, 350, 604, 594, 822, 146), ('RainBowl', w, 664, 594, 950, 822, 180), ('RainBowlEmpty', w, 1022, 594, 1308, 822, 180), ('Story1', s, 15, 160, 460, 780, 262), ('Story3', s, 505, 210, 1130, 770, 452), ('Story2', s, 1170, 390, 1650, 842, 330)): o[n] = (sized(piece(a, x0, y0, x1, y1), size), F)
@@ -102,4 +119,4 @@ def things():
 
 def pictures():
     m = mid(); mote = empty(8, 8); mote[2:6, 1:7] = mote[1:7, 2:6] = (255, 226, 130, 255); mote[3:5, 3:5] = (255, 250, 214, 255)
-    return {'Far': (far(), (.5, .5)), 'Mid': (m, (.5, 1 + 64 / len(m))), 'Near': (near(), (.5, 1)), 'Mote': (mote, (.5, .5)), **blocks(), **traps(), **things()}
+    return {'Far': (far(), (.5, .5)), 'Mid': (m, (.5, 1 + 64 / len(m))), 'Near': (near(), (.5, 1)), 'Mote': (mote, (.5, .5)), **blocks(), **traps(), **supports(), **things()}
