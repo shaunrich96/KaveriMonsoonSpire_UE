@@ -25,6 +25,9 @@ struct FLevelLayout
 	bool IsSolid(int32 X, int32 Z) const { return At(X, Z) == TEXT('#') || At(X, Z) == TEXT('='); }
 	bool IsIndoors(int32 X, int32 Z) const;
 
+	// For each column, the highest block that belongs to a wide roof or floor. Under it no rain falls
+	TArray<int32> FindRoofs() const;
+
 	// Inside a mass of rock, where nobody can ever touch it
 	bool IsBuried(int32 X, int32 Z) const;
 

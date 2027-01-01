@@ -122,6 +122,38 @@ bool FLevelLayout::IsIndoors(int32 X, int32 Z) const
 	return X >= 0 && X < Width && Z >= 0 && Z < Height && Indoors[Z * Width + X];
 }
 
+TArray<int32> FLevelLayout::FindRoofs() const
+{
+	constexpr int32 AtLeast = 8; // blocks wide. The rain goes past anything less
+	TArray<int32> Roofs;
+	Roofs.Init(0, Width);
+	for (int32 Z = 1; Z < Height; ++Z)
+	{
+		for (int32 X = 0; X < Width; ++X)
+		{
+			int32 End = X;
+			while (End < Width && IsSolid(End, Z))
+			{
+				++End;
+			}
+			for (int32 At = X; At < End && End - X >= AtLeast; ++At)
+			{
+				Roofs[At] = Z;
+			}
+			X = FMath::Max(X, End);
+		}
+	}
+	// A hole in a roof lets in only what falls straight through, and that is next to nothing
+	for (int32 X = 1; X + 1 < Width; ++X)
+	{
+		if (IsIndoors(X, Roofs[X] + 1))
+		{
+			Roofs[X] = FMath::Max(Roofs[X], Roofs[X - 1]);
+		}
+	}
+	return Roofs;
+}
+
 bool FLevelLayout::IsBuried(int32 X, int32 Z) const
 {
 	if (!bMap || Z == 0)
