@@ -783,6 +783,7 @@ bool FKaveriRetryTest::RunTest(const FString& Parameters)
 		FPlay::Game()->CurrentLevelIndex = 1;
 		TestTrue(TEXT("She has bought a skill"), FPlay::Game()->PurchaseSkill(TEXT("blade"), 0));
 		FPlay::Game()->Raindrops = 7;
+		TestEqual(TEXT("She starts with three lives"), FPlay::Game()->Lives, 3);
 		FPlay::Kaveri()->TakeKaveriDamage(4);
 		TestTrue(TEXT("Losing every heart defeats her"), FPlay::Kaveri()->IsDead());
 		TestTrue(TEXT("The game is over"), FPlay::Game()->CurrentGameState == EGameState::GameOver);
@@ -800,8 +801,9 @@ bool FKaveriRetryTest::RunTest(const FString& Parameters)
 		TestFalse(TEXT("She is alive again"), FPlay::Kaveri()->IsDead());
 		TestEqual(TEXT("She has all her hearts back"), FPlay::Kaveri()->GetCurrentHp(), 4);
 		TestTrue(TEXT("The game is running"), FPlay::Game()->CurrentGameState == EGameState::Playing);
-		TestEqual(TEXT("She starts again from level 1"), FPlay::Game()->CurrentLevelIndex, 0);
-		TestEqual(TEXT("Her raindrops are gone"), FPlay::Game()->Raindrops, 0);
+		TestEqual(TEXT("Before the first checkpoint she goes back to level 1"), FPlay::Game()->CurrentLevelIndex, 0);
+		TestEqual(TEXT("It cost a life"), FPlay::Game()->Lives, 2);
+		TestEqual(TEXT("She keeps her raindrops while she has lives"), FPlay::Game()->Raindrops, 7);
 		TestTrue(TEXT("She keeps her skills"), FPlay::Game()->IsSkillOwned(TEXT("blade")));
 	});
 	P->Press(EKeys::D);

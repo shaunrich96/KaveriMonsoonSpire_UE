@@ -11,7 +11,8 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 | Feature | Description |
 |---------|-------------|
 | **Title screen and story** | The game opens on Kaveri before the Spire, with a menu for keys, controller and mouse. Before the first climb the story scrolls away into an eclipse. Jump skips it, and the menu shows it again. |
-| **Temple Courtyard** | Every game starts in the courtyard where Kaveri learned to dance. Nothing can hurt her there. A round stone reminds the player of the skill tree, nine lamps show which gates of the Spire she has ever been past, and the door at the end starts the climb at level 1. After a defeat, jump starts a new climb at once and the skill tree key wakes her in the courtyard. |
+| **Temple Courtyard** | Every game starts in the courtyard where Kaveri learned to dance. Nothing can hurt her there. A round stone reminds the player of the skill tree, nine lamps show which gates of the Spire she has ever been past, and the door at the end leads to level 1, or to her last checkpoint. After a defeat, jump goes on at once and the skill tree key wakes her in the courtyard. |
+| **Checkpoints and lives** | Kaveri has three lives for a climb. A death costs one and sends her back to the last checkpoint: level 1, 11, 21, 31 or 41. Losing the last one starts the game anew at level 1. Quitting keeps the checkpoint and the lives. The numbers are `StartingLives` and `LevelsPerCheckpoint` in `Public/KaveriGameMode.h`. |
 | **50 levels** | Five groups of ten: the way up the spire, the water country, the hills, the festival town and the lands under the eclipse. Every level is a place with its own look and rooms, put in a new order each time. Later levels also borrow rooms from the six places before them, so no two runs are the same. |
 | **A story in the scenery** | The Spire stands in the sky of every open level, grows as she comes closer, and lights up gate by gate. The nine gates are at the ends of level 10 and of every fifth level after it. Along the way stand sealed urns of stolen water, chained rain clouds, dry wells, eclipse altars and carvings of the dancers before her, and each level opens with its name and a line of its story. |
 | **Rising difficulty** | Each level is a step harder than the last: more rooms, more and tougher enemies, quicker shots and traps, stronger bosses, and more raindrops to spend. The numbers are in `Level/Private/LevelDifficulty.cpp`. |
@@ -21,8 +22,8 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 | **Weapon arsenal (3)** | Veena Blade, Thunder Bow, Lotus Shuriken. Each has its own ground, air and held attack, see [Art/Weapons](Art/Weapons/README.md). Skills unlock all but the first. |
 | **Switch strike** | The first attack within a second of switching weapons is faster and does 1 more damage. Switching also cuts the old attack short. |
 | **Power-ups** | From chests and sometimes from beaten enemies: heal, rapid fire, spread shot, damage, shield, speed. Pots drop raindrops. |
-| **Hidden Monsoon Sanctums** | Every stretch of five levels hides a stone lotus behind a weak wall high up, in another level each climb. Touching it opens a Sanctum once the level is won: a short, peaceful place where it still rains, with raindrops to collect, a chest and a bowl that gives back all her health. There are five, one for each ten levels. |
-| **Persistent skill tree** | 12 skills, bought with raindrops and kept for good. Dying sends her back to level 1 without the raindrops she hasn't spent. |
+| **Hidden Monsoon Sanctums** | Every stretch of five levels hides a stone lotus behind a weak wall high up, in another level after each death and in each new game. Touching it opens a Sanctum once the level is won: a short, peaceful place where it still rains, with raindrops to collect, a chest and a bowl that gives back all her health. There are five, one for each ten levels. |
+| **Persistent skill tree** | 12 skills, bought with raindrops and kept for good. Losing her last life costs the raindrops she hasn't spent, but no skills. |
 | **Sound and music** | South Indian music written for the game: veena, flute, nadaswaram, violin and hand drums, each piece in a raga of its own. Every group of ten levels has its music, and the drums join in when enemies are near. Bosses, the title, the story and the end screens have theirs, and each move, weapon, enemy shot and trap has a sound. See [Art/Sound](Art/Sound/README.md). |
 | **Controller support** | Xbox and PlayStation controllers. |
 
@@ -81,7 +82,7 @@ KaveriMonsoonSpire_UE/
 1. Install **Unreal Engine 5.9** from the Epic Games Launcher, and Xcode (Mac) or Visual Studio 2022 (Windows).
 2. Open `KaveriMonsoonSpire.uproject` and let Unreal build the missing modules.
 3. The first time, wait while Unreal imports the art and the sounds by itself, which takes several minutes. It happens again only when the art changes, see `Content/Python/init_unreal.py`. If characters are invisible or plain shapes, it didn't finish: **Window > Output Log** says why, and opening the project again retries. To run it by hand, use **Tools > Execute Python Script** with `Art/Kaveri/import_to_unreal.py`, then `Art/import_to_unreal.py` and `Art/Sound/import_to_unreal.py`.
-4. Press Play. The project opens Unreal's empty `Entry` map, and `AKaveriGameMode` shows the title screen and builds level 1 in it. No maps or Blueprints are needed. With `-SkipTitle` on the command line the game goes straight into level 1.
+4. Press Play. The project opens Unreal's empty `Entry` map, and `AKaveriGameMode` shows the title screen and builds level 1 in it. No maps or Blueprints are needed. With `-SkipTitle` on the command line the game goes straight to level 1 or the last checkpoint.
 
 ### 2. Automatic build and tests
 Each pull request is compiled, and its play tests run, by `.github/workflows/unreal-build.yml`. It needs the repository secret `EPIC_GHCR_TOKEN`, as explained at the top of that file. To run the tests yourself:
@@ -112,7 +113,7 @@ No input assets are needed. The keys are action and axis mappings in `Config/Def
 Nothing has to be set up. `AKaveriGameMode` places an `AAudioManager` for the effects and an `AKaveriMusicManager` for the music in every map. To set how loud either is, place your own in a map and change **Sound Volume** or **Music Volume**. How the sounds are made, and how to change or add one, is in [Art/Sound](Art/Sound/README.md).
 
 ### 6. Save System
-The save system uses `UKaveriSaveGame` with slot name `"KaveriSave"`. `AKaveriGameMode` loads it when a map starts and creates it on the first run. It saves after each skill purchase, when a level is won, and when the map closes or the game quits. Owned skills, raindrops, and max level persist between sessions. To start over, delete `Saved/SaveGames/KaveriSave.sav`.
+The save system uses `UKaveriSaveGame` with slot name `"KaveriSave"`. `AKaveriGameMode` loads it when a map starts and creates it on the first run. It saves after each skill purchase, when a level is won, and when the map closes or the game quits. Owned skills, raindrops, max level, the checkpoint and the lives left persist between sessions. To start over, delete `Saved/SaveGames/KaveriSave.sav`.
 
 ### 7. Level Flow
 To make a map of your own instead of using the empty one:

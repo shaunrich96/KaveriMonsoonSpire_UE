@@ -253,7 +253,9 @@ void AKaveriHUD::DrawTitle()
 		{
 			DrawPiece(TEXT("Raindrop_00"), ChoiceLeft - 66.0f, Y - 14.0f + 3.0f * FMath::Sin(Now * 4.0f), 60.0f, 60.0f, FLinearColor::White, KaveriUIArt::Water);
 		}
-		DrawLetters(Choices[i], bPicked ? KaveriUIArt::Gold : KaveriUIArt::Cream, ChoiceLeft, Y, 4.0f);
+		// The door of the courtyard leads to her checkpoint
+		const AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode());
+		DrawLetters(i == 0 && GM && GM->IsClimbUnderway() ? TEXT("Continue the climb") : Choices[i], bPicked ? KaveriUIArt::Gold : KaveriUIArt::Cream, ChoiceLeft, Y, 4.0f);
 	}
 }
 

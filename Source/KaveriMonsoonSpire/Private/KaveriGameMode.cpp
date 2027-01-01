@@ -106,6 +106,33 @@ void AKaveriGameMode::LoadProgress()
 	{
 		Raindrops = SaveData->Raindrops;
 		MaxLevelUnlocked = SaveData->MaxLevelUnlocked;
+		if (SaveData->Lives > 0)
+		{
+			Lives = FMath::Min(SaveData->Lives, StartingLives);
+			CheckpointLevel = FMath::Clamp(SaveData->CheckpointLevel, 0, TotalLevels - 1);
+		}
+		else
+		{
+			ForgetClimb();
+		}
+		CurrentLevelIndex = CheckpointLevel;
+	}
+}
+
+void AKaveriGameMode::ForgetClimb()
+{
+	Lives = StartingLives;
+	CheckpointLevel = 0;
+}
+
+void AKaveriGameMode::ReachCheckpointOf(int32 LevelIndex)
+{
+	const int32 Reached = FMath::Min(LevelIndex, TotalLevels - 1) / LevelsPerCheckpoint * LevelsPerCheckpoint;
+	if (Reached > CheckpointLevel)
+	{
+		CheckpointLevel = Reached;
+		bTellOfCheckpoint = true;
+		SaveProgress();
 	}
 }
 
@@ -116,6 +143,8 @@ bool AKaveriGameMode::SaveProgress()
 
 	SaveData->Raindrops = Raindrops;
 	SaveData->MaxLevelUnlocked = MaxLevelUnlocked;
+	SaveData->CheckpointLevel = CheckpointLevel;
+	SaveData->Lives = Lives; // none after the last death, so the next game is a new climb
 
 	if (!UGameplayStatics::SaveGameToSlot(SaveData, LoadedSlotName, SaveUserIndex))
 	{
@@ -189,11 +218,18 @@ void AKaveriGameMode::SetGameState(EGameState NewState)
 		{
 			SaveData->bReachedTheTop = true; // written with the rest when the map closes
 		}
+		ForgetClimb();
 	}
 
 	if (NewState != CurrentGameState && (NewState == EGameState::LevelEnd || NewState == EGameState::Victory))
 	{
 		WinTime = GetWorld()->GetTimeSeconds();
+	}
+
+	if (NewState == EGameState::LevelEnd)
+	{
+		// The level is won, so she has got to the next one even if the player quits here
+		ReachCheckpointOf(CurrentLevelIndex + 1);
 	}
 
 	const bool bWasPaused = IsPausedState(CurrentGameState);
@@ -376,12 +412,20 @@ void AKaveriGameMode::ContinueAfterWin()
 
 void AKaveriGameMode::HandlePlayerDeath()
 {
+	if (CurrentGameState == EGameState::GameOver)
+		return;
+
 	GameOverTime = GetWorld()->GetTimeSeconds();
 	SetGameState(EGameState::GameOver);
 
-	// Death ends the climb and costs the raindrops she hasn't spent. Skills are kept. Saved now, so quitting doesn't get them back
-	Raindrops = 0;
-	SaveProgress();
+	// The last life ends the climb and costs the raindrops she hasn't spent. Skills are kept
+	Lives = FMath::Max(0, Lives - 1);
+	if (Lives == 0)
+	{
+		CheckpointLevel = 0;
+		Raindrops = 0;
+	}
+	SaveProgress(); // now, so quitting doesn't undo it
 }
 
 bool AKaveriGameMode::CanRetry() const
@@ -394,7 +438,7 @@ void AKaveriGameMode::RetryLevel()
 	if (!CanRetry())
 		return;
 
-	ReloadMap(0);
+	ReloadMap(CheckpointLevel);
 }
 
 void AKaveriGameMode::RestInCourtyard()
@@ -409,6 +453,25 @@ void AKaveriGameMode::EnterPlace(EClimbPlace NewPlace)
 {
 	Place = NewPlace;
 	bSanctumFound = false;
+
+	AKaveriHUD* HUD = nullptr;
+	if (const APlayerController* PC = GetWorld()->GetFirstPlayerController())
+	{
+		HUD = Cast<AKaveriHUD>(PC->GetHUD());
+	}
+	if (Place == EClimbPlace::Level)
+	{
+		ReachCheckpointOf(CurrentLevelIndex);
+		if (bTellOfCheckpoint && HUD)
+		{
+			HUD->ShowMessage(TEXT("Checkpoint reached"), 6.0f);
+		}
+		bTellOfCheckpoint = false;
+	}
+	else if (Place == EClimbPlace::Courtyard && CheckpointLevel > 0 && HUD)
+	{
+		HUD->ShowMessage(FString::Printf(TEXT("The door leads to level %d"), CheckpointLevel + 1), 8.0f);
+	}
 }
 
 bool AKaveriGameMode::HidesSanctum(int32 LevelIndex) const
@@ -443,7 +506,7 @@ void AKaveriGameMode::LeaveQuietPlace()
 
 	if (Place == EClimbPlace::Courtyard)
 	{
-		Loader->LoadLevel(0);
+		Loader->LoadLevel(CheckpointLevel);
 	}
 	else if (Place == EClimbPlace::Sanctum)
 	{
@@ -461,7 +524,8 @@ void AKaveriGameMode::ReloadMap(int32 LevelIndex, bool bCourtyard)
 	bReloadRequested = true;
 
 	// Reloading makes a new game mode, so progress travels in the map options
-	const FString Options = FString::Printf(TEXT("Retry=1?Level=%d?MaxLevel=%d?Raindrops=%d?Courtyard=%d"), LevelIndex, MaxLevelUnlocked, Raindrops, bCourtyard ? 1 : 0);
+	const FString Options = FString::Printf(TEXT("Retry=1?Level=%d?MaxLevel=%d?Raindrops=%d?Courtyard=%d?Lives=%d?Checkpoint=%d"),
+		LevelIndex, MaxLevelUnlocked, Raindrops, bCourtyard ? 1 : 0, Lives > 0 ? Lives : StartingLives, CheckpointLevel);
 	UGameplayStatics::OpenLevel(this, FName(*UGameplayStatics::GetCurrentLevelName(this)), true, Options);
 }
 
@@ -479,6 +543,8 @@ void AKaveriGameMode::InitGame(const FString& MapName, const FString& Options, F
 		CurrentLevelIndex = UGameplayStatics::GetIntOption(Options, TEXT("Level"), CurrentLevelIndex);
 		MaxLevelUnlocked = UGameplayStatics::GetIntOption(Options, TEXT("MaxLevel"), MaxLevelUnlocked);
 		Raindrops = UGameplayStatics::GetIntOption(Options, TEXT("Raindrops"), Raindrops);
+		Lives = UGameplayStatics::GetIntOption(Options, TEXT("Lives"), Lives);
+		CheckpointLevel = UGameplayStatics::GetIntOption(Options, TEXT("Checkpoint"), CheckpointLevel);
 	}
 }
 
