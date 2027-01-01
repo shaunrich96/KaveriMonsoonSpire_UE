@@ -10,6 +10,7 @@
 #include "LevelShrines.h"
 #include "LevelTiles.h"
 #include "LevelTraps.h"
+#include "LevelWeather.h"
 #include "Components/BoxComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
@@ -34,6 +35,7 @@ ALevelGenerator::ALevelGenerator()
 	PotPrefab = APot::StaticClass();
 	ChestPrefab = AChest::StaticClass();
 	BackdropClass = ALevelBackdrop::StaticClass();
+	WeatherClass = ALevelWeather::StaticClass();
 
 	// Tiles are placed in world space, so the exit is too. It stays off until a level is built
 	ExitTrigger = CreateDefaultSubobject<UBoxComponent>(TEXT("ExitTrigger"));
@@ -100,6 +102,11 @@ void ALevelGenerator::GenerateLevel()
 		{
 			Backdrop->AddStory(Region, FindStoryPlaces(Rooms), TileSize / 2.0f, LevelRegions::FollowsGate(LevelIndex));
 		}
+	}
+
+	if (ALevelWeather* Weather = Cast<ALevelWeather>(SpawnTile(WeatherClass, FVector::ZeroVector, FName("Weather"))))
+	{
+		Weather->Begin(Region.Name);
 	}
 
 	// Exit door at end
