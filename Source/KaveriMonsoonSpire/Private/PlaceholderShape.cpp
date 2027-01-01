@@ -74,14 +74,28 @@ TSoftObjectPtr<UPaperSprite> PlaceholderShape::LevelPicture(const TCHAR* Name)
 	return TSoftObjectPtr<UPaperSprite>(FSoftObjectPath(FString::Printf(TEXT("/Game/Level/Frames/Temple_%s.Temple_%s"), Name, Name)));
 }
 
-UPaperSprite* PlaceholderShape::InRegion(const TSoftObjectPtr<UPaperSprite>& TemplePicture, FName Region)
+// Where a region keeps its own version of one of the temple's pictures. The temple's own path for the temple and for pictures set by hand
+static FString PathInRegion(const TSoftObjectPtr<UPaperSprite>& TemplePicture, FName Region)
 {
 	const FString TemplePath = TemplePicture.ToSoftObjectPath().ToString();
+	if (Region == TEXT("Temple"))
+		return TemplePath;
+
 	const FString Name = Region.ToString();
-	const FString Path = TemplePath
+	return TemplePath
 		.Replace(TEXT("/Game/Level/Frames/Temple_"), *FString::Printf(TEXT("/Game/Level/%s/Frames/%s_"), *Name, *Name))
 		.Replace(TEXT(".Temple_"), *FString::Printf(TEXT(".%s_"), *Name));
-	if (Region != TEXT("Temple") && Path != TemplePath && FPackageName::DoesPackageExist(FPackageName::ObjectPathToPackageName(Path)))
+}
+
+bool PlaceholderShape::IsDrawnFor(const TSoftObjectPtr<UPaperSprite>& TemplePicture, FName Region)
+{
+	return FPackageName::DoesPackageExist(FPackageName::ObjectPathToPackageName(PathInRegion(TemplePicture, Region)));
+}
+
+UPaperSprite* PlaceholderShape::InRegion(const TSoftObjectPtr<UPaperSprite>& TemplePicture, FName Region)
+{
+	const FString Path = PathInRegion(TemplePicture, Region);
+	if (Path != TemplePicture.ToSoftObjectPath().ToString() && IsDrawnFor(TemplePicture, Region))
 	{
 		if (UPaperSprite* Picture = LoadObject<UPaperSprite>(nullptr, *Path))
 			return Picture;

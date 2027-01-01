@@ -1,22 +1,22 @@
 # Level art
 
-A block is 100 x 100 units and 25 x 25 drawn pixels: every pixel is drawn as a square of 4 x 4 units. Each of the fifty places, the courtyard and the five Sanctums has a sheet, `<Place>_Sheet.png` + `.paper2dsprites`, imported by `../import_to_unreal.py`. The places and their order are in `Level/Private/LevelRegions*.cpp`. A sheet has the same pictures for each place, named `<Place>_<Picture>`:
+A block is 100 x 100 units, and a pixel of a picture is one unit. Each of the fifty places, the courtyard and the five Sanctums has a sheet, `<Place>_Sheet.png` + `.paper2dsprites`, imported by `../import_to_unreal.py`. The places and their order are in `Level/Private/LevelRegions*.cpp`. A sheet has the same pictures for each place, named `<Place>_<Picture>`:
 
 | Picture | Use |
 |---|---|
 | Far | Sky and what stands furthest away. Moves with the camera, a little slower |
 | Mid | The middle row. Moves at half the speed of the level, and repeats |
 | Near | What stands right behind the walkway. Repeats along the level |
-| Floor1-3 | Floor and platforms, with their upper side showing. Which one shows depends on where the block stands |
-| Ground1-3, Wall1-3 | What is under the floor, and the end walls |
-| Relic1-3 | One ground block in seven: a carving, a lamp niche, roots, a buried pot, bones or crystals |
+| Floor1-5 | Floor and platforms, with their upper side showing. The five make one strip of 500 units, and the game lays them in that order |
+| Ground1-5, Wall1-5 | What is under the floor, and the end walls |
+| Relic1-5 | One ground block in seven, with a carved lotus or a lamp niche |
 | Story1-3 | Three pieces of the story that stand behind the walkway, such as a sealed urn or a chained cloud |
 | OpenGate | The gate she came through, at the start of the level after a gate |
 | Mass | Dark ground beyond both ends |
-| Ledge1-2 | Platforms in the air |
+| Ledge1-5 | Platforms in the air |
 | Pit, Spikes | The back wall of a pit, and spikes in pits and on the floor |
 | Blade, Chain | The swinging blade and a link of its chain |
-| Crusher | The weight that falls: a crate of coconuts in the grove, a studded block elsewhere. Its top is flat, because she can stand on it |
+| Crusher | The weight that falls: a studded block. Its top is flat, because she can stand on it |
 | Jet, Flame1-4 | The nozzle of a fire jet and its flame |
 | Raft, Crumble | Moving platforms and crumbling ledges |
 | Mote | The speck that drifts through the air: rain, petals, dust, sparks |
@@ -24,34 +24,41 @@ A block is 100 x 100 units and 25 x 25 drawn pixels: every pixel is drawn as a s
 | GateLamp, GateLampLit, DanceStone | Only on the courtyard's sheet |
 | BreakableWall, Pot, Chest, Door | Only on the temple's sheet; every place uses them. The places with one of the nine gates have a Door of their own, the sealed gate |
 
-A picture that a sheet lacks is taken from the temple.
+Blade, Chain, Crusher, Jet, Flame, Raft and Crumble are only on the temple's sheet too. A picture that a sheet lacks is taken from the temple.
 
 ## How they are made
 
-Everything is drawn in code, pixel by pixel, at its real pixel size, and enlarged at the very end. `python3 source/draw_level.py [Place ...]` does it in a few seconds for a place. It needs numpy and pillow.
+Every place is cut from paintings, so that it matches Kaveri's detail and colours. The paintings were made with Canva's image tool, from the first temple as a reference. `python3 source/draw_level.py [Place ...]` makes the sheets, in about 20 seconds a place. It needs numpy and pillow.
 
-The style is a South Indian take on the bright pixel art of games like Iconoclasts. Its rules:
+`source/painted/<place>/` holds the paintings of a place. Things stand on plain magenta, which is cut away.
 
-- All pixels have the same size, PIXEL in `pixel_kit.py`. No blending, no blur, no noise: wear is drawn as single chips, cracks and bricks (`draw_detail.py`).
-- A material is a ramp of four or five flat tones. Shadows lean to violet, lights to yellow.
-- Light comes from the upper left. Things in the near row have a dark violet outline, never black.
-- What she can stand on has the brightest edge on the screen, and what hurts is pale and sharp. The near row is a little greyer (`behind`), the middle row fades into the air (`hazy`), the far row has the fewest tones.
-- The game's camera adds light and saturation, so the pictures look calmer here than in the game.
+| Painting | What is on it |
+|---|---|
+| `far.jpg` | The whole background |
+| `near.jpg` | Six separate things in a row: the tallest first (a pillar, a tree), then the greatest (a shrine, a house), then four small ones |
+| `mid.jpg` | One strip for the middle row. Few places have it: without it the row is built from `near.jpg` (`made_up`) |
+| `../tiles/<place>_<place>.jpg` | Six strips: walkway, wall and platform of two places |
+| `../lore/*.jpg` | The pieces of the story and the sealed gate, which every place uses in the colour of its own stone |
 
 | File in `source/` | What is in it |
 |---|---|
-| `draw_<place>.py` | A place: its ramps, `near`, `mid` and `far`, and `STYLE`: what its blocks and traps are made of |
-| `draw_courtyard.py` | The temple courtyard, with its lamps and the dance stone |
-| `draw_sanctum.py` | The five Monsoon Sanctums: one scene of rock, falls and a shrine, with the colours, plants and shrine of each in `SANCTUMS` |
-| `draw_moods.py` | The same place at another hour. `MOODS` turns 17 places into levels of their own at night, in a storm, on fire or under the eclipse: other colours, another sky, and lamps, lanterns, fires or water added |
-| `draw_lore.py` | The story: the order of the levels, the Spire in the sky, the nine gates and the pieces that stand in each place |
-| `draw_detail.py` | Chips, cracks, worn bricks and small leaves on flat faces |
-| `draw_blocks.py` | The blocks and the traps. `kind` in a `STYLE` is brick, earth or rock; `grass` gives a floor of grass |
-| `draw_props.py` | The pot, the chest, the door, the weak wall, the hidden spring and the rain bowl |
-| `draw_parts.py` | Things that more than one place uses: roofs, pillars, shrines, trees, lamps, water, rocks, clouds |
-| `pixel_kit.py` | Drawing with whole pixels, ramps, outlines |
+| `places.py` | The order of the levels, the nine gates, the story pieces of each place, and `MOODS`: 17 levels that are another place at night, in a storm, on fire or under the eclipse. These have no paintings of their own |
+| `paint_place.py` | Builds any place. `PLACES` says how light, how hazy and how tall each one is; `OTHERS` has the light of the courtyard and the five Sanctums |
+| `paint_temple.py` | The temple, the traps, and the things every place uses (pot, chest, door) |
+| `paint_kit.py` | Cutting out, sizing, and making strips that repeat without a seam |
 | `draw_level.py` | Puts the pictures of a place on its sheet |
+| `prompts.py` | The words each painting was asked for with. `python3 prompts.py` lists the paintings that are missing |
+| `draw_parts.py`, `pixel_kit.py` | Drawing with large pixels. Only the title screen still uses them |
+
+To add a place, put its paintings into `source/painted/`, add a line to `PLACES`, and add its name to `LEVELS`.
+
+Rules:
+
+- What is behind the walkway is darker and bluer (`shade`), so that the floor and Kaveri stand out. The middle row fades into the air.
+- The game's camera adds light and saturation, so the pictures look calmer here than in the game.
+- No gods in the scenery: a small seated figure in a painting is covered with a lotus (`COVERED`).
+- Fire in the scenery is duller than the fire jets, so that nobody takes it for a trap.
+- The Spire stands in every open sky, is higher the closer she has come, and the gates she has opened shine blue on it.
+- Edges are hard, without half-transparent pixels. The importer relies on that (`tight`).
 
 `reference.png` is the scene that was chosen for the look of the first temple. The bosses and the display still use pieces of it.
-
-`near` and `mid` repeat, so things at their edge are put with `wrap=True`.
