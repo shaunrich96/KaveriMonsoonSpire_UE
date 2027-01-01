@@ -135,7 +135,7 @@ public:
 	UPROPERTY(EditDefaultsOnly, Category = "Game")
 	float RetryDelay = 1.0f;
 
-	// Costs a life. The last one also costs the checkpoint and the raindrops she hasn't spent
+	// Costs a life and the raindrops she hasn't spent. The last life also costs the checkpoint
 	UFUNCTION(BlueprintCallable, Category = "Game")
 	void HandlePlayerDeath();
 

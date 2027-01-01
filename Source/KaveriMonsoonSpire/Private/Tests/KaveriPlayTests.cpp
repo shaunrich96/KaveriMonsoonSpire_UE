@@ -803,7 +803,7 @@ bool FKaveriRetryTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("The game is running"), FPlay::Game()->CurrentGameState == EGameState::Playing);
 		TestEqual(TEXT("Before the first checkpoint she goes back to level 1"), FPlay::Game()->CurrentLevelIndex, 0);
 		TestEqual(TEXT("It cost a life"), FPlay::Game()->Lives, 2);
-		TestEqual(TEXT("She keeps her raindrops while she has lives"), FPlay::Game()->Raindrops, 7);
+		TestEqual(TEXT("Her raindrops are gone"), FPlay::Game()->Raindrops, 0);
 		TestTrue(TEXT("She keeps her skills"), FPlay::Game()->IsSkillOwned(TEXT("blade")));
 	});
 	P->Press(EKeys::D);

@@ -1174,9 +1174,10 @@ bool FKaveriCheckpointTest::RunTest(const FString& Parameters)
 	P->Do([]() { FPlay::Game()->Raindrops = 12; });
 	Defeat(P);
 	PressAfterDefeat(EKeys::SpaceBar);
-	Expect(TEXT("After the first death"), 10, 2, 12);
+	Expect(TEXT("After the first death"), 10, 2, 0);
 
 	// So does the door of the courtyard
+	P->Do([]() { FPlay::Game()->Raindrops = 5; });
 	Defeat(P);
 	PressAfterDefeat(EKeys::T);
 	P->Until(TEXT("she stands in the courtyard"), 2.0f, []() { return FPlay::Game()->Place == EClimbPlace::Courtyard && FPlay::OnGround(); });
@@ -1184,7 +1185,7 @@ bool FKaveriCheckpointTest::RunTest(const FString& Parameters)
 	P->Until(TEXT("she walks through the door"), 20.0f, []() { return FPlay::Game()->Place == EClimbPlace::Level; });
 	P->Release(EKeys::D);
 	P->Wait(0.3f);
-	Expect(TEXT("After the second death"), 10, 1, 12);
+	Expect(TEXT("After the second death"), 10, 1, 0);
 
 	// The last life. Quitting instead of pressing a key changes nothing
 	LoadLevel(P, 23);

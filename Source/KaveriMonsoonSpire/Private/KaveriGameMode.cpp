@@ -418,12 +418,12 @@ void AKaveriGameMode::HandlePlayerDeath()
 	GameOverTime = GetWorld()->GetTimeSeconds();
 	SetGameState(EGameState::GameOver);
 
-	// The last life ends the climb and costs the raindrops she hasn't spent. Skills are kept
+	// Every death costs a life and the raindrops she hasn't spent, and the last life ends the climb. Skills are kept
+	Raindrops = 0;
 	Lives = FMath::Max(0, Lives - 1);
 	if (Lives == 0)
 	{
 		CheckpointLevel = 0;
-		Raindrops = 0;
 	}
 	SaveProgress(); // now, so quitting doesn't undo it
 }
