@@ -173,10 +173,11 @@ void ALevelSupports::AddPlatforms()
 					{
 						// A tree holds up its branches alone, unless they are wide
 						const bool bTree = With == EKind::Trunk && Length <= 5;
-						Places.Add(bTree ? First + Length / 2 : First);
+						const int32 Inset = With == EKind::Trunk && !bTree ? 1 : 0;
+						Places.Add(bTree ? First + Length / 2 : First + Inset);
 						if (Length > 2 && !bTree)
 						{
-							Places.Add(Final);
+							Places.Add(Final - Inset);
 						}
 					}
 					else if (!(bHeldLeft && bHeldRight) && Length > JutsOut)
@@ -233,7 +234,8 @@ void ALevelSupports::Hold(int32 X, int32 Z, EKind With)
 		AddLine(Middle, HeightOf(Ceiling) - 0.5f * TileSize + 20.0f, HeightOf(Z) + 0.35f * TileSize);
 		return;
 	}
-	AddColumn(With, Middle, Under + 12.0f, Floor);
+	// Branches and planks are thinner than a block, so what carries them goes on up behind them
+	AddColumn(With, Middle, Under + (With == EKind::Pillar ? 12.0f : 60.0f), Floor);
 }
 
 void ALevelSupports::AddColumn(EKind With, float X, float From, float To)
@@ -248,7 +250,8 @@ void ALevelSupports::AddColumn(EKind With, float X, float From, float To)
 	const float Thick = (Length > 1400.0f ? 1.5f : Length > 700.0f ? 1.2f : 1.0f) * (With == EKind::Trunk ? 1.6f : 1.0f);
 	const FLinearColor Shade = With == Kind ? Color : FLinearColor::White;
 	// The tall ones that carry a whole storey stand behind the pictures that tell the story
-	const float Back = From - To > 5.0f * PieceStep ? TallBack : 0.0f;
+	// Each at a depth of its own, for where two overlap
+	const float Back = (From - To > 5.0f * PieceStep ? TallBack : 0.0f) - 0.02f * (FMath::RoundToInt(X / 50.0f) % 13);
 
 	float TopLength = 0.0f;
 	float FootLength = 0.0f;
