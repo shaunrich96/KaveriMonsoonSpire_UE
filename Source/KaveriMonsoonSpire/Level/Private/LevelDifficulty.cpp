@@ -10,7 +10,6 @@ FLevelDifficulty FLevelDifficulty::Of(int32 LevelIndex)
 	const auto Rise = [Way](float Last) { return 1.0f + (Last - 1.0f) * Way; };
 
 	FLevelDifficulty D;
-	D.Rooms = 4 + FMath::FloorToInt(Level / 8.0f); // 10 at the end
 	D.ExtraEnemies = FMath::FloorToInt(Level / 6.0f); // 8 at the end
 	D.EnemyHealth = Rise(4.0f);
 	D.EnemySpeed = Rise(1.5f);

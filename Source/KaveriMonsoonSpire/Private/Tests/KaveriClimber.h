@@ -10,6 +10,7 @@
 #include "EnemyBase.h"
 #include "LevelGenerator.h"
 #include "LevelTraps.h"
+#include "Async/ParallelFor.h"
 #include "Components/CapsuleComponent.h"
 #include "EngineUtils.h"
 
@@ -104,6 +105,21 @@ namespace KaveriPlayTests
 			const int32 Here = NodeAt(At.X, Feet, Kaveri);
 			if (Here < 0)
 			{
+				if (CellZ(Feet) < 1)
+				{
+					// Down in a pit that a test has made harmless. Out again on the nearer side
+					const int32 X = FMath::RoundToInt32(At.X / 100.0);
+					int32 Away = 1;
+					while (!CanStand(X - Away, 1) && !CanStand(X + Away, 1) && Away < Layout.Width)
+					{
+						++Away;
+					}
+					Steer(CanStand(X + Away, 1) ? 1 : -1);
+					Hold(EKeys::SpaceBar, bJump, !bJump);
+					Mishaps += bLeaping ? 1 : 0;
+					bLeaping = false;
+					return;
+				}
 				// On the very edge of something
 				Hold(EKeys::SpaceBar, bJump, false);
 				Steer(Layout.IsSolid(FMath::RoundToInt32(At.X / 100.0) + 1, CellZ(Feet) - 1) ? 1 : -1);
@@ -203,55 +219,37 @@ namespace KaveriPlayTests
 			Hold(EKeys::SpaceBar, bJump, false);
 		}
 
-		// Whether she can get from every place she can reach to the goal, by the drawing alone. Returns the places from which she can't
-		TArray<FIntPoint> FindDeadEnds()
+		// What is wrong with the way through, by the drawing alone: places she can't get away from, a bell out of her reach, a way around the gate
+		TArray<FString> FindFaults()
 		{
-			const int32 Begin = Node(Layout.Start.X, Layout.Start.Y);
-			TSet<int32> Seen = { Begin };
-			TArray<int32> Open = { Begin };
+			TArray<FString> Faults;
+			const auto IsWayOut = [this](int32 Place) { return IsFloor(Place) && Cell(Place) == Layout.Exit; };
+			bGateShut = HasShutGate();
+			if (bGateShut)
+			{
+				Ways.Reset();
+				TMap<int32, TArray<int32>> Back;
+				const TSet<int32> Seen = FindReachable(Back);
+				for (const int32 Place : Seen)
+				{
+					if (IsWayOut(Place))
+					{
+						Faults.Add(TEXT("she gets around the gate"));
+						break;
+					}
+				}
+				for (TActorIterator<ATempleBell> It(FPlay::World()); It; ++It)
+				{
+					const FIntPoint Bell = BellAt(**It);
+					FindStuck(Seen, Back, [this, Bell](int32 Place) { return IsFloor(Place) && IsBeside(Cell(Place), Bell); }, TEXT("to the bell at ") + Bell.ToString(), Faults);
+				}
+			}
+			bGateShut = false;
+			Ways.Reset();
 			TMap<int32, TArray<int32>> Back;
-			while (Open.Num() > 0)
-			{
-				const int32 From = Open.Pop();
-				for (const FWay& Way : GetWays(From))
-				{
-					Back.FindOrAdd(Way.To).Add(From);
-					if (!Seen.Contains(Way.To))
-					{
-						Seen.Add(Way.To);
-						Open.Add(Way.To);
-					}
-				}
-			}
-			TSet<int32> Good;
-			for (const int32 Found : Seen)
-			{
-				if (IsGoal(Found))
-				{
-					Good.Add(Found);
-					Open.Add(Found);
-				}
-			}
-			while (Open.Num() > 0)
-			{
-				for (const int32 From : Back.FindOrAdd(Open.Pop()))
-				{
-					if (!Good.Contains(From))
-					{
-						Good.Add(From);
-						Open.Add(From);
-					}
-				}
-			}
-			TArray<FIntPoint> Bad;
-			for (const int32 Found : Seen)
-			{
-				if (!Good.Contains(Found))
-				{
-					Bad.Add(IsFloor(Found) ? Cell(Found) : FIntPoint(-1, PlatformOf(Found)));
-				}
-			}
-			return Bad;
+			const TSet<int32> Seen = FindReachable(Back);
+			FindStuck(Seen, Back, IsWayOut, TEXT("to the door"), Faults);
+			return Faults;
 		}
 
 	private:
@@ -288,6 +286,83 @@ namespace KaveriPlayTests
 		int32 FramesUp = 0;
 		int32 FramesDown = 0;
 		int32 Waited = 0;
+
+		TSet<int32> FindReachable(TMap<int32, TArray<int32>>& Back)
+		{
+			TSet<int32> Seen = { Node(Layout.Start.X, Layout.Start.Y) };
+			TArray<int32> Open = Seen.Array();
+			while (Open.Num() > 0)
+			{
+				// Trying out every jump takes time, so several at once
+				TArray<TArray<FWay>> Found;
+				Found.SetNum(Open.Num());
+				ParallelFor(Open.Num(), [this, &Found, &Open](int32 i) { Found[i] = ComputeWays(Open[i]); });
+				TArray<int32> Next;
+				for (int32 i = 0; i < Open.Num(); ++i)
+				{
+					for (const FWay& Way : Found[i])
+					{
+						Back.FindOrAdd(Way.To).Add(Open[i]);
+						bool bKnown = false;
+						Seen.Add(Way.To, &bKnown);
+						if (!bKnown)
+						{
+							Next.Add(Way.To);
+						}
+					}
+					Ways.Add(Open[i], MoveTemp(Found[i]));
+				}
+				Open = MoveTemp(Next);
+			}
+			return Seen;
+		}
+
+		void FindStuck(const TSet<int32>& Seen, const TMap<int32, TArray<int32>>& Back, TFunctionRef<bool(int32)> IsThere, const FString& Where, TArray<FString>& Faults) const
+		{
+			TSet<int32> Good;
+			TArray<int32> Open;
+			for (const int32 Place : Seen)
+			{
+				if (IsThere(Place))
+				{
+					Good.Add(Place);
+					Open.Add(Place);
+				}
+			}
+			if (Good.Num() == 0)
+			{
+				// The highest place she gets to tells where to look
+				int32 Top = Seen.Array()[0];
+				for (const int32 Place : Seen)
+				{
+					Top = IsFloor(Place) && (!IsFloor(Top) || Cell(Place).Y > Cell(Top).Y) ? Place : Top;
+				}
+				Faults.Add(TEXT("there is no way ") + Where + TEXT(", she gets up to ") + Name(Top));
+				return;
+			}
+			while (Open.Num() > 0)
+			{
+				if (const TArray<int32>* Before = Back.Find(Open.Pop()))
+				{
+					for (const int32 From : *Before)
+					{
+						bool bKnown = false;
+						Good.Add(From, &bKnown);
+						if (!bKnown)
+						{
+							Open.Add(From);
+						}
+					}
+				}
+			}
+			for (const int32 Place : Seen)
+			{
+				if (!Good.Contains(Place))
+				{
+					Faults.Add(FString::Printf(TEXT("from %s there is no way %s"), *Name(Place), *Where));
+				}
+			}
+		}
 
 		void Fail()
 		{
@@ -402,12 +477,23 @@ namespace KaveriPlayTests
 			return -1;
 		}
 
+		FIntPoint BellAt(const ATempleBell& Bell) const
+		{
+			return FIntPoint(FMath::RoundToInt32(Bell.GetActorLocation().X / 100.0), FMath::RoundToInt32(Bell.GetActorLocation().Z / 100.0) + Layout.Below);
+		}
+
+		// Where her blade reaches it
+		static bool IsBeside(const FIntPoint& Spot, const FIntPoint& Bell)
+		{
+			return FMath::Abs(Bell.X - Spot.X) == 1 && Bell.Y - Spot.Y >= 0 && Bell.Y - Spot.Y <= 1;
+		}
+
 		FIntPoint NearestBell(const FIntPoint& Spot) const
 		{
 			FIntPoint Best(-1000, -1000);
 			for (TActorIterator<ATempleBell> It(FPlay::World()); It; ++It)
 			{
-				const FIntPoint Bell(FMath::RoundToInt32(It->GetActorLocation().X / 100.0), FMath::RoundToInt32(It->GetActorLocation().Z / 100.0) + Layout.Below);
+				const FIntPoint Bell = BellAt(**It);
 				if (!It->HasRung() && (Bell - Spot).SizeSquared() < (Best - Spot).SizeSquared())
 				{
 					Best = Bell;
@@ -427,8 +513,7 @@ namespace KaveriPlayTests
 			{
 				return Spot == Layout.Exit;
 			}
-			const FIntPoint Bell = NearestBell(Spot);
-			return FMath::Abs(Bell.X - Spot.X) == 1 && Bell.Y - Spot.Y >= 0 && Bell.Y - Spot.Y <= 1;
+			return IsBeside(Spot, NearestBell(Spot));
 		}
 
 		// ------------------------------------------------ her jumps, tried out on the drawing
@@ -569,6 +654,11 @@ namespace KaveriPlayTests
 			{
 				return *Known;
 			}
+			return Ways.Add(From, ComputeWays(From));
+		}
+
+		TArray<FWay> ComputeWays(int32 From) const
+		{
 			TArray<FWay> Found;
 			const auto Offer = [&Found](const FWay& Way, double Cost)
 			{
@@ -722,7 +812,7 @@ namespace KaveriPlayTests
 					}
 				}
 			}
-			return Ways.Add(From, MoveTemp(Found));
+			return Found;
 		}
 
 		bool IsSameFloor(int32 A, int32 B, int32 Z) const

@@ -8,8 +8,7 @@ class ACharacter;
 // 1 means as the enemies, bosses and traps are made
 struct FLevelDifficulty
 {
-	int32 Rooms = 4; // before a boss's arena. A place with more rooms of its own keeps them all
-	int32 ExtraEnemies = 0; // besides the ones in the rooms' drawings
+	int32 ExtraEnemies = 0; // besides the ones in the drawings
 
 	float EnemyHealth = 1.0f;
 	float EnemySpeed = 1.0f;

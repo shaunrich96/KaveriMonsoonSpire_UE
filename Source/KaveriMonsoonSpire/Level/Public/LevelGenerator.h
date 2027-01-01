@@ -35,15 +35,7 @@ public:
 	float TileSize = 100.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Grid")
-	int32 Chunks = 5; // set by GenerateLevel: the rooms of the level's region, and two of flat ground for a boss
-
-	// The rooms after the first come in a new order each time. Their drawings are in LevelRegions.cpp
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Grid")
-	bool bShuffleRooms = true;
-
-	// Later levels are longer: besides their own rooms they have some from the levels before
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Grid")
-	bool bBorrowRooms = true;
+	int32 Chunks = 5; // set by GenerateLevel: how many chambers wide the level is, with two of flat ground for a boss
 
 	// How far below the floor a fall counts as a death. Pits have a floor of their own, so this is only for falling out of the level
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pits")
@@ -132,8 +124,6 @@ private:
 	TArray<TObjectPtr<AActor>> SpawnedTiles;
 
 	const FLevelRegion& GetRegion() const;
-	void ChooseRooms(TArray<const FLevelRoom*>& Rooms) const;
-	void BorrowRooms(TArray<const FLevelRoom*>& Rooms, int32 Wanted) const;
 	void AddEnemies(int32 Width, int32 Count);
 	TArray<FVector> FindStoryPlaces() const;
 	FLevelLayout Layout;

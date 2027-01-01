@@ -56,20 +56,7 @@ void ALevelGenerator::LayOut()
 	const int32 ArenaRooms = IsBossLevel() ? 2 : 0;
 	const FLevelRegion& Region = GetRegion();
 	const AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode());
-	if (Place == EClimbPlace::Level && !Region.Map.IsEmpty())
-	{
-		Layout = FLevelLayout::OfMap(Region.Map, GM && GM->HidesSanctum(LevelIndex), ArenaRooms);
-	}
-	else
-	{
-		TArray<const FLevelRoom*> Rooms;
-		ChooseRooms(Rooms);
-		for (int32 i = 0; i < ArenaRooms; ++i)
-		{
-			Rooms.Add(&LevelRegions::Arena());
-		}
-		Layout = FLevelLayout::OfRooms(Rooms);
-	}
+	Layout = Region.Map.IsEmpty() ? FLevelLayout::OfRooms(Region.Rooms) : FLevelLayout::OfMap(Region.Map, GM && GM->HidesSanctum(LevelIndex), ArenaRooms);
 	ChunkWidth = LevelRegions::RoomWidth;
 	Chunks = Layout.Width / ChunkWidth;
 	bLaidOut = true;
@@ -158,56 +145,9 @@ void ALevelGenerator::GenerateLevel()
 	}
 }
 
-void ALevelGenerator::ChooseRooms(TArray<const FLevelRoom*>& Rooms) const
-{
-	for (const FLevelRoom& Room : GetRegion().Rooms)
-	{
-		Rooms.Add(&Room);
-	}
-	if (Place != EClimbPlace::Level)
-		return;
-
-	if (bBorrowRooms)
-	{
-		BorrowRooms(Rooms, FLevelDifficulty::Of(LevelIndex).Rooms);
-	}
-	const AKaveriGameMode* GM = Cast<AKaveriGameMode>(GetWorld()->GetAuthGameMode());
-	if (GM && GM->HidesSanctum(LevelIndex))
-	{
-		Rooms.Add(&LevelRegions::HiddenSpring(FMath::RandRange(0, 1)));
-	}
-	if (bShuffleRooms)
-	{
-		for (int32 i = Rooms.Num() - 1; i > 1; --i)
-		{
-			Rooms.Swap(i, FMath::RandRange(1, i));
-		}
-	}
-}
-
 const FLevelRegion& ALevelGenerator::GetRegion() const
 {
 	return LevelRegions::In(Place, LevelIndex);
-}
-
-void ALevelGenerator::BorrowRooms(TArray<const FLevelRoom*>& Rooms, int32 Wanted) const
-{
-	// From the places she has just come through, so she has met what is in them. No room comes twice
-	constexpr int32 PlacesBack = 6;
-	TArray<const FLevelRoom*> Known;
-	for (int32 Index = FMath::Max(0, LevelIndex - PlacesBack); Index < LevelIndex; ++Index)
-	{
-		for (const FLevelRoom& Room : LevelRegions::Get(Index).Rooms)
-		{
-			Known.Add(&Room);
-		}
-	}
-	while (Rooms.Num() < Wanted && Known.Num() > 0)
-	{
-		const int32 Pick = FMath::RandRange(0, Known.Num() - 1);
-		Rooms.Add(Known[Pick]);
-		Known.RemoveAtSwap(Pick);
-	}
 }
 
 void ALevelGenerator::AddEnemies(int32 Width, int32 Count)

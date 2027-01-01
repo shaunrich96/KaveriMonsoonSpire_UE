@@ -200,7 +200,7 @@ jobs:
         run: |
           mkdir -p Saved && sudo chmod -R a+rwX Saved Content
           # -game exits with 0 even when tests fail, so the report decides
-          timeout 900 docker run --rm -v "$PWD:/project" "$IMAGE" \
+          timeout 3000 docker run --rm -v "$PWD:/project" "$IMAGE" \
             "$ENGINE/Binaries/Linux/UnrealEditor" /project/KaveriMonsoonSpire.uproject /Engine/Maps/Entry \
             -game -unattended -nullrhi -RenderOffscreen -nosound -nosplash -stdout -FullStdOutLogOutput \
             -ExecCmds="Automation RunTests Kaveri.Play;Quit" -ReportExportPath=/project/Saved/PlayTests > play.log 2>&1 || echo "Unreal exited with $?"

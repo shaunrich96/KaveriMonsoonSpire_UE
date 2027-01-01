@@ -4,7 +4,7 @@
 #include "LevelPlace.h"
 
 // A stretch of level 20 blocks long, drawn in text. The first row is the highest and the last one is the floor.
-// It starts and ends on clear floor, so any room can follow any other:
+// The marks:
 //   #  solid block                     ~  ledge that crumbles under her
 //   =  the same, drawn as thick as a wall even with nothing under it
 //   ^  spikes                          t  spikes that come and go
@@ -52,8 +52,8 @@ struct FLevelRegion
 	FString Title;
 	int32 Motes = 0; // specks drifting through the air: rain, petals, sparks
 	FVector2D MoteSpeed = FVector2D::ZeroVector;
-	TArray<FLevelRoom> Rooms; // the first one is always where she starts
-	FLevelMap Map; // with one, the rooms are only lent to later levels
+	TArray<FLevelRoom> Rooms; // of the courtyard and the Sanctums, one after the other
+	FLevelMap Map; // of a level
 };
 
 namespace LevelRegions
@@ -78,10 +78,4 @@ namespace LevelRegions
 	// Any place she can be in. For a Sanctum, LevelIndex is the level she came from
 	const FLevelRegion& In(EClimbPlace Place, int32 LevelIndex);
 	FString GetStoryIn(EClimbPlace Place, int32 LevelIndex);
-
-	// A stretch with a weak wall high up, and a hidden spring behind it. There are two
-	const FLevelRoom& HiddenSpring(int32 Which);
-
-	// Flat ground for a boss
-	const FLevelRoom& Arena();
 }

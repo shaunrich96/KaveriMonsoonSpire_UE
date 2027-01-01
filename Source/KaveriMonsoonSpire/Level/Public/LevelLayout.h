@@ -16,7 +16,7 @@ struct FLevelLayout
 	FIntPoint Exit = FIntPoint(0, 1);
 
 	// Rooms one after the other on the ground
-	static FLevelLayout OfRooms(TConstArrayView<const FLevelRoom*> Rooms);
+	static FLevelLayout OfRooms(const TArray<FLevelRoom>& Rooms);
 
 	// bHidesSpring: whether this climb has a hidden spring here. ArenaRooms: stretches of flat ground after the last chamber
 	static FLevelLayout OfMap(const FLevelMap& Map, bool bHidesSpring, int32 ArenaRooms);

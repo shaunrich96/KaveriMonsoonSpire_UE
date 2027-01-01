@@ -53,6 +53,14 @@ Every place is cut from paintings, so that it matches Kaveri's detail and colour
 | `prompts.py` | The words each painting was asked for with. `python3 prompts.py` lists the paintings that are missing |
 | `draw_parts.py`, `pixel_kit.py` | Drawing with large pixels. Only the title screen still uses them |
 
+The maps of the levels are made here too, apart from levels 1, 3 and 4:
+
+| File in `source/` | What is in it |
+|---|---|
+| `level_routes.py` | The route through each level as a small drawing: halls, climbs, bells, the sealed gate and the door |
+| `level_rooms.txt` | Stretches of each place. They become its halls and say which traps it has |
+| `draw_maps.py` | Fills each route with climbs, swings, lifts and traps. `python3 draw_maps.py 12` shows level 12, and `--write` writes all maps into the game |
+
 To add a place, put its paintings into `source/painted/`, add a line to `PLACES`, and add its name to `LEVELS`.
 
 Rules:

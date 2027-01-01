@@ -13,12 +13,12 @@ The Drought Asura choked the celestial monsoon behind nine gates atop the Spire 
 | **Title screen and story** | The game opens on Kaveri before the Spire, with a menu for keys, controller and mouse. Before the first climb the story scrolls away into an eclipse. Jump skips it, and the menu shows it again. |
 | **Temple Courtyard** | Every game starts in the courtyard where Kaveri learned to dance. Nothing can hurt her there. A round stone reminds the player of the skill tree, nine lamps show which gates of the Spire she has ever been past, and the door at the end leads to level 1, or to her last checkpoint. After a defeat, jump goes on at once and the skill tree key wakes her in the courtyard. |
 | **Checkpoints and lives** | Kaveri has three lives for a climb. A death costs one, and her unspent raindrops, and sends her back to the last checkpoint: level 1, 11, 21, 31 or 41. Losing the last one starts the game anew at level 1. Quitting keeps the checkpoint and the lives. The numbers are `StartingLives` and `LevelsPerCheckpoint` in `Public/KaveriGameMode.h`. |
-| **50 levels** | Five groups of ten: the way up the spire, the water country, the hills, the festival town and the lands under the eclipse. Every level is a place with its own look and rooms, put in a new order each time. Later levels also borrow rooms from the six places before them, so no two runs are the same. |
+| **50 levels** | Five groups of ten: the way up the spire, the water country, the hills, the festival town and the lands under the eclipse. Every level is a place with its own look and its own map, which goes up, down and back as well as along. Bells open the sealed gate to its door, and some chambers differ from climb to climb. |
 | **Levels in all directions** | Levels 1, 3 and 4 are mazes of chambers on several storeys, from the temple roofs down to flooded halls. A sealed gate opens only when Kaveri has found and rung every bell, and the way there leads over swings, lifts and carts. Some chambers differ from climb to climb, and dead ends hold chests. |
 | **Nothing floats** | Every platform in every level stands on pillars, posts or tree trunks, or hangs from a ceiling by chains or ropes. |
 | **A story in the scenery** | The Spire stands in the sky of every open level, grows as she comes closer, and lights up gate by gate. The nine gates are at the ends of level 10 and of every fifth level after it. Along the way stand sealed urns of stolen water, chained rain clouds, dry wells, eclipse altars and carvings of the dancers before her, and each level opens with its name and a line of its story. |
 | **Weather** | Every level has weather that suits it. It builds up, rages for a while and passes, then the next kind comes: storms with lightning in the jungle, dust over the dry lands, mist in the hills, petals over the festival town, embers in the foundry, thunder without rain under the eclipse. It is only to look at: it never touches or slows Kaveri. See [Art/Weather](Art/Weather/README.md). |
-| **Rising difficulty** | Each level is a step harder than the last: more rooms, more and tougher enemies, quicker shots and traps, stronger bosses, and more raindrops to spend. The numbers are in `Level/Private/LevelDifficulty.cpp`. |
+| **Rising difficulty** | Each level is a step harder than the last: more and tougher enemies, quicker shots and traps, stronger bosses, and more raindrops to spend. The numbers are in `Level/Private/LevelDifficulty.cpp`. |
 | **Pits and traps** | Spiked pits, spikes that come and go, swinging blades, fire jets, falling weights she can stand on, rafts, lifts and crumbling ledges. A pit kills her outright. |
 | **Bosses** | On levels 3, 6, 9 and 10, then on every fifth level. The door stays shut until the boss is beaten. Yaksha Gatekeeper, The Archivist, Eclipse Warden and Drought Asura guard the first ten, and eight beings of Indian myth the rest: Nakra, Makara, Vetala, Brahmarakshasa, Kabandha, the Great Yali, Mayasura and Vritra. Each has its own attacks in four phases. |
 | **Enemies** | Imps and Guards patrol and stop to shoot, Spirits float and shoot in all directions, Cultists stand still and shoot in bursts. Touching one hurts. After level 10 every ten levels have three kinds of their own from Indian folklore, listed in [Art/Enemies](Art/Enemies/README.md). |
@@ -128,7 +128,7 @@ To make a map of your own instead of using the empty one:
 To check it:
 - Fall into a pit. She should be impaled on the spikes and GAME OVER should appear, however much health she had.
 - Let a falling weight drop, then jump on it. It should be solid and lift her as it goes back up.
-- Turn **Shuffle Rooms** off on the generator to get the rooms in the order they are drawn in.
+- Ring every bell in a level. The sealed gate should open.
 - Walk into the door. LEVEL CLEAR should appear, and jump should load the next level after a second.
 - On level 3 the last stretch should be flat, without pits or traps, and the door should do nothing until the boss is dead.
 - Win level 50. VICTORY should appear, and jump should lead to the temple courtyard with full health.
@@ -139,9 +139,12 @@ To check it:
 The text is at the top of `Source/KaveriMonsoonSpire/UI/Private/KaveriHUDTitle.cpp`. Lines are broken by themselves, and the scrolling takes as long as the text needs. The letters are capitals only.
 
 ### Change a Level's Layout
-The rooms are drawn in text in `Source/KaveriMonsoonSpire/Level/Private/LevelRegions.cpp`, and `LevelRegions.h` lists the marks. The test `Kaveri.Play.EveryLevelCanBeCrossed` plays every level with the real keys, without sprinting, and fails if one can't be crossed.
+Each level has a map: a plan of chambers, 20 blocks long and 10 high, each with one or more drawings in text. `FLevelMap` in `LevelRegions.h` lists the marks. One jump rises three blocks and two rise six. What holds the platforms up is worked out from the drawing in `LevelSupports.cpp`.
 
-Levels that go in all directions have a map instead, in `LevelMaps.cpp`: a plan of chambers, 20 blocks long and 10 high, each with one or more drawings. `FLevelMap` in `LevelRegions.h` lists its marks. One jump rises three blocks and two rise six. The test `Kaveri.Play.MapsCanBeClimbed` finds its own way through each of them with the real keys, and fails if there is a place she could never get out of. What holds the platforms up is worked out from the drawing in `LevelSupports.cpp`.
+- Levels 1, 3 and 4 are drawn by hand in `Source/KaveriMonsoonSpire/Level/Private/LevelMaps.cpp`.
+- The others are in `LevelMapsDry.cpp` to `LevelMapsEclipse.cpp`. `Art/Level/source/draw_maps.py` draws them from the routes in `level_routes.py`, see `Art/Level/README.md`.
+
+Three tests find their own way through the maps with the real keys. `Kaveri.Play.MapsCanBeClimbed` fails if there is a place she could never get out of or a way around the gate. `Kaveri.Play.EveryLevelCanBeCrossed` and `Kaveri.Play.LaterLevelsCanBeCrossed` play every level from start to door.
 
 ### Change the Courtyard or a Sanctum
 Their rooms and lines are in `Source/KaveriMonsoonSpire/Level/Private/LevelRegionsBeside.cpp`, drawn with the same marks. What the stone, the lamps, the spring and the bowl do is in `LevelShrines.cpp`. How many levels share one spring is `LevelsPerSanctum` in `KaveriGameMode.h`.

@@ -1,21 +1,21 @@
 #include "LevelLayout.h"
 
-FLevelLayout FLevelLayout::OfRooms(TConstArrayView<const FLevelRoom*> Rooms)
+FLevelLayout FLevelLayout::OfRooms(const TArray<FLevelRoom>& Rooms)
 {
 	FLevelLayout Layout;
 	Layout.Width = Rooms.Num() * LevelRegions::RoomWidth;
-	for (const FLevelRoom* Room : Rooms)
+	for (const FLevelRoom& Room : Rooms)
 	{
-		Layout.Height = FMath::Max(Layout.Height, Room->Rows.Num());
+		Layout.Height = FMath::Max(Layout.Height, Room.Rows.Num());
 	}
 	for (int32 Z = Layout.Height - 1; Z >= 0; --Z)
 	{
 		FString& Row = Layout.Grid.Rows.AddDefaulted_GetRef();
-		for (const FLevelRoom* Room : Rooms)
+		for (const FLevelRoom& Room : Rooms)
 		{
 			for (int32 X = 0; X < LevelRegions::RoomWidth; ++X)
 			{
-				Row.AppendChar(Room->At(X, Z));
+				Row.AppendChar(Room.At(X, Z));
 			}
 		}
 	}
