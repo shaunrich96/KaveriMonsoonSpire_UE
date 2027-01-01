@@ -1,4 +1,4 @@
-"""Imports the enemies, the bosses, the temple, Kaveri's weapons, the pickups and the on-screen display into Unreal and builds their flipbooks.
+"""Imports the enemies, the bosses, the temple, the weather, Kaveri's weapons, the pickups and the on-screen display into Unreal and builds their flipbooks.
 
 Runs by itself when the project opens and the art is new, see Content/Python/init_unreal.py.
 By hand: Tools > Execute Python Script, then pick this file.
@@ -92,6 +92,7 @@ def main():
         region = name.split('_Sheet.')[0]
         if name.endswith('_Sheet.paper2dsprites') and region != 'Temple':
             sprites += len(import_sheet('Level/' + name, '/Game/Level/' + region))
+    sprites += len(import_sheet('Weather/Weather_Sheet.paper2dsprites', '/Game/Weather'))
     books = 0
     for folder, animations in (('Enemies', 'Enemy_Animations.json'), ('Bosses', 'Boss_Animations.json')):
         characters = json.load(open(os.path.join(HERE, folder, animations)))

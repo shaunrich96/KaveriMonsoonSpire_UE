@@ -135,9 +135,10 @@ jobs:
             Content/Enemies
             Content/Bosses
             Content/Level
+            Content/Weather
             Content/Weapons
             Content/UI
-          key: temple-5.9-${{ hashFiles('Art/Enemies/*', 'Art/Bosses/*', 'Art/Level/*', 'Art/Weapons/*', 'Art/UI/*', 'Art/import_to_unreal.py') }}
+          key: temple-5.9-${{ hashFiles('Art/Enemies/*', 'Art/Bosses/*', 'Art/Level/*', 'Art/Weather/*', 'Art/Weapons/*', 'Art/UI/*', 'Art/import_to_unreal.py') }}
 
       - name: Import the enemies, the temple and the weapons
         if: steps.temple.outputs.cache-hit != 'true'
@@ -163,6 +164,7 @@ jobs:
             Content/Enemies
             Content/Bosses
             Content/Level
+            Content/Weather
             Content/Weapons
             Content/UI
           key: ${{ steps.temple.outputs.cache-primary-key }}

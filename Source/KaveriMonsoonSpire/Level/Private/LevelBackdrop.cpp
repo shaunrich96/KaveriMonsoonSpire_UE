@@ -1,5 +1,6 @@
 #include "LevelBackdrop.h"
 #include "LevelRegions.h"
+#include "LevelWeather.h"
 #include "Camera/PlayerCameraManager.h"
 #include "KaveriCharacter.h"
 #include "Kismet/GameplayStatics.h"
@@ -53,8 +54,8 @@ void ALevelBackdrop::Build(const FLevelRegion& Region, float LevelLength, float 
 		Far = AddPicture(Picture, RootComponent, FVector(0.0f, FarY, RestingFarZ), false);
 	}
 
-	AddRow(MidPicture, Region.Name, Middle, MidY, MidParallax, -2);
-	AddRow(NearPicture, Region.Name, Pillars, NearY, NearParallax, -1);
+	AddRow(MidPicture, Region.Name, Middle, MidY, MidParallax, -4);
+	AddRow(NearPicture, Region.Name, Pillars, NearY, NearParallax, -3);
 
 	if (UPaperSprite* Picture = PlaceholderShape::InRegion(StonePicture, Region.Name))
 	{
@@ -71,7 +72,9 @@ void ALevelBackdrop::Build(const FLevelRegion& Region, float LevelLength, float 
 		}
 	}
 
-	if (UPaperSprite* Picture = PlaceholderShape::InRegion(MotePicture, Region.Name))
+	// Specks that fall as fast as rain are left to the weather, where there is any
+	const bool bRainsAnyway = Region.MoteSpeed.Y < -500.0 && LevelWeathers::BringsRain(Region.Name);
+	if (UPaperSprite* Picture = bRainsAnyway ? nullptr : PlaceholderShape::InRegion(MotePicture, Region.Name))
 	{
 		MoteSpeed = Region.MoteSpeed;
 		for (int32 i = 0; i < Region.Motes; ++i)
@@ -89,13 +92,13 @@ void ALevelBackdrop::AddStory(const FLevelRegion& Region, TConstArrayView<float>
 {
 	if (UPaperSprite* Gate = bFollowsGate ? PlaceholderShape::InRegion(OpenGatePicture, Region.Name) : nullptr)
 	{
-		AddPicture(Gate, RootComponent, FVector(120.0f, StoryY, FloorZ), true);
+		AddPicture(Gate, RootComponent, FVector(120.0f, StoryY, FloorZ), true)->SetTranslucentSortPriority(-2);
 	}
 	for (int32 i = 0; i < Places.Num() && StoryPictures.Num() > 0; ++i)
 	{
 		if (UPaperSprite* Picture = PlaceholderShape::InRegion(StoryPictures[i % StoryPictures.Num()], Region.Name))
 		{
-			AddPicture(Picture, RootComponent, FVector(Places[i], StoryY, FloorZ), true);
+			AddPicture(Picture, RootComponent, FVector(Places[i], StoryY, FloorZ), true)->SetTranslucentSortPriority(-2);
 		}
 	}
 }

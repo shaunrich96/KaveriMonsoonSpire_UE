@@ -76,6 +76,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Prefabs")
 	TSubclassOf<class ALevelBackdrop> BackdropClass;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Prefabs")
+	TSubclassOf<class ALevelWeather> WeatherClass;
+
 	// Picked at random. With none set, EnemyRoster says who lives on this level
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemies")
 	TArray<TSubclassOf<AEnemyBase>> EnemyClasses;
