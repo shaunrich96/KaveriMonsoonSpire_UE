@@ -13,8 +13,8 @@ static FWeatherKind Make(EWeather Kind)
 	};
 	const auto AddRain = [&Add](int32 Far, int32 Near, int32 InFront, double Wind)
 	{
-		Add(TEXT("RainFar"), 1, Back, Far, 0.75 * Wind, -1250.0, 0.55f).bSlants = true;
-		Add(TEXT("RainNear"), 1, Back, Near, Wind, -1650.0, 0.6f).bSlants = true;
+		Add(TEXT("RainFar"), 1, Back, Far, 0.75 * Wind, -1250.0, 0.7f).bSlants = true;
+		Add(TEXT("RainNear"), 1, Back, Near, Wind, -1650.0, 0.75f).bSlants = true;
 		Add(TEXT("RainNear"), 1, Front, InFront, 1.2 * Wind, -1950.0, 0.4f).bSlants = true;
 	};
 	const auto AddClouds = [&Add](int32 Count, double Wind) { Add(TEXT("Cloud"), 2, Sky, Count, Wind, 0.0, 0.85f).bTinted = true; };
@@ -23,7 +23,7 @@ static FWeatherKind Make(EWeather Kind)
 		for (const EWeatherDepth Depth : { Back, Front })
 		{
 			const bool bFront = Depth == Front;
-			FWeatherLayer& Layer = Add(Picture, 2, Depth, bFront ? InFront : Behind, bFront ? 1.4 * Wind : Wind, 0.0, bFront ? 0.4f * Opacity : Opacity, 10.0f);
+			FWeatherLayer& Layer = Add(Picture, 2, Depth, bFront ? InFront : Behind, bFront ? 1.4 * Wind : Wind, 0.0, bFront ? 0.25f * Opacity : Opacity, 10.0f);
 			Layer.bTinted = true;
 			Layer.bHugsGround = bGround;
 		}

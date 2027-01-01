@@ -290,7 +290,7 @@ void ALevelWeather::DrawShade(const FVector2D& View)
 		Draw(Shade, White, View, Color, 0.0f, Size);
 
 		// Much less over what she plays with, so that it stays easy to see
-		Color.A *= 0.3f;
+		Color.A *= 0.2f;
 		Draw(Front, White, View, Color, 0.0f, Size);
 	}
 }
@@ -353,6 +353,6 @@ void ALevelWeather::UpdateSplashes(const FVector2D& View, float DeltaSeconds)
 
 	for (const FSplash& Splash : Splashes)
 	{
-		Draw(Front, Find(TEXT("Splash"), FMath::Min(SplashFrames - 1, FMath::FloorToInt(SplashFrames * Splash.Age / SplashTime))), Splash.Place, FLinearColor(1.0f, 1.0f, 1.0f, 0.8f));
+		Draw(Front, Find(TEXT("Splash"), FMath::Min(SplashFrames - 1, FMath::FloorToInt(SplashFrames * Splash.Age / SplashTime))), Splash.Place, FLinearColor::White);
 	}
 }

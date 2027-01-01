@@ -57,9 +57,13 @@ def streak(w, h, colour):
     for x in range(w): a[:, x, 3] = 255 * steps(np.clip(y * (1 if x == w // 2 else .5), 0, 1), 5)
     return a
 
+SPLASH = (('......aa......', '......aa......', '.....abba.....', '....bccccb....'),
+          ('.....a..a.....', '...a.a..a.a...', '....ab..ba....', '..cbbccccbbc..'),
+          ('...a......a...', '.a...a..a...a.', '....b....b....', '.cbb..cc..bbc.'),
+          ('..............', 'a...a....a...a', '..............', 'cb..........bc'))
 def splash():
-    frames = [[(7, 6), (8, 6)], [(5, 5), (7, 3), (8, 4), (10, 5), (6, 6), (9, 6)], [(3, 3), (6, 1), (10, 2), (12, 4), (5, 6), (10, 6)], [(1, 5), (5, 0), (11, 1), (14, 5)]]
-    return {'Splash_%02d' % i: twice(dots(16, 7, *[(x, y, 'f0ffff' if (x + y) % 3 else 'a8dcf0', 255 - 45 * i) for x, y in f])) for i, f in enumerate(frames)}
+    """A little crown of water and the ring it leaves, darker below, so that it also shows on pale stone"""
+    ink = dict(a='f4ffff', b='a8e0f4', c='4484b0'); return {'Splash_%02d' % i: twice(dots(14, 4, *[(x, y, ink[k]) for y, row in enumerate(f) for x, k in enumerate(row) if k != '.'])) for i, f in enumerate(SPLASH)}
 
 def bolt(seed):
     """A jagged line from the top down, with branches that thin out"""
