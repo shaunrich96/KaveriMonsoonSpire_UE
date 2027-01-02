@@ -116,7 +116,10 @@ namespace KaveriPlayTests
 					}
 					Steer(CanStand(X + Away, 1) ? 1 : -1);
 					Hold(EKeys::SpaceBar, bJump, !bJump);
-					Mishaps += bLeaping ? 1 : 0;
+					if (bLeaping)
+					{
+						Fail(); // or she would try the same jump for ever
+					}
 					bLeaping = false;
 					return;
 				}
