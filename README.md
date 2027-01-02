@@ -133,6 +133,16 @@ To check it:
 - On level 3 the last stretch should be flat, without pits or traps, and the door should do nothing until the boss is dead.
 - Win level 50. VICTORY should appear, and jump should lead to the temple courtyard with full health.
 
+
+## Making setup.exe
+
+On a Windows PC with Unreal Engine 5.9 and Visual Studio's **Desktop development with C++**, and 20 GB free:
+
+1. Put the project in a folder with a short path, such as `C:\Kaveri`, and close Unreal.
+2. Double-click `Make setup.bat` and press Enter. It builds the game, imports the art and the sounds if they are missing, packages the game and makes `setup.exe` in the project folder. If [Inno Setup](https://jrsoftware.org/isinfo.php), a free program that makes installers, is missing, it installs that first.
+
+If it stops, it says why, and its logs are in `Saved/MakeSetup`. Players only need `setup.exe`. It isn't signed, so Windows warns about an unknown publisher: **More info > Run anyway**.
+
 ## Extending the Game
 
 ### Change the Story

@@ -17,7 +17,7 @@
 #include "TimerManager.h"
 
 FString AKaveriGameMode::SaveSlotName = TEXT("KaveriSave");
-bool AKaveriGameMode::bSkipTitle = FParse::Param(FCommandLine::Get(), TEXT("SkipTitle"));
+bool AKaveriGameMode::bSkipTitle = false;
 static const int32 SaveUserIndex = 0;
 
 AKaveriGameMode::AKaveriGameMode()
@@ -60,7 +60,9 @@ void AKaveriGameMode::BeginPlay()
 	if (bIsRetry || bBlank)
 	{
 		// Next tick, once everything else in the map has started
-		GetWorldTimerManager().SetTimerForNextTick(this, bWakesInCourtyard ? &AKaveriGameMode::OpenCourtyard : bIsRetry || bSkipTitle ? &AKaveriGameMode::StartLevel : &AKaveriGameMode::OpenTitle);
+		// Read here and not where the variable is made: a packaged game makes those before it has its command line, and stops with an error
+		const bool bStartsAtOnce = bIsRetry || bSkipTitle || FParse::Param(FCommandLine::Get(), TEXT("SkipTitle"));
+		GetWorldTimerManager().SetTimerForNextTick(this, bWakesInCourtyard ? &AKaveriGameMode::OpenCourtyard : bStartsAtOnce ? &AKaveriGameMode::StartLevel : &AKaveriGameMode::OpenTitle);
 	}
 }
 
