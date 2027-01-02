@@ -55,6 +55,6 @@ jobs:
       - name: Failure is told plainly
         shell: cmd
         run: |
-          echo @exit /b 5> "C:\Fake UE\UE_5.9\Engine\Build\BatchFiles\Build.bat"
+          (echo @exit /b 5)> "C:\Fake UE\UE_5.9\Engine\Build\BatchFiles\Build.bat"
           call "Kaveri game\Make setup.bat" && exit /b 1
           exit /b 0
