@@ -121,6 +121,19 @@ int32 ALevelWeather::CountSprites() const
 	return Sky->GetInstanceCount() + Shade->GetInstanceCount() + Back->GetInstanceCount() + Front->GetInstanceCount();
 }
 
+int32 ALevelWeather::CountSprites(EWeather Kind) const
+{
+	int32 Count = 0;
+	for (const FSheet& Sheet : Sheets)
+	{
+		if (Spells[Sheet.Spell].Kind == Kind)
+		{
+			Count += Sheet.Drawn;
+		}
+	}
+	return Count;
+}
+
 void ALevelWeather::NextPhase()
 {
 	switch (Phase)
@@ -216,6 +229,7 @@ void ALevelWeather::MoveDrops(const FVector2D& View, float DeltaSeconds)
 		const FVector2D Corner = View - Sheet.Area / 2.0;
 		UPaperGroupedSpriteComponent* Plane = bSky ? Sky : Layer.Depth == EWeatherDepth::Back ? Back : Front;
 
+		Sheet.Drawn = 0;
 		for (int32 i = 0; i < Sheet.Drops.Num(); ++i)
 		{
 			FDrop& Drop = Sheet.Drops[i];
@@ -279,6 +293,7 @@ void ALevelWeather::MoveDrops(const FVector2D& View, float DeltaSeconds)
 			Color.A = Layer.Opacity * Shown * (Layer.bBlinks ? 0.25f + 0.75f * FMath::Square(FMath::Sin(1.3f * Beat)) : 1.0f);
 			const float Angle = Layer.bSlants ? FMath::RadiansToDegrees(FMath::Atan2(Speed.X, -Speed.Y)) : 0.0f;
 			Draw(Plane, Sprite, Place, Color, Angle);
+			++Sheet.Drawn;
 		}
 	}
 }

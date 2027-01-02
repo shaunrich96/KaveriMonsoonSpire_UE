@@ -103,6 +103,8 @@ public:
 
 	// How many sprites are drawn now
 	int32 CountSprites() const;
+	// The same for one kind, without the splashes, which come and go by chance
+	int32 CountSprites(EWeather Kind) const;
 
 	void SkipToNextPhase() { TimeLeft = 0.0f; }
 
@@ -124,6 +126,7 @@ private:
 		int32 Layer = 0;
 		FVector2D Area = FVector2D::ZeroVector; // what leaves it on one side comes back on the other
 		TArray<FDrop> Drops;
+		int32 Drawn = 0;
 	};
 
 	struct FSplash
