@@ -225,6 +225,9 @@ public:
 	// Seconds until it is back where it was
 	virtual float GetRound() const;
 
+	// All the room it needs on its way
+	FBox GetSweep() const;
+
 	virtual void Tick(float DeltaSeconds) override;
 
 protected:

@@ -157,6 +157,23 @@ void ALevelGenerator::AddEnemies(int32 Width, int32 Count)
 	constexpr int32 Headroom = 4;
 	constexpr int32 Apart = 4;
 	const auto IsNear = [](const FIntPoint& A, const FIntPoint& B, int32 Blocks) { return FMath::Abs(A.X - B.X) < Blocks && FMath::Abs(A.Y - B.Y) < Headroom; };
+
+	// A lift or a swing would run into them
+	TArray<FBox> Sweeps;
+	for (const AActor* Part : SpawnedTiles)
+	{
+		if (const AMovingPlatform* Platform = Cast<AMovingPlatform>(Part))
+		{
+			Sweeps.Add(Platform->GetSweep().ExpandBy(FVector(TileSize, TileSize, TileSize)));
+		}
+	}
+	const auto IsSwept = [this, &Sweeps](const FIntPoint& Spot)
+	{
+		const FVector Foot = GetSpot(Spot.X, Spot.Y);
+		const FBox Body(Foot - FVector(TileSize / 2.0f), Foot + FVector(TileSize / 2.0f, TileSize / 2.0f, 1.5f * TileSize));
+		return Sweeps.ContainsByPredicate([&Body](const FBox& Sweep) { return Sweep.Intersect(Body); });
+	};
+
 	TArray<FIntPoint> Open;
 	TArray<FIntPoint> Taken;
 	for (int32 X = 0; X < Width; ++X)
@@ -177,7 +194,7 @@ void ALevelGenerator::AddEnemies(int32 Width, int32 Count)
 					bOpen = Layout.At(X + Side, Z + Up) == TEXT('.');
 				}
 			}
-			if (bOpen)
+			if (bOpen && !IsSwept(FIntPoint(X, Z)))
 			{
 				Open.Add(FIntPoint(X, Z));
 			}

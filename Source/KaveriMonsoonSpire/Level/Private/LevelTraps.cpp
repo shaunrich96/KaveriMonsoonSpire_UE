@@ -408,6 +408,18 @@ FVector AMovingPlatform::GetPlaceAt(float Seconds) const
 	return Start + Travel * (There - Back);
 }
 
+FBox AMovingPlatform::GetSweep() const
+{
+	const FBox Now = Shape->Bounds.GetBox().ShiftBy(-GetActorLocation());
+	FBox Sweep(ForceInit);
+	constexpr int32 Steps = 48;
+	for (int32 i = 0; i < Steps; ++i)
+	{
+		Sweep += Now.ShiftBy(GetPlaceAt(GetRound() * i / Steps));
+	}
+	return Sweep;
+}
+
 void AMovingPlatform::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);

@@ -413,6 +413,13 @@ bool FKaveriLevelShapeTest::RunTest(const FString& Parameters)
 				const FOverlapResult* Hit = Hits.FindByPredicate([](const FOverlapResult& Found) { return Found.Component.IsValid() && !Found.Component->GetOwner()->IsA<APawn>() && Found.Component->GetCollisionResponseToChannel(ECC_Pawn) == ECR_Block; });
 				TestNull(Level + FString::Printf(TEXT("%s at %.0f, %.0f starts clear of everything, not in %s"), *UEnum::GetValueAsString(It->EnemyType), It->GetActorLocation().X, It->GetActorLocation().Z, Hit ? *GetNameSafe(Hit->GetActor()) : TEXT("anything")), Hit);
 			}
+			for (TActorIterator<AMovingPlatform> Platform(FPlay::World()); Platform; ++Platform)
+			{
+				for (TActorIterator<AEnemyBase> It(FPlay::World()); It; ++It)
+				{
+					TestFalse(Level + FString::Printf(TEXT("the platform at %.0f, %.0f runs into an enemy"), Platform->GetActorLocation().X, Platform->GetActorLocation().Z), Platform->GetSweep().Intersect(It->GetCapsuleComponent()->Bounds.GetBox()));
+				}
+			}
 			TestEqual(Level + TEXT("ledges that float in the air"), First<ALevelSupports>()->CountFloating(), 0);
 			if (Generator->IsBossLevel())
 			{
