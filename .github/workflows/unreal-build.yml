@@ -96,6 +96,13 @@ jobs:
             "$ENGINE/Build/BatchFiles/Linux/Build.sh" KaveriMonsoonSpireEditor Linux Development \
             -project=/project/KaveriMonsoonSpire.uproject -NoUBA
 
+      # The editor forgives code that a packaged game can't compile, such as calls that only the editor has
+      - name: Build the game as it is packaged
+        run: |
+          docker run --rm -v "$PWD:/project" "$IMAGE" \
+            "$ENGINE/Build/BatchFiles/Linux/Build.sh" KaveriMonsoonSpire Linux Shipping \
+            -project=/project/KaveriMonsoonSpire.uproject -NoUBA
+
       # The import takes eight minutes and only changes with the art, so its result is kept
       - name: Look for sprites from an earlier run
         id: sprites

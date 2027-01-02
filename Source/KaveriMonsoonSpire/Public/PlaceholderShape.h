@@ -28,6 +28,9 @@ namespace PlaceholderShape
 	// Whether that region has this picture itself, instead of borrowing the temple's
 	bool IsDrawnFor(const TSoftObjectPtr<UPaperSprite>& TemplePicture, FName Region);
 
+	// Its width and height in pixels. UPaperSprite::GetSourceSize is only there in the editor, not in a packaged game
+	FVector2D PictureSize(const UPaperSprite* Picture);
+
 	// Draws a sprite's half-transparent pixels as such. Otherwise each pixel is either solid or missing
 	void MakeSeeThrough(UMeshComponent* Sprite);
 }

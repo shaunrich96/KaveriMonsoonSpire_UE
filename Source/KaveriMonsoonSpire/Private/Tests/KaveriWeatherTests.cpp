@@ -68,16 +68,16 @@ bool FKaveriWeatherTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("It starts calm"), IsIn(EWeatherPhase::Calm));
 		*First = Weather()->GetKind();
 		*CalmAmount = Weather()->GetAmount(*First);
-		*CalmSprites = Weather()->CountSprites();
+		*CalmSprites = Weather()->CountSprites(*First);
 		TestTrue(TEXT("The art of the weather is imported"), LoadObject<UPaperSprite>(nullptr, TEXT("/Game/Weather/Frames/Weather_RainFar_00.Weather_RainFar_00")) != nullptr);
-		TestTrue(TEXT("Some of it is always there in this place"), *CalmAmount > 0.0f && *CalmSprites > 0);
+		TestTrue(TEXT("Some of it is always there in this place"), *CalmAmount > 0.0f && Weather()->CountSprites() > 0);
 	});
 	P->Until(TEXT("it builds up by itself"), 15.0f, []() { return IsIn(EWeatherPhase::Full); });
 	P->Wait(0.1f);
 	P->Do([=, this]()
 	{
 		TestEqual(TEXT("All of it is there"), Weather()->GetAmount(*First), 1.0f, 0.01f);
-		TestTrue(TEXT("More is drawn than in the calm"), Weather()->CountSprites() > *CalmSprites);
+		TestTrue(TEXT("More is drawn than in the calm"), Weather()->CountSprites(*First) > *CalmSprites);
 		Weather()->SkipToNextPhase();
 	});
 	P->Until(TEXT("it passes"), 10.0f, []() { return IsIn(EWeatherPhase::Calm); });

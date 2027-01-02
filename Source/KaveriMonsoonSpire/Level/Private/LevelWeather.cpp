@@ -7,6 +7,7 @@
 #include "Misc/PackageName.h"
 #include "PaperGroupedSpriteComponent.h"
 #include "PaperSprite.h"
+#include "PlaceholderShape.h"
 
 // A little more than the camera shows, also in a 4:3 window
 static const FVector2D ViewSize(1640.0, 1240.0);
@@ -79,7 +80,7 @@ void ALevelWeather::Begin(FName Region)
 			{
 				if (const UPaperSprite* Sprite = Find(Layers[j].Picture, Frame))
 				{
-					Largest = FVector2D::Max(Largest, Sprite->GetSourceSize());
+					Largest = FVector2D::Max(Largest, PlaceholderShape::PictureSize(Sprite));
 				}
 			}
 			if (Largest.X <= 0.0)
@@ -118,6 +119,19 @@ float ALevelWeather::GetAmount(EWeather Kind) const
 int32 ALevelWeather::CountSprites() const
 {
 	return Sky->GetInstanceCount() + Shade->GetInstanceCount() + Back->GetInstanceCount() + Front->GetInstanceCount();
+}
+
+int32 ALevelWeather::CountSprites(EWeather Kind) const
+{
+	int32 Count = 0;
+	for (const FSheet& Sheet : Sheets)
+	{
+		if (Spells[Sheet.Spell].Kind == Kind)
+		{
+			Count += Sheet.Drawn;
+		}
+	}
+	return Count;
 }
 
 void ALevelWeather::NextPhase()
@@ -215,6 +229,7 @@ void ALevelWeather::MoveDrops(const FVector2D& View, float DeltaSeconds)
 		const FVector2D Corner = View - Sheet.Area / 2.0;
 		UPaperGroupedSpriteComponent* Plane = bSky ? Sky : Layer.Depth == EWeatherDepth::Back ? Back : Front;
 
+		Sheet.Drawn = 0;
 		for (int32 i = 0; i < Sheet.Drops.Num(); ++i)
 		{
 			FDrop& Drop = Sheet.Drops[i];
@@ -255,7 +270,7 @@ void ALevelWeather::MoveDrops(const FVector2D& View, float DeltaSeconds)
 						Drop.Ground = View.Y - 250.0; // about where the floor is when she stands on it
 					}
 				}
-				const double Height = Drop.Ground + (0.2 + 0.3 * Drop.Seed) * Sprite->GetSourceSize().Y;
+				const double Height = Drop.Ground + (0.2 + 0.3 * Drop.Seed) * PlaceholderShape::PictureSize(Sprite).Y;
 				const bool bOutOfSight = bCameBack || !bHasView || FMath::Abs(Drop.Place.Y - View.Y) > Sheet.Area.Y / 2.0;
 				Drop.Place.Y = bOutOfSight ? Height : FMath::FInterpTo(Drop.Place.Y, Height, DeltaSeconds, 2.5);
 			}
@@ -278,6 +293,7 @@ void ALevelWeather::MoveDrops(const FVector2D& View, float DeltaSeconds)
 			Color.A = Layer.Opacity * Shown * (Layer.bBlinks ? 0.25f + 0.75f * FMath::Square(FMath::Sin(1.3f * Beat)) : 1.0f);
 			const float Angle = Layer.bSlants ? FMath::RadiansToDegrees(FMath::Atan2(Speed.X, -Speed.Y)) : 0.0f;
 			Draw(Plane, Sprite, Place, Color, Angle);
+			++Sheet.Drawn;
 		}
 	}
 }
@@ -320,7 +336,7 @@ void ALevelWeather::UpdateLightning(const FVector2D& View, float DeltaSeconds)
 	const float Left = FMath::Square(FMath::Clamp(1.0f - BoltAge / BoltTime, 0.0f, 1.0f));
 	if (UPaperSprite* Bolt = Find(TEXT("Bolt"), BoltPicture))
 	{
-		Draw(Sky, Bolt, FVector2D(View.X + BoltX, View.Y + 470.0 - Bolt->GetSourceSize().Y / 2.0), FLinearColor(1.0f, 1.0f, 1.0f, FMath::Min(1.0f, 2.0f * Left)));
+		Draw(Sky, Bolt, FVector2D(View.X + BoltX, View.Y + 470.0 - PlaceholderShape::PictureSize(Bolt).Y / 2.0), FLinearColor(1.0f, 1.0f, 1.0f, FMath::Min(1.0f, 2.0f * Left)));
 	}
 	Draw(Shade, Find(TEXT("White"), 0), View, FLinearColor(0.75f, 0.8f, 1.0f, FlashStrength * Left), 0.0f, ViewSize * 1.5 / WhitePixel);
 }

@@ -60,7 +60,7 @@ void ALevelBackdrop::Build(const FLevelRegion& Region, float LevelLength, float 
 	if (UPaperSprite* Picture = PlaceholderShape::InRegion(StonePicture, Region.Name))
 	{
 		// It starts behind the end walls, so it also fills the space under them
-		const FVector2D Size = Picture->GetSourceSize();
+		const FVector2D Size = PlaceholderShape::PictureSize(Picture);
 		const float LeftX = -0.5f * TileSize - Size.X / 2.0f;
 		const float RightX = Length - 0.5f * TileSize + Size.X / 2.0f;
 		for (const float X : { LeftX, RightX })
@@ -114,7 +114,7 @@ void ALevelBackdrop::AddRow(const TSoftObjectPtr<UPaperSprite>& Picture, FName R
 {
 	if (UPaperSprite* Art = PlaceholderShape::InRegion(Picture, Region))
 	{
-		const float Width = Art->GetSourceSize().X;
+		const float Width = PlaceholderShape::PictureSize(Art).X;
 		// Past both ends, and further at the start by as much as the camera will drag them along
 		for (float X = -1000.0f - Parallax * Length; X < Length + 1000.0f + Width; X += Width)
 		{

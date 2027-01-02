@@ -19,6 +19,7 @@
 #include "GameFramework/PlayerController.h"
 #include "PaperFlipbook.h"
 #include "PaperSprite.h"
+#include "PlaceholderShape.h"
 #include "Slate/SlateTextureAtlasInterface.h"
 
 namespace
@@ -581,7 +582,7 @@ void AKaveriHUD::DrawFrame(FName Name, float X, float Y, float Width, float Heig
 	}
 
 	// The art is stored at twice its size
-	const FVector2D Size = Sprite->GetSourceSize() * 0.5;
+	const FVector2D Size = PlaceholderShape::PictureSize(Sprite) * 0.5;
 	const float XTo[] = {X, X + Corner, X + Width - Corner, X + Width};
 	const float YTo[] = {Y, Y + Corner, Y + Height - Corner, Y + Height};
 	const float UFrom[] = {0.0f, Corner / (float)Size.X, 1.0f - Corner / (float)Size.X, 1.0f};
