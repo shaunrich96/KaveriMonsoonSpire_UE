@@ -54,6 +54,9 @@ protected:
 	// Holds the picture at the block's foot, this far behind her
 	void PlacePictureAtFoot(float Behind);
 
+	// One more picture of its region that belongs to it
+	UPaperSpriteComponent* AddPicture(const TCHAR* Name, const FVector& Place);
+
 private:
 	UPaperSprite* PickPicture(const TArray<TSoftObjectPtr<UPaperSprite>>& From) const;
 };
@@ -116,10 +119,10 @@ protected:
 	// Stands behind her instead of in her way
 	void PlaceBehind(const FVector& Scale);
 
+	virtual void Open();
+
 private:
 	bool bOpened = false;
-
-	void Open();
 
 	UFUNCTION()
 	void OnTouched(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);

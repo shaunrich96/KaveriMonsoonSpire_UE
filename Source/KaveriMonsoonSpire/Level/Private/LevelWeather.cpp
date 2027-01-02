@@ -271,6 +271,9 @@ void ALevelWeather::MoveDrops(const FVector2D& View, float DeltaSeconds)
 				Place.Y = View.Y + 300.0 + 130.0 * Drop.Seed;
 			}
 
+			if (Layer.bSlants && !bSky && Spell.Kind != EWeather::Drips && IsSheltered && IsSheltered(Place))
+				continue;
+
 			FLinearColor Color = Layer.bTinted ? Spell.Tint : FLinearColor::White;
 			Color.A = Layer.Opacity * Shown * (Layer.bBlinks ? 0.25f + 0.75f * FMath::Square(FMath::Sin(1.3f * Beat)) : 1.0f);
 			const float Angle = Layer.bSlants ? FMath::RadiansToDegrees(FMath::Atan2(Speed.X, -Speed.Y)) : 0.0f;
@@ -344,6 +347,8 @@ void ALevelWeather::UpdateSplashes(const FVector2D& View, float DeltaSeconds)
 		// From anywhere in the view, so that the drops reach every floor of a tall level
 		const FVector2D From = View + (FVector2D(FMath::FRand(), FMath::FRand()) - FVector2D(0.5, 0.45)) * ViewSize;
 		double Ground;
+		if (IsSheltered && GetKind() != EWeather::Drips && IsSheltered(From))
+			continue;
 		if (FindGround(From, ViewSize.Y, Ground))
 		{
 			// Somewhere on the upper side of the floor, which is drawn a little from above

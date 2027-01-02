@@ -236,6 +236,10 @@ def WallBreak(): return lay((thud(.5, 130, 38, .6), 1, 0), (crash(.8, 90, 2600, 
 def DoorOpen(): return lay((crash(.9, 60, 500, 0), .5, 0), (thud(.5, 90, 40), .6, .5), (I.temple_bell(SA, 2.6), .6, .55), (I.temple_bell(SA * 1.5, 2.2), .4, .8))
 
 
+@effect(-5, .35, 2.4)
+def TempleBell(): return lay((I.temple_bell(SA, 4.5), 1, 0), (I.temple_bell(SA / 2, 4), .35, .01), (thud(.12, 400, 180), .25, 0))
+
+
 # ---------------------------------------------------------------- enemies
 
 @effect(-7, .06, takes=3)

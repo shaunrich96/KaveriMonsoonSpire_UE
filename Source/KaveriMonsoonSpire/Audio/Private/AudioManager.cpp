@@ -25,7 +25,7 @@ namespace
 		{ TEXT("Step"), 4 }, { TEXT("Jump") }, { TEXT("DoubleJump") }, { TEXT("Land"), 2 }, { TEXT("Dash") },
 		{ TEXT("Hurt") }, { TEXT("Die") }, { TEXT("Impaled") },
 		// What she finds
-		{ TEXT("Raindrop"), 3 }, { TEXT("Heal") }, { TEXT("PowerUp") }, { TEXT("ChestOpen") }, { TEXT("PotBreak"), 3 }, { TEXT("WallBreak") }, { TEXT("DoorOpen") },
+		{ TEXT("Raindrop"), 3 }, { TEXT("Heal") }, { TEXT("PowerUp") }, { TEXT("ChestOpen") }, { TEXT("PotBreak"), 3 }, { TEXT("WallBreak") }, { TEXT("DoorOpen") }, { TEXT("TempleBell") },
 		// Enemies and bosses
 		{ TEXT("EnemyHit"), 3 }, { TEXT("EnemyDie"), 2 }, { TEXT("EnemySwing"), 2 },
 		{ TEXT("ShotMagic"), 2 }, { TEXT("ShotFire"), 2 }, { TEXT("ShotWater"), 2 }, { TEXT("ShotStone"), 2 }, { TEXT("ShotBlocked"), 2 },

@@ -155,26 +155,3 @@ FString LevelRegions::GetStoryIn(EClimbPlace Place, int32 LevelIndex)
 {
 	return Place == EClimbPlace::Level ? GetStory(LevelIndex) : Beside(Place, LevelIndex).Story;
 }
-
-const FLevelRoom& LevelRegions::HiddenSpring(int32 Which)
-{
-	// The chamber's weak wall is on the left in one and on the right in the other
-	static const FLevelRoom Rooms[] = {
-		{{
-			TEXT("........=====......."),
-			TEXT("........b...#......."),
-			TEXT("........b.s.#......."),
-			TEXT(".....########......."),
-			TEXT("...................."),
-			TEXT("...................."),
-			TEXT("####################")}},
-		{{
-			TEXT(".......=====........"),
-			TEXT(".......#...b........"),
-			TEXT(".......#.s.b........"),
-			TEXT(".......########....."),
-			TEXT("...................."),
-			TEXT("...................."),
-			TEXT("####################")}}};
-	return Rooms[FMath::Abs(Which) % UE_ARRAY_COUNT(Rooms)];
-}

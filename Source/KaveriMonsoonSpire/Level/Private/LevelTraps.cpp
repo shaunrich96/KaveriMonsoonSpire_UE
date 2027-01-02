@@ -1,10 +1,13 @@
 #include "LevelTraps.h"
 #include "AudioManager.h"
 #include "KaveriCharacter.h"
+#include "KaveriHUD.h"
 #include "PlaceholderShape.h"
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "PaperSprite.h"
 #include "PaperSpriteComponent.h"
@@ -68,7 +71,7 @@ void ALevelTrap::Touch(AKaveriCharacter* Kaveri)
 	Kaveri->TakeKaveriDamage(Damage);
 }
 
-UPaperSpriteComponent* ALevelTrap::AddPicture(const TCHAR* Name, const FVector& Place)
+UPaperSpriteComponent* ALevelTile::AddPicture(const TCHAR* Name, const FVector& Place)
 {
 	UPaperSprite* Art = PlaceholderShape::InRegion(PlaceholderShape::LevelPicture(Name), Region);
 	if (!Art)
@@ -134,6 +137,11 @@ ASpikePit::ASpikePit()
 void ASpikePit::BeginPlay()
 {
 	Super::BeginPlay();
+	if (!bHasShaft)
+	{
+		Picture->SetVisibility(false);
+		Shape->SetVisibility(false);
+	}
 	AddPicture(TEXT("Spikes"), FVector(0.0f, SpikesY, FloorHeight));
 	if (UPaperSpriteComponent* Front = AddPicture(TEXT("Spikes"), FVector(0.0f, FrontSpikesY, FloorHeight)))
 	{
@@ -263,6 +271,33 @@ AFallingWeight::AFallingWeight()
 	SetHurtBox(FVector::ZeroVector, 60.0f, 50.0f);
 }
 
+void AFallingWeight::BeginPlay()
+{
+	Super::BeginPlay();
+	if (ChainUp > 0.0f)
+	{
+		for (float Up = 0.0f; Up < ChainUp + Drop; Up += 48.0f)
+		{
+			if (UPaperSpriteComponent* Link = AddPicture(TEXT("Chain"), FVector::ZeroVector))
+			{
+				Links.Add(Link);
+			}
+		}
+	}
+	HangChain();
+}
+
+void AFallingWeight::HangChain()
+{
+	// What is above the ceiling is still wound up
+	for (int32 i = 0; i < Links.Num(); ++i)
+	{
+		const float Top = 60.0f - Fallen + (i + 1) * 48.0f;
+		Links[i]->SetRelativeLocation(FVector(0.0f, -12.5f, Top));
+		Links[i]->SetVisibility(Top < ChainUp + 30.0f);
+	}
+}
+
 void AFallingWeight::Enter(EPhase NewPhase)
 {
 	Phase = NewPhase;
@@ -318,6 +353,7 @@ void AFallingWeight::Tick(float DeltaSeconds)
 	}
 
 	Picture->SetRelativeLocation(FVector(Shake, -7.0f, -Fallen));
+	HangChain();
 	LetGo();
 	Shape->SetRelativeLocation(FVector(0.0f, 0.0f, -Fallen));
 	HurtBox->SetRelativeLocation(FVector(0.0f, 0.0f, -Fallen));
@@ -355,18 +391,88 @@ void AMovingPlatform::BeginPlay()
 	Start = GetActorLocation();
 }
 
+float AMovingPlatform::GetRound() const
+{
+	return Speed > 0.0f ? 2.0f * (Travel.Size() / Speed + WaitTime) : 0.0f;
+}
+
+FVector AMovingPlatform::GetPlaceAt(float Seconds) const
+{
+	if (Travel.IsNearlyZero() || Speed <= 0.0f)
+		return Start;
+
+	const float Way = Travel.Size() / Speed;
+	const float Now = FMath::Fmod(Seconds, 2.0f * (Way + WaitTime));
+	const float There = FMath::Clamp((Now - WaitTime) / Way, 0.0f, 1.0f);
+	const float Back = FMath::Clamp((Now - 2.0f * WaitTime - Way) / Way, 0.0f, 1.0f);
+	return Start + Travel * (There - Back);
+}
+
+FBox AMovingPlatform::GetSweep() const
+{
+	const FBox Now = Shape->Bounds.GetBox().ShiftBy(-GetActorLocation());
+	FBox Sweep(ForceInit);
+	constexpr int32 Steps = 48;
+	for (int32 i = 0; i < Steps; ++i)
+	{
+		Sweep += Now.ShiftBy(GetPlaceAt(GetRound() * i / Steps));
+	}
+	return Sweep;
+}
+
 void AMovingPlatform::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
-	if (Travel.IsNearlyZero() || Speed <= 0.0f)
-		return;
-
 	Clock += DeltaSeconds;
-	const float Way = Travel.Size() / Speed;
-	const float Now = FMath::Fmod(Clock, 2.0f * (Way + WaitTime));
-	const float There = FMath::Clamp((Now - WaitTime) / Way, 0.0f, 1.0f);
-	const float Back = FMath::Clamp((Now - 2.0f * WaitTime - Way) / Way, 0.0f, 1.0f);
-	SetActorLocation(Start + Travel * (There - Back));
+	SetActorLocation(GetPlaceAt(Clock));
+}
+
+// --- Swings ---
+
+ASwingingPlatform::ASwingingPlatform()
+{
+	Shape->SetRelativeScale3D(FVector(3.0f, 1.0f, 0.4f));
+	Pictures = { PlaceholderShape::LevelPicture(TEXT("Swing")) };
+}
+
+void ASwingingPlatform::BeginPlay()
+{
+	Super::BeginPlay();
+
+	for (int32 i = 0; i < 2 * FMath::CeilToInt((Length - 60.0f) / 48.0f); ++i)
+	{
+		if (UPaperSpriteComponent* Link = AddPicture(Region.ToString().StartsWith(TEXT("Temple")) || Region.ToString().StartsWith(TEXT("Aqueduct")) ? TEXT("Chain") : TEXT("Rope"), FVector::ZeroVector))
+		{
+			Links.Add(Link);
+		}
+	}
+	SetActorLocation(GetPlaceAt(Clock));
+	Hang();
+}
+
+FVector ASwingingPlatform::GetPlaceAt(float Seconds) const
+{
+	const float Angle = FMath::DegreesToRadians(Swing * FMath::Sin(2.0f * PI * Seconds / Period));
+	return Start + Length * FVector(FMath::Sin(Angle), 0.0f, -FMath::Cos(Angle));
+}
+
+void ASwingingPlatform::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	Hang();
+}
+
+void ASwingingPlatform::Hang()
+{
+	// Both ropes have the same slant, which is what keeps the plank level
+	const FVector Down = (GetActorLocation() - Start).GetSafeNormal();
+	const float Degrees = FMath::RadiansToDegrees(FMath::Atan2(Down.X, -Down.Z));
+	const int32 Each = Links.Num() / 2;
+	for (int32 i = 0; i < Links.Num(); ++i)
+	{
+		const FVector Tied = Start - GetActorLocation() + FVector(i < Each ? -108.0f : 108.0f, -12.0f, 0.0f);
+		Links[i]->SetRelativeLocationAndRotation(Tied + Down * (i % Each * 48.0f), FRotator(Degrees, 0.0f, 0.0f));
+	}
 }
 
 ACrumblingLedge::ACrumblingLedge()
@@ -419,4 +525,108 @@ void ACrumblingLedge::Tick(float DeltaSeconds)
 	{
 		Shape->SetVisibility(bThere);
 	}
+}
+
+// --- Bell and gate ---
+
+ATempleBell::ATempleBell()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	OpenSound = TEXT("TempleBell");
+	bBreakable = true; // so that her weapons reach it
+	bOpensOnTouch = true;
+	Color = FLinearColor(0.85f, 0.6f, 0.2f, 1.0f);
+	PlaceBehind(FVector(1.0f, 0.5f, 1.5f));
+	Shape->SetRelativeLocation(FVector(0.0f, -26.0f, -115.0f)); // the bell itself, under its chain
+	Pictures = { PlaceholderShape::LevelPicture(TEXT("Bell")) };
+	Picture->SetRelativeLocation(FVector(0.0f, -11.0f, 50.0f));
+}
+
+void ATempleBell::Open()
+{
+	if (bRung && Ringing < 1.0f)
+		return;
+
+	const bool bFirst = !bRung;
+	bRung = true;
+	Ringing = 0.0f;
+	AAudioManager::PlayAt(this, OpenSound, GetActorLocation());
+	if (!bFirst)
+		return;
+
+	int32 Silent = 0;
+	for (TActorIterator<ATempleBell> It(GetWorld()); It; ++It)
+	{
+		Silent += It->bRung ? 0 : 1;
+	}
+	if (Silent == 0)
+	{
+		for (TActorIterator<ASealedGate> It(GetWorld()); It; ++It)
+		{
+			It->Unseal();
+		}
+	}
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	if (AKaveriHUD* HUD = PC ? Cast<AKaveriHUD>(PC->GetHUD()) : nullptr)
+	{
+		HUD->ShowMessage(Silent == 0 ? FString(TEXT("The bell rings. Somewhere, a gate opens")) : FString::Printf(TEXT("The bell rings. %d more to go"), Silent), 3.0f);
+	}
+}
+
+void ATempleBell::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	if (!bRung)
+		return;
+
+	Ringing += DeltaSeconds;
+	const float Degrees = 16.0f * FMath::Exp(-0.9f * Ringing) * FMath::Sin(Ringing * 5.0f);
+	Picture->SetRelativeRotation(FRotator(Degrees, 0.0f, 0.0f));
+}
+
+ASealedGate::ASealedGate()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	Color = FLinearColor(0.35f, 0.2f, 0.12f, 1.0f);
+	Pictures = { PlaceholderShape::LevelPicture(TEXT("Gate")) };
+	Picture->SetRelativeLocation(FVector(0.0f, -11.0f, -50.0f));
+}
+
+void ASealedGate::BeginPlay()
+{
+	Super::BeginPlay();
+	Shape->SetRelativeScale3D(FVector(0.8f, 1.0f, Blocks));
+	Shape->SetRelativeLocation(FVector(0.0f, 0.0f, (Blocks - 1) * 50.0f));
+	Picture->SetRelativeScale3D(FVector(1.0f, 1.0f, Blocks / 4.0f));
+}
+
+void ASealedGate::Unseal()
+{
+	if (bOpen)
+		return;
+
+	bOpen = true;
+	Shape->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	AAudioManager::Play(this, TEXT("DoorOpen"));
+}
+
+void ASealedGate::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	if (!bOpen || Raised >= 1.0f)
+		return;
+
+	// Up into the wall above, which hides it
+	Raised = FMath::Min(1.0f, Raised + DeltaSeconds / 0.9f);
+	Picture->SetRelativeLocation(FVector(0.0f, -11.0f, -50.0f + Raised * Blocks * 100.0f));
+	Picture->SetVisibility(Raised < 1.0f);
+}
+
+AHangingLamp::AHangingLamp()
+{
+	Color = FLinearColor(0.9f, 0.6f, 0.2f, 1.0f);
+	Shape->SetRelativeScale3D(FVector(0.5f, 0.2f, 0.3f));
+	Shape->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Pictures = { PlaceholderShape::LevelPicture(TEXT("Lamp")) };
+	Picture->SetRelativeLocation(FVector(0.0f, -40.0f, 50.0f));
 }

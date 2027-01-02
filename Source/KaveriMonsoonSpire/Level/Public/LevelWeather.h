@@ -87,6 +87,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weather", meta = (ClampMin = "0", ClampMax = "1"))
 	float FlashStrength = 0.3f;
 
+	// Whether a place in the level has a roof over it that keeps the rain out. Without an answer it rains everywhere
+	TFunction<bool(const FVector2D&)> IsSheltered;
+
 	// Starts the weather of a place
 	void Begin(FName Region);
 

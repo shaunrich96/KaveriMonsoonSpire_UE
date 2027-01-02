@@ -22,6 +22,8 @@ A block is 100 x 100 units, and a pixel of a picture is one unit. Each of the fi
 | Mote | The speck that drifts through the air: rain, petals, dust, sparks |
 | Spring, SpringOpen, RainBowl, RainBowlEmpty | The hidden lotus and the bowl of a Sanctum. Only on the temple's sheet |
 | GateLamp, GateLampLit, DanceStone | Only on the courtyard's sheet |
+| PillarTop, PillarMid1, PillarFoot, Post..., TrunkMid1-4, Rope | What holds the platforms up. Each place takes the kind that suits it, in the colour of its own stone: see `Looks` in `LevelSupports.cpp`. Only on the temple's sheet |
+| Swing, Bell, Gate, Lamp | A swinging platform, a bell, the gate the bells open, and a hanging lamp. Only on the temple's sheet |
 | BreakableWall, Pot, Chest, Door | Only on the temple's sheet; every place uses them. The places with one of the nine gates have a Door of their own, the sealed gate |
 
 Blade, Chain, Crusher, Jet, Flame, Raft and Crumble are only on the temple's sheet too. A picture that a sheet lacks is taken from the temple.
@@ -38,6 +40,7 @@ Every place is cut from paintings, so that it matches Kaveri's detail and colour
 | `near.jpg` | Six separate things in a row: the tallest first (a pillar, a tree), then the greatest (a shrine, a house), then four small ones |
 | `mid.jpg` | One strip for the middle row. Few places have it: without it the row is built from `near.jpg` (`made_up`) |
 | `../tiles/<place>_<place>.jpg` | Six strips: walkway, wall and platform of two places |
+| `supports.jpg` | Only the temple has it: pillar, post, trunk, rope, swing, bell, gate and lamp |
 | `../lore/*.jpg` | The pieces of the story and the sealed gate, which every place uses in the colour of its own stone |
 
 | File in `source/` | What is in it |
@@ -49,6 +52,14 @@ Every place is cut from paintings, so that it matches Kaveri's detail and colour
 | `draw_level.py` | Puts the pictures of a place on its sheet |
 | `prompts.py` | The words each painting was asked for with. `python3 prompts.py` lists the paintings that are missing |
 | `draw_parts.py`, `pixel_kit.py` | Drawing with large pixels. Only the title screen still uses them |
+
+The maps of the levels are made here too, apart from levels 1, 3 and 4:
+
+| File in `source/` | What is in it |
+|---|---|
+| `level_routes.py` | The route through each level as a small drawing: halls, climbs, bells, the sealed gate and the door |
+| `level_rooms.txt` | Stretches of each place. They become its halls and say which traps it has |
+| `draw_maps.py` | Fills each route with climbs, swings, lifts and traps. `python3 draw_maps.py 12` shows level 12, and `--write` writes all maps into the game |
 
 To add a place, put its paintings into `source/painted/`, add a line to `PLACES`, and add its name to `LEVELS`.
 

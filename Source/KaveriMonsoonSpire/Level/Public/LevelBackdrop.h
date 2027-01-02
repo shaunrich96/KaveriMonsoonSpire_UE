@@ -56,7 +56,10 @@ public:
 	void Build(const FLevelRegion& Region, float LevelLength, float TileSize);
 
 	// Stands the story pictures at these places along the floor, in turn, and the open gate where she comes in
-	void AddStory(const FLevelRegion& Region, TConstArrayView<float> Places, float FloorZ, bool bFollowsGate);
+	void AddStory(const FLevelRegion& Region, TConstArrayView<FVector> Places, bool bFollowsGate);
+
+	// The top of the level. The far picture sinks by what it has to spare until she gets there
+	void SetHighest(float Height);
 
 	virtual void Tick(float DeltaSeconds) override;
 
@@ -75,6 +78,7 @@ private:
 
 	FVector2D MoteSpeed = FVector2D::ZeroVector;
 	float Length = 0.0f;
+	float RiseShare = 0.12f;
 
 	UPaperSpriteComponent* AddPicture(UPaperSprite* Picture, USceneComponent* Parent, const FVector& Location, bool bSeeThrough);
 	void AddRow(const TSoftObjectPtr<UPaperSprite>& Picture, FName Region, USceneComponent* Parent, float Y, float Parallax, int32 Order);
