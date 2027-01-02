@@ -2,6 +2,7 @@
 #include "Components/SkinnedMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/Texture2D.h"
 #include "GameFramework/Actor.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
@@ -101,6 +102,17 @@ UPaperSprite* PlaceholderShape::InRegion(const TSoftObjectPtr<UPaperSprite>& Tem
 			return Picture;
 	}
 	return TemplePicture.LoadSynchronous();
+}
+
+FVector2D PlaceholderShape::PictureSize(const UPaperSprite* Picture)
+{
+	const FSlateAtlasData Data = Picture->GetSlateAtlasData();
+	const UTexture2D* Sheet = Cast<UTexture2D>(Data.AtlasTexture);
+	// A missing sheet must not give a size of zero: pictures are laid side by side by their width
+	if (!Sheet)
+		return FVector2D(100.0f, 100.0f);
+	const FVector2D Size = Data.SizeUV * FVector2D(Sheet->GetImportedSize());
+	return FVector2D(FMath::RoundToDouble(Size.X), FMath::RoundToDouble(Size.Y));
 }
 
 void PlaceholderShape::MakeSeeThrough(UMeshComponent* Sprite)

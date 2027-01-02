@@ -261,8 +261,8 @@ void ALevelSupports::AddColumn(EKind With, float X, float From, float To)
 		const FString Foot = FString(Name) + TEXT("Foot");
 		const UPaperSprite* TopArt = Find(*Top);
 		const UPaperSprite* FootArt = Find(*Foot);
-		TopLength = TopArt ? TopArt->GetSourceSize().Y * Thick : 0.0f;
-		FootLength = FootArt ? FootArt->GetSourceSize().Y * Thick : 0.0f;
+		TopLength = TopArt ? PlaceholderShape::PictureSize(TopArt).Y * Thick : 0.0f;
+		FootLength = FootArt ? PlaceholderShape::PictureSize(FootArt).Y * Thick : 0.0f;
 		if (TopLength + FootLength > Length)
 		{
 			// Too low for both. Squeezed a little, or the foot alone
